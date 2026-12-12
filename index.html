@@ -2643,7 +2643,7 @@
           <div class="board" id="playerBoard"></div>
           <div class="struct-slot hidden" id="playerStruct" aria-label="Sua estrutura"></div>
           <div class="bf-side-label bf-bottom">Seus capangas</div>
-          <button class="btn primary big" id="endTurnBtn" type="button" title="Abre a fase de ataques ou passa o turno">Passar turno</button>
+          <button class="btn primary big" id="endTurnBtn" type="button" title="Abre os ataques e resolve a estrutura anã; depois conclui o turno">Passar turno</button>
         </div>
 
         <div class="side-label"><span>Você</span><span id="playerStatus"></span></div>
@@ -2772,7 +2772,7 @@
                 <div class="rules-kw-item"><b>Contra-ataque:</b> revida o atacante usando o próprio ATK.</div>
                 <div class="rules-kw-item"><b>Escudo:</b> absorve dano de ataques e feitiços antes da vida do herói, inclusive o dano auto-infligido da Nova de Sangue.</div>
                 <div class="rules-kw-item"><b>Meia-Noite (00h–05:59):</b> janela lunar em que os bônus da alcateia despertam.</div>
-                <div class="rules-kw-item"><b>Estrutura (Anões):</b> espaço exclusivo para uma estrutura invocada pelo poder de herói; ativa no início do turno do dono consumindo 1 de durabilidade (máximo 3), não pode ser atacada nem protege o herói, e some ao zerar.</div>
+                <div class="rules-kw-item"><b>Estrutura (Anões):</b> espaço exclusivo para uma estrutura invocada pelo poder de herói; ativa no início da fase de ataques do dono consumindo 1 de durabilidade (máximo 3), não pode ser atacada nem protege o herói, e some ao zerar.</div>
               </div>
             </div>
           </div>
@@ -2816,8 +2816,8 @@
             </div>
             <div class="rules-race-card dwarf">
               <h4>⚙ Anões · Thorgar, o Engenheiro Real</h4>
-              <p><b>Passiva — Engenharia Ancestral:</b> espaço exclusivo em campo para <b>uma estrutura</b>, invocada pelo poder de herói. A estrutura <b>não ocupa espaço de capanga</b>, não tem ATK/DEF/Vida (só <b>durabilidade</b>, máximo 3), <b>não pode ser atacada nem protege o herói</b>, <b>ativa no início do turno do dono consumindo 1 de durabilidade</b> e some ao zerar. <b>O efeito de qualquer construção anã (Torre Rúnica, Forja Ancestral ou Balista) sempre acontece antes de qualquer capanga atacar</b> — capangas mortos ou enfraquecidos por ela já refletem isso quando a fase de ataques começa. Nova estrutura <b>substitui</b> a anterior; a durabilidade pode ser restaurada, mas <b>nunca acima do valor original</b>.<br><b>Poder (3 🧪):</b> <i>Torre Rúnica</i> (durabilidade 3) — no início do seu turno, antes de qualquer capanga atacar, 1 de dano a todos os capangas inimigos ignorando a DEF.</p>
-              <p><b>2ª heroína:</b> <i>Brunhilda, a Mestra da Forja</i> — <b>Poder (4 🧪):</b> <i>Forja Ancestral</i> (durabilidade 3) — no início do seu turno, cure seu herói em 2 e os capangas inimigos perdem 1 de DEF permanente (mínimo 0). O <i>Construtor de Balistas</i> também invoca uma estrutura: a <b>Balista</b> (durabilidade 2, 2 de dano a um capanga inimigo aleatório no início do turno). Cartas que dependem da estrutura simplesmente não fazem essa parte sem ela em campo.</p>
+              <p><b>Passiva — Engenharia Ancestral:</b> espaço exclusivo em campo para <b>uma estrutura</b>, invocada pelo poder de herói. A estrutura <b>não ocupa espaço de capanga</b>, não tem ATK/DEF/Vida (só <b>durabilidade</b>, máximo 3), <b>não pode ser atacada nem protege o herói</b>, <b>ativa no início da fase de ataques do dono consumindo 1 de durabilidade</b> e some ao zerar. <b>O efeito de qualquer construção anã (Torre Rúnica, Forja Ancestral ou Balista) sempre acontece antes de qualquer capanga atacar</b> — capangas mortos ou enfraquecidos por ela já refletem isso quando a fase de ataques começa. Nova estrutura <b>substitui</b> a anterior; a durabilidade pode ser restaurada, mas <b>nunca acima do valor original</b>.<br><b>Poder (3 🧪):</b> <i>Torre Rúnica</i> (durabilidade 3) — ao apertar Passar turno, antes de qualquer capanga atacar, 1 de dano a todos os capangas inimigos ignorando a DEF.</p>
+              <p><b>2ª heroína:</b> <i>Brunhilda, a Mestra da Forja</i> — <b>Poder (4 🧪):</b> <i>Forja Ancestral</i> (durabilidade 3) — ao apertar Passar turno, cure seu herói em 2 e os capangas inimigos perdem 1 de DEF permanente (mínimo 0). O <i>Construtor de Balistas</i> também invoca uma estrutura: a <b>Balista</b> (durabilidade 2, 2 de dano a um capanga inimigo aleatório no início da fase de ataques). Cartas que dependem da estrutura simplesmente não fazem essa parte sem ela em campo.</p>
             </div>
           </div>
         </div>
@@ -3091,7 +3091,7 @@
       "Sacrifício": "Elimina um aliado em campo; em Vampiros, cura seu herói pelo custo dele.",
       "Passiva Humana": "Números em roxo vêm da passiva humana nos Gritos de Guerra: +2 de dia e +1 à noite.",
       "Imunidade a Feitiços": "Nenhum feitiço afeta este capanga — nem dano, nem debuff, nem eliminação, nem qualquer outro efeito. Só grito de guerra e poder de herói o afetam.",
-      "Estrutura": "Engenharia Ancestral (Anões): espaço exclusivo em campo para UMA estrutura, invocada pelo poder de herói. Não ocupa espaço de capanga, não pode ser atacada nem protege o herói; ativa no início do turno do dono consumindo 1 de durabilidade e some ao zerar. Nova estrutura substitui a anterior.",
+      "Estrutura": "Engenharia Ancestral (Anões): espaço exclusivo em campo para UMA estrutura, invocada pelo poder de herói. Não ocupa espaço de capanga, não pode ser atacada nem protege o herói; ativa no início da fase de ataques do dono consumindo 1 de durabilidade e some ao zerar. Nova estrutura substitui a anterior.",
       "Durabilidade": "A 'vida' da estrutura dos Anões (máximo 3; Balista, 2). Cada ativação consome 1; efeitos de reparo restauram até o valor original, nunca acima dele."
     };
 
@@ -3384,28 +3384,28 @@
        BÁSICAS (deck padrão): os 8 primeiros capangas + os 4
        primeiros feitiços desta lista. */
     var DWARF_CARDS = [
-      { id:"d1", race:"dwarf", kind:"minion", name:"Aprendiz de Forja", cost:1, atk:2, hp:1, def:2, bc:"structRepair1",
+      { id:"d1", race:"dwarf", kind:"minion", name:"Aprendiz de Forja", cost:1, atk:2, hp:1, def:3, bc:"structRepair1",
         text:"Grito de Guerra: restaura 1 de durabilidade da sua estrutura.",
         detail:"Sem estrutura em campo, o Grito de Guerra não faz nada. A durabilidade nunca passa do valor original da estrutura." },
-      { id:"d2", race:"dwarf", kind:"minion", name:"Sentinela da Mina", cost:1, atk:2, hp:1, def:2, taunt:true,
+      { id:"d2", race:"dwarf", kind:"minion", name:"Sentinela da Mina", cost:1, atk:2, hp:1, def:3, taunt:true,
         text:"Provocação." },
-      { id:"d3", race:"dwarf", kind:"minion", name:"Mineiro Veterano", cost:2, atk:3, hp:2, def:2, bc:"structDraw",
+      { id:"d3", race:"dwarf", kind:"minion", name:"Mineiro Veterano", cost:2, atk:3, hp:2, def:3, bc:"structDraw",
         text:"Grito de Guerra: se você tem uma estrutura em campo, compre 1 carta.",
         detail:"Sem estrutura em campo, ele entra como um capanga comum e não compra nada." },
-      { id:"d4", race:"dwarf", kind:"minion", name:"Guerreiro do Clã", cost:2, atk:3, hp:1, def:2, text:"" },
+      { id:"d4", race:"dwarf", kind:"minion", name:"Guerreiro do Clã", cost:2, atk:3, hp:1, def:3, text:"" },
       { id:"d5", race:"dwarf", kind:"minion", name:"Guarda do Portão", cost:3, atk:3, hp:2, def:3, taunt:true,
         text:"Provocação." },
-      { id:"d6", race:"dwarf", kind:"minion", name:"Ferreiro de Runas", cost:3, atk:2, hp:2, def:2, bc:"structBonusDmg",
+      { id:"d6", race:"dwarf", kind:"minion", name:"Ferreiro de Runas", cost:3, atk:2, hp:2, def:3, bc:"structBonusDmg",
         text:"Grito de Guerra: sua estrutura causa +1 de dano na próxima ativação.",
         detail:"Na Torre Rúnica, o +1 leva o dano da próxima ativação de 1 para 2; na Balista, o +1 também entra no dano da próxima ativação. Na Forja Ancestral (que não causa dano), o +1 aumenta a perda de DEF dos capangas inimigos na próxima ativação. Sem estrutura em campo, o Grito de Guerra não faz nada." },
-      { id:"d7", race:"dwarf", kind:"minion", name:"Artilheiro Anão", cost:4, atk:4, hp:2, def:2, bc:"artilleryShot",
+      { id:"d7", race:"dwarf", kind:"minion", name:"Artilheiro Anão", cost:4, atk:4, hp:2, def:3, bc:"artilleryShot",
         text:"Grito de Guerra: causa 3 de dano a um capanga inimigo; com uma estrutura sua em campo, esse dano ignora a DEF.",
         detail:"Ao jogar, você clica no capanga inimigo atingido. Sem estrutura sua em campo, o dano é reduzido pela DEF dele." },
-      { id:"d8", race:"dwarf", kind:"minion", name:"Martelador", cost:4, atk:5, hp:2, def:2, text:"" },
-      { id:"d9", race:"dwarf", kind:"minion", name:"Demolidor", cost:3, atk:4, hp:2, def:2, bc:"demolisher",
+      { id:"d8", race:"dwarf", kind:"minion", name:"Martelador", cost:4, atk:5, hp:2, def:3, text:"" },
+      { id:"d9", race:"dwarf", kind:"minion", name:"Demolidor", cost:3, atk:4, hp:2, def:3, bc:"demolisher",
         text:"Grito de Guerra: destrua sua estrutura causando de uma vez, a todos os capangas inimigos, todo o dano que ela causaria nas ativações restantes.",
         detail:"O dano é o dano de cada ativação × a durabilidade restante: Torre Rúnica, 1 × a durabilidade, ignorando a DEF; Balista, 2 × a durabilidade; Forja Ancestral, 2 × a durabilidade — nesses dois casos, reduzido pela DEF de cada alvo. Sem estrutura em campo, o Grito de Guerra não faz nada." },
-      { id:"d10", race:"dwarf", kind:"minion", name:"Engenheiro de Campo", cost:4, atk:3, hp:2, def:2, bc:"structEconomy",
+      { id:"d10", race:"dwarf", kind:"minion", name:"Engenheiro de Campo", cost:4, atk:3, hp:2, def:3, bc:"structEconomy",
         text:"Grito de Guerra: se você tem uma estrutura em campo, ganhe +1 de elixir no seu próximo turno.",
         detail:"O bônus entra no próximo turno, respeitando o limite de elixir. Sem estrutura ao jogar a carta, o Grito de Guerra não faz nada." },
       { id:"d11", race:"dwarf", kind:"minion", name:"Clérigo da Pedra", cost:4, atk:3, hp:3, def:3, bc:"structClericHeal",
@@ -3416,13 +3416,13 @@
         detail:"É uma característica passiva: vale continuamente enquanto ele estiver vivo em campo — não é Grito de Guerra (não dispara só ao entrar, não é vetada pela Inquisidora Helena e não é reativada pelo Eco de Guerra). Vale para a ativação do início do turno e para ativações extras." },
       { id:"d13", race:"dwarf", kind:"minion", name:"Capitão da Guarda Real", cost:5, atk:4, hp:3, def:4, bc:"royalCaptain",
         text:"Grito de Guerra: ativa sua estrutura agora; seus capangas aliados ganham +1 de ATK permanente.",
-        detail:"A ativação extra consome 1 de durabilidade, como a do início do turno. O +1 de ATK é permanente, vale para todos os capangas aliados em campo (incluindo o próprio Capitão) e acontece mesmo sem estrutura em campo." },
+        detail:"A ativação extra consome 1 de durabilidade, como a do início da fase de ataques. O +1 de ATK é permanente, vale para todos os capangas aliados em campo (incluindo o próprio Capitão) e acontece mesmo sem estrutura em campo." },
       { id:"d14", race:"dwarf", kind:"minion", name:"Construtor de Balistas", cost:5, atk:4, hp:3, def:3, bc:"ballistaBuilder",
-        text:"Grito de Guerra: se você não tem estrutura, invoca uma Balista (durabilidade 2: no início do seu turno, antes de qualquer capanga atacar, 2 de dano a um capanga inimigo aleatório, DEF reduz). Se já tem estrutura, restaura 2 de durabilidade dela e a ativa agora.",
-        detail:"A Balista ocupa o espaço de estrutura dos Anões e segue as mesmas regras: ativa no início do seu turno consumindo 1 de durabilidade e some ao zerar. Se você já tem estrutura, ele não invoca Balista nenhuma: repara a atual (até o valor original) e a ativa na hora, consumindo 1 de durabilidade." },
+        text:"Grito de Guerra: se você não tem estrutura, invoca uma Balista (durabilidade 2: ao apertar Passar turno, antes de qualquer capanga atacar, 2 de dano a um capanga inimigo aleatório, DEF reduz). Se já tem estrutura, restaura 2 de durabilidade dela e a ativa agora.",
+        detail:"A Balista ocupa o espaço de estrutura dos Anões e segue as mesmas regras: ativa ao apertar Passar turno consumindo 1 de durabilidade e some ao zerar. Se você já tem estrutura, ele não invoca Balista nenhuma: repara a atual (até o valor original) e a ativa na hora, consumindo 1 de durabilidade." },
       { id:"d15", race:"dwarf", kind:"minion", name:"Guardião do Cofre", cost:5, atk:3, hp:4, def:5, taunt:true, structRepairEnd:true,
         text:"Provocação. Passiva: no fim do seu turno, restaura 1 de durabilidade da sua estrutura.",
-        detail:"A restauração acontece no fim do turno do dono, até o valor original da estrutura. Se a estrutura zerou e sumiu no início do turno, não há o que restaurar." },
+        detail:"A restauração acontece no fim do turno do dono, até o valor original da estrutura. Se a estrutura zerou e sumiu ao passar para os ataques, não há o que restaurar." },
       { id:"d16", race:"dwarf", kind:"minion", name:"Runeiro Ancião", cost:6, atk:4, hp:4, def:4, bc:"elderRunesmith",
         text:"Grito de Guerra: restaura toda a durabilidade da sua estrutura (até o valor original) e a próxima ativação dela tem efeito dobrado.",
         detail:"Efeito dobrado: Torre Rúnica causa 2 de dano em área ignorando DEF; Balista causa 4 de dano; Forja Ancestral cura 4 e os capangas inimigos perdem 2 de DEF permanente. A durabilidade máxima é 3 (Balista, 2) — nunca passa do valor original. Sem estrutura em campo, o Grito de Guerra não faz nada." },
@@ -3448,7 +3448,7 @@
         detail:"Capanga imune a feitiços não perde ATK." },
       { id:"ds6", race:"dwarf", kind:"spell", name:"Fundação Sólida", cost:3, spell:"solidFoundation",
         text:"Sua estrutura não perde durabilidade nas próximas 2 ativações.",
-        detail:"Vale para a ativação do início do turno e para ativações extras, até consumir as 2 proteções. Sem estrutura em campo, o feitiço não faz nada." },
+        detail:"Vale para a ativação normal da fase de ataques e para ativações extras, até consumir as 2 proteções. Sem estrutura em campo, o feitiço não faz nada." },
       { id:"ds7", race:"dwarf", kind:"spell", name:"Demolição Controlada", cost:3, spell:"controlledDemo",
         text:"Destrua sua estrutura e cure seu herói em 3 por ponto de durabilidade restante dela.",
         detail:"Estrutura com durabilidade 3 cura 9; com durabilidade 1, cura 3. Sem estrutura em campo, o feitiço não faz nada." },
@@ -3500,13 +3500,13 @@
         powerName:"Pelagem Lunar — 3 de elixir", power:"lunaShield", powerCost:3,
         powerText:"Adiciona um escudo de 6 ao próprio herói." },
       thorgar: { id:"thorgar", race:"dwarf", name:"Thorgar, o Engenheiro Real", img:ART["hero-thorgar"],
-        passive:"Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Ela ativa no início do seu turno consumindo 1 de durabilidade — sempre antes de qualquer capanga atacar.",
+        passive:"Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Ela ativa ao apertar Passar turno consumindo 1 de durabilidade — sempre antes de qualquer capanga atacar.",
         powerName:"Torre Rúnica — 3 de elixir", power:"summonTower", powerCost:3,
-        powerText:"Invoca a Torre Rúnica (durabilidade 3): no início do seu turno, antes de qualquer capanga atacar, ela causa 1 de dano a todos os capangas inimigos ignorando a DEF, consumindo 1 de durabilidade. Nova estrutura substitui a anterior." },
+        powerText:"Invoca a Torre Rúnica (durabilidade 3): ao apertar Passar turno, antes de qualquer capanga atacar, ela causa 1 de dano a todos os capangas inimigos ignorando a DEF, consumindo 1 de durabilidade. Nova estrutura substitui a anterior." },
       brunhilda: { id:"brunhilda", race:"dwarf", name:"Brunhilda, a Mestra da Forja", img:ART["hero-brunhilda"],
-        passive:"Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Ela ativa no início do seu turno consumindo 1 de durabilidade — sempre antes de qualquer capanga atacar.",
+        passive:"Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Ela ativa ao apertar Passar turno consumindo 1 de durabilidade — sempre antes de qualquer capanga atacar.",
         powerName:"Forja Ancestral — 4 de elixir", power:"summonForge", powerCost:4,
-        powerText:"Invoca a Forja Ancestral (durabilidade 3): no início do seu turno, antes de qualquer capanga atacar, cure seu herói em 2 e os capangas inimigos perdem 1 de DEF permanente (mínimo 0), consumindo 1 de durabilidade. Nova estrutura substitui a anterior." }
+        powerText:"Invoca a Forja Ancestral (durabilidade 3): ao apertar Passar turno, antes de qualquer capanga atacar, cure seu herói em 2 e os capangas inimigos perdem 1 de DEF permanente (mínimo 0), consumindo 1 de durabilidade. Nova estrutura substitui a anterior." }
     };
     var ORIGINAL_HERO = { human:"aldric", elf:"sylvaris", vampire:"noctis", werewolf:"fenris", dwarf:"thorgar" };
     var RACE_HEROES = { human:["aldric","helena"], elf:["sylvaris","kaelith"], vampire:["noctis","dracula"], werewolf:["fenris","luna"], dwarf:["thorgar","brunhilda"] };
@@ -5494,7 +5494,7 @@
       else if (G.tutorial && tutorial.phase === 2) logMsg("Tutorial — Fase 2: você (Humanos) contra uma Regente élfica enfraquecida, com apenas 10 de vida. Objetivo: zerar a vida dela usando o Grito de Guerra — o efeito que dispara no instante em que o capanga entra em campo — que o treinador ensina na prática, com o Capitão da Guarda e o Campeão Justiceiro.");
       else if (G.tutorial) logMsg("Tutorial — Fase 1: você (Elfos) contra um Comandante humano enfraquecido, com apenas 10 de vida. Objetivo: zerar a vida dele gastando elixir e jogando cartas — capangas e feitiços, que o treinador ensina no passo dos feitiços — numa batalha curta, só com o básico.");
       else logMsg("Partida completa contra a IA — dificuldade " + DIFFICULTIES[G.difficulty].name + ": você tem 30 de vida e o herói da IA tem " + G.ai.maxHp + " de vida. Você joga PRIMEIRO: começa com 1 de elixir e ganha 1, 2, 3… até 9 por turno — e a IA segue a MESMA progressão. A IA joga em SEGUNDO e começa o primeiro turno dela com 2 de elixir (1 da progressão + 1 automático de segundo jogador) — não há mais carta Moeda: o bônus já vem no elixir dela, sem precisar jogar nada. Do segundo turno em diante, a progressão dela é igual à sua. Você, como primeiro jogador, começa com 1. Elixir não gasto se perde no fim do turno, não acumula.");
-      if (playerRace === "dwarf" || aiRace === "dwarf") logMsg("Passiva dos Anões — Engenharia Ancestral: o herói anão invoca uma estrutura no espaço exclusivo de campo pelo poder de herói (Thorgar: Torre Rúnica; Brunhilda: Forja Ancestral). Só uma estrutura por vez; ela não ocupa espaço de capanga, não pode ser atacada nem protege o herói, ativa no início do turno do dono consumindo 1 de durabilidade (máximo 3), sempre antes de qualquer capanga atacar, e some ao zerar. Nova estrutura substitui a anterior e a durabilidade só é restaurada até o valor original.");
+      if (playerRace === "dwarf" || aiRace === "dwarf") logMsg("Passiva dos Anões — Engenharia Ancestral: o herói anão invoca uma estrutura no espaço exclusivo de campo pelo poder de herói (Thorgar: Torre Rúnica; Brunhilda: Forja Ancestral). Só uma estrutura por vez; ela não ocupa espaço de capanga, não pode ser atacada nem protege o herói, ativa no início da fase de ataques do dono consumindo 1 de durabilidade (máximo 3), sempre antes de qualquer capanga atacar, e some ao zerar. Nova estrutura substitui a anterior e a durabilidade só é restaurada até o valor original.");
       if (playerRace === "vampire" || aiRace === "vampire") logMsg("Passiva vampírica: quando um capanga aliado do vampiro morre, o herói dele ganha vida igual ao custo daquele capanga; mas no início do turno dele durante o dia (06h–18h), ele perde 5 de vida para o sol; à noite (18h–06h), o sol não queima — e o vampiro não se cura.");
       if (playerRace === "werewolf" || aiRace === "werewolf") logMsg("Passiva dos Lobisomens — Força da Meia-Noite: à meia-noite (00h), todos os capangas lobisomens vivos ganham +3 de ATK, +3 de DEF e +3 de Vida — e os jogados com o bônus ativo ganham o mesmo ao entrar. É TEMPORÁRIO, mas dura 2 turnos: continua na rodada das 03h e só se perde quando o relógio chega às 06h — só o ganho de stats de quem é jogado à meia-noite (ex.: +1/+1/+1 do Filhote da Meia-Noite) é permanente, e os efeitos de carta 'à meia-noite' valem só às 00h. Às 21h um aviso grande anuncia que o próximo turno é meia-noite. O herói lobisomem pode avançar o relógio em 3h por 1 de elixir para correr atrás da meia-noite.");
       logMsg("Passiva élfica: quem joga de Elfos ganha +1 de elixir a cada rodada de dia (06h–17:59), somado por cima da base do turno — um elfo começa com 2 (1 + 1), jogue ele primeiro ou segundo; à noite, sem bônus.");
@@ -6403,13 +6403,11 @@
        Uma estrutura por jogador anão, no espaço exclusivo de campo
        (p.structure). Não ocupa espaço de capanga, não tem ATK/DEF/Vida
        (só durabilidade), não pode ser atacada nem protege o herói.
-       Ativa no início do turno do dono consumindo 1 de durabilidade e
-       some ao zerar; nova estrutura substitui a anterior; a
-       ORDEM (regra do Ricardo): o efeito de QUALQUER construção anã
-       (Torre Rúnica, Forja Ancestral e Balista) acontece ANTES de
-       qualquer capanga atacar — a ativação do início do turno roda
-       em startTurn, antes da fase principal e da fase de ataques, e
-       ativações extras (Engenheiro/Capitão/Construtor/Sobrecarga/
+       A ativação normal acontece ao passar para os ataques, mesmo
+       sem atacantes, e consome 1 de durabilidade; some ao zerar.
+       A estrutura nova substitui a anterior. A ativação termina antes
+       de selecionar atacantes e alvos. As ativações extras (Capitão/
+       Construtor/Sobrecarga/
        Rei da Montanha/Obra-Prima) só podem ser jogadas na fase
        principal e resolvem na hora, de forma síncrona, com
        sweepDeaths imediato: capangas mortos/enfraquecidos pela
@@ -6438,8 +6436,8 @@
       fxQueue.push({ type:"structSummon", side:structureSide(p), name:def.name, text:"🏗 " + def.name + " erguida!" });
       logMsg("🏗 " + capitalize(sideName(p)) + " ergue a " + def.name + " no espaço de estrutura (durabilidade " + def.maxDurability + ")" +
         (old ? " — a estrutura anterior (" + old.name + ") é substituída e sai de campo" : "") +
-        ". Ela ativa no início do turno de " + sideName(p) + ", consumindo 1 de durabilidade: " + def.effect);
-      if (!p.isAI && !p.isRemote) toast("🏗 " + def.name + " em campo (durabilidade " + def.maxDurability + ") — ativa no início do seu turno.");
+        ". Ela ativa ao passar para a fase de ataques de " + sideName(p) + ", consumindo 1 de durabilidade: " + def.effect);
+      if (!p.isAI && !p.isRemote) toast("🏗 " + def.name + " em campo (durabilidade " + def.maxDurability + ") — ativa ao apertar Passar turno.");
       return true;
     }
     function restoreStructure(p, amount, sourceLabel){
@@ -6465,7 +6463,7 @@
     }
     // Ativa a estrutura de p agora. `consume` = durabilidade consumida
     // por esta ativação (1 = normal, inclusive ativações extras do
-    // Capitão/Construtor; 0 = Engenheiro de Campo e as ativações do
+    // Capitão/Construtor; 0 = as ativações do
     // Rei da Montanha/Obra-Prima; 2 = Sobrecarga Rúnica). Mestre de
     // Obras em campo e Fundação Sólida impedem a perda (a Fundação
     // gasta 1 proteção por ativação protegida). Bônus do Ferreiro de
@@ -7815,19 +7813,6 @@
       var c = drawCard(p);
       if (G.over) return;
       grantTurnElixir(p, false);
-      // ENGENHARIA ANCESTRAL (Anões): a construção ativa no início
-      // do turno do dono, consumindo 1 de durabilidade — com
-      // animação visível (fxQueue), para o jogador, para a IA e no
-      // PvP. ORDEM (regra do Ricardo): qualquer construção anã
-      // (Torre Rúnica, Forja Ancestral, Balista) resolve AQUI, por
-      // completo e com sweepDeaths, ANTES da fase principal e
-      // portanto antes de qualquer capanga atacar na rodada —
-      // quem ela mata já saiu de campo e quem ela enfraquece já
-      // perdeu a DEF quando a fase de ataques começa.
-      if (p.structure){
-        activateStructure(p, "início do turno", 1);
-        if (G.over) return;
-      }
       // TUTORIAL — Fase 1, passo 9 (feitiço em área): a Ira da Floresta
       // custa 6 e o elixir do turno em que o passo chega é 4 — o
       // treinador completa o elixir do jogador até 6 nesse turno (e
@@ -7847,6 +7832,19 @@
       }
       if (c && !p.isAI) logMsg("Você comprou " + c.name + " (" + p.cardsRescued + "/" + MAX_CARDS_RESCUED + " cartas resgatadas).");
       if (c && p.isAI) logMsg("A IA comprou uma carta (" + p.cardsRescued + "/" + MAX_CARDS_RESCUED + " cartas resgatadas).");
+    }
+    // A marca acompanha o jogador nos snapshots de PvP. A ativação
+    // normal é única por turno, mesmo sem atacantes ou após reconectar.
+    async function startAttacks(p){
+      if (!G || G.over || p.attackStartedStamp === G.turnStamp) return false;
+      p.attackStartedStamp = G.turnStamp;
+      if (!p.structure) return false;
+      var beforeFx = snapshotPositions();
+      if (!activateStructure(p, "início da fase de ataques", 1)) return false;
+      render();
+      var deaths = flushFx(beforeFx);
+      await sleep(deaths ? 1050 : 820);
+      return true;
     }
     function endTurn(p){
       // GUARDIÃO DO COFRE (Anões): no fim do turno do dono, ele
@@ -8108,7 +8106,10 @@
         busy = false; await animatedHeroPower(ai); busy = true;
         if (G.over){ busy = false; render(); return; }
       }
-      // 4) Attacks, one at a time so each lunge and hit is visible
+      // 4) A IA encerrou a fase principal: a estrutura resolve antes
+      // de avaliar alvos, inclusive se não houver atacantes prontos.
+      await startAttacks(ai);
+      if (G.over){ busy = false; render(); return; }
       var attackers = ai.board.slice();
       if (diff === "dificil"){
         // TORNEIO — ORDEM DOS ATACANTES: quem tem uma troca eficiente
@@ -8720,9 +8721,7 @@
     // fora da próxima jogada. O nome guarda o "Moon" por compatibi-
     // lidade: a cura noturna foi removida e não gera mais efeito.)
     function hasSunOrMoonFx(){
-      // sol do vampiro OU ativação de estrutura dos Anões no início
-      // do turno: os dois pedem a pausa para a animação tocar na hora
-      return fxQueue.some(function(e){ return e.type === "sunHero" || e.type === "structAct" || e.type === "structSummon" || e.type === "structGone"; });
+      return fxQueue.some(function(e){ return e.type === "sunHero"; });
     }
     // Se a fila de efeitos tem a queimadura do sol (início de turno
     // diurno do vampiro), mostra ela NA HORA e espera a animação
@@ -9157,7 +9156,7 @@
       }
       else if (H.power === "summonTower" || H.power === "summonForge"){
         showSpellBanner({ kind:"power", powerImgUrl:H.img, name:H.powerName.split(" — ")[0], cost:cost, text:H.powerText }, p,
-          "estrutura dos Anões em campo · durabilidade 3 · ativa no início do seu turno, antes de qualquer capanga atacar");
+          "estrutura dos Anões em campo · durabilidade 3 · ativa ao apertar Passar turno, antes de qualquer capanga atacar");
         await sleep(850);
       }
       else {
@@ -10353,9 +10352,9 @@
       }
       if (!st){
         el.className = "struct-slot empty-struct";
-        el.title = "Engenharia Ancestral: invoque sua estrutura com o poder de herói. Só uma por vez; ela ativa no início do seu turno consumindo 1 de durabilidade.";
+        el.title = "Engenharia Ancestral: invoque sua estrutura com o poder de herói. Só uma por vez; ela ativa ao apertar Passar turno consumindo 1 de durabilidade.";
         el.innerHTML = '<img src="' + artUrl("art-struct-vazia") + '" alt="">' +
-          '<div class="struct-info"><b>Espaço de estrutura</b><span>Engenharia Ancestral: invoque com o poder de herói — ativa no início do seu turno, consumindo 1 de durabilidade.</span></div>';
+          '<div class="struct-info"><b>Espaço de estrutura</b><span>Engenharia Ancestral: invoque com o poder de herói — ativa ao apertar Passar turno, consumindo 1 de durabilidade.</span></div>';
         return;
       }
       var def = STRUCT_DEFS[st.kind] || {};
@@ -11784,7 +11783,7 @@
       logMsg("Partida PvP iniciada: o anfitrião (" + raceName(hostRace) + ") × o convidado (" + raceName(guestRace) + "). Dia 1, " + padHour(G.hour) + " — sala " + (pvpRoomCode || "") + ".");
       logMsg("O anfitrião joga PRIMEIRO (começa com 1 de elixir); o convidado joga em SEGUNDO e começa o primeiro turno dele com 2 de elixir (1 da progressão + 1 automático de segundo jogador — não há carta Moeda). Os dois seguem a mesma progressão de elixir (1, 2, 3… até 9) e, do segundo turno do convidado em diante, a dele também é a normal. O elixir não gasto se perde no fim do turno e o relógio é compartilhado: avança 3h quando o convidado encerra o turno dele, fechando a rodada.");
       if (hostRace === "vampire" || guestRace === "vampire") logMsg("Passiva vampírica: quando um capanga aliado do vampiro morre, o herói dele ganha vida igual ao custo daquele capanga; mas no início do turno dele durante o dia (06h–18h), ele perde 5 de vida para o sol; à noite (18h–06h), o sol não queima — e o vampiro não se cura.");
-      if (hostRace === "dwarf" || guestRace === "dwarf") logMsg("Passiva dos Anões — Engenharia Ancestral: o herói anão invoca uma estrutura no espaço exclusivo de campo pelo poder de herói (Thorgar: Torre Rúnica; Brunhilda: Forja Ancestral). Só uma estrutura por vez; ela não ocupa espaço de capanga, não pode ser atacada nem protege o herói, ativa no início do turno do dono consumindo 1 de durabilidade (máximo 3), sempre antes de qualquer capanga atacar, e some ao zerar. Nova estrutura substitui a anterior e a durabilidade só é restaurada até o valor original.");
+      if (hostRace === "dwarf" || guestRace === "dwarf") logMsg("Passiva dos Anões — Engenharia Ancestral: o herói anão invoca uma estrutura no espaço exclusivo de campo pelo poder de herói (Thorgar: Torre Rúnica; Brunhilda: Forja Ancestral). Só uma estrutura por vez; ela não ocupa espaço de capanga, não pode ser atacada nem protege o herói, ativa no início da fase de ataques do dono consumindo 1 de durabilidade (máximo 3), sempre antes de qualquer capanga atacar, e some ao zerar. Nova estrutura substitui a anterior e a durabilidade só é restaurada até o valor original.");
       if (hostRace === "werewolf" || guestRace === "werewolf") logMsg("Passiva dos Lobisomens — Força da Meia-Noite: à meia-noite (00h), todos os capangas lobisomens vivos ganham +3 de ATK, +3 de DEF e +3 de Vida — temporário, mas dura pelas rodadas das 00h e das 03h e só se perde quando o relógio chega às 06h. Às 21h um aviso grande anuncia que o próximo turno é meia-noite.");
       logMsg("Passiva élfica: quem joga de Elfos ganha +1 de elixir a cada rodada de dia (06h–17:59), somado por cima da base do turno — um elfo começa com 2 (1 + 1), jogue ele primeiro ou segundo; à noite, sem bônus.");
       logMsg("Mão inicial: as 5 cartas iniciais priorizam cartas baratas (custo 3 de elixir ou menos). Deck: as cartas se repetem até 30 resgatadas no total; depois, cada compra vira fadiga crescente (1, 2, 3…).");
@@ -11987,7 +11986,7 @@
         uidCounter = snap.uidCounter || uidCounter;
         midnightWarnedDay = (typeof snap.midnightWarnedDay === "number") ? snap.midnightWarnedDay : -1;
         selectedAttacker = null;
-        attackPhase = false;
+        attackPhase = !G.over && G.activeSide === "player" && mine.attackStartedStamp === G.turnStamp;
         pendingVampSacrifice = false;
         pendingGuardianUid = null;
         pendingConfessorUid = null;
@@ -12016,8 +12015,7 @@
         } else if (startedMine){
           // confirmação do começo do turno (ver o comentário da
           // função) — levando os efeitos visuais do início do turno
-          // (ativação da estrutura dos Anões, sol do vampiro) para o
-          // amigo ver a animação no aparelho dele também
+          // (ex.: sol do vampiro) para o amigo ver a animação também
           var startFx = fxQueue.slice();
           pvpPushState(null, startFx.length ? { act:null, fx:startFx } : null);
           if (hasSunOrMoonFx()){
@@ -12231,11 +12229,16 @@
         // bater com o capanga e sacrificá-lo depois com o Sacrifício
         // Sanguinário: ou usa o poder antes, ou ataca). O turno NÃO
         // passa ainda: o jogador escolhe atacante e alvo um por um.
-        // Sem nenhum capanga pronto, o turno passa direto.
-        var ready = G.player.board.filter(function(m){ return m.canAttack && m.hp > 0; });
+        // A estrutura resolve mesmo sem capanga pronto para atacar.
         selectedAttacker = null;
         pendingVampSacrifice = false;
         if (typeof disarmHandCard === "function") disarmHandCard();
+        var turnGame = G;
+        busy = true;
+        try { await startAttacks(G.player); }
+        finally { busy = false; }
+        if (G !== turnGame || G.over || G.activeSide !== "player"){ render(); return; }
+        var ready = G.player.board.filter(function(m){ return m.canAttack && m.hp > 0; });
         if (ready.length){
           attackPhase = true;
           logMsg("— Fase de ataques: " + ready.map(function(m){ return m.name; }).join(", ") + " pronto(s) para atacar. Escolha quem ataca e em quem — cartas e poder de herói não podem mais ser usados neste turno." + (hasTaunt(G.ai) ? " Há Provocação no time inimigo: o capanga com Provocação deve ser atacado primeiro." : ""));
@@ -12934,9 +12937,9 @@
        Raça bloqueada não joga (IA/PvP), não monta deck e o banner fica
        travado. Gacha por raça: pool = 27 cartas da raça + o segundo
        herói como item HEROICO (classificação própria, ciano; sorteado
-       dentro dos 3% junto das 2 lendárias; o herói básico já vem
-       desbloqueado). Raridades comum 50%, incomum 30%, rara 12%, épica
-       5%, lendária/heroico 3% (uniforme dentro do pool); pacote de 10
+       na faixa lendária com as 2 cartas lendárias; o herói básico já vem
+       desbloqueado). Raridades comum 50%, incomum 35%, rara 10%, épica
+       4%, lendária/heroico 1% (uniforme dentro do pool); pacote de 10
        garante 1 épica, lendária ou heroico. Repetida — carta ou herói —
        vira fragmentos DAQUELA raça (1/2/3/5/10 pela raridade); épica à
        escolha custa 50 fragmentos e lendária/herói heroico 100, na loja
@@ -12960,11 +12963,11 @@
     var RARITY_ORDER = ["comum", "incomum", "rara", "epica", "lendaria"];
     var RARITY_INFO = {
       comum:    { name:"Comum",    chance:50, dup:1 },
-      incomum:  { name:"Incomum",  chance:30, dup:2 },
-      rara:     { name:"Rara",     chance:12, dup:3 },
-      epica:    { name:"Épica",    chance:5,  dup:5 },
-      lendaria: { name:"Lendária", chance:3,  dup:10 },
-      heroica:  { name:"Heroica",  chance:0,  dup:10 } // segundo herói: sorteado dentro dos 3% lendários, classificação própria
+      incomum:  { name:"Incomum",  chance:35, dup:2 },
+      rara:     { name:"Rara",     chance:10, dup:3 },
+      epica:    { name:"Épica",    chance:4,  dup:5 },
+      lendaria: { name:"Lendária", chance:1,  dup:10 },
+      heroica:  { name:"Heroica",  chance:0,  dup:10 } // segundo herói: sorteado na faixa lendária, classificação própria
     };
     /* Raridade fixa de cada carta (classificação do Ricardo: carta com
        grito de guerra ou passiva muito diferente das demais da raça é
@@ -13803,8 +13806,8 @@
 
     /* ---------- gacha ---------- */
     // Item-herói do banner: o segundo herói da raça é HEROICO e entra
-    // no pool dos 3% junto das 2 cartas lendárias (uniforme entre os
-    // 3) — chances e resgate por 100 fragmentos iguais aos de antes.
+    // no pool da faixa lendária junto das 2 cartas lendárias (uniforme entre os
+    // 3). A garantia de 10 giros e a loja são independentes da chance-base.
     function gachaHeroItem(race){
       var hid = SECOND_HERO[race], H = HERO_LIST[hid];
       return { id:"hero:" + hid, heroId:hid, race:race, kind:"hero", name:H.name, img:H.img };
@@ -13945,7 +13948,7 @@
       var pull10Label = free >= 10 ? "🎁 10 giros grátis do tutorial" : "10 giros · 100 de ouro · épica garantida";
       detail.innerHTML = '<div class="gacha-detail"><h4>Banner dos ' + raceName(race) + '</h4>'
         + '<p class="gacha-chances">Chances: <span class="rc-comum">◆ Comum ' + RARITY_INFO.comum.chance + '%</span> · <span class="rc-incomum">◆ Incomum ' + RARITY_INFO.incomum.chance + '%</span> · <span class="rc-rara">◆ Rara ' + RARITY_INFO.rara.chance + '%</span> · <span class="rc-epica">◆ Épica ' + RARITY_INFO.epica.chance + '%</span> · <span class="rc-lendaria">◆ Lendária ' + RARITY_INFO.lendaria.chance + '%</span><br>'
-        + 'Nos 3% saem as 2 cartas <span class="rc-lendaria">◆ lendárias</span> e o herói <span class="rc-heroica">◆ heroico</span> <b>' + HERO_LIST[SECOND_HERO[race]].name + '</b> (segundo herói dos ' + raceName(race) + (heroUnlocked(SECOND_HERO[race]) ? ', já desbloqueado' : ', ainda bloqueado') + '). Repetido vira ' + FRAG_NAME[race] + ': comum +1, incomum +2, rara +3, épica +5, lendária/heroico +10.'
+        + 'Na faixa de ' + RARITY_INFO.lendaria.chance + '% dos giros avulsos podem sair as 2 cartas <span class="rc-lendaria">◆ lendárias</span> e o herói <span class="rc-heroica">◆ heroico</span> <b>' + HERO_LIST[SECOND_HERO[race]].name + '</b> (segundo herói dos ' + raceName(race) + (heroUnlocked(SECOND_HERO[race]) ? ', já desbloqueado' : ', ainda bloqueado') + '). Repetido vira ' + FRAG_NAME[race] + ': comum +1, incomum +2, rara +3, épica +5, lendária/heroico +10.'
         + (free > 0 ? '<br>🎁 Você tem <b>' + free + ' giros grátis</b> neste banner (recompensa do tutorial).' : '')
         + '</p><div class="gacha-actions">'
         + '<button type="button" class="btn big" id="gachaPull1"' + (gachaBusy || (free < 1 && prog.gold < 10) ? " disabled" : "") + '>' + pull1Label + '</button>'
