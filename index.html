@@ -2483,7 +2483,7 @@
         <div class="lobby-panel hidden" id="lobbyPanelPass" role="tabpanel" aria-labelledby="tabBtnPass">
           <div class="free-play">
             <h3>🎟️ Passe de Batalha</h3>
-            <p class="sub">Temporada de <b>7 semanas</b> com <b>50 níveis</b>. Complete <b>todas as 5 missões diárias</b> para ganhar <b>200 XP</b>, <b>todas as 5 semanais</b> para <b>500 XP</b> e cada <b>conquista da temporada</b> vale <b>500 XP</b>. Recompensas: nível comum <b>50 moedas</b>, nível terminado em 5 <b>200 moedas</b>, múltiplo de 10 <b>carta épica à escolha</b>, nível 50 <b>carta lendária à escolha</b> — e depois do 50, cada 1.000 XP rende mais 50 moedas. Contadores valem contra a IA e no PvP; o tutorial não conta.</p>
+            <p class="sub">Temporada de <b>7 semanas</b> com <b>50 níveis</b>. Cada uma das <b>4 missões diárias</b> dá <b>50 XP</b> (200 no total), cada uma das <b>5 semanais</b> dá <b>100 XP</b> (500 no total) e cada <b>conquista da temporada</b> vale <b>500 XP</b>. O XP de cada item é creditado separadamente. Recompensas: nível comum <b>50 moedas</b>, nível terminado em 5 <b>200 moedas</b>, múltiplo de 10 <b>carta épica à escolha</b>, nível 50 <b>carta lendária à escolha</b> — e depois do 50, cada 1.000 XP rende mais 50 moedas. Contadores valem contra a IA e no PvP; o tutorial não conta.</p>
             <div id="passWrap"></div>
           </div>
         </div>
@@ -3109,7 +3109,7 @@
       { id:"h6", race:"human", kind:"minion", name:"Campeão Justiceiro", cost:4, atk:4, hp:3, def:2, bc:"aoeMinions",
         text:"Grito de Guerra: causa 3 de dano a todos os capangas inimigos.",
         detail:"O dano em área é reduzido pela DEF de cada alvo e soma o bônus da Passiva Humana (+2 de dia, +1 à noite)." },
-      { id:"h7", race:"human", kind:"minion", name:"Lâmina Relâmpago", cost:5, atk:9, hp:3, def:1, bc:"hasteSelf",
+      { id:"h7", race:"human", kind:"minion", name:"Lâmina Relâmpago", cost:5, atk:8, hp:3, def:1, bc:"hasteSelf",
         text:"Grito de Guerra: Investida." },
       { id:"h8", race:"human", kind:"minion", name:"Colosso da Fronteira", cost:7, atk:9, hp:4, def:4, taunt:true, shield:true,
         text:"Provocação. Escudo: bloqueia o próximo dano que ele sofrer." },
@@ -3123,8 +3123,8 @@
         text:"Grito de Guerra: +2 de ATK aos outros capangas aliados.",
         detail:"Ele mesmo não recebe o bônus; o valor soma o bônus da Passiva Humana (+2 de dia, +1 à noite)." },
       { id:"h12", race:"human", kind:"minion", name:"Escudeiro Jurado", cost:4, atk:5, hp:4, def:2, bc:"shieldAllies",
-        text:"Grito de Guerra: cada capanga aliado ganha um escudo que anula o próximo dano que sofrer.",
-        detail:"O escudo vale para um único golpe (ataque, Grito de Guerra ou feitiço) e some ao bloquear." },
+        text:"Grito de Guerra: até 2 outros capangas aliados sem escudo ganham um escudo que anula o próximo dano que sofrerem.",
+        detail:"Prioriza aliados com maior ATK (em empate, maior Vida). O Escudeiro não se protege nem acumula escudos. O escudo some ao bloquear um golpe." },
       { id:"h13", race:"human", kind:"minion", name:"Batedor de Fronteira", cost:1, atk:3, hp:1, def:1, bc:"frontierScout",
         text:"Grito de Guerra: se você tem menos cartas na mão que o oponente, compre 1 carta." },
       { id:"h14", race:"human", kind:"minion", name:"Cavaleiro do Julgamento", cost:4, atk:5, hp:2, def:2, taunt:true, bc:"judgmentKnight",
@@ -3148,7 +3148,7 @@
         text:"Cause 6 de dano + 1 por grito de guerra ativado neste turno a um capanga inimigo à escolha.",
         detail:"Ao lançar, você clica no capanga inimigo atingido. O dano é reduzido pela DEF dele." },
       { id:"hs3", race:"human", kind:"spell", name:"Chuva de Aço", cost:3, spell:"aoeMinions5",
-        text:"Cause 3 de dano em todos os capangas inimigos, ignorando a DEF." },
+        text:"Cause 2 de dano em todos os capangas inimigos, ignorando a DEF." },
       { id:"hs4", race:"human", kind:"spell", name:"Mobilização Total", cost:5, spell:"draw5",
         text:"Compre 5 cartas." },
       { id:"hs5", race:"human", kind:"spell", name:"Incentivo de Guerra", cost:1, spell:"buffAllAtk1",
@@ -3197,8 +3197,8 @@
         text:"Grito de Guerra: se for dia, ganha +1 de ATK e +1 de Vida permanente.",
         detail:"Dia é das 06h às 17:59. O ganho é permanente — não some quando a noite cai." },
       { id:"e14", race:"elf", kind:"minion", name:"Dançarina das Folhas", cost:3, atk:3, hp:2, def:2, bc:"leafDancer",
-        text:"Grito de Guerra: devolve um capanga inimigo para a mão do oponente.",
-        detail:"Ao jogar, você clica no capanga inimigo que volta para a mão do dono dele (ele perde os bônus que tinha em campo)." },
+        text:"Grito de Guerra: devolve um capanga inimigo de custo 4 ou menos para a mão do oponente.",
+        detail:"Escolha um capanga inimigo de custo 4 ou menos. Ele volta para a mão do dono e perde os bônus de campo." },
       { id:"e15", race:"elf", kind:"minion", name:"Espião da Floresta", cost:2, atk:3, hp:1, def:1, bc:"forestSpy",
         text:"Grito de Guerra: os outros capangas aliados ganham +1 de ATK permanente." },
       { id:"e16", race:"elf", kind:"minion", name:"Caçador do Alvorecer", cost:4, atk:5, hp:1, def:3, bc:"dawnHunter",
@@ -3223,9 +3223,9 @@
       { id:"es6", race:"elf", kind:"spell", name:"Cântico de Guerra", cost:1, spell:"buffAllAtk1",
         text:"Seus capangas aliados ganham +1 de ATK." },
       { id:"es7", race:"elf", kind:"spell", name:"Semente da Vida", cost:2, spell:"lifeSeed",
-        text:"Cure seu herói em 3 e compre 1 carta." },
+        text:"Cure seu herói em 4 e compre 1 carta." },
       { id:"es8", race:"elf", kind:"spell", name:"Teia de Espinhos", cost:3, spell:"thornWeb",
-        text:"Cause 4 de dano ignorando a DEF a um capanga inimigo à escolha.",
+        text:"Cause 3 de dano ignorando a DEF a um capanga inimigo à escolha.",
         detail:"Ao lançar, você clica no capanga inimigo atingido. O dano é direto na Vida dele: a DEF não reduz." },
       { id:"es9", race:"elf", kind:"spell", name:"Bênção da Lua", cost:3, spell:"moonBlessing",
         text:"Dá +1 de ATK e +1 de Vida a todos os capangas aliados; se for dia, +2 de ATK e +2 de Vida.",
@@ -3243,7 +3243,7 @@
       { id:"v5", race:"vampire", kind:"minion", name:"Confessor Carmesim", cost:5, atk:4, hp:3, def:2, bc:"confessorExecute",
         text:"Grito de Guerra: elimina um inimigo de custo 3 ou menos e cura seu herói pelo custo dele.",
         detail:"Ao jogar, você clica no capanga inimigo elegível. Sem alvo de custo 3 ou menos, nada acontece." },
-      { id:"v6", race:"vampire", kind:"minion", name:"Assassino Carmesim", cost:4, atk:9, hp:1, def:0, bc:"hasteSelf",
+      { id:"v6", race:"vampire", kind:"minion", name:"Assassino Carmesim", cost:4, atk:8, hp:1, def:0, bc:"hasteSelf",
         text:"Grito de Guerra: Investida." },
       { id:"v7", race:"vampire", kind:"minion", name:"Senhor das Múmias", cost:5, atk:5, hp:4, def:2, bc:"mummify",
         text:"Grito de Guerra: sacrifica os outros aliados e os traz de volta como Almas com os stats atuais.",
@@ -3253,7 +3253,7 @@
       { id:"v9", race:"vampire", kind:"minion", name:"Dominadora da Noite", cost:8, atk:4, hp:3, def:3, bc:"charm",
         text:"Grito de Guerra: um capanga inimigo vira seu aliado.",
         detail:"Ao jogar, você clica no capanga inimigo que muda de lado. Se o seu campo estiver cheio (4 capangas), ele morre em vez de trocar de lado — e o seu herói se cura pelo custo dele." },
-      { id:"v10", race:"vampire", kind:"minion", name:"Cavaleiro da Cripta", cost:5, atk:5, hp:2, def:5, text:"" },
+      { id:"v10", race:"vampire", kind:"minion", name:"Cavaleiro da Cripta", cost:5, atk:5, hp:4, def:3, text:"" },
       { id:"v11", race:"vampire", kind:"minion", name:"Glutão da Cripta", cost:4, atk:2, hp:1, def:0, bc:"devourAllAllies",
         text:"Grito de Guerra: mata todos os outros capangas aliados e herda o ATK e a DEF deles.",
         detail:"Ele soma o ATK e a DEF atuais de cada aliado sacrificado — a Vida NÃO é herdada. As mortes alimentam a passiva vampírica normalmente." },
@@ -3265,12 +3265,12 @@
       { id:"v14", race:"vampire", kind:"minion", name:"Carniçal Faminto", cost:4, atk:2, hp:5, def:3, feedsOnDeath:true,
         text:"Sempre que um capanga aliado morre, ganha +1 de ATK.",
         detail:"É uma característica passiva: vale enquanto ele estiver vivo em campo, a cada aliado que cai." },
-      { id:"v15", race:"vampire", kind:"minion", name:"Ceifador da Noite", cost:3, atk:4, hp:1, def:2, bc:"nightReaper",
+      { id:"v15", race:"vampire", kind:"minion", name:"Ceifador da Noite", cost:3, atk:4, hp:2, def:1, bc:"nightReaper",
         text:"Grito de Guerra: destrói um capanga inimigo com 3 ou menos de ATK; se for noite, compre 1 carta também.",
         detail:"Você clica no capanga inimigo elegível (ATK 3 ou menos). Noite é das 18h às 05:59 — à noite, a compra de 1 carta acontece junto." },
-      { id:"v16", race:"vampire", kind:"minion", name:"Barão da Peste", cost:4, atk:3, hp:2, def:3, bc:"plagueBaron",
+      { id:"v16", race:"vampire", kind:"minion", name:"Barão da Peste", cost:4, atk:3, hp:3, def:2, bc:"plagueBaron",
         text:"Grito de Guerra: compre 2 cartas." },
-      { id:"v17", race:"vampire", kind:"minion", name:"Vampira Anciã", cost:5, atk:5, hp:2, def:4, bc:"elderVampiress",
+      { id:"v17", race:"vampire", kind:"minion", name:"Vampira Anciã", cost:5, atk:5, hp:3, def:3, bc:"elderVampiress",
         text:"Grito de Guerra: rouba 3 de vida do herói inimigo.",
         detail:"O herói inimigo perde 3 de vida (dano direto) e o seu herói recupera 3." },
       { id:"v18", race:"vampire", kind:"minion", name:"Cavaleiro do Caos", cost:6, atk:7, hp:4, def:3, deathSummon:"v1",
@@ -3351,9 +3351,9 @@
       { id:"ws1", race:"werewolf", kind:"spell", name:"Instinto Selvagem", cost:0, spell:"swapGain",
         text:"Ganhe +1 de elixir e compre 1 carta." },
       { id:"ws2", race:"werewolf", kind:"spell", name:"Fúria do Luar", cost:4, spell:"moonFury",
-        text:"Cause 3 de dano em todos os inimigos (6 à Meia-Noite)." },
+        text:"Cause 3 de dano em todos os inimigos (5 à Meia-Noite)." },
       { id:"ws3", race:"werewolf", kind:"spell", name:"Uivo de Caçada", cost:4, spell:"moonDraw",
-        text:"Compre 3 cartas (5 à Meia-Noite)." },
+        text:"Compre 3 cartas (4 à Meia-Noite)." },
       { id:"ws4", race:"werewolf", kind:"spell", name:"Corrida da Lua", cost:1, spell:"advance6",
         text:"Avança o relógio em +6h.",
         detail:"Se entrar na meia-noite (00h–05:59), os efeitos dos Lobisomens despertam na hora; a meia-noite dura até às 06h, sem acumular." },
@@ -3405,9 +3405,9 @@
       { id:"d9", race:"dwarf", kind:"minion", name:"Demolidor", cost:3, atk:4, hp:2, def:2, bc:"demolisher",
         text:"Grito de Guerra: destrua sua estrutura causando de uma vez, a todos os capangas inimigos, todo o dano que ela causaria nas ativações restantes.",
         detail:"O dano é o dano de cada ativação × a durabilidade restante: Torre Rúnica, 1 × a durabilidade, ignorando a DEF; Balista, 2 × a durabilidade; Forja Ancestral, 2 × a durabilidade — nesses dois casos, reduzido pela DEF de cada alvo. Sem estrutura em campo, o Grito de Guerra não faz nada." },
-      { id:"d10", race:"dwarf", kind:"minion", name:"Engenheiro de Campo", cost:4, atk:3, hp:2, def:2, bc:"structActivateFree",
-        text:"Grito de Guerra: ativa sua estrutura agora, sem consumir durabilidade.",
-        detail:"A ativação extra acontece na hora, resolve por completo (com animação) antes de qualquer capanga atacar e não consome durabilidade nenhuma. Sem estrutura em campo, o Grito de Guerra não faz nada." },
+      { id:"d10", race:"dwarf", kind:"minion", name:"Engenheiro de Campo", cost:4, atk:3, hp:2, def:2, bc:"structEconomy",
+        text:"Grito de Guerra: se você tem uma estrutura em campo, ganhe +1 de elixir no seu próximo turno.",
+        detail:"O bônus entra no próximo turno, respeitando o limite de elixir. Sem estrutura ao jogar a carta, o Grito de Guerra não faz nada." },
       { id:"d11", race:"dwarf", kind:"minion", name:"Clérigo da Pedra", cost:4, atk:3, hp:3, def:3, bc:"structClericHeal",
         text:"Grito de Guerra: cure seu herói em 2 por ponto de durabilidade da sua estrutura.",
         detail:"Estrutura com durabilidade 3 cura 6; com durabilidade 1, cura 2. Sem estrutura em campo, ele não cura nada." },
@@ -3441,7 +3441,7 @@
         text:"Ative sua estrutura agora, consumindo 1 de durabilidade extra.",
         detail:"A ativação extra consome 2 de durabilidade no total (a ativação normal + 1 extra) — com durabilidade 1 ou 2, a estrutura ativa e some em seguida. Como toda construção anã, ela resolve por completo antes de qualquer capanga atacar. Sem estrutura em campo, o feitiço não faz nada." },
       { id:"ds4", race:"dwarf", kind:"spell", name:"Chuva de Pedras", cost:3, spell:"rockRain",
-        text:"Cause 5 de dano a todos os capangas inimigos (a DEF de cada um reduz).",
+        text:"Cause 4 de dano a todos os capangas inimigos (a DEF de cada um reduz).",
         detail:"Capanga imune a feitiços (Guardião Antimagia e aliados protegidos pelo Titã da Floresta) não é afetado." },
       { id:"ds5", race:"dwarf", kind:"spell", name:"Muralha de Pedra", cost:3, spell:"stoneWall",
         text:"Capangas inimigos perdem 2 de ATK permanente (mínimo 0).",
@@ -6149,6 +6149,7 @@
       // Grito de guerra mira normalmente — Dançarina, Ceifador etc.
       // continuam afetando o imune.
       if (pt.kind === "spell" && isSpellImmune(owner, m)) return false;
+      if (pt.action === "leafBounce") return m.cost <= 4;
       if (pt.action === "reaperDestroy") return m.atk <= 3; // Ceifador da Noite: só inimigos com ATK 3 ou menos
       return true;
     }
@@ -6177,8 +6178,8 @@
     }
     // Escolha automática da Dançarina: o inimigo mais caro (devolver
     // ele atrasa mais o oponente); no empate, o de maior ATK.
-    function bouncePickAI(foe){
-      var cands = foe.board.filter(function(x){ return x.hp > 0; });
+    function bouncePickAI(foe, maxCost){
+      var cands = foe.board.filter(function(x){ return x.hp > 0 && (maxCost == null || x.cost <= maxCost); });
       if (!cands.length) return null;
       cands.sort(function(a, b){ return (b.cost - a.cost) || (b.atk - a.atk); });
       return cands[0];
@@ -6267,8 +6268,8 @@
         }
         case "thornWebShot":
           G._spellDmg = true;
-          logMsg("Teia de Espinhos: os espinhos rasgam " + target.name + " — 4 de dano ignorando a DEF " + target.def + ".");
-          damageMinion(foe, target, 4, "Teia de Espinhos", true);
+          logMsg("Teia de Espinhos: os espinhos rasgam " + target.name + " — 3 de dano ignorando a DEF " + target.def + ".");
+          damageMinion(foe, target, 3, "Teia de Espinhos", true);
           sweepDeaths(foe, "Teia de Espinhos");
           G._spellDmg = false;
           break;
@@ -6849,8 +6850,10 @@
           break;
         }
         case "shieldAllies": {
-          p.board.forEach(function(x){ x.shieldNext = true; fxQueue.push({ type:"statBuff", uid:x.uid, text:"🛡 Escudo" }); });
-          logMsg("Grito de Guerra do Escudeiro Jurado: cada capanga aliado de " + sideName(p) + " ganha um escudo que anula o próximo dano que sofrer.");
+          var shieldPicks = p.board.filter(function(x){ return x !== m && x.hp > 0 && !x.shieldNext; })
+            .sort(function(a,b){ return (b.atk - a.atk) || (b.hp - a.hp); }).slice(0,2);
+          shieldPicks.forEach(function(x){ x.shieldNext = true; fxQueue.push({ type:"statBuff", uid:x.uid, text:"🛡 Escudo" }); });
+          logMsg(shieldPicks.length ? "Escudeiro Jurado protegeu: " + shieldPicks.map(function(x){return x.name;}).join(", ") + "." : "Escudeiro Jurado: nenhum outro aliado sem escudo.");
           break;
         }
         case "snipe4": {
@@ -6965,11 +6968,11 @@
           break;
         }
         case "leafDancer": {
-          if (!foe.board.length){ logMsg("Grito de Guerra da Dançarina das Folhas: nenhum capanga inimigo em campo — nada acontece."); break; }
+          if (!bouncePickAI(foe, 4)){ logMsg("Dançarina das Folhas: nenhum capanga inimigo de custo 4 ou menos."); break; }
           armOrAutoTarget(p, { kind:"bc", action:"leafBounce", uid:m.uid, side:"enemy", label:"Dançarina das Folhas",
-            logMsg:"Grito de Guerra da Dançarina das Folhas: escolha um capanga INIMIGO para devolver à mão do oponente.",
-            hint:"🍃 Dançarina das Folhas: clique num capanga INIMIGO para devolvê-lo à mão do oponente." },
-            function(f){ return bouncePickAI(f); });
+            logMsg:"Dançarina das Folhas: escolha um inimigo de custo 4 ou menos para devolver à mão do oponente.",
+            hint:"🍃 Dançarina das Folhas: clique num inimigo de custo 4 ou menos." },
+            function(f){ return bouncePickAI(f, 4); });
           break;
         }
         case "forestSpy": {
@@ -7122,9 +7125,10 @@
           destroyStructure(p, "Grito de Guerra do Demolidor");
           break;
         }
-        case "structActivateFree": {
-          if (!p.structure){ logMsg("Grito de Guerra do Engenheiro de Campo: nenhuma estrutura em campo para ativar — nada acontece."); break; }
-          activateStructure(p, "Grito de Guerra do Engenheiro de Campo — sem consumir durabilidade", 0);
+        case "structEconomy": {
+          if (!p.structure){ logMsg("Grito de Guerra do Engenheiro de Campo: nenhuma estrutura em campo — nada acontece."); break; }
+          p.pendingBonusElixir = (p.pendingBonusElixir || 0) + 1;
+          logMsg("Engenheiro de Campo: " + sideName(p) + " ganha +1 de elixir no próximo turno.");
           break;
         }
         case "structClericHeal": {
@@ -7198,7 +7202,7 @@
             function(f){ return aiPickDamageTarget(f, blAmt, false, true); });
           break;
         }
-        case "aoeMinions5": foe.board.slice().forEach(function(t){ damageMinion(foe, t, 3, "Chuva de Aço", true); }); sweepDeaths(foe, "Chuva de Aço"); break;
+        case "aoeMinions5": foe.board.slice().forEach(function(t){ damageMinion(foe, t, 2, "Chuva de Aço", true); }); sweepDeaths(foe, "Chuva de Aço"); break;
         case "draw5": { var got5 = 0; for (var i5=0;i5<5;i5++){ if (drawCard(p)) got5++; if (G.over) break; } logMsg(capitalize(sideName(p)) + " comprou " + got5 + " carta(s) (Mobilização Total)" + (got5 < 5 ? " — o restante virou fadiga (limite de " + MAX_CARDS_RESCUED + " resgatadas)." : ".")); break; }
         case "drainNext2": foe.pendingDrain += 2; logMsg("Dreno Futuro: " + sideName(foe) + " perderá 2 de elixir no próximo turno."); break;
         case "aoeAll5": {
@@ -7232,17 +7236,17 @@
           break;
         }
         case "moonFury": {
-          var furyDmg = isMidnightWindow() ? 6 : 3;
-          if (isMidnightWindow()) logMsg("Fúria do Luar lançada NA JANELA DA MEIA-NOITE (00h–05:59): o dano DOBRA — " + furyDmg + " em todos os inimigos, incluindo o herói.");
+          var furyDmg = isMidnightWindow() ? 5 : 3;
+          if (isMidnightWindow()) logMsg("Fúria do Luar lançada NA JANELA DA MEIA-NOITE (00h–05:59): o dano aumenta para " + furyDmg + " em todos os inimigos, incluindo o herói.");
           foe.board.slice().forEach(function(t){ damageMinion(foe, t, furyDmg, "Fúria do Luar"); });
           sweepDeaths(foe, "Fúria do Luar");
           damageHero(foe, furyDmg, "Fúria do Luar", "spell");
           break;
         }
         case "moonDraw": {
-          var wantD = isMidnightWindow() ? 5 : 3;
+          var wantD = isMidnightWindow() ? 4 : 3;
           var gotD = 0; for (var iD = 0; iD < wantD; iD++){ if (drawCard(p)) gotD++; if (G.over) break; }
-          logMsg("Uivo de Caçada" + (isMidnightWindow() ? " NA JANELA DA MEIA-NOITE (00h–05:59): puxa 5 cartas em vez de 3" : "") + " — " + sideName(p) + " puxou " + gotD + " carta(s)." + (gotD < wantD ? " O restante virou fadiga (limite de " + MAX_CARDS_RESCUED + " resgatadas)." : ""));
+          logMsg("Uivo de Caçada" + (isMidnightWindow() ? " NA JANELA DA MEIA-NOITE (00h–05:59): puxa 4 cartas em vez de 3" : "") + " — " + sideName(p) + " puxou " + gotD + " carta(s)." + (gotD < wantD ? " O restante virou fadiga (limite de " + MAX_CARDS_RESCUED + " resgatadas)." : ""));
           break;
         }
         case "advance6": {
@@ -7329,8 +7333,8 @@
           break;
         }
         case "lifeSeed": {
-          logMsg("Semente da Vida: o herói de " + sideName(p) + " se cura em 3 e compra 1 carta.");
-          healHero(p, 3);
+          logMsg("Semente da Vida: o herói de " + sideName(p) + " se cura em 4 e compra 1 carta.");
+          healHero(p, 4);
           var cS = drawCard(p);
           if (cS) logMsg(sideName(p) === "você" ? "Você comprou " + cS.name + " (Semente da Vida)." : "A IA comprou uma carta (Semente da Vida).");
           break;
@@ -7338,9 +7342,9 @@
         case "thornWeb": {
           if (!spellAffectable(foe).length){ logMsg("Teia de Espinhos: nenhum capanga inimigo que um feitiço possa afetar — a teia não prende ninguém" + (spellImmuneNames(foe) ? " (" + spellImmuneNames(foe) + " é imune a feitiços)" : "") + "."); break; }
           armOrAutoTarget(p, { kind:"spell", action:"thornWebShot", uid:null, side:"enemy", label:"Teia de Espinhos",
-            logMsg:"Teia de Espinhos: escolha um capanga INIMIGO para sofrer 4 de dano ignorando a DEF.",
-            hint:"🕸️ Teia de Espinhos: clique num capanga INIMIGO para ele sofrer 4 de dano direto." },
-            function(f){ return aiPickDamageTarget(f, 4, true, true); });
+            logMsg:"Teia de Espinhos: escolha um capanga INIMIGO para sofrer 3 de dano ignorando a DEF.",
+            hint:"🕸️ Teia de Espinhos: clique num capanga INIMIGO para ele sofrer 3 de dano direto." },
+            function(f){ return aiPickDamageTarget(f, 3, true, true); });
           break;
         }
         case "moonBlessing": {
@@ -7413,8 +7417,8 @@
         case "rockRain": {
           var rainHit = spellAffectable(foe);
           if (!rainHit.length){ logMsg("Chuva de Pedras: nenhum capanga inimigo que um feitiço possa afetar — as pedras não acertam ninguém" + (spellImmuneNames(foe) ? " (" + spellImmuneNames(foe) + " é imune a feitiços)" : "") + "."); break; }
-          logMsg("Chuva de Pedras: 5 de dano em todos os capangas inimigos (a DEF de cada um reduz)" + (spellImmuneNames(foe) ? " — " + spellImmuneNames(foe) + " é imune a feitiços e não sofre nada" : "") + ".");
-          rainHit.slice().forEach(function(t){ damageMinion(foe, t, 5, "Chuva de Pedras", false); });
+          logMsg("Chuva de Pedras: 4 de dano em todos os capangas inimigos (a DEF de cada um reduz)" + (spellImmuneNames(foe) ? " — " + spellImmuneNames(foe) + " é imune a feitiços e não sofre nada" : "") + ".");
+          rainHit.slice().forEach(function(t){ damageMinion(foe, t, 4, "Chuva de Pedras", false); });
           sweepDeaths(foe, "Chuva de Pedras");
           break;
         }
@@ -8266,7 +8270,7 @@
           var allySumAI = spellAffectable(ai).reduce(function(s, x){ return s + x.cost; }, 0);
           score = (allySumAI >= 5 && (foeHitN >= 1 || allySumAI >= me.hp)) ? 68 : 6;
         }
-        if (c.spell === "moonFury") score = foeHitN >= 1 ? 58 : ((isMidnightWindow() ? 6 : 3) >= me.hp ? 62 : 22);
+        if (c.spell === "moonFury") score = foeHitN >= 1 ? 58 : ((isMidnightWindow() ? 5 : 3) >= me.hp ? 62 : 22);
         if (c.spell === "moonDraw") score = ai.hand.length <= 3 ? 52 : 20;
         if (c.spell === "advance6") score = ((G.hour === 18 || G.hour === 21) && ai.board.length) ? 64 : 12;
         if (c.spell === "buffAllAtk1") score = allyHitN >= 2 ? 44 : (allyHitN === 1 ? 22 : 4);
@@ -8283,7 +8287,7 @@
         if (c.spell === "peaceTreaty") score = ai.hp <= 12 ? 56 : (ai.hp <= 18 ? 26 : 10);
         if (c.spell === "royalDecree"){ var rdN = spellAffectable(me).filter(function(t){ return t.atk <= 4; }).length; score = rdN >= 2 ? 62 : (rdN === 1 ? 32 : 4); }
         if (c.spell === "lifeSeed") score = ai.hp <= 10 ? 50 : (ai.hand.length <= 3 ? 34 : 16);
-        if (c.spell === "thornWeb") score = spellAffectable(me).some(function(t){ return t.hp <= 4; }) ? 54 : (foeHitN ? 38 : 4);
+        if (c.spell === "thornWeb") score = spellAffectable(me).some(function(t){ return t.hp <= 3; }) ? 54 : (foeHitN ? 38 : 4);
         if (c.spell === "moonBlessing") score = allyHitN >= 2 ? (isDaytime(G.hour) ? 56 : 46) : (allyHitN === 1 ? 22 : 4);
         if (c.spell === "vampBite") score = foeHitN ? (ai.hp <= 12 ? 50 : 40) : 8;
         if (c.spell === "bloodPact") score = (allyHitN >= 1 && ai.hand.length <= 3) ? 54 : (allyHitN >= 2 ? 30 : 8);
@@ -8336,7 +8340,7 @@
       if (c.bc === "eliteArcher") score = me.board.length ? 47 : 27;
       if (c.bc === "warSmith") score = me.board.length >= 2 ? 57 : (me.board.length === 1 ? 42 : 20);
       if (c.bc === "thornSprout") score = isDaytime(G.hour) ? 38 : 24;
-      if (c.bc === "leafDancer") score = me.board.some(function(t){ return t.cost >= 4; }) ? 52 : (me.board.length ? 38 : 22);
+      if (c.bc === "leafDancer") score = me.board.some(function(t){ return t.cost === 4; }) ? 52 : (bouncePickAI(me, 4) ? 38 : 22);
       if (c.bc === "forestSpy") score = ai.board.length >= 2 ? 44 : (ai.board.length === 1 ? 34 : 24);
       if (c.bc === "dawnHunter") score = (isDaytime(G.hour) && me.board.length) ? 54 : 24;
       if (c.bc === "springElder") score = 28 + ai.board.length * 4;
@@ -8358,7 +8362,7 @@
       if (c.bc === "structBonusDmg") score = aiSt2 ? 44 : 24;
       if (c.bc === "artilleryShot") score = me.board.length ? 50 : 26;
       if (c.bc === "demolisher") score = (aiSt2 && me.board.length) ? (aiSt2.durability >= 2 ? 60 : 44) : (aiSt2 ? 18 : 22);
-      if (c.bc === "structActivateFree") score = aiSt2 ? 52 : 24;
+      if (c.bc === "structEconomy") score = aiSt2 ? 52 : 24;
       if (c.bc === "structClericHeal") score = aiSt2 ? (ai.hp <= 16 ? 56 : 38) : 26;
       if (c.structKeeper) score = aiSt2 ? 54 : 34; // Mestre de Obras: estrutura não perde durabilidade ao ativar
       if (c.bc === "royalCaptain") score = aiSt2 ? 56 : 40;
@@ -8402,7 +8406,7 @@
         if (c.spell === "aoeMinions5") s = me.board.length >= 2 ? (nearMid ? 98 : 78) : (me.board.length === 1 ? (nearMid ? 65 : 38) : 2);
         else if (c.spell === "aoeAll5") s = me.board.length >= 2 ? (nearMid ? 99 : 80) : (me.board.length === 1 ? (nearMid ? 70 : 56) : (me.hp <= 4 ? 88 : 28));
         else if (c.spell === "bloodNova") s = (me.board.length >= 2 || me.hp <= 4) ? (nearMid && me.board.length >= 2 ? 96 : 76) : 14;
-        else if (c.spell === "moonFury") s = me.board.length >= 2 ? 77 : (me.board.length === 1 ? 54 : (me.hp <= (isMidnightWindow() ? 6 : 3) ? 86 : 20));
+        else if (c.spell === "moonFury") s = me.board.length >= 2 ? 77 : (me.board.length === 1 ? 54 : (me.hp <= (isMidnightWindow() ? 5 : 3) ? 86 : 20));
         else if (c.spell === "blessingBlast") s = me.board.length ? 66 : 4;
         else if (c.spell === "moonWard") s = me.board.length >= 2 ? 74 : (me.board.length === 1 ? 40 : 4);
         else if (c.spell === "draw5") s = ai.hand.length <= 3 ? 70 : (ai.hand.length <= 5 ? 32 : 4);
@@ -8503,7 +8507,7 @@
         // AGORA. (Antes esta checagem ficava DEPOIS dos ramos de alvo
         // único, que a curto-circuitavam — a IA gastava a Ira à 00h
         // causando 0 nos lobos fortalecidos.)
-        var killsW = me.board.filter(function(t){ return (c.spell === "aoeAll5" ? 4 : 3) >= t.hp; }).length; // Ira e Chuva de Aço ignoram DEF
+        var killsW = me.board.filter(function(t){ return (c.spell === "aoeAll5" ? 4 : 2) >= t.hp; }).length; // Ira e Chuva de Aço ignoram DEF
         var heroLethalW = c.spell === "aoeAll5" && me.hp <= 4;
         if (killsW < 2 && !heroLethalW) return true;
       }
@@ -8564,7 +8568,7 @@
         return c.spell === "zeroNext" ? true : myNextElixirV < 5;
       }
       if (c.spell === "finalSacrifice") return ai.board.length === 0; // sem aliados, o dano é 0
-      if (c.spell === "moonFury") return me.board.length === 0 && me.hp > (isMidnightWindow() ? 6 : 3); // idem: só letal direto
+      if (c.spell === "moonFury") return me.board.length === 0 && me.hp > (isMidnightWindow() ? 5 : 3); // idem: só letal direto
 
       // ANÕES — sem estrutura (ou sem alvo), a carta fica guardada
       if ((c.spell === "structRepair2" || c.spell === "structOverload" || c.spell === "solidFoundation" ||
@@ -8792,9 +8796,9 @@
         case "moonFury": {
           var partsW = spellAffectable(foe).map(function(t){ return t.name; });
           partsW.push("herói " + heroOf(foe).name);
-          return partsW.join(", ") + (isMidnightWindow() ? " — NA JANELA DA MEIA-NOITE (00h–05:59): dano DOBRADO (6 em todos)" : "");
+          return partsW.join(", ") + (isMidnightWindow() ? " — NA JANELA DA MEIA-NOITE (00h–05:59): 5 de dano em todos" : "");
         }
-        case "moonDraw": return "seu deck — você puxa " + (isMidnightWindow() ? "5 cartas (JANELA DA MEIA-NOITE 00h–05:59!)" : "3 cartas");
+        case "moonDraw": return "seu deck — você puxa " + (isMidnightWindow() ? "4 cartas (JANELA DA MEIA-NOITE 00h–05:59!)" : "3 cartas");
         case "advance6": return "o relógio da partida — avança 6h, de " + padHour(G.hour) + " para " + padHour((G.hour + 6) % 24) + (((G.hour + 6) % 24 === 0) ? " (JANELA DA MEIA-NOITE 00h–05:59!)" : (((G.hour + 6) % 24 === 21) ? " (21h — no próximo turno é meia-noite!)" : ""));
         case "blessingBlast": return "um capanga inimigo à escolha — " + (6 + (p.bcThisTurn || 0)) + " de dano (6 + gritos de guerra neste turno)";
         case "draw5": return "seu deck — você puxa 5 cartas";
@@ -8804,8 +8808,8 @@
         case "forcedMarch": { var fmHit = spellAffectable(foe); return fmHit.length ? fmHit.map(function(t){ return t.name; }).join(", ") + " — perdem 2 de ATK permanentemente" : "nenhum capanga inimigo que um feitiço possa afetar"; }
         case "peaceTreaty": return "seu herói, " + heroOf(p).name + " — +6 de vida, e você compra 1 carta";
         case "royalDecree": { var vd = spellAffectable(foe).filter(function(t){ return t.atk <= 4; }); return vd.length ? vd.map(function(t){ return t.name; }).join(", ") + " — destruídos pelo decreto" : "nenhum capanga inimigo com ATK 4 ou menos que um feitiço possa afetar"; }
-        case "lifeSeed": return "seu herói, " + heroOf(p).name + " — +3 de vida, e você compra 1 carta";
-        case "thornWeb": return "um capanga inimigo à escolha — 4 de dano ignorando a DEF";
+        case "lifeSeed": return "seu herói, " + heroOf(p).name + " — +4 de vida, e você compra 1 carta";
+        case "thornWeb": return "um capanga inimigo à escolha — 3 de dano ignorando a DEF";
         case "moonBlessing": { var mbHit = spellAffectable(p); return mbHit.length ? mbHit.map(function(t){ return t.name; }).join(", ") + (isDaytime(G.hour) ? " — +2 de ATK e +2 de Vida (dia!)" : " — +1 de ATK e +1 de Vida") : "nenhum capanga aliado que um feitiço possa afetar"; }
         case "vampBite": return "um capanga inimigo à escolha — 3 de dano nele, e seu herói se cura em 2";
         case "bloodPact": return "um capanga aliado seu, à escolha — sacrificado para você comprar 3 cartas";
@@ -12937,7 +12941,7 @@
        vira fragmentos DAQUELA raça (1/2/3/5/10 pela raridade); épica à
        escolha custa 50 fragmentos e lendária/herói heroico 100, na loja
        de troca. Passe de Batalha (aba própria, missões dentro dela):
-       temporada de 7 semanas, 50 níveis (15.000 XP), 5 missões diárias
+       temporada de 7 semanas, 50 níveis (15.000 XP), 4 missões diárias
        (todas = 200 XP), 5 semanais (todas = 500 XP), 10 conquistas da
        temporada (500 XP cada); recompensas por nível e níveis extras
        pós-50 — detalhes no bloco do passe. Login diário de 30 dias e
@@ -13299,10 +13303,9 @@
     }
 
     /* ---------- Passe de Batalha: missões, conquistas, logins ----------
-       As missões vivem DENTRO do passe (sem aba separada): 5 diárias e
-       5 semanais; completar TODAS as diárias do dia rende 200 XP e
-       todas as semanais da semana, 500 XP. As 10 conquistas da
-       temporada valem 500 XP cada, uma vez por temporada. Temporada
+       As missões pagam XP individualmente: 4 diárias de 50 XP e
+       5 semanais de 100 XP. As 10 conquistas da temporada valem
+       500 XP cada, uma vez por temporada. Temporada
        de 7 semanas (49 dias) a partir de prog.pass.start; ao virar,
        XP, recompensas resgatadas e conquistas resetam. Níveis 1–50:
        XP por nível 100/200/300/400/500 por dezena (15.000 no total);
@@ -13319,8 +13322,7 @@
       { id:"win",     label:"Vença 1 partida", goal:1 },
       { id:"play",    label:"Jogue 3 partidas", goal:3 },
       { id:"power",   label:"Use poder de herói 3 vezes", goal:3 },
-      { id:"minions", label:"Jogue 10 capangas", goal:10 },
-      { id:"spells",  label:"Jogue 5 feitiços", goal:5 }
+      { id:"minions", label:"Jogue 10 capangas", goal:10 }
     ];
     var WEEKLY_MISSIONS = [
       { id:"win",     label:"Vença 10 partidas", goal:10 },
@@ -13435,24 +13437,35 @@
       var defs = period === "daily" ? DAILY_MISSIONS : WEEKLY_MISSIONS;
       return defs.every(function(def){ return missionCount(period, def) >= def.goal; });
     }
-    /* XP do conjunto completo: creditado uma vez ao completar a última
-       missão (flag xpDone do período). Também roda na abertura da aba
-       Passe, para conjuntos já completos de antes do sistema. */
+    function missionXpAmount(period){ return period === "daily" ? 50 : 100; }
+    function missionXpKey(def){ return "passXp_" + def.id; }
+    function missionXpCredited(period, def){
+      var data = prog[period];
+      return !!(data.xpDone || (data.claimed && data.claimed[missionXpKey(def)]));
+    }
     function checkMissionXp(){
-      var credited = false;
-      if (!prog.daily.xpDone && missionsAllDone("daily")){
-        prog.daily.xpDone = 1;
-        credited = true;
-        passAddXp(200, "todas as missões diárias completas.");
-        achBump("dailyDays", 1);
-      }
-      if (!prog.weekly.xpDone && missionsAllDone("weekly")){
-        prog.weekly.xpDone = 1;
-        credited = true;
-        passAddXp(500, "todas as missões semanais completas.");
-      }
-      if (credited) progSave();
-      return credited;
+      var dirty = false;
+      ["daily", "weekly"].forEach(function(period){
+        var data = prog[period];
+        // Um conjunto quitado na versão anterior já pagou exatamente
+        // o total atual. Não recreditar ao abrir o Passe.
+        if (data.xpDone) return;
+        if (!data.claimed) data.claimed = {};
+        var defs = period === "daily" ? DAILY_MISSIONS : WEEKLY_MISSIONS;
+        defs.forEach(function(def){
+          if (missionCount(period, def) < def.goal || missionXpCredited(period, def)) return;
+          data.claimed[missionXpKey(def)] = 1;
+          passAddXp(missionXpAmount(period), def.label + ".");
+          dirty = true;
+        });
+        if (missionsAllDone(period)){
+          data.xpDone = 1;
+          if (period === "daily") achBump("dailyDays", 1);
+          dirty = true;
+        }
+      });
+      if (dirty) progSave();
+      return dirty;
     }
     /* Contadores das missões e conquistas. Chamado pelos ganchos da
        partida (jogar carta, poder de herói, dano no herói inimigo, fim
@@ -13710,14 +13723,15 @@
       loginModalSync();
     }
     /* ---------- aba Passe ---------- */
-    function missionSectionHTML(period, title, resetText, xpReward){
+    function missionSectionHTML(period, title, resetText){
       var defs = period === "daily" ? DAILY_MISSIONS : WEEKLY_MISSIONS;
       var doneCount = defs.filter(function(def){ return missionCount(period, def) >= def.goal; }).length;
-      var xpDone = !!prog[period].xpDone;
+      var xpEach = missionXpAmount(period);
+      var paid = defs.filter(function(def){ return missionXpCredited(period, def); }).length;
       var html = '<div class="mission-box"><h4>' + title + '</h4>'
         + '<p class="mission-reset">' + resetText + '</p>'
         + '<span class="mission-points">' + doneCount + '/' + defs.length + ' missões — '
-        + (xpDone ? "✓ +" + xpReward + " XP do Passe creditados" : "complete todas para +" + xpReward + " XP do Passe") + '</span>'
+        + (paid * xpEach) + "/" + (defs.length * xpEach) + " XP recebidos" + '</span>'
         + '<div class="prog-bar" role="progressbar" aria-valuenow="' + doneCount + '" aria-valuemin="0" aria-valuemax="' + defs.length + '"><i style="width:' + (doneCount / defs.length * 100) + '%"></i></div>'
         + '<div class="mission-list">';
       defs.forEach(function(def){
@@ -13725,7 +13739,8 @@
         var done = n >= def.goal;
         html += '<div class="mission-row' + (done ? " done" : "") + '">'
           + '<span class="m-label">' + (done ? "✓ " : "") + def.label + '</span>'
-          + '<span class="m-prog">' + Math.min(n, def.goal) + '/' + def.goal + '</span></div>';
+          + '<span class="m-prog">' + Math.min(n, def.goal) + '/' + def.goal + '</span>'
+          + '<span class="m-pts">+' + xpEach + ' XP' + (missionXpCredited(period, def) ? ' ✓' : '') + '</span></div>';
       });
       html += '</div></div>';
       return html;
@@ -13762,8 +13777,8 @@
           + "</div>";
       }
       html += "</div></div>"
-        + missionSectionHTML("daily", "📅 Missões diárias", "Reiniciam à meia-noite (horário local).", 200)
-        + missionSectionHTML("weekly", "🗓️ Missões semanais", "Reiniciam na segunda-feira (horário local).", 500);
+        + missionSectionHTML("daily", "📅 Missões diárias", "Reiniciam à meia-noite (horário local).")
+        + missionSectionHTML("weekly", "🗓️ Missões semanais", "Reiniciam na segunda-feira (horário local).");
       html += '<div class="mission-box"><h4>🏆 Conquistas da temporada</h4>'
         + '<p class="mission-reset">Cada conquista completa vale 500 XP do Passe, uma vez por temporada.</p>'
         + '<div class="mission-list">';
