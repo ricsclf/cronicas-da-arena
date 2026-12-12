@@ -1856,6 +1856,37 @@
       .mission-row .m-prog{ font-weight:800; color:var(--gold-bright); font-variant-numeric:tabular-nums; white-space:nowrap; }
       .mission-row.done .m-prog{ color:#7fe6a8; }
       .mission-row .m-pts{ font-size:var(--fs-nano); color:var(--ink-soft); white-space:nowrap; }
+      .gacha-chances .rc-heroica{ color:#7df9ff; font-weight:800; }
+      .reveal-tile.r-heroica{ border-color:#54e0ff; box-shadow:0 0 22px rgba(84,224,255,.55); }
+      .reveal-tile.r-heroica .reveal-rarity{ color:#7df9ff; }
+      .reveal-tile.r-heroica .hero-reveal-art{ border-color:#54e0ff; }
+      .shop-row.r-heroica{ border-color:rgba(84,224,255,.8); }
+      .hero-pick-opt .hpo-tag.heroica{ color:#7df9ff; border-color:#54e0ff; background:rgba(10,50,66,.55); }
+      .pass-track{ display:grid; grid-template-columns:repeat(auto-fill,minmax(106px,1fr)); gap:8px; margin:var(--s3) 0 var(--s4); }
+      .pass-tile{ display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center; padding:9px 6px; border:1.5px solid var(--line); border-radius:var(--r2); background:rgba(24,19,14,.85); color:var(--ink-soft); }
+      .pass-tile b{ font-family:"Cinzel",serif; color:var(--parchment); font-size:var(--fs-small); }
+      .pass-tile span{ font-size:var(--fs-nano); line-height:1.3; }
+      .pass-tile .btn{ margin-top:4px; padding:5px 10px; font-size:var(--fs-nano); }
+      .pass-tile.ready{ border-color:var(--gold-bright); color:#ffe9a8; box-shadow:0 0 14px rgba(242,193,78,.35); }
+      .pass-tile.claimed{ opacity:.55; border-color:rgba(62,199,117,.6); }
+      .pass-tile.r-epica{ border-color:rgba(178,107,255,.65); }
+      .pass-tile.r-lendaria{ border-color:rgba(242,193,78,.85); }
+      .login-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(74px,1fr)); gap:6px; margin:var(--s2) 0 var(--s3); }
+      .login-day{ display:flex; flex-direction:column; align-items:center; gap:1px; text-align:center; padding:7px 4px; border:1.5px solid var(--line); border-radius:var(--r2); background:rgba(24,19,14,.85); color:var(--ink-soft); font-size:var(--fs-nano); line-height:1.3; }
+      .login-day b{ color:var(--parchment); font-size:var(--fs-mini); }
+      .login-day.today{ border-color:var(--gold-bright); color:#ffe9a8; box-shadow:0 0 12px rgba(242,193,78,.4); }
+      .login-day.claimed{ opacity:.5; border-color:rgba(62,199,117,.6); }
+      .login-day.special{ border-color:rgba(84,224,255,.7); }
+      .choice-box{ flex-direction:column; align-items:stretch; max-width:760px; }
+      .choice-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin:var(--s3) 0; }
+      .choice-opt{ display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; padding:10px 8px; border:1.5px solid var(--line); border-radius:var(--r2); background:rgba(24,19,14,.9); color:var(--parchment); cursor:pointer; }
+      .choice-opt:hover{ border-color:var(--gold-bright); }
+      .choice-opt img{ width:64px; height:64px; object-fit:cover; object-position:50% 18%; border-radius:46% 46% 38% 38%; border:2.5px solid #54e0ff; }
+      .choice-opt .db-thumb{ width:56px; height:56px; flex-basis:56px; }
+      .choice-opt b{ font-size:var(--fs-small); line-height:1.25; }
+      .choice-opt span{ font-size:var(--fs-nano); color:var(--ink-soft); line-height:1.35; }
+      .ach-bar{ flex:1 1 90px; min-width:70px; height:10px; border-radius:999px; border:1px solid var(--line); background:rgba(0,0,0,.45); overflow:hidden; }
+      .ach-bar i{ display:block; height:100%; background:linear-gradient(90deg,#1b7a8c,#54e0ff); }
       .acct-reset{ display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center; margin-top:var(--s4); padding-top:var(--s3); border-top:1px dashed var(--line-soft); }
       .acct-reset span{ font-size:var(--fs-mini); color:var(--ink-soft); }
       .acct-veteran{
@@ -2359,7 +2390,7 @@
           <button class="lobby-tab" id="tabBtnPvp" type="button" role="tab" aria-selected="false" data-lobby-tab="pvp">🌐 PvP Online</button>
           <button class="lobby-tab" id="tabBtnDeck" type="button" role="tab" aria-selected="false" data-lobby-tab="deck">🃏 Montador de Deck</button>
           <button class="lobby-tab" id="tabBtnGacha" type="button" role="tab" aria-selected="false" data-lobby-tab="gacha">🎲 Gacha</button>
-          <button class="lobby-tab" id="tabBtnMissions" type="button" role="tab" aria-selected="false" data-lobby-tab="missions">📜 Missões</button>
+          <button class="lobby-tab" id="tabBtnPass" type="button" role="tab" aria-selected="false" data-lobby-tab="pass">🎟️ Passe de Batalha</button>
           <button class="lobby-tab" id="tabBtnAccount" type="button" role="tab" aria-selected="false" data-lobby-tab="account">👤 Conta</button>
         </div>
 
@@ -2441,7 +2472,7 @@
         <div class="lobby-panel hidden" id="lobbyPanelGacha" role="tabpanel" aria-labelledby="tabBtnGacha">
           <div class="free-play">
             <h3>🎲 Gacha por raça <small>(versão de teste)</small></h3>
-            <p class="sub">Cada raça tem o próprio banner com as <b>27 cartas</b> dela e o <b>segundo herói da raça como item lendário</b> (o herói básico já vem desbloqueado). Giro avulso: <b>10 de ouro</b>; pacote de 10 giros: <b>100 de ouro</b> e garante pelo menos <b>1 item épico ou lendário</b>. Carta ou herói repetido vira <b>fragmentos da raça</b> na hora, e com fragmentos você resgata a carta épica (50), a carta lendária (100) ou o segundo herói (100) que escolher na loja de troca. Ouro vem das <b>Missões</b> e da Fase 4 do tutorial.</p>
+            <p class="sub">Cada raça tem o próprio banner com as <b>27 cartas</b> dela e o <b>segundo herói da raça como item heroico</b> (o herói básico já vem desbloqueado). Giro avulso: <b>10 de ouro</b>; pacote de 10 giros: <b>100 de ouro</b> e garante pelo menos <b>1 item épico, lendário ou heroico</b>. Carta ou herói repetido vira <b>fragmentos da raça</b> na hora, e com fragmentos você resgata a carta épica (50), a carta lendária (100) ou o herói heroico (100) que escolher na loja de troca. Ouro vem do <b>Passe de Batalha</b>, do <b>login diário</b> e da Fase 4 do tutorial.</p>
             <div class="gacha-balances" id="gachaBalances"></div>
             <div class="gacha-banners" id="gachaBanners" role="group" aria-label="Banner de cada raça"></div>
             <div id="gachaDetail"></div>
@@ -2449,11 +2480,11 @@
           </div>
         </div>
 
-        <div class="lobby-panel hidden" id="lobbyPanelMissions" role="tabpanel" aria-labelledby="tabBtnMissions">
+        <div class="lobby-panel hidden" id="lobbyPanelPass" role="tabpanel" aria-labelledby="tabBtnPass">
           <div class="free-play">
-            <h3>📜 Missões</h3>
-            <p class="sub">Cada missão concluída vale <b>20 pontos</b> (são 6 por conjunto, com folga para pular uma) e os baús de <b>25, 50, 75 e 100 pontos</b> pagam ouro — o conjunto diário completo rende <b>100 de ouro</b> (10 giros por dia) e o semanal, <b>500 de ouro</b> (50 giros). Contadores valem em partidas contra a IA e no PvP; o tutorial não conta.</p>
-            <div id="missionsWrap"></div>
+            <h3>🎟️ Passe de Batalha</h3>
+            <p class="sub">Temporada de <b>7 semanas</b> com <b>50 níveis</b>. Complete <b>todas as 5 missões diárias</b> para ganhar <b>200 XP</b>, <b>todas as 5 semanais</b> para <b>500 XP</b> e cada <b>conquista da temporada</b> vale <b>500 XP</b>. Recompensas: nível comum <b>50 moedas</b>, nível terminado em 5 <b>200 moedas</b>, múltiplo de 10 <b>carta épica à escolha</b>, nível 50 <b>carta lendária à escolha</b> — e depois do 50, cada 1.000 XP rende mais 50 moedas. Contadores valem contra a IA e no PvP; o tutorial não conta.</p>
+            <div id="passWrap"></div>
           </div>
         </div>
 
@@ -2466,7 +2497,7 @@
               <div class="acct-guest">
                 <div class="acct-guest-text">
                   <b>Jogar como convidado</b>
-                  <span>Não precisa de conta: jogue agora — Batalha vs IA, Tutorial, PvP Online, Montador de Deck, Gacha e Missões. O progresso fica salvo neste aparelho.</span>
+                  <span>Não precisa de conta: jogue agora — Batalha vs IA, Tutorial, PvP Online, Montador de Deck, Gacha e Passe de Batalha. O progresso fica salvo neste aparelho.</span>
                 </div>
                 <button class="btn primary big" id="acctGuestBtn" type="button">Jogar como convidado</button>
               </div>
@@ -2812,10 +2843,31 @@
         </div>
       </div>
     </div>
+    <div class="card-preview-veil hidden" id="loginVeil">
+      <div class="card-preview-box choice-box" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+        <p class="preview-kind">Recompensas de entrada</p>
+        <h3 id="loginTitle">🎁 Login diário</h3>
+        <div id="loginModalBody"></div>
+        <div class="preview-actions">
+          <button class="btn big" id="loginCloseBtn" type="button">Depois</button>
+        </div>
+      </div>
+    </div>
+    <div class="card-preview-veil hidden" id="choiceVeil">
+      <div class="card-preview-box choice-box" role="dialog" aria-modal="true" aria-labelledby="choiceTitle">
+        <p class="preview-kind" id="choiceKind">Recompensa à escolha</p>
+        <h3 id="choiceTitle">Escolha sua recompensa</h3>
+        <p class="preview-hint" id="choiceSub"></p>
+        <div class="choice-grid" id="choiceGrid"></div>
+        <div class="preview-actions">
+          <button class="btn big" id="choiceCancelBtn" type="button">Cancelar (resgatar depois)</button>
+        </div>
+      </div>
+    </div>
     <div class="card-preview-veil hidden" id="heroPick">
       <div class="card-preview-box" role="dialog" aria-modal="true" aria-labelledby="heroPickTitle">
         <div class="preview-side">
-          <p class="preview-kind">Herói básico sempre desbloqueado · segundo herói é lendário do Gacha</p>
+          <p class="preview-kind">Herói básico sempre desbloqueado · segundo herói é heroico do Gacha</p>
           <h3 id="heroPickTitle">Escolha o herói</h3>
           <div class="hero-pick-options" id="heroPickOptions"></div>
           <div class="preview-actions">
@@ -3477,7 +3529,7 @@
     }
     function heroLockText(race){
       var H = HERO_LIST[SECOND_HERO[race]];
-      return "🔒 " + (H ? H.name : "Segundo herói") + ": segundo herói lendário dos " + raceName(race) + " — sorteie no banner da raça (aba Gacha) ou resgate na loja de troca por 100 fragmentos da raça.";
+      return "🔒 " + (H ? H.name : "Segundo herói") + ": herói heroico dos " + raceName(race) + " — sorteie no banner da raça (aba Gacha), resgate na loja de troca por 100 fragmentos da raça ou escolha no dia 30 do login diário.";
     }
     function heroOf(p){
       if (p && p.heroId && HERO_LIST[p.heroId]) return HERO_LIST[p.heroId];
@@ -11494,11 +11546,11 @@
         b.innerHTML = '<img src="' + H.img + '" alt="Retrato de ' + H.name + '"><span class="hpo-main"><b></b><i></i><small></small>' + (locked ? '<em class="hpo-lock-note"></em>' : '') + '</span>'
           + (locked ? '<span class="hpo-tag lock">🔒 Bloqueado</span>'
                     : (selectedHero[race] === hid ? '<span class="hpo-tag">Selecionado</span>'
-                       : (hid === SECOND_HERO[race] ? '<span class="hpo-tag">◆ Lendário</span>' : '')));
+                       : (hid === SECOND_HERO[race] ? '<span class="hpo-tag heroica">◆ Heroico</span>' : '')));
         b.querySelector("b").textContent = (locked ? "🔒 " : "") + H.name;
         b.querySelector("i").textContent = H.powerName;
         b.querySelector("small").textContent = H.powerText + " Passiva: " + H.passive;
-        if (locked) b.querySelector(".hpo-lock-note").textContent = "Herói lendário do Gacha: sorteie no banner dos " + raceName(race) + " ou resgate na loja de troca por 100 " + FRAG_NAME[race] + ".";
+        if (locked) b.querySelector(".hpo-lock-note").textContent = "Herói heroico do Gacha: sorteie no banner dos " + raceName(race) + ", resgate na loja de troca por 100 " + FRAG_NAME[race] + " ou escolha no dia 30 do login diário.";
         b.addEventListener("click", function(){
           if (locked){ toast(heroLockText(race)); return; }
           selectedHero[race] = hid;
@@ -11534,9 +11586,10 @@
       buildPvpMenu();
       buildDeckBuilder();
       buildGacha();
-      renderMissions();
+      renderPass();
       updateMenuGold();
       document.getElementById("tutMenu").classList.remove("hidden");
+      setTimeout(loginModalMaybe, 400);
       audioSetRace("menu");
       audioSetMode("calm");
       document.getElementById("turnText").textContent = "Taverna";
@@ -12869,27 +12922,32 @@
     }
 
 
-    /* ================= PROGRESSO, GACHA E MISSÕES (versão de teste) =================
+    /* ============ PROGRESSO, GACHA, PASSE DE BATALHA E LOGINS ============
        Progressão: o jogador começa só com as 12 cartas BÁSICAS dos Elfos
        (o deck padrão da raça). Concluir a Fase 1 do tutorial desbloqueia
        as básicas dos Humanos + 10 giros grátis no banner deles; Fase 2 →
-       Vampiros, Fase 3 → Lobisomens, Fase 4 → +100 de ouro. Raça
-       bloqueada não joga (IA/PvP), não monta deck e o banner fica travado.
-       Gacha por raça: pool = 27 cartas da raça + o segundo herói como
-       item lendário (pool lendário = 2 cartas + o herói; o herói básico
-       já vem desbloqueado). Raridades comum 50%, incomum 30%, rara 12%,
-       épica 5%, lendária 3% (uniforme dentro da raridade); pacote de 10
-       garante 1 épica ou lendária. Repetida — carta ou herói — vira
-       fragmentos DAQUELA raça (1/2/3/5/10 pela raridade); épica à escolha
-       custa 50 fragmentos e lendária/segundo herói 100, na loja de troca.
-       Missões diárias/semanais: 6 missões de 20 pontos, baús em
-       25/50/75/100 pontos pagando ouro (diário 15/25/25/35 = 100;
-       semanal 5x = 500). Reset diário à meia-noite local, semanal na
-       segunda-feira local. Persistência: visitante em localStorage;
-       conta sincroniza em users/<uid>/progresso (ver progOnLogin — nunca
-       sobrescreve antes de carregar; criar conta migra o progresso local).
-       Pacote veterano (teste, aba Conta): resgate único por perfil que
-       desbloqueia as 4 raças/básicas, conclui o tutorial sem pagar as
+       Vampiros, Fase 3 → Lobisomens, Fase 4 → +100 de ouro e os Anões.
+       Raça bloqueada não joga (IA/PvP), não monta deck e o banner fica
+       travado. Gacha por raça: pool = 27 cartas da raça + o segundo
+       herói como item HEROICO (classificação própria, ciano; sorteado
+       dentro dos 3% junto das 2 lendárias; o herói básico já vem
+       desbloqueado). Raridades comum 50%, incomum 30%, rara 12%, épica
+       5%, lendária/heroico 3% (uniforme dentro do pool); pacote de 10
+       garante 1 épica, lendária ou heroico. Repetida — carta ou herói —
+       vira fragmentos DAQUELA raça (1/2/3/5/10 pela raridade); épica à
+       escolha custa 50 fragmentos e lendária/herói heroico 100, na loja
+       de troca. Passe de Batalha (aba própria, missões dentro dela):
+       temporada de 7 semanas, 50 níveis (15.000 XP), 5 missões diárias
+       (todas = 200 XP), 5 semanais (todas = 500 XP), 10 conquistas da
+       temporada (500 XP cada); recompensas por nível e níveis extras
+       pós-50 — detalhes no bloco do passe. Login diário de 30 dias e
+       login de novato de 7 dias também moram no progresso. Reset
+       diário à meia-noite local, semanal na segunda-feira local.
+       Persistência: visitante em localStorage; conta sincroniza em
+       users/<uid>/progresso (ver progOnLogin — nunca sobrescreve antes
+       de carregar; criar conta migra o progresso local). Pacote
+       veterano (teste, aba Conta): resgate único por perfil que
+       desbloqueia as 5 raças/básicas, conclui o tutorial sem pagar as
        recompensas de fase e credita 10.000 de ouro (1.000 giros). */
     var PROG_KEY = "cronicas-da-arena-progresso-v1";
     var RACE_ORDER = ["elf", "human", "vampire", "werewolf", "dwarf"];
@@ -12901,7 +12959,8 @@
       incomum:  { name:"Incomum",  chance:30, dup:2 },
       rara:     { name:"Rara",     chance:12, dup:3 },
       epica:    { name:"Épica",    chance:5,  dup:5 },
-      lendaria: { name:"Lendária", chance:3,  dup:10 }
+      lendaria: { name:"Lendária", chance:3,  dup:10 },
+      heroica:  { name:"Heroica",  chance:0,  dup:10 } // segundo herói: sorteado dentro dos 3% lendários, classificação própria
     };
     /* Raridade fixa de cada carta (classificação do Ricardo: carta com
        grito de guerra ou passiva muito diferente das demais da raça é
@@ -12928,6 +12987,10 @@
       x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); // volta até a segunda-feira local
       return progDateKey(x);
     }
+    function achDefault(){
+      return { wins:0, pvpWins:0, minions:0, spells:0, powers:0, races:{},
+               heroDmg:0, dailyDays:0, pulls:0, streak:0, bestStreak:0, done:{} };
+    }
     function progDefault(){
       var owned = {};
       defaultDeckIds("elf").forEach(function(id){ owned[id] = 1; });
@@ -12941,8 +13004,12 @@
         heroes: {}, // segundos heróis desbloqueados no Gacha/loja: { helena:1, kaelith:1, ... } (básicos nunca entram: já vêm desbloqueados)
         tut: {}, // p1..p4 = 1 quando a fase foi concluída (recompensa já paga)
         veteran: 0, // 1 quando o pacote veterano (teste) já foi resgatado neste perfil
-        daily:  { key: progDateKey(now),   counts:{}, claimed:{} },
-        weekly: { key: progMondayKey(now), counts:{}, claimed:{} },
+        daily:  { key: progDateKey(now),   counts:{}, claimed:{}, xpDone:0 },
+        weekly: { key: progMondayKey(now), counts:{}, claimed:{}, xpDone:0 },
+        // Passe de Batalha: temporada de 7 semanas a partir de pass.start
+        pass: { start: progDateKey(now), xp: 0, claimed: {}, ach: achDefault() },
+        login: { day: 0, last: "" },   // ciclo de 30 dias: dias já resgatados + data do último resgate
+        newbie: { day: 0, last: "", done: 0 }, // login de novato (7 dias, uma vez por perfil novo)
         stats: { missions: 0 },
         lastPvpEnd: ""
       };
@@ -12994,8 +13061,51 @@
           if (typeof src.key === "string") d[per].key = src.key;
           if (src.counts && typeof src.counts === "object") d[per].counts = src.counts;
           if (src.claimed && typeof src.claimed === "object") d[per].claimed = src.claimed;
+          if (src.xpDone) d[per].xpDone = 1;
         }
       });
+      // Passe de Batalha / logins (perfis antigos ganham temporada nova
+      // a partir de hoje e o ciclo de login diário do zero; o login de
+      // novato só vale para perfil realmente novo)
+      if (raw.pass && typeof raw.pass === "object"){
+        if (typeof raw.pass.start === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.pass.start)) d.pass.start = raw.pass.start;
+        d.pass.xp = num(raw.pass.xp);
+        if (raw.pass.claimed && typeof raw.pass.claimed === "object"){
+          Object.keys(raw.pass.claimed).forEach(function(k){
+            if (/^\d+$/.test(k) && raw.pass.claimed[k]) d.pass.claimed[k] = 1;
+          });
+        }
+        if (raw.pass.ach && typeof raw.pass.ach === "object"){
+          var ra = raw.pass.ach;
+          ["wins","pvpWins","minions","spells","powers","heroDmg","dailyDays","pulls","streak","bestStreak"]
+            .forEach(function(k){ d.pass.ach[k] = num(ra[k]); });
+          if (ra.races && typeof ra.races === "object"){
+            RACE_ORDER.forEach(function(r){ if (ra.races[r]) d.pass.ach.races[r] = 1; });
+          }
+          if (ra.done && typeof ra.done === "object"){
+            Object.keys(ra.done).forEach(function(k){ if (ra.done[k]) d.pass.ach.done[k] = 1; });
+          }
+        }
+      }
+      if (raw.login && typeof raw.login === "object"){
+        d.login.day = Math.min(30, num(raw.login.day));
+        if (typeof raw.login.last === "string") d.login.last = raw.login.last;
+      }
+      if (raw.newbie && typeof raw.newbie === "object"){
+        d.newbie.day = Math.min(7, num(raw.newbie.day));
+        if (typeof raw.newbie.last === "string") d.newbie.last = raw.newbie.last;
+        d.newbie.done = (raw.newbie.done || d.newbie.day >= 7) ? 1 : 0;
+      } else {
+        // sem campo newbie = perfil de antes do sistema: quem já jogava
+        // não recebe o login de novato; perfil zerado recebe
+        var jaJogava = !!raw.veteran
+          || (raw.tut && Object.keys(raw.tut).length > 0)
+          || num(raw.gold) > 0
+          || (raw.owned && Object.keys(raw.owned).length > 12)
+          || (raw.heroes && Object.keys(raw.heroes).length > 0)
+          || (raw.stats && num(raw.stats.missions) > 0);
+        if (jaJogava) d.newbie.done = 1;
+      }
       if (raw.stats) d.stats.missions = num(raw.stats.missions);
       if (typeof raw.lastPvpEnd === "string") d.lastPvpEnd = raw.lastPvpEnd;
       return d;
@@ -13062,6 +13172,7 @@
        sistema), o progresso local do visitante MIGRA para a conta. Se o
        perfil não carregou, não sincroniza nada nesta sessão. */
     function progOnLogin(prof){
+      loginModalShown = false;
       if (prof && prof.progresso){
         prog = progSanitize(prof.progresso);
         progSyncReady = true;
@@ -13098,7 +13209,8 @@
       buildPvpMenu();
       buildDeckBuilder();
       buildGacha();
-      renderMissions();
+      renderPass();
+      loginModalSync();
       acctRender();
       veteranPackRender();
     }
@@ -13186,45 +13298,128 @@
       toast("🎁 Pacote veterano resgatado: 5 raças desbloqueadas com as cartas básicas (Anões incluídos, com 10 giros grátis no banner anão), tutorial marcado como concluído e +10.000 de ouro (1.000 giros no Gacha). Saldo: " + prog.gold + " de ouro.");
     }
 
-    /* ---------- missões ---------- */
+    /* ---------- Passe de Batalha: missões, conquistas, logins ----------
+       As missões vivem DENTRO do passe (sem aba separada): 5 diárias e
+       5 semanais; completar TODAS as diárias do dia rende 200 XP e
+       todas as semanais da semana, 500 XP. As 10 conquistas da
+       temporada valem 500 XP cada, uma vez por temporada. Temporada
+       de 7 semanas (49 dias) a partir de prog.pass.start; ao virar,
+       XP, recompensas resgatadas e conquistas resetam. Níveis 1–50:
+       XP por nível 100/200/300/400/500 por dezena (15.000 no total);
+       depois do 50, cada 1.000 XP é um nível extra de 50 moedas.
+       Recompensa por nível (resgate manual): comum 50 moedas,
+       terminado em 5 = 200, múltiplo de 10 = carta épica à escolha,
+       50 = carta lendária à escolha (sem carta nova disponível,
+       vira 200/500 moedas). Login diário: ciclo de 30 dias que
+       repete (50 moedas; dias 10 e 20 = 10 giros em ouro; dia 30 =
+       herói heroico à escolha ou 200 moedas); faltar um dia só
+       atrasa o ciclo. Login de novato: 7 dias, 100 moedas (200 no
+       7º), uma vez por perfil novo. */
     var DAILY_MISSIONS = [
       { id:"win",     label:"Vença 1 partida", goal:1 },
       { id:"play",    label:"Jogue 3 partidas", goal:3 },
       { id:"power",   label:"Use poder de herói 3 vezes", goal:3 },
       { id:"minions", label:"Jogue 10 capangas", goal:10 },
-      { id:"spells",  label:"Jogue 5 feitiços", goal:5 },
-      { id:"heroDmg", label:"Cause 20 de dano ao herói inimigo", goal:20 }
+      { id:"spells",  label:"Jogue 5 feitiços", goal:5 }
     ];
     var WEEKLY_MISSIONS = [
       { id:"win",     label:"Vença 10 partidas", goal:10 },
       { id:"play",    label:"Jogue 20 partidas", goal:20 },
       { id:"power",   label:"Use poder de herói 15 vezes", goal:15 },
       { id:"races",   label:"Vença com 3 raças diferentes", goal:3 },
-      { id:"minions", label:"Jogue 50 capangas", goal:50 },
-      { id:"pvpWin",  label:"Vença 3 partidas PvP (ou contra a IA no Difícil)", goal:3 }
+      { id:"minions", label:"Jogue 50 capangas", goal:50 }
     ];
-    var MISSION_CHESTS = {
-      daily:  [{ pts:25, gold:15 }, { pts:50, gold:25 }, { pts:75, gold:25 }, { pts:100, gold:35 }],
-      weekly: [{ pts:25, gold:75 }, { pts:50, gold:125 }, { pts:75, gold:125 }, { pts:100, gold:175 }] // mesmos limiares, recompensas 5x
-    };
+    var ACHIEVEMENTS = [
+      { id:"wins",      label:"Vença 25 partidas", goal:25 },
+      { id:"pvpWins",   label:"Vença 10 partidas PvP (ou contra a IA no Difícil)", goal:10 },
+      { id:"minions",   label:"Jogue 100 capangas", goal:100 },
+      { id:"spells",    label:"Jogue 50 feitiços", goal:50 },
+      { id:"powers",    label:"Use poder de herói 30 vezes", goal:30 },
+      { id:"races",     label:"Vença com cada uma das 5 raças", goal:5 },
+      { id:"heroDmg",   label:"Cause 300 de dano a heróis inimigos", goal:300 },
+      { id:"dailyDays", label:"Complete todas as missões diárias em 20 dias", goal:20 },
+      { id:"pulls",     label:"Gire o gacha 50 vezes", goal:50 },
+      { id:"streak",    label:"Vença 5 partidas seguidas", goal:5 }
+    ];
+    var PASS_SEASON_DAYS = 49; // 7 semanas
+    function passLevelCost(level){ // XP para completar o nível (1–50)
+      return level <= 10 ? 100 : level <= 20 ? 200 : level <= 30 ? 300 : level <= 40 ? 400 : 500;
+    }
+    function passXpForLevel(level){ // XP acumulado para ALCANÇAR o nível
+      if (level <= 0) return 0;
+      if (level > 50) return 15000 + (level - 50) * 1000;
+      var sum = 0;
+      for (var i = 1; i <= level; i++) sum += passLevelCost(i);
+      return sum;
+    }
+    function passLevel(xp){
+      var lv = 0;
+      while (xp >= passXpForLevel(lv + 1)) lv++;
+      return lv;
+    }
+    function passReward(level){
+      if (level === 50) return { type:"lendaria", label:"Carta lendária à escolha", icon:"👑" };
+      if (level % 10 === 0) return { type:"epica", label:"Carta épica à escolha", icon:"◆" };
+      if (level % 10 === 5) return { type:"gold", amount:200, label:"200 moedas", icon:"🪙" };
+      return { type:"gold", amount:50, label:"50 moedas", icon:"🪙" };
+    }
+    function passSeasonElapsed(){
+      var parts = String(prog.pass.start || "").split("-");
+      var start = new Date(+parts[0], (+parts[1] || 1) - 1, +parts[2] || 1);
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.floor((today - start) / 86400000);
+    }
     function progCheckResets(){
       var now = new Date(), changed = false;
       var dk = progDateKey(now), wk = progMondayKey(now);
-      if (prog.daily.key !== dk){ prog.daily = { key:dk, counts:{}, claimed:{} }; changed = true; }
-      if (prog.weekly.key !== wk){ prog.weekly = { key:wk, counts:{}, claimed:{} }; changed = true; }
+      if (prog.daily.key !== dk){ prog.daily = { key:dk, counts:{}, claimed:{}, xpDone:0 }; changed = true; }
+      if (prog.weekly.key !== wk){ prog.weekly = { key:wk, counts:{}, claimed:{}, xpDone:0 }; changed = true; }
+      var elapsed = passSeasonElapsed();
+      if (isNaN(elapsed) || elapsed < 0){
+        prog.pass.start = dk; changed = true;
+      } else if (elapsed >= PASS_SEASON_DAYS){
+        var parts = prog.pass.start.split("-");
+        var start = new Date(+parts[0], (+parts[1] || 1) - 1, +parts[2] || 1);
+        start.setDate(start.getDate() + PASS_SEASON_DAYS * Math.floor(elapsed / PASS_SEASON_DAYS));
+        prog.pass = { start: progDateKey(start), xp: 0, claimed: {}, ach: achDefault() };
+        changed = true;
+        toast("🎟️ Nova temporada do Passe de Batalha começou: XP, conquistas e recompensas foram resetados.");
+      }
       if (changed) progSave();
       return changed;
+    }
+    function passAddXp(amount, label){
+      var before = passLevel(prog.pass.xp);
+      prog.pass.xp += amount;
+      var after = passLevel(prog.pass.xp);
+      if (label) toast("🎟️ +" + amount + " XP do Passe — " + label + (after > before ? " Você alcançou o nível " + after + "!" : ""));
+      else if (after > before) toast("🎟️ Você alcançou o nível " + after + " do Passe de Batalha!");
+    }
+    function achProgress(def){
+      var ach = prog.pass.ach;
+      if (def.id === "races") return Object.keys(ach.races || {}).length;
+      if (def.id === "streak") return ach.bestStreak || 0;
+      return ach[def.id] || 0;
+    }
+    function achCheck(id){
+      var def = null;
+      ACHIEVEMENTS.forEach(function(d){ if (d.id === id) def = d; });
+      if (!def || prog.pass.ach.done[id]) return;
+      if (achProgress(def) >= def.goal){
+        prog.pass.ach.done[id] = 1;
+        prog.stats.missions++;
+        passAddXp(500, "conquista da temporada: " + def.label + ".");
+      }
+    }
+    function achBump(id, amount){
+      prog.pass.ach[id] = (prog.pass.ach[id] || 0) + amount;
+      achCheck(id);
     }
     function missionCount(period, def){
       var counts = prog[period].counts || {};
       if (def.id === "races") return Object.keys(counts.races || {}).length;
       return counts[def.id] || 0;
-    }
-    function missionPoints(period){
-      var defs = period === "daily" ? DAILY_MISSIONS : WEEKLY_MISSIONS;
-      return defs.reduce(function(sum, def){
-        return sum + (missionCount(period, def) >= def.goal ? 20 : 0);
-      }, 0);
     }
     function missionBump(period, id, amount){
       var defs = period === "daily" ? DAILY_MISSIONS : WEEKLY_MISSIONS;
@@ -13236,17 +13431,46 @@
       prog[period].counts[id] = before + amount;
       if (before < def.goal && before + amount >= def.goal) prog.stats.missions++;
     }
-    /* Contadores das missões. Chamado pelos ganchos da partida (jogar
-       carta, poder de herói, dano no herói inimigo, fim de partida) —
-       nunca no tutorial. No PvP só as ações locais contam (a jogada do
-       amigo chega por snapshot e não passa por estes ganchos). */
+    function missionsAllDone(period){
+      var defs = period === "daily" ? DAILY_MISSIONS : WEEKLY_MISSIONS;
+      return defs.every(function(def){ return missionCount(period, def) >= def.goal; });
+    }
+    /* XP do conjunto completo: creditado uma vez ao completar a última
+       missão (flag xpDone do período). Também roda na abertura da aba
+       Passe, para conjuntos já completos de antes do sistema. */
+    function checkMissionXp(){
+      var credited = false;
+      if (!prog.daily.xpDone && missionsAllDone("daily")){
+        prog.daily.xpDone = 1;
+        credited = true;
+        passAddXp(200, "todas as missões diárias completas.");
+        achBump("dailyDays", 1);
+      }
+      if (!prog.weekly.xpDone && missionsAllDone("weekly")){
+        prog.weekly.xpDone = 1;
+        credited = true;
+        passAddXp(500, "todas as missões semanais completas.");
+      }
+      if (credited) progSave();
+      return credited;
+    }
+    /* Contadores das missões e conquistas. Chamado pelos ganchos da
+       partida (jogar carta, poder de herói, dano no herói inimigo, fim
+       de partida) — nunca no tutorial. No PvP só as ações locais
+       contam (a jogada do amigo chega por snapshot). */
     function missionEvent(kind, amount, extra){
       if (G && G.tutorial) return;
       progCheckResets();
-      if (kind === "minion"){ missionBump("daily", "minions", amount); missionBump("weekly", "minions", amount); }
-      else if (kind === "spell"){ missionBump("daily", "spells", amount); }
-      else if (kind === "power"){ missionBump("daily", "power", amount); missionBump("weekly", "power", amount); }
-      else if (kind === "heroDmg"){ missionBump("daily", "heroDmg", amount); }
+      if (kind === "minion"){
+        missionBump("daily", "minions", amount); missionBump("weekly", "minions", amount);
+        achBump("minions", amount);
+      }
+      else if (kind === "spell"){ missionBump("daily", "spells", amount); achBump("spells", amount); }
+      else if (kind === "power"){
+        missionBump("daily", "power", amount); missionBump("weekly", "power", amount);
+        achBump("powers", amount);
+      }
+      else if (kind === "heroDmg"){ achBump("heroDmg", amount); }
       else if (kind === "gameEnd" && extra){
         missionBump("daily", "play", 1);
         missionBump("weekly", "play", 1);
@@ -13258,75 +13482,320 @@
           var beforeRaces = missionCount("weekly", racesDef);
           prog.weekly.counts.races[extra.race] = 1;
           if (beforeRaces < racesDef.goal && missionCount("weekly", racesDef) >= racesDef.goal) prog.stats.missions++;
-          if (extra.pvp || extra.difficulty === "dificil") missionBump("weekly", "pvpWin", 1);
+          achBump("wins", 1);
+          if (extra.pvp || extra.difficulty === "dificil") achBump("pvpWins", 1);
+          if (extra.race && !prog.pass.ach.races[extra.race]){
+            prog.pass.ach.races[extra.race] = 1;
+            achCheck("races");
+          }
+          prog.pass.ach.streak = (prog.pass.ach.streak || 0) + 1;
+          if (prog.pass.ach.streak > (prog.pass.ach.bestStreak || 0)) prog.pass.ach.bestStreak = prog.pass.ach.streak;
+          achCheck("streak");
+        } else {
+          prog.pass.ach.streak = 0;
         }
       } else return;
+      checkMissionXp();
       progSave();
+      var panel = document.getElementById("lobbyPanelPass");
+      if (panel && !panel.classList.contains("hidden")) renderPass();
     }
-    function claimChest(period, pts){
+    /* ---------- seletor de recompensa à escolha ---------- */
+    var choiceCallback = null;
+    function openChoice(title, sub, options, onPick){
+      var veil = document.getElementById("choiceVeil");
+      if (!veil) return;
+      document.getElementById("choiceTitle").textContent = title;
+      document.getElementById("choiceSub").textContent = sub || "";
+      var grid = document.getElementById("choiceGrid");
+      grid.innerHTML = "";
+      options.forEach(function(opt){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice-opt";
+        b.innerHTML = (opt.thumb || "") + "<b></b><span></span>";
+        b.querySelector("b").textContent = opt.label;
+        b.querySelector("span").textContent = opt.sub || "";
+        b.addEventListener("click", function(){
+          closeChoice();
+          onPick(opt);
+        });
+        grid.appendChild(b);
+      });
+      choiceCallback = onPick;
+      veil.classList.remove("hidden");
+    }
+    function closeChoice(){
+      var veil = document.getElementById("choiceVeil");
+      if (veil) veil.classList.add("hidden");
+      choiceCallback = null;
+    }
+    function lockedHeroOptions(){
+      return RACE_ORDER.filter(function(r){ return !heroUnlocked(SECOND_HERO[r]); })
+        .map(function(r){
+          var hid = SECOND_HERO[r], H = HERO_LIST[hid];
+          return { heroId:hid, race:r, label:H.name,
+                   sub:"Herói heroico dos " + raceName(r) + " · " + H.powerName,
+                   thumb:'<img src="' + H.img + '" alt="Retrato de ' + H.name + '">' };
+        });
+    }
+    function unownedCardOptions(rarity){
+      var opts = [];
+      RACE_ORDER.forEach(function(r){
+        if (!raceUnlocked(r)) return;
+        deckFor(r).forEach(function(c){
+          if (cardRarity(c) === rarity && !prog.owned[c.id]){
+            opts.push({ cardId:c.id, race:r, label:c.name,
+              sub:raceName(r) + " · " + (c.kind === "spell" ? "Feitiço" : "Capanga") + " · " + c.cost + " de elixir",
+              thumb:(c.kind === "minion" ? figureHTML(c.id, c.race, "db-thumb") : spellArtHTML(c.id, "db-thumb")) });
+          }
+        });
+      });
+      return opts;
+    }
+    function claimPassReward(level){
       progCheckResets();
-      var chest = null;
-      MISSION_CHESTS[period].forEach(function(c){ if (c.pts === pts) chest = c; });
-      if (!chest || prog[period].claimed["c" + pts]) return;
-      if (missionPoints(period) < pts){ toast("Ainda faltam pontos para este baú."); return; }
-      prog[period].claimed["c" + pts] = 1;
-      prog.gold += chest.gold;
-      progSave();
-      renderMissions();
-      buildGacha();
-      sfx("bell");
-      toast("Baú de " + pts + " pontos aberto: +" + chest.gold + " de ouro (saldo: " + prog.gold + ").");
+      if (level > passLevel(prog.pass.xp) || prog.pass.claimed[level]) return;
+      var reward = passReward(level);
+      if (reward.type === "gold"){
+        prog.pass.claimed[level] = 1;
+        prog.gold += reward.amount;
+        progSave(); renderPass(); buildGacha(); sfx("bell");
+        toast("🎟️ Nível " + level + " resgatado: +" + reward.amount + " moedas (saldo: " + prog.gold + " de ouro).");
+        return;
+      }
+      var opts = unownedCardOptions(reward.type);
+      if (!opts.length){
+        var fallback = reward.type === "lendaria" ? 500 : 200;
+        prog.pass.claimed[level] = 1;
+        prog.gold += fallback;
+        progSave(); renderPass(); buildGacha(); sfx("bell");
+        toast("🎟️ Nível " + level + ": você já tem todas as cartas " + (reward.type === "lendaria" ? "lendárias" : "épicas") + " das raças desbloqueadas — +" + fallback + " moedas no lugar (saldo: " + prog.gold + ").");
+        return;
+      }
+      openChoice("Nível " + level + " — " + reward.label,
+        "Escolha uma carta " + (reward.type === "lendaria" ? "lendária" : "épica") + " das raças desbloqueadas para entrar na sua coleção.",
+        opts, function(opt){
+          prog.owned[opt.cardId] = 1;
+          prog.pass.claimed[level] = 1;
+          progSave(); renderPass(); buildGacha(); buildDeckBuilder(); sfx("victory");
+          toast("🎟️ Nível " + level + " resgatado: " + opt.label + " entrou na sua coleção!");
+        });
     }
-    function missionSectionHTML(period, title, resetText){
+    /* ---------- login diário (30 dias) + login de novato (7 dias) ---------- */
+    function loginReward(day){
+      if (day === 10 || day === 20) return { type:"pulls", label:"10 giros", icon:"🎲" };
+      if (day === 30) return { type:"hero", label:"Herói heroico à escolha", icon:"👑" };
+      return { type:"gold", amount:50, label:"50 moedas", icon:"🪙" };
+    }
+    function dailyLoginClaimable(){
+      return prog.login.last !== progDateKey(new Date());
+    }
+    function newbieClaimable(){
+      return !prog.newbie.done && prog.newbie.day < 7 && prog.newbie.last !== progDateKey(new Date());
+    }
+    function claimDailyLogin(){
+      if (!dailyLoginClaimable()) return;
+      var day = (prog.login.day % 30) + 1;
+      var reward = loginReward(day);
+      var finish = function(msg){
+        prog.login.day = day;
+        prog.login.last = progDateKey(new Date());
+        progSave(); renderPass(); buildGacha(); loginModalSync(); sfx("bell");
+        toast(msg);
+      };
+      if (reward.type === "hero"){
+        var opts = lockedHeroOptions();
+        if (!opts.length){
+          prog.gold += 200;
+          finish("🎁 Dia 30 do login: você já tem todos os heróis heroicos — +200 moedas no lugar (saldo: " + prog.gold + ").");
+          return;
+        }
+        openChoice("Dia 30 — herói heroico à escolha",
+          "Escolha um segundo herói para desbloquear.", opts, function(opt){
+            prog.heroes[opt.heroId] = 1;
+            finish("🎁 Dia 30 do login: " + opt.label + " desbloqueado!");
+            buildFreeMenu(); buildPvpMenu();
+          });
+        return;
+      }
+      if (reward.type === "pulls"){
+        prog.gold += 100;
+        finish("🎁 Dia " + day + " do login: 10 giros creditados como +100 de ouro (saldo: " + prog.gold + ").");
+      } else {
+        prog.gold += reward.amount;
+        finish("🎁 Dia " + day + " do login: +" + reward.amount + " moedas (saldo: " + prog.gold + " de ouro).");
+      }
+    }
+    function claimNewbieLogin(){
+      if (!newbieClaimable()) return;
+      var day = prog.newbie.day + 1;
+      var amount = day === 7 ? 200 : 100;
+      prog.newbie.day = day;
+      prog.newbie.last = progDateKey(new Date());
+      if (day >= 7) prog.newbie.done = 1;
+      prog.gold += amount;
+      progSave(); renderPass(); buildGacha(); loginModalSync(); sfx("bell");
+      toast("🌱 Login de novato, dia " + day + " de 7: +" + amount + " moedas (saldo: " + prog.gold + " de ouro).");
+    }
+    function loginGridHTML(){
+      var nextDay = (prog.login.day % 30) + 1;
+      var canClaim = dailyLoginClaimable();
+      var html = '<div class="login-grid">';
+      for (var d = 1; d <= 30; d++){
+        var r = loginReward(d);
+        var cls = "login-day" + (r.type !== "gold" ? " special" : "")
+          + (d <= prog.login.day ? " claimed" : "")
+          + (d === nextDay && canClaim ? " today" : "");
+        html += '<div class="' + cls + '"><b>Dia ' + d + '</b><span>' + (d <= prog.login.day ? "✓ " : r.icon + " ") + r.label + '</span></div>';
+      }
+      return html + "</div>";
+    }
+    function newbieGridHTML(){
+      var canClaim = newbieClaimable();
+      var html = '<div class="login-grid">';
+      for (var d = 1; d <= 7; d++){
+        var cls = "login-day" + (d <= prog.newbie.day ? " claimed" : "")
+          + (d === prog.newbie.day + 1 && canClaim ? " today" : "");
+        html += '<div class="' + cls + '"><b>Dia ' + d + '</b><span>' + (d <= prog.newbie.day ? "✓ " : "🪙 ") + (d === 7 ? "200 moedas" : "100 moedas") + '</span></div>';
+      }
+      return html + "</div>";
+    }
+    function loginSectionsHTML(){
+      var html = "";
+      if (!prog.newbie.done){
+        html += '<div class="mission-box"><h4>🌱 Login de novato — dia ' + Math.min(prog.newbie.day + 1, 7) + ' de 7</h4>'
+          + '<p class="mission-reset">Uma recompensa por dia de entrada: 100 moedas, e 200 no sétimo dia.</p>'
+          + newbieGridHTML()
+          + '<button type="button" class="btn primary" data-claim-newbie' + (newbieClaimable() ? "" : " disabled") + '>'
+          + (newbieClaimable() ? "Resgatar dia " + (prog.newbie.day + 1) : "Volte amanhã para o próximo dia") + "</button></div>";
+      }
+      var nextDay = (prog.login.day % 30) + 1;
+      html += '<div class="mission-box"><h4>🎁 Login diário — dia ' + nextDay + ' de 30</h4>'
+        + '<p class="mission-reset">50 moedas por dia de entrada; nos dias 10 e 20, 10 giros; no dia 30, um herói heroico à escolha. O ciclo repete e faltar um dia só atrasa.</p>'
+        + loginGridHTML()
+        + '<button type="button" class="btn primary" data-claim-login' + (dailyLoginClaimable() ? "" : " disabled") + '>'
+        + (dailyLoginClaimable() ? "Resgatar dia " + nextDay + " — " + loginReward(nextDay).label : "Recompensa de hoje já resgatada") + "</button></div>";
+      return html;
+    }
+    function bindLoginButtons(root){
+      root.querySelectorAll("[data-claim-login]").forEach(function(b){
+        b.addEventListener("click", claimDailyLogin);
+      });
+      root.querySelectorAll("[data-claim-newbie]").forEach(function(b){
+        b.addEventListener("click", claimNewbieLogin);
+      });
+    }
+    var loginModalShown = false;
+    function loginModalSync(){
+      var veil = document.getElementById("loginVeil");
+      if (!veil || veil.classList.contains("hidden")) return;
+      if (!dailyLoginClaimable() && !newbieClaimable()){
+        veil.classList.add("hidden");
+        return;
+      }
+      var body = document.getElementById("loginModalBody");
+      body.innerHTML = loginSectionsHTML();
+      bindLoginButtons(body);
+    }
+    function loginModalMaybe(){
+      if (loginModalShown) return;
+      if (!dailyLoginClaimable() && !newbieClaimable()) return;
+      var menu = document.getElementById("tutMenu");
+      if (menu && menu.classList.contains("hidden")) return; // só no menu
+      loginModalShown = true;
+      var veil = document.getElementById("loginVeil");
+      if (!veil) return;
+      veil.classList.remove("hidden");
+      loginModalSync();
+    }
+    /* ---------- aba Passe ---------- */
+    function missionSectionHTML(period, title, resetText, xpReward){
       var defs = period === "daily" ? DAILY_MISSIONS : WEEKLY_MISSIONS;
-      var pts = missionPoints(period);
+      var doneCount = defs.filter(function(def){ return missionCount(period, def) >= def.goal; }).length;
+      var xpDone = !!prog[period].xpDone;
       var html = '<div class="mission-box"><h4>' + title + '</h4>'
         + '<p class="mission-reset">' + resetText + '</p>'
-        + '<span class="mission-points">' + Math.min(pts, 100) + '/100 pontos</span>'
-        + '<div class="prog-bar" role="progressbar" aria-valuenow="' + Math.min(pts, 100) + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + Math.min(pts, 100) + '%"></i></div>'
-        + '<div class="chest-row">';
-      MISSION_CHESTS[period].forEach(function(c){
-        var claimed = !!prog[period].claimed["c" + c.pts];
-        var ready = !claimed && pts >= c.pts;
-        html += '<button type="button" class="chest-btn' + (claimed ? " claimed" : (ready ? " ready" : "")) + '" data-chest="' + period + ':' + c.pts + '"' + (claimed ? " disabled" : "") + '>'
-          + '<b>' + (claimed ? "✓" : "🧰") + '</b><span>Baú de ' + c.pts + ' pontos</span><span>' + (claimed ? "Resgatado" : ("+" + c.gold + " de ouro")) + '</span></button>';
-      });
-      html += '</div><div class="mission-list">';
+        + '<span class="mission-points">' + doneCount + '/' + defs.length + ' missões — '
+        + (xpDone ? "✓ +" + xpReward + " XP do Passe creditados" : "complete todas para +" + xpReward + " XP do Passe") + '</span>'
+        + '<div class="prog-bar" role="progressbar" aria-valuenow="' + doneCount + '" aria-valuemin="0" aria-valuemax="' + defs.length + '"><i style="width:' + (doneCount / defs.length * 100) + '%"></i></div>'
+        + '<div class="mission-list">';
       defs.forEach(function(def){
         var n = missionCount(period, def);
         var done = n >= def.goal;
         html += '<div class="mission-row' + (done ? " done" : "") + '">'
           + '<span class="m-label">' + (done ? "✓ " : "") + def.label + '</span>'
-          + '<span class="m-prog">' + Math.min(n, def.goal) + '/' + def.goal + '</span>'
-          + '<span class="m-pts">+20 pts</span></div>';
+          + '<span class="m-prog">' + Math.min(n, def.goal) + '/' + def.goal + '</span></div>';
       });
       html += '</div></div>';
       return html;
     }
-    function renderMissions(){
-      var wrap = document.getElementById("missionsWrap");
+    function renderPass(){
+      var wrap = document.getElementById("passWrap");
       if (!wrap) return;
       progCheckResets();
-      wrap.innerHTML =
-        missionSectionHTML("daily", "📅 Missões diárias", "Reiniciam à meia-noite (horário local). Baús: 15 + 25 + 25 + 35 = 100 de ouro por dia — 10 giros diários.")
-        + missionSectionHTML("weekly", "🗓️ Missões semanais", "Reiniciam na segunda-feira (horário local). Baús: 75 + 125 + 125 + 175 = 500 de ouro por semana — 50 giros.");
-      wrap.querySelectorAll("[data-chest]").forEach(function(b){
+      checkMissionXp();
+      var xp = prog.pass.xp;
+      var level = passLevel(xp);
+      var daysLeft = Math.max(0, PASS_SEASON_DAYS - passSeasonElapsed());
+      var nextXp = passXpForLevel(level + 1);
+      var prevXp = passXpForLevel(level);
+      var pct = nextXp > prevXp ? Math.min(100, (xp - prevXp) / (nextXp - prevXp) * 100) : 100;
+      var html = '<div class="mission-box"><h4>🎟️ Temporada atual — ' + daysLeft + (daysLeft === 1 ? " dia restante" : " dias restantes") + '</h4>'
+        + '<p class="mission-reset">A temporada dura 7 semanas; ao virar, XP, conquistas e recompensas resetam. Saldo: 🪙 ' + prog.gold + ' de ouro.</p>'
+        + '<span class="mission-points">Nível ' + level + ' · ' + xp + ' XP'
+        + (level < 50 ? " — faltam " + (nextXp - xp) + " XP para o nível " + (level + 1)
+                      : " — nível extra a cada 1.000 XP (faltam " + (nextXp - xp) + ")") + '</span>'
+        + '<div class="prog-bar" role="progressbar" aria-valuenow="' + Math.round(pct) + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>'
+        + '<div class="pass-track">';
+      var maxTile = Math.max(50, level + 1);
+      for (var lv = 1; lv <= maxTile; lv++){
+        var reward = passReward(lv);
+        var claimed = !!prog.pass.claimed[lv];
+        var ready = !claimed && lv <= level;
+        html += '<div class="pass-tile' + (reward.type !== "gold" ? " r-" + reward.type : "")
+          + (claimed ? " claimed" : (ready ? " ready" : "")) + '">'
+          + "<b>Nível " + lv + "</b><span>" + reward.icon + " " + reward.label + "</span>"
+          + (claimed ? "<span>✓ Resgatado</span>"
+                     : '<button type="button" class="btn' + (ready ? " primary" : "") + '" data-pass-claim="' + lv + '"' + (ready ? "" : " disabled") + ">"
+                       + (ready ? "Resgatar" : "🔒 " + passXpForLevel(lv) + " XP") + "</button>")
+          + "</div>";
+      }
+      html += "</div></div>"
+        + missionSectionHTML("daily", "📅 Missões diárias", "Reiniciam à meia-noite (horário local).", 200)
+        + missionSectionHTML("weekly", "🗓️ Missões semanais", "Reiniciam na segunda-feira (horário local).", 500);
+      html += '<div class="mission-box"><h4>🏆 Conquistas da temporada</h4>'
+        + '<p class="mission-reset">Cada conquista completa vale 500 XP do Passe, uma vez por temporada.</p>'
+        + '<div class="mission-list">';
+      ACHIEVEMENTS.forEach(function(def){
+        var n = achProgress(def);
+        var done = !!prog.pass.ach.done[def.id];
+        html += '<div class="mission-row' + (done ? " done" : "") + '">'
+          + '<span class="m-label">' + (done ? "✓ " : "") + def.label + '</span>'
+          + '<span class="ach-bar"><i style="width:' + Math.min(100, n / def.goal * 100) + '%"></i></span>'
+          + '<span class="m-prog">' + Math.min(n, def.goal) + '/' + def.goal + '</span>'
+          + '<span class="m-pts">' + (done ? "+500 XP ✓" : "+500 XP") + '</span></div>';
+      });
+      html += "</div></div>" + loginSectionsHTML();
+      wrap.innerHTML = html;
+      wrap.querySelectorAll("[data-pass-claim]").forEach(function(b){
         b.addEventListener("click", function(){
-          var parts = b.getAttribute("data-chest").split(":");
-          claimChest(parts[0], parseInt(parts[1], 10));
+          claimPassReward(parseInt(b.getAttribute("data-pass-claim"), 10));
         });
       });
+      bindLoginButtons(wrap);
     }
 
     /* ---------- gacha ---------- */
-    // Item-herói do banner: o segundo herói da raça entra no pool
-    // lendário junto das 2 cartas lendárias (uniforme entre os 3).
+    // Item-herói do banner: o segundo herói da raça é HEROICO e entra
+    // no pool dos 3% junto das 2 cartas lendárias (uniforme entre os
+    // 3) — chances e resgate por 100 fragmentos iguais aos de antes.
     function gachaHeroItem(race){
       var hid = SECOND_HERO[race], H = HERO_LIST[hid];
       return { id:"hero:" + hid, heroId:hid, race:race, kind:"hero", name:H.name, img:H.img };
     }
     function gachaItemRarity(item){
-      return (item && item.kind === "hero") ? "lendaria" : cardRarity(item);
+      return (item && item.kind === "hero") ? "heroica" : cardRarity(item);
     }
     function gachaPool(race, rarity){
       var pool = deckFor(race).filter(function(c){ return cardRarity(c) === rarity; });
@@ -13357,8 +13826,8 @@
       else prog.gold -= cost;
       var items = [];
       for (var i = 0; i < n; i++) items.push(gachaRoll(race));
-      // pacote de 10: garante pelo menos 1 épica ou lendária (o herói conta como lendário)
-      if (n === 10 && !items.some(function(c){ var r = gachaItemRarity(c); return r === "epica" || r === "lendaria"; })){
+      // pacote de 10: garante pelo menos 1 épica, lendária ou heroica
+      if (n === 10 && !items.some(function(c){ var r = gachaItemRarity(c); return r === "epica" || r === "lendaria" || r === "heroica"; })){
         var epics = gachaPool(race, "epica");
         items[items.length - 1] = epics[Math.floor(Math.random() * epics.length)];
       }
@@ -13367,7 +13836,7 @@
         var r = gachaItemRarity(c);
         if (c.kind === "hero"){
           if (prog.heroes[c.heroId]){
-            var heroGain = RARITY_INFO[r].dup; // herói repetido: +10 fragmentos, igual lendária repetida
+            var heroGain = RARITY_INFO[r].dup; // herói heroico repetido: +10 fragmentos
             prog.frag[race] += heroGain;
             fragGain += heroGain;
             return { id:c.id, heroId:c.heroId, rarity:r, isNew:false, frag:heroGain };
@@ -13386,6 +13855,8 @@
         newCount++;
         return { id:c.id, rarity:r, isNew:true, frag:0 };
       });
+      progCheckResets();
+      achBump("pulls", n); // conquista da temporada: girar o gacha
       progSave();
       gachaBusy = true;
       buildGacha();
@@ -13399,7 +13870,7 @@
     }
     function gachaExchange(item){
       var race = item.race, r = gachaItemRarity(item);
-      var cost = r === "lendaria" ? 100 : 50; // segundo herói: 100, igual carta lendária
+      var cost = r === "epica" ? 50 : 100; // lendária e herói heroico: 100
       var isHero = item.kind === "hero";
       if (isHero ? prog.heroes[item.heroId] : prog.owned[item.id]){
         toast(item.name + (isHero ? " já está desbloqueado." : " já está na sua coleção."));
@@ -13419,7 +13890,7 @@
       buildPvpMenu();
       acctRender();
       sfx("victory");
-      toast("Resgatou " + item.name + " (" + rarityName(r) + (isHero ? ", herói" : "") + ") por " + cost + " " + FRAG_NAME[race] + "!");
+      toast("Resgatou " + item.name + " (" + rarityName(r) + (isHero ? ", herói heroico" : "") + ") por " + cost + " " + FRAG_NAME[race] + "!");
     }
     function buildGacha(){
       var bal = document.getElementById("gachaBalances");
@@ -13442,7 +13913,7 @@
         b.setAttribute("aria-pressed", gachaRace === race ? "true" : "false");
         b.innerHTML = '<img src="' + HEROES[race].img + '" alt="Herói dos ' + raceName(race) + '">'
           + '<b>' + (locked ? "🔒 " : "") + 'Banner dos ' + raceName(race) + '</b>'
-          + '<span>Coleção: ' + ownedInRace(race) + '/27 cartas · Herói lendário: ' + (heroUnlocked(SECOND_HERO[race]) ? "✓ " : "🔒 ") + HERO_LIST[SECOND_HERO[race]].name + '</span>'
+          + '<span>Coleção: ' + ownedInRace(race) + '/27 cartas · Herói heroico: ' + (heroUnlocked(SECOND_HERO[race]) ? "✓ " : "🔒 ") + HERO_LIST[SECOND_HERO[race]].name + '</span>'
           + (locked ? '<span class="lock-note">' + raceLockText(race) + '</span>'
                     : '<span>' + (prog.frag[race] || 0) + ' ' + FRAG_NAME[race] + ((prog.freePulls[race] || 0) > 0 ? ' · 🎁 ' + prog.freePulls[race] + ' giros grátis' : '') + '</span>');
         b.addEventListener("click", function(){
@@ -13459,7 +13930,7 @@
       var pull10Label = free >= 10 ? "🎁 10 giros grátis do tutorial" : "10 giros · 100 de ouro · épica garantida";
       detail.innerHTML = '<div class="gacha-detail"><h4>Banner dos ' + raceName(race) + '</h4>'
         + '<p class="gacha-chances">Chances: <span class="rc-comum">◆ Comum ' + RARITY_INFO.comum.chance + '%</span> · <span class="rc-incomum">◆ Incomum ' + RARITY_INFO.incomum.chance + '%</span> · <span class="rc-rara">◆ Rara ' + RARITY_INFO.rara.chance + '%</span> · <span class="rc-epica">◆ Épica ' + RARITY_INFO.epica.chance + '%</span> · <span class="rc-lendaria">◆ Lendária ' + RARITY_INFO.lendaria.chance + '%</span><br>'
-        + 'Pool lendário: as 2 cartas lendárias + <b>' + HERO_LIST[SECOND_HERO[race]].name + '</b> (segundo herói dos ' + raceName(race) + (heroUnlocked(SECOND_HERO[race]) ? ', já desbloqueado' : ', ainda bloqueado') + '). Repetido vira ' + FRAG_NAME[race] + ': comum +1, incomum +2, rara +3, épica +5, lendária/herói +10.'
+        + 'Nos 3% saem as 2 cartas <span class="rc-lendaria">◆ lendárias</span> e o herói <span class="rc-heroica">◆ heroico</span> <b>' + HERO_LIST[SECOND_HERO[race]].name + '</b> (segundo herói dos ' + raceName(race) + (heroUnlocked(SECOND_HERO[race]) ? ', já desbloqueado' : ', ainda bloqueado') + '). Repetido vira ' + FRAG_NAME[race] + ': comum +1, incomum +2, rara +3, épica +5, lendária/heroico +10.'
         + (free > 0 ? '<br>🎁 Você tem <b>' + free + ' giros grátis</b> neste banner (recompensa do tutorial).' : '')
         + '</p><div class="gacha-actions">'
         + '<button type="button" class="btn big" id="gachaPull1"' + (gachaBusy || (free < 1 && prog.gold < 10) ? " disabled" : "") + '>' + pull1Label + '</button>'
@@ -13475,7 +13946,7 @@
         tile.style.animationDelay = (i * 130) + "ms";
         tile.innerHTML = (hero ? '<img class="hero-reveal-art" src="' + hero.img + '" alt="Retrato de ' + hero.name + '">'
                                : (c.kind === "minion" ? figureHTML(c.id, c.race, "card-figure") : spellArtHTML(c.id, "card-figure")))
-          + '<b></b><span class="reveal-rarity">◆ ' + rarityName(res.rarity) + (hero ? ' · Herói' : '') + '</span>'
+          + '<b></b><span class="reveal-rarity">◆ ' + rarityName(res.rarity) + (hero ? ' · Herói heroico' : '') + '</span>'
           + (res.isNew ? '<span class="reveal-badge">✨ ' + (hero ? 'Herói novo desbloqueado!' : 'Carta nova!') + '</span>'
                        : '<span class="reveal-badge dup">Repetido · +' + res.frag + ' ' + FRAG_NAME[race] + '</span>');
         tile.querySelector("b").textContent = hero ? hero.name : c.name;
@@ -13483,24 +13954,24 @@
       });
       document.getElementById("gachaPull1").addEventListener("click", function(){ gachaPull(1); });
       document.getElementById("gachaPull10").addEventListener("click", function(){ gachaPull(10); });
-      // loja de troca: épicas (50), lendárias e o segundo herói (100) da raça do banner
+      // loja de troca: épicas (50), lendárias e o herói heroico (100) da raça do banner
       var shopItems = deckFor(race).filter(function(c){
         var r = cardRarity(c); return r === "epica" || r === "lendaria";
       });
       shopItems.push(gachaHeroItem(race));
       shopItems.sort(function(a, b){
-        var d = RARITY_ORDER.indexOf(gachaItemRarity(a)) - RARITY_ORDER.indexOf(gachaItemRarity(b));
+        var idx = function(it){ var r = gachaItemRarity(it); return r === "heroica" ? 4.5 : RARITY_ORDER.indexOf(r); };
+        var d = idx(a) - idx(b);
         if (d) return d;
-        if ((a.kind === "hero") !== (b.kind === "hero")) return a.kind === "hero" ? -1 : 1; // herói abre o grupo lendário
         return a.name < b.name ? -1 : 1;
       });
       shop.innerHTML = '<div class="gacha-detail"><h4>Loja de troca — ' + FRAG_NAME[race] + ': ' + (prog.frag[race] || 0) + '</h4>'
-        + '<p class="gacha-chances">Resgate a carta ou o segundo herói que escolher: <span class="rc-epica">◆ Épica por 50</span> · <span class="rc-lendaria">◆ Lendária/herói por 100</span> ' + FRAG_NAME[race] + ' (só valem para os ' + raceName(race) + ').</p>'
+        + '<p class="gacha-chances">Resgate a carta ou o herói que escolher: <span class="rc-epica">◆ Épica por 50</span> · <span class="rc-lendaria">◆ Lendária por 100</span> · <span class="rc-heroica">◆ Herói heroico por 100</span> ' + FRAG_NAME[race] + ' (só valem para os ' + raceName(race) + ').</p>'
         + '<div class="shop-list" id="gachaShopList"></div></div>';
       var list = document.getElementById("gachaShopList");
       shopItems.forEach(function(c){
         var r = gachaItemRarity(c);
-        var cost = r === "lendaria" ? 100 : 50;
+        var cost = r === "epica" ? 50 : 100;
         var isHero = c.kind === "hero";
         var owned = isHero ? !!prog.heroes[c.heroId] : !!prog.owned[c.id];
         var can = !owned && (prog.frag[race] || 0) >= cost;
@@ -13568,7 +14039,7 @@
         pvp: document.getElementById("lobbyPanelPvp"),
         deck: document.getElementById("lobbyPanelDeck"),
         gacha: document.getElementById("lobbyPanelGacha"),
-        missions: document.getElementById("lobbyPanelMissions"),
+        pass: document.getElementById("lobbyPanelPass"),
         account: document.getElementById("lobbyPanelAccount")
       };
       tabs.forEach(function(tab){
@@ -13583,12 +14054,28 @@
             if (panels[k]) panels[k].classList.toggle("hidden", k !== key);
           });
           if (key === "gacha") buildGacha();
-          if (key === "missions") renderMissions();
+          if (key === "pass") renderPass();
           if (key === "deck") buildDeckBuilder();
         });
       });
     }
     setupLobbyTabs();
+    (function bindLoginChoiceModals(){
+      var loginVeil = document.getElementById("loginVeil");
+      var closeBtn = document.getElementById("loginCloseBtn");
+      if (closeBtn) closeBtn.addEventListener("click", function(){
+        if (loginVeil) loginVeil.classList.add("hidden");
+      });
+      if (loginVeil) loginVeil.addEventListener("click", function(e){
+        if (e.target === this) this.classList.add("hidden");
+      });
+      var cancelBtn = document.getElementById("choiceCancelBtn");
+      if (cancelBtn) cancelBtn.addEventListener("click", closeChoice);
+      var choiceVeil = document.getElementById("choiceVeil");
+      if (choiceVeil) choiceVeil.addEventListener("click", function(e){
+        if (e.target === this) closeChoice();
+      });
+    })();
     var heroPickCloseBtn = document.getElementById("heroPickCloseBtn");
     if (heroPickCloseBtn) heroPickCloseBtn.addEventListener("click", closeHeroPicker);
     var heroPickPlayBtn = document.getElementById("heroPickPlayBtn");
@@ -13817,7 +14304,9 @@
     buildTutMenu();
     buildFreeMenu();
     buildDeckBuilder();
+    renderPass();
     acctInit();
+    setTimeout(loginModalMaybe, 700); // recompensa de entrada do dia
     // O app abre no MENU: o jogador ESCOLHE qual fase do tutorial
     // jogar (as 4 fases jogáveis — o tutorial está completo) ou uma
     // partida completa contra a IA, na seção "Jogar contra a IA"
