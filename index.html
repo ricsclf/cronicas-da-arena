@@ -2772,7 +2772,7 @@
                 <div class="rules-kw-item"><b>Contra-ataque:</b> revida o atacante usando o próprio ATK.</div>
                 <div class="rules-kw-item"><b>Escudo:</b> absorve dano de ataques e feitiços antes da vida do herói, inclusive o dano auto-infligido da Nova de Sangue.</div>
                 <div class="rules-kw-item"><b>Meia-Noite (00h–05:59):</b> janela lunar em que os bônus da alcateia despertam.</div>
-                <div class="rules-kw-item"><b>Estrutura (Anões):</b> espaço exclusivo para uma estrutura invocada pelo poder de herói; ativa no início da fase de ataques do dono consumindo 1 de durabilidade (máximo 3), não pode ser atacada nem protege o herói, e some ao zerar.</div>
+                <div class="rules-kw-item"><b>Estrutura (Anões):</b> espaço exclusivo para uma estrutura invocada pelo poder de herói; não ativa nem gasta durabilidade na rodada em que entra. Da próxima em diante, ativa ao apertar Passar turno, consumindo 1 de durabilidade (máximo 3), não pode ser atacada nem protege o herói, e some ao zerar.</div>
               </div>
             </div>
           </div>
@@ -2816,7 +2816,7 @@
             </div>
             <div class="rules-race-card dwarf">
               <h4>⚙ Anões · Thorgar, o Engenheiro Real</h4>
-              <p><b>Passiva — Engenharia Ancestral:</b> espaço exclusivo em campo para <b>uma estrutura</b>, invocada pelo poder de herói. A estrutura <b>não ocupa espaço de capanga</b>, não tem ATK/DEF/Vida (só <b>durabilidade</b>, máximo 3), <b>não pode ser atacada nem protege o herói</b>, <b>ativa no início da fase de ataques do dono consumindo 1 de durabilidade</b> e some ao zerar. <b>O efeito de qualquer construção anã (Torre Rúnica, Forja Ancestral ou Balista) sempre acontece antes de qualquer capanga atacar</b> — capangas mortos ou enfraquecidos por ela já refletem isso quando a fase de ataques começa. Nova estrutura <b>substitui</b> a anterior; a durabilidade pode ser restaurada, mas <b>nunca acima do valor original</b>.<br><b>Poder (3 🧪):</b> <i>Torre Rúnica</i> (durabilidade 3) — ao apertar Passar turno, antes de qualquer capanga atacar, 1 de dano a todos os capangas inimigos ignorando a DEF.</p>
+              <p><b>Passiva — Engenharia Ancestral:</b> espaço exclusivo em campo para <b>uma estrutura</b>, invocada pelo poder de herói. A estrutura <b>não ocupa espaço de capanga</b>, não tem ATK/DEF/Vida (só <b>durabilidade</b>, máximo 3), <b>não pode ser atacada nem protege o herói</b>, <b>não ativa nem gasta durabilidade na rodada da construção. Da próxima em diante, ativa ao apertar Passar turno e consome 1 de durabilidade</b> e some ao zerar. <b>O efeito de qualquer construção anã (Torre Rúnica, Forja Ancestral ou Balista) sempre acontece antes de qualquer capanga atacar</b> — capangas mortos ou enfraquecidos por ela já refletem isso quando a fase de ataques começa. Nova estrutura <b>substitui</b> a anterior; a durabilidade pode ser restaurada, mas <b>nunca acima do valor original</b>.<br><b>Poder (3 🧪):</b> <i>Torre Rúnica</i> (durabilidade 3) — ao apertar Passar turno, antes de qualquer capanga atacar, 1 de dano a todos os capangas inimigos ignorando a DEF.</p>
               <p><b>2ª heroína:</b> <i>Brunhilda, a Mestra da Forja</i> — <b>Poder (4 🧪):</b> <i>Forja Ancestral</i> (durabilidade 3) — ao apertar Passar turno, cure seu herói em 2 e os capangas inimigos perdem 1 de DEF permanente (mínimo 0). O <i>Construtor de Balistas</i> também invoca uma estrutura: a <b>Balista</b> (durabilidade 2, 2 de dano a um capanga inimigo aleatório no início da fase de ataques). Cartas que dependem da estrutura simplesmente não fazem essa parte sem ela em campo.</p>
             </div>
           </div>
@@ -3416,10 +3416,10 @@
         detail:"É uma característica passiva: vale continuamente enquanto ele estiver vivo em campo — não é Grito de Guerra (não dispara só ao entrar, não é vetada pela Inquisidora Helena e não é reativada pelo Eco de Guerra). Vale para a ativação do início do turno e para ativações extras." },
       { id:"d13", race:"dwarf", kind:"minion", name:"Capitão da Guarda Real", cost:5, atk:4, hp:3, def:4, bc:"royalCaptain",
         text:"Grito de Guerra: ativa sua estrutura agora; seus capangas aliados ganham +1 de ATK permanente.",
-        detail:"A ativação extra consome 1 de durabilidade, como a do início da fase de ataques. O +1 de ATK é permanente, vale para todos os capangas aliados em campo (incluindo o próprio Capitão) e acontece mesmo sem estrutura em campo." },
+        detail:"O disparo imediato requer uma estrutura construída em rodada anterior. A ativação extra consome 1 de durabilidade. O +1 de ATK é permanente, vale para todos os capangas aliados em campo (incluindo o próprio Capitão) e acontece mesmo sem estrutura em campo." },
       { id:"d14", race:"dwarf", kind:"minion", name:"Construtor de Balistas", cost:5, atk:4, hp:3, def:3, bc:"ballistaBuilder",
-        text:"Grito de Guerra: se você não tem estrutura, invoca uma Balista (durabilidade 2: ao apertar Passar turno, antes de qualquer capanga atacar, 2 de dano a um capanga inimigo aleatório, DEF reduz). Se já tem estrutura, restaura 2 de durabilidade dela e a ativa agora.",
-        detail:"A Balista ocupa o espaço de estrutura dos Anões e segue as mesmas regras: ativa ao apertar Passar turno consumindo 1 de durabilidade e some ao zerar. Se você já tem estrutura, ele não invoca Balista nenhuma: repara a atual (até o valor original) e a ativa na hora, consumindo 1 de durabilidade." },
+        text:"Grito de Guerra: se você não tem estrutura, invoca uma Balista (durabilidade 2: ao apertar Passar turno, a partir da próxima rodada, 2 de dano a um capanga inimigo aleatório, DEF reduz). Se já tem estrutura, restaura 2 de durabilidade dela e a ativa agora.",
+        detail:"A Balista ocupa o espaço de estrutura dos Anões e segue as mesmas regras: ativa ao apertar Passar turno consumindo 1 de durabilidade e some ao zerar. Se você já tem estrutura, ele não invoca Balista nenhuma: repara a atual (até o valor original) e a ativa na hora se já estiver pronta, consumindo 1 de durabilidade." },
       { id:"d15", race:"dwarf", kind:"minion", name:"Guardião do Cofre", cost:5, atk:3, hp:4, def:5, taunt:true, structRepairEnd:true,
         text:"Provocação. Passiva: no fim do seu turno, restaura 1 de durabilidade da sua estrutura.",
         detail:"A restauração acontece no fim do turno do dono, até o valor original da estrutura. Se a estrutura zerou e sumiu ao passar para os ataques, não há o que restaurar." },
@@ -3431,7 +3431,7 @@
         detail:"Estrutura com durabilidade 3 concede 6 de escudo; com durabilidade 1, concede 2. Sem estrutura em campo, ele entra só com a Provocação e não concede escudo." },
       { id:"d18", race:"dwarf", kind:"minion", name:"Rei da Montanha", cost:8, atk:6, hp:5, def:5, bc:"mountainKing",
         text:"Grito de Guerra: restaura toda a durabilidade da sua estrutura e ativa o efeito dela 2 vezes agora.",
-        detail:"As duas ativações extras não consomem durabilidade: a estrutura termina o Grito de Guerra com a durabilidade cheia. Na Torre Rúnica, é 1 de dano em cada ativação (2 no total), ignorando a DEF. Como toda construção anã, ela resolve por completo antes de qualquer capanga atacar. Sem estrutura em campo, o Grito de Guerra não faz nada." },
+        detail:"Só dispara se a estrutura foi construída em rodada anterior. As duas ativações extras não consomem durabilidade: a estrutura termina o Grito de Guerra com a durabilidade cheia. Na Torre Rúnica, é 1 de dano em cada ativação (2 no total), ignorando a DEF. Como toda construção anã, ela resolve por completo antes de qualquer capanga atacar. Sem estrutura em campo, o Grito de Guerra não faz nada." },
       { id:"ds1", race:"dwarf", kind:"spell", name:"Reparo Rápido", cost:1, spell:"structRepair2",
         text:"Restaure 2 de durabilidade da sua estrutura.",
         detail:"A durabilidade nunca passa do valor original da estrutura. Sem estrutura em campo, o feitiço não faz nada." },
@@ -3439,7 +3439,7 @@
         text:"Compre 2 cartas; se você não tem estrutura em campo, compre 3." },
       { id:"ds3", race:"dwarf", kind:"spell", name:"Sobrecarga Rúnica", cost:2, spell:"structOverload",
         text:"Ative sua estrutura agora, consumindo 1 de durabilidade extra.",
-        detail:"A ativação extra consome 2 de durabilidade no total (a ativação normal + 1 extra) — com durabilidade 1 ou 2, a estrutura ativa e some em seguida. Como toda construção anã, ela resolve por completo antes de qualquer capanga atacar. Sem estrutura em campo, o feitiço não faz nada." },
+        detail:"Requer uma estrutura construída em rodada anterior. A ativação extra consome 2 de durabilidade no total (a ativação normal + 1 extra) — com durabilidade 1 ou 2, a estrutura ativa e some em seguida. Como toda construção anã, ela resolve por completo antes de qualquer capanga atacar. Sem estrutura em campo, o feitiço não faz nada." },
       { id:"ds4", race:"dwarf", kind:"spell", name:"Chuva de Pedras", cost:3, spell:"rockRain",
         text:"Cause 4 de dano a todos os capangas inimigos (a DEF de cada um reduz).",
         detail:"Capanga imune a feitiços (Guardião Antimagia e aliados protegidos pelo Titã da Floresta) não é afetado." },
@@ -3457,7 +3457,7 @@
         detail:"Capanga imune a feitiços não é afetado, dos dois lados. A perda de durabilidade da estrutura é direta (não é ativação): Mestre de Obras e Fundação Sólida não protegem dela. Se a durabilidade zerar, a estrutura some." },
       { id:"ds9", race:"dwarf", kind:"spell", name:"Obra-Prima", cost:6, spell:"masterpiece",
         text:"Restaure toda a durabilidade da sua estrutura e ative o efeito dela 2 vezes agora.",
-        detail:"As duas ativações extras não consomem durabilidade: a estrutura termina com a durabilidade cheia. Na Torre Rúnica, é 1 de dano em cada ativação (2 no total), ignorando a DEF. Como toda construção anã, ela resolve por completo antes de qualquer capanga atacar. Sem estrutura em campo, o feitiço não faz nada." }
+        detail:"Só dispara se a estrutura foi construída em rodada anterior. As duas ativações extras não consomem durabilidade: a estrutura termina com a durabilidade cheia. Na Torre Rúnica, é 1 de dano em cada ativação (2 no total), ignorando a DEF. Como toda construção anã, ela resolve por completo antes de qualquer capanga atacar. Sem estrutura em campo, o feitiço não faz nada." }
     ];
     /* HERÓIS — dois por raça: o básico (sempre desbloqueado) e o
        segundo herói, item LENDÁRIO do banner da raça no Gacha (também
@@ -3500,13 +3500,13 @@
         powerName:"Pelagem Lunar — 3 de elixir", power:"lunaShield", powerCost:3,
         powerText:"Adiciona um escudo de 6 ao próprio herói." },
       thorgar: { id:"thorgar", race:"dwarf", name:"Thorgar, o Engenheiro Real", img:ART["hero-thorgar"],
-        passive:"Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Ela ativa ao apertar Passar turno consumindo 1 de durabilidade — sempre antes de qualquer capanga atacar.",
+        passive:"Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Não ativa nem gasta durabilidade ao entrar. A partir da rodada seguinte, ela ativa ao apertar Passar turno, antes dos ataques, consumindo 1 de durabilidade.",
         powerName:"Torre Rúnica — 3 de elixir", power:"summonTower", powerCost:3,
-        powerText:"Invoca a Torre Rúnica (durabilidade 3): ao apertar Passar turno, antes de qualquer capanga atacar, ela causa 1 de dano a todos os capangas inimigos ignorando a DEF, consumindo 1 de durabilidade. Nova estrutura substitui a anterior." },
+        powerText:"Invoca a Torre Rúnica (durabilidade 3): ao apertar Passar turno, a partir da próxima rodada, ela causa 1 de dano a todos os capangas inimigos ignorando a DEF, consumindo 1 de durabilidade. Nova estrutura substitui a anterior." },
       brunhilda: { id:"brunhilda", race:"dwarf", name:"Brunhilda, a Mestra da Forja", img:ART["hero-brunhilda"],
-        passive:"Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Ela ativa ao apertar Passar turno consumindo 1 de durabilidade — sempre antes de qualquer capanga atacar.",
+        passive:"Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Não ativa nem gasta durabilidade ao entrar. A partir da rodada seguinte, ela ativa ao apertar Passar turno, antes dos ataques, consumindo 1 de durabilidade.",
         powerName:"Forja Ancestral — 4 de elixir", power:"summonForge", powerCost:4,
-        powerText:"Invoca a Forja Ancestral (durabilidade 3): ao apertar Passar turno, antes de qualquer capanga atacar, cure seu herói em 2 e os capangas inimigos perdem 1 de DEF permanente (mínimo 0), consumindo 1 de durabilidade. Nova estrutura substitui a anterior." }
+        powerText:"Invoca a Forja Ancestral (durabilidade 3): ao apertar Passar turno, a partir da próxima rodada, cure seu herói em 2 e os capangas inimigos perdem 1 de DEF permanente (mínimo 0), consumindo 1 de durabilidade. Nova estrutura substitui a anterior." }
     };
     var ORIGINAL_HERO = { human:"aldric", elf:"sylvaris", vampire:"noctis", werewolf:"fenris", dwarf:"thorgar" };
     var RACE_HEROES = { human:["aldric","helena"], elf:["sylvaris","kaelith"], vampire:["noctis","dracula"], werewolf:["fenris","luna"], dwarf:["thorgar","brunhilda"] };
@@ -6403,8 +6403,9 @@
        Uma estrutura por jogador anão, no espaço exclusivo de campo
        (p.structure). Não ocupa espaço de capanga, não tem ATK/DEF/Vida
        (só durabilidade), não pode ser atacada nem protege o herói.
-       A ativação normal acontece ao passar para os ataques, mesmo
-       sem atacantes, e consome 1 de durabilidade; some ao zerar.
+       Não ativa na rodada em que é construída. Da próxima rodada em
+       diante, a ativação normal acontece ao passar para os ataques,
+       mesmo sem atacantes, e consome 1 de durabilidade; some ao zerar.
        A estrutura nova substitui a anterior. A ativação termina antes
        de selecionar atacantes e alvos. As ativações extras (Capitão/
        Construtor/Sobrecarga/
@@ -6420,24 +6421,32 @@
        outras jogadas. */
     var STRUCT_DEFS = {
       tower:    { kind:"tower",    name:"Torre Rúnica",    maxDurability:3, art:"art-struct-torre",
-                  effect:"Início do seu turno, antes de qualquer capanga atacar: 1 de dano a todos os capangas inimigos, ignorando a DEF." },
+                  effect:"Ao apertar Passar turno, a partir da próxima rodada: 1 de dano a todos os capangas inimigos, ignorando a DEF." },
       forge:    { kind:"forge",    name:"Forja Ancestral", maxDurability:3, art:"art-struct-forja",
-                  effect:"Início do seu turno, antes de qualquer capanga atacar: cure seu herói em 2 e os capangas inimigos perdem 1 de DEF permanente." },
+                  effect:"Ao apertar Passar turno, a partir da próxima rodada: cure seu herói em 2 e os capangas inimigos perdem 1 de DEF permanente." },
       ballista: { kind:"ballista", name:"Balista",         maxDurability:2, art:"art-struct-balista",
-                  effect:"Início do seu turno, antes de qualquer capanga atacar: 2 de dano a um capanga inimigo aleatório (a DEF reduz)." }
+                  effect:"Ao apertar Passar turno, a partir da próxima rodada: 2 de dano a um capanga inimigo aleatório (a DEF reduz)." }
     };
     function structureSide(p){ return (p === G.player) ? "player" : "enemy"; }
+    function structureRound(){
+      // Dois turnos (anfitrião/convidado ou jogador/IA) formam uma rodada.
+      // Mover o relógio por carta não adianta a construção.
+      return Math.floor((G.turnCount - 1) / 2);
+    }
+    function structureBuiltThisRound(st){
+      return !!(st && G && Number.isInteger(st.builtRound) && st.builtRound === structureRound());
+    }
     function summonStructure(p, kind, sourceLabel){
       var def = STRUCT_DEFS[kind];
       if (!def) return false;
       var old = p.structure;
       p.structure = { kind:kind, name:def.name, durability:def.maxDurability, maxDurability:def.maxDurability,
-                      bonusDmg:0, doubleNext:false, freeActivations:0 };
+                      bonusDmg:0, doubleNext:false, freeActivations:0, builtRound:structureRound() };
       fxQueue.push({ type:"structSummon", side:structureSide(p), name:def.name, text:"🏗 " + def.name + " erguida!" });
       logMsg("🏗 " + capitalize(sideName(p)) + " ergue a " + def.name + " no espaço de estrutura (durabilidade " + def.maxDurability + ")" +
         (old ? " — a estrutura anterior (" + old.name + ") é substituída e sai de campo" : "") +
-        ". Ela ativa ao passar para a fase de ataques de " + sideName(p) + ", consumindo 1 de durabilidade: " + def.effect);
-      if (!p.isAI && !p.isRemote) toast("🏗 " + def.name + " em campo (durabilidade " + def.maxDurability + ") — ativa ao apertar Passar turno.");
+        ". Não ativa nem gasta durabilidade nesta rodada. " + def.effect);
+      if (!p.isAI && !p.isRemote) toast("🏗 " + def.name + " em campo (durabilidade " + def.maxDurability + ") — primeiro disparo na próxima rodada, ao apertar Passar turno.");
       return true;
     }
     function restoreStructure(p, amount, sourceLabel){
@@ -6472,6 +6481,10 @@
     function activateStructure(p, sourceLabel, consume){
       var st = p.structure;
       if (!st || !G || G.over) return false;
+      if (structureBuiltThisRound(st)){
+        logMsg(st.name + " ainda está em construção: não ativa nem gasta durabilidade nesta rodada.");
+        return false;
+      }
       if (consume === undefined) consume = 1;
       if (G) G._spellDmg = false; // estrutura não é feitiço: afeta imune a feitiços
       var foe = (p === G.player) ? G.ai : G.player;
@@ -7930,8 +7943,7 @@
       }
       // 1c) ANÕES: invocar a estrutura CEDO no turno — assim cartas de
       // interação (Construtor, Engenheiro, Capitão) já a encontram em
-      // campo. Só invoca sem estrutura ou com ela prestes a cair
-      // (durabilidade 1: a próxima ativação a derruba), e só com valor:
+      // campo. Só invoca sem estrutura e quando terá valor:
       // Torre quer capanga inimigo em campo (ou elixir sobrando);
       // Forja quer vida faltando ou capanga inimigo para perder DEF.
       if (diff !== "facil" && !G.tutorial && (heroOf(ai).power === "summonTower" || heroOf(ai).power === "summonForge") &&
@@ -8242,12 +8254,10 @@
         render();
       }
     }
-    // IA ANÃ: vale invocar/repor a estrutura agora? Não substitui
-    // estrutura saudável (durabilidade 2+); repõe quando ela acabou ou
-    // está na última ativação, se houver valor no efeito dela.
+    // IA ANÃ: não troca uma estrutura ativa (mesmo com durabilidade 1)
+    // por uma construção que perderia o disparo desta rodada.
     function aiWantsStructure(ai, me){
-      var st = ai.structure;
-      if (st && st.durability >= 2) return false;
+      if (ai.structure) return false;
       if (heroOf(ai).power === "summonTower") return me.board.length >= 1 || ai.elixir >= 7;
       if (heroOf(ai).power === "summonForge") return ai.hp <= ai.maxHp - 2 || me.board.length >= 1 || ai.elixir >= 7;
       return false;
@@ -10361,6 +10371,7 @@
       var pips = "";
       for (var i = 0; i < st.maxDurability; i++) pips += (i < st.durability ? "◆" : "◇");
       var extras = [];
+      if (structureBuiltThisRound(st)) extras.push("🏗 Em construção nesta rodada: não ativa");
       if (st.bonusDmg) extras.push("+" + st.bonusDmg + " de dano na próxima ativação");
       if (st.doubleNext) extras.push("próxima ativação com efeito dobrado");
       if (st.freeActivations) extras.push(st.freeActivations + " ativação(ões) sem perder durabilidade");
