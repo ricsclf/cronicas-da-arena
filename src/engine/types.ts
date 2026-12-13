@@ -1,0 +1,230 @@
+import type { CardDef, DifficultyId, FactionId } from "@factions/types";
+
+export type Side = "player" | "ai";
+
+export type TimePhase = "midnight" | "predawn" | "dawn" | "day" | "dusk" | "twilight";
+
+export type StructureKind = "tower" | "forge" | "ballista";
+
+export type Rng = () => number;
+
+export interface TempMoonBuff {
+  atk: number;
+  def: number;
+  hp: number;
+  cycle: number;
+}
+
+export interface TempDoubleBuff {
+  atk: number;
+  def: number;
+  hp: number;
+}
+
+export interface TempTurnBuff {
+  atk: number;
+  def: number;
+  hp: number;
+}
+
+export interface MinionInstance {
+  uid: number;
+  defId: string;
+  name: string;
+  race: FactionId;
+  cost: number;
+  atk: number;
+  def: number;
+  hp: number;
+  maxHp: number;
+  baseAtk: number;
+  baseDef: number;
+  baseHp: number;
+  isSoul: boolean;
+  taunt: boolean;
+  counter: boolean;
+  spellImmune: boolean;
+  shieldNext: boolean;
+  painMirror: boolean;
+  generator: boolean;
+  infiltratorTurns: number;
+  angelGuard: boolean;
+  feedsOnDeath: boolean;
+  deathSummon: string | null;
+  oracleWatch: boolean;
+  titanWard: boolean;
+  structKeeper: boolean;
+  structRepairEnd: boolean;
+  tempTurn: TempTurnBuff[] | null;
+  canAttack: boolean;
+  playedTurnStamp: number;
+  deathGain: boolean;
+  deathWatchTurn: number;
+  diesAtEndOfTurn: boolean;
+  isAlpha: boolean;
+  doubleAttack: boolean;
+  usedExtraAttack: boolean;
+  tempDouble: TempDoubleBuff | null;
+  lastMidnightDay: number;
+  moonBuffed: boolean;
+  tempMoon: TempMoonBuff | null;
+  lunarAmbushDay?: number;
+  lunarAmbushAtk?: number;
+}
+
+export interface StructureState {
+  kind: StructureKind;
+  name: string;
+  durability: number;
+  maxDurability: number;
+  bonusDmg: number;
+  doubleNext: boolean;
+  freeActivations: number;
+}
+
+export interface BattlecryRecord {
+  defId: string;
+  stamp: number;
+}
+
+export interface PlayerState {
+  side: Side;
+  race: FactionId;
+  isAI: boolean;
+  hp: number;
+  maxHp: number;
+  elixir: number;
+  shield: number;
+  heroId: string;
+  deckList: string[];
+  deck: CardDef[];
+  hand: CardDef[];
+  board: MinionInstance[];
+  bcThisTurn: number;
+  heroPowerUsed: boolean;
+  bcEvents: BattlecryRecord[];
+  bcBlocked: boolean;
+  attackBlockNext: boolean;
+  attackBlockedTurn: number;
+  bcBlockNext: boolean;
+  hasteAura: boolean;
+  hasteAuraUid: number | null;
+  pendingDrain: number;
+  pendingZero: boolean;
+  pendingHalve: boolean;
+  pendingBonusElixir: number;
+  pendingWeaveCut: number;
+  turnsTaken: number;
+  skipNextElixirGrant: boolean;
+  sunPaidOpening: boolean;
+  eclipseNext: boolean;
+  isSecond: boolean;
+  pvpRole: "host" | "guest" | null;
+  endsRound: boolean;
+  isRemote: boolean;
+  cardsRescued: number;
+  fatigue: number;
+  structure: StructureState | null;
+  graveyard: CardDef[];
+  attackStartedStamp?: number;
+}
+
+export type PendingTargetAction =
+  | "archerShot"
+  | "leafBounce"
+  | "dawnShot"
+  | "chronicleBlast"
+  | "elderEliminate"
+  | "blessingBlast"
+  | "thornWebShot"
+  | "bloodMoonShot"
+  | "reaperDestroy"
+  | "artilleryShot"
+  | "huntressShot"
+  | "vampBite"
+  | "bloodPact"
+  | "wildBite"
+  | "lunaAmbush"
+  | "guardianAlpha"
+  | "confessorExecute"
+  | "snipe4"
+  | "charm"
+  | "draculaDrain"
+  | "vampSacrifice";
+
+export interface PendingTarget {
+  kind: "bc" | "spell" | "power";
+  action: PendingTargetAction;
+  uid: number | null;
+  side: "enemy" | "ally";
+  label: string;
+  logMsg?: string;
+  hint?: string;
+  ownerSide: Side;
+}
+
+export type GameResult = "win" | "lose" | "draw";
+
+export type GameEvent =
+  | { type: "log"; text: string }
+  | { type: "toast"; text: string }
+  | { type: "dmgMinion"; uid: number; amount: number; blocked: number }
+  | { type: "dmgHero"; side: "player" | "enemy"; amount: number }
+  | { type: "sunHero"; side: "player" | "enemy"; amount: number }
+  | { type: "healHero"; side: "player" | "enemy"; amount: number }
+  | { type: "buffMinion"; uid: number; amount: number }
+  | { type: "statBuff"; uid: number; text: string }
+  | { type: "death"; uid: number; name: string }
+  | { type: "summon"; side: "player" | "enemy"; uid: number; name: string }
+  | { type: "structSummon"; side: "player" | "enemy"; name: string; text: string }
+  | { type: "structAct"; side: "player" | "enemy"; name: string; text: string }
+  | { type: "structGone"; side: "player" | "enemy"; name: string; text: string }
+  | { type: "clock"; day: number; hour: number; phase: TimePhase; source: string }
+  | { type: "midnightWarning"; day: number }
+  | { type: "gameOver"; result: GameResult };
+
+export interface GameState {
+  uidCounter: number;
+  player: PlayerState;
+  ai: PlayerState;
+  day: number;
+  hour: number;
+  turnCount: number;
+  over: boolean;
+  started: boolean;
+  turnStamp: number;
+  activeSide: Side;
+  difficulty: DifficultyId;
+  tutorial: boolean;
+  tutorialPhase?: 1 | 2 | 3 | 4;
+  pvp: boolean;
+  midnightWarnedDay: number;
+  pendingTarget: PendingTarget | null;
+  lastSummonedUid: number | null;
+  aiTurnLosses: string[];
+  events: GameEvent[];
+  _spellDmg: boolean;
+  _mirroring: boolean;
+  _replayingBC: boolean;
+}
+
+export type AttackTarget = { type: "hero" } | { type: "minion"; minionUid: number };
+
+export interface EngineOptions {
+  rng?: Rng;
+  autoPickTargets?: boolean;
+}
+
+export interface CreateGameOptions {
+  playerRace: FactionId;
+  aiRace?: FactionId;
+  playerHeroId?: string;
+  aiHeroId?: string;
+  playerDeckIds?: string[];
+  aiDeckIds?: string[];
+  difficulty?: DifficultyId;
+  startingHour?: number;
+  tutorialPhase?: 1 | 2 | 3 | 4;
+  pvp?: boolean;
+  rng?: Rng;
+}

@@ -67,15 +67,30 @@ Novo Estado (GameState) + Eventos (GameEvent[])
 ```
 
 - **`src/engine/types.ts`:** contratos de `GameState`, `PlayerState`, `MinionInstance`, `StructureState`, `PendingTarget` serializável e união `GameEvent`.
+- **`src/engine/deck.ts`:** montagem/reembaralhamento de deck, mão inicial (priorizando custo ≤ 3), compra, fadiga após 30 cartas resgatadas e progressão de elixir.
 - **`src/engine/clock.ts`:** ciclo 24h (`+3h`/rodada), dia/noite (`06h–17:59`), janela da meia-noite (`00h` e `03h`), bônus dos Lobisomens (`+3/+3/+3` e `Emboscada Lunar`) e reversão às `06h`.
-- **`src/engine/damage.ts`:** implementação fiel do **DEF-escudo consumível** (`febf33d6`), passiva humana (`+2` dia / `+1` noite), passiva vampírica (queima solar `-5` e cura por aliado morto de dia), `Espelho de Dor`, imunidade a feitiços, mortes e fadiga.
+- **`src/engine/damage.ts`:** implementação fiel do **DEF-escudo consumível** (`febf33d6`), passiva humana (`+2` dia / `+1` noite), passiva vampírica (queima solar `-5` e cura por aliado morto), `Espelho de Dor`, imunidade a feitiços, mortes e verificação de fim de partida.
 - **`src/engine/structures.ts`:** Engenharia Ancestral dos Anões (`Torre Rúnica`, `Forja Ancestral`, `Balista`), reparo de durabilidade, substituição e disparo antes dos ataques ao passar o turno.
-- **`src/engine/abilities.ts`:** resolução de todos os Gritos de Guerra, Feitiços e os 10 Poderes de Herói das 5 facções, além da resolução de alvos pendentes.
-- **`src/engine/combat.ts`:** criação de partida, compra de cartas, elixir por turno, invocação, fluxo de turno e ataques com contra-ataque e `Provocação`.
-- **`src/engine/ai.ts`:** decisão síncrona da IA (`facil`, `medio`, `dificil`) retornando sequência de ações + eventos para playback animado posterior na UI.
+- **`src/engine/abilities.ts`:** resolução de todos os 64 Gritos de Guerra, 39 Feitiços e 10 Poderes de Herói das 5 facções, além da resolução de alvos pendentes.
+- **`src/engine/combat.ts`:** criação de partida, invocação, fluxo de turno (`startTurn`, `startAttackPhase`, `endTurn`) e ataques com contra-ataque e `Provocação`.
+- **`src/engine/ai.ts`:** decisão síncrona da IA (`facil`, `medio`, `dificil`) retornando lista de ações + eventos para playback animado posterior na UI.
+- **`src/engine/index.ts`:** barrel público do motor.
 
 ---
 
-## 4. Contrato de Paridade (`tests/engine/parity.test.ts`)
+## 4. Contrato de Paridade e Divergências para Revisão do Ricardo
 
-Um harness isolado (`tests/engine/legacy-harness.ts`) executa o bloco de regras de `index.html` (`febf33d6`) dentro de `node:vm` usando exatamente o mesmo PRNG seedado do motor TypeScript e compara estados normalizados para garantir 0% de regressão silenciosa em mecânicas.
+Um harness isolado (`tests/engine/legacy-harness.ts`) executa o bloco de regras de `index.html` (`febf33d6`) dentro de `node:vm` usando exatamente o mesmo PRNG seedado do motor TypeScript (`tests/engine/parity.test.ts` + `tests/engine/engine.test.ts`), cobrindo:
+- 100% dos valores distintos de `bc` (64), `spell` (39) e `power` (10) das 135 cartas / 10 heróis.
+- DEF-escudo consumível, ciclo 24h, estruturas anãs, poderes de herói, infiltrado e simulação multi-turno de combate + IA nas 3 dificuldades.
+
+### Divergências Texto × Execução encontradas em `febf33d6` (Decisão do Ricardo)
+O motor TypeScript em `src/engine/` replica **100% do comportamento de execução real** de `febf33d6:index.html` para manter paridade estrita, porém registra abaixo pontos onde o código numérico difere do texto/log antigo para o Ricardo confirmar o valor oficial:
+
+1. **Mártir Arcano (`deathGain`):** execução soma `+5` de elixir (`L6166`) e `resolveBattlecry` loga `5`, mas o log em `killMinion` (`L6167`) ainda imprime `"3 de elixir"`.
+2. **Forja Ancestral (`forge`):** execução concede `+4` de escudo e aplica `−2` de DEF (`L6871–6875`), enquanto a descrição em `STRUCT_DEFS.forge` (`L6801`) e em `brunhilda.powerText` cita `+2 de escudo e −1 de DEF`.
+3. **Ferreiro de Runas (`structBonusDmg`):** execução soma `+3` (`L7476`), enquanto o log (`L7477`) imprime `"+1 de dano"`.
+4. **Fundação Sólida (`solidFoundation`):** execução adiciona `+4` proteções (`L7814`), enquanto o log (`L7816`) cita `"próximas 2 ativações"`.
+5. **Marcha Forçada (`forcedMarch`):** execução reduz `−2` ATK (`L7693`), enquanto o log (`L7694`) cita `"3 de ATK"`.
+6. **Drácula na IA (`draculaDrain`):** poder passou a custar `6` de elixir (`HERO_LIST` e `executeDracula` `L6738`), mas o disparo automático em `aiTakeTurn` (`L8494`) ainda verifica `ai.elixir >= 9`.
+7. **Sentinela do Juízo na IA (`snipePickAI`):** o dano é `6` (`executeSnipe`), mas a heurística de abate na IA (`L6471`) ainda verifica `hp <= 4`.
