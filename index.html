@@ -1126,6 +1126,11 @@
         border:2px solid var(--gold); border-radius:var(--r3);
         background:linear-gradient(180deg, #1d1812, #14100c); color:var(--ink); box-shadow:var(--shadow-lg);
       }
+      #leaveGameVeil{ align-items:center; }
+      #leaveGameModal{ max-width:480px; }
+      #leaveGameModal h2{ margin:0 0 10px; color:var(--gold-bright); font-family:"Cinzel",serif; }
+      #leaveGameModal p{ margin:0 0 var(--s4); color:var(--ink-soft); line-height:1.55; }
+      .leave-game-actions{ display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
       .rules-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:var(--s3); }
       .rules-head h2{ margin:0; color:var(--gold-bright); }
       .rules-tabs{
@@ -2749,6 +2754,17 @@
           <ol id="log"></ol>
         </div>
       </main>
+    </div>
+
+    <div class="modal-veil hidden" id="leaveGameVeil">
+      <section class="modal" id="leaveGameModal" role="dialog" aria-modal="true" aria-labelledby="leaveGameTitle" aria-describedby="leaveGameCopy">
+        <h2 id="leaveGameTitle">Abandonar partida?</h2>
+        <p id="leaveGameCopy">Sua partida em andamento será encerrada. Quer voltar ao menu?</p>
+        <div class="leave-game-actions">
+          <button class="btn" id="leaveGameCancel" type="button">Continuar jogando</button>
+          <button class="btn primary" id="leaveGameConfirm" type="button">Voltar ao menu</button>
+        </div>
+      </section>
     </div>
 
     <!-- ============ RULES MODAL ============ -->
@@ -12672,8 +12688,7 @@
       exitTutorial();
     });
     document.getElementById("restartBtn").addEventListener("click", function(){
-      // Botão de retorno da barra superior: preserva a partida se a pessoa cancelar.
-      if (isCrownBattleActive() && !window.confirm("A partida ainda está em andamento. Quer voltar ao menu e abandonar esta partida?")) return;
+      if (isCrownBattleActive()) { openLeaveGameModal(false); return; }
       exitTutorial();
     });
     document.getElementById("endTurnBtn").addEventListener("click", async function(){
@@ -14576,12 +14591,7 @@
       });
       window.addEventListener("popstate", function(event){
         if (isCrownBattleActive()) {
-          if (window.confirm("A partida ainda está em andamento. Quer voltar ao menu e abandonar esta partida?")) {
-            exitTutorial();
-          } else {
-            var matchState = Object.assign({}, history.state || {}, { crownGamePage: "match" });
-            try { history.pushState(matchState, "", location.href); } catch (_) {}
-          }
+          openLeaveGameModal(true);
           return;
         }
         var target = event.state && event.state.crownGamePage === "lobby" ? event.state.crownLobbyTab : null;
@@ -14604,6 +14614,49 @@
       var game = document.getElementById("game");
       return !!(game && !game.classList.contains("hidden") && G && !G.over);
     }
+    var leaveGameFromHistory = false;
+    function openLeaveGameModal(fromHistory){
+      leaveGameFromHistory = !!fromHistory;
+      var veil = document.getElementById("leaveGameVeil");
+      var copy = document.getElementById("leaveGameCopy");
+      var confirm = document.getElementById("leaveGameConfirm");
+      if (!veil || !copy || !confirm) return;
+      copy.textContent = tutorial
+        ? "Seu progresso nesta partida do tutorial será perdido. Quer sair e voltar ao menu?"
+        : "Sua partida em andamento será encerrada. Quer voltar ao menu?";
+      confirm.textContent = "Abandonar e voltar ao menu";
+      veil.classList.remove("hidden");
+      confirm.focus();
+    }
+    function closeLeaveGameModal(){
+      var veil = document.getElementById("leaveGameVeil");
+      if (veil) veil.classList.add("hidden");
+      if (leaveGameFromHistory && isCrownBattleActive()) {
+        var matchState = Object.assign({}, history.state || {}, { crownGamePage: "match" });
+        try { history.pushState(matchState, "", location.href); } catch (_) {}
+      }
+      leaveGameFromHistory = false;
+      var back = document.getElementById("restartBtn");
+      if (back) back.focus();
+    }
+    function confirmLeaveGame(){
+      var veil = document.getElementById("leaveGameVeil");
+      if (veil) veil.classList.add("hidden");
+      leaveGameFromHistory = false;
+      exitTutorial();
+    }
+    document.getElementById("leaveGameCancel").addEventListener("click", closeLeaveGameModal);
+    document.getElementById("leaveGameConfirm").addEventListener("click", confirmLeaveGame);
+    document.getElementById("leaveGameVeil").addEventListener("click", function(event){
+      if (event.target === this) closeLeaveGameModal();
+    });
+    document.addEventListener("keydown", function(event){
+      var veil = document.getElementById("leaveGameVeil");
+      if (event.key === "Escape" && veil && !veil.classList.contains("hidden")) {
+        event.preventDefault();
+        closeLeaveGameModal();
+      }
+    });
     function markCrownMatchHistory(){
       var state = Object.assign({}, history.state || {}, { crownGamePage: "match" });
       try {
@@ -14847,7 +14900,7 @@
       tutSetStep(tutorial.step + 1);
     });
     document.getElementById("tutExitBtn").addEventListener("click", function(){
-      if (isCrownBattleActive() && !window.confirm("Quer sair do tutorial e abandonar esta partida?")) return;
+      if (isCrownBattleActive()) { openLeaveGameModal(false); return; }
       exitTutorial();
     });
     // Recolher/mostrar a mensagem do treinador: recolhida, ela vira só a
