@@ -1126,11 +1126,48 @@
         border:2px solid var(--gold); border-radius:var(--r3);
         background:linear-gradient(180deg, #1d1812, #14100c); color:var(--ink); box-shadow:var(--shadow-lg);
       }
-      #leaveGameVeil{ align-items:center; }
-      #leaveGameModal{ max-width:480px; }
-      #leaveGameModal h2{ margin:0 0 10px; color:var(--gold-bright); font-family:"Cinzel",serif; }
-      #leaveGameModal p{ margin:0 0 var(--s4); color:var(--ink-soft); line-height:1.55; }
-      .leave-game-actions{ display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
+      #leaveGameVeil{
+        align-items:center; padding:20px;
+        background:radial-gradient(ellipse at center, rgba(8,15,27,.58), rgba(3,6,11,.86));
+        backdrop-filter:blur(3px);
+      }
+      #leaveGameModal{
+        position:relative; isolation:isolate; overflow:hidden; max-width:540px;
+        padding:28px clamp(20px,4vw,38px) 26px; text-align:center;
+        border:1px solid #d7b466; border-radius:18px;
+        background:radial-gradient(ellipse at 50% -20%, rgba(45,67,92,.8), transparent 58%), linear-gradient(160deg,#14243a 0%,#101827 48%,#17130f 100%);
+        box-shadow:0 0 0 3px rgba(5,10,18,.9),0 0 0 4px rgba(197,165,98,.5),0 26px 72px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,231,177,.18);
+      }
+      #leaveGameModal::before{
+        content:""; position:absolute; inset:8px; z-index:-1; pointer-events:none;
+        border:1px solid rgba(234,210,150,.22); border-radius:12px;
+        background:linear-gradient(135deg,rgba(234,210,150,.12),transparent 18%) top left/34px 34px no-repeat,
+          linear-gradient(225deg,rgba(234,210,150,.12),transparent 18%) top right/34px 34px no-repeat,
+          linear-gradient(45deg,rgba(234,210,150,.1),transparent 18%) bottom left/34px 34px no-repeat,
+          linear-gradient(315deg,rgba(234,210,150,.1),transparent 18%) bottom right/34px 34px no-repeat;
+      }
+      .leave-modal-sigil{
+        width:52px; height:52px; margin:0 auto 9px; display:grid; place-items:center;
+        border:1px solid #d4b36b; border-radius:50%;
+        background:radial-gradient(circle at 35% 25%,#344864,#101a2a 72%);
+        box-shadow:0 0 0 4px rgba(197,165,98,.1), inset 0 0 12px rgba(234,210,150,.12);
+      }
+      .leave-modal-sigil svg{ width:28px; height:28px; fill:none; stroke:#f0d28d; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+      .leave-modal-kicker{ margin:0 0 5px; color:#c5a562; font:700 .65rem/1.2 "Cinzel",serif; letter-spacing:.18em; }
+      #leaveGameModal h2{ margin:0; color:#f3d18a; font:800 clamp(1.15rem,4vw,1.55rem)/1.2 "Cinzel",serif; letter-spacing:.025em; text-shadow:0 2px 10px rgba(0,0,0,.65); }
+      .leave-modal-divider{ display:flex; align-items:center; gap:12px; width:min(250px,70%); margin:12px auto 13px; color:#ead296; }
+      .leave-modal-divider::before,.leave-modal-divider::after{ content:""; height:1px; flex:1; background:linear-gradient(90deg,transparent,#c5a562); }
+      .leave-modal-divider::after{ transform:scaleX(-1); }
+      .leave-modal-divider span{ width:8px; height:8px; border:1px solid #ead296; transform:rotate(45deg); background:#14243a; }
+      #leaveGameModal p{ max-width:42ch; margin:0 auto 20px; color:#d4c8ae; font:500 .95rem/1.55 "Alegreya Sans",sans-serif; }
+      .leave-game-actions{ display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
+      .leave-game-actions .btn{ min-height:44px; }
+      @media(max-width:520px){
+        #leaveGameVeil{ padding:14px; }
+        #leaveGameModal{ padding:23px 18px 19px; }
+        .leave-game-actions{ display:grid; grid-template-columns:1fr; }
+        .leave-game-actions .btn{ width:100%; }
+      }
       .rules-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:var(--s3); }
       .rules-head h2{ margin:0; color:var(--gold-bright); }
       .rules-tabs{
@@ -2326,7 +2363,7 @@
         color:var(--ink) !important;
       }
     </style>
-    <link rel="stylesheet" href="assets/patio-marco.css?v=mobile4">
+    <link rel="stylesheet" href="assets/patio-marco.css?v=grounding1">
     
   <link rel="stylesheet" href="assets/secoes.css?v=5">
   <link rel="stylesheet" href="assets/cartas.css">
@@ -2758,11 +2795,16 @@
 
     <div class="modal-veil hidden" id="leaveGameVeil">
       <section class="modal" id="leaveGameModal" role="dialog" aria-modal="true" aria-labelledby="leaveGameTitle" aria-describedby="leaveGameCopy">
-        <h2 id="leaveGameTitle">Abandonar partida?</h2>
+        <div class="leave-modal-sigil" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M8 13h32l-3 23H11L8 13Z"/><path d="m8 13 8-7 8 7 8-7 8 7M18 21v8m12-8v8M20 36l4 6 4-6"/><path d="M5 13h38"/></svg>
+        </div>
+        <p class="leave-modal-kicker">GUERRA DAS CINCO COROAS · AVISO</p>
+        <h2 id="leaveGameTitle">Abandonar a partida?</h2>
+        <div class="leave-modal-divider" aria-hidden="true"><span></span></div>
         <p id="leaveGameCopy">Sua partida em andamento será encerrada. Quer voltar ao menu?</p>
         <div class="leave-game-actions">
-          <button class="btn" id="leaveGameCancel" type="button">Continuar jogando</button>
-          <button class="btn primary" id="leaveGameConfirm" type="button">Voltar ao menu</button>
+          <button class="btn" id="leaveGameCancel" type="button">Permanecer na arena</button>
+          <button class="btn primary" id="leaveGameConfirm" type="button">Abandonar batalha</button>
         </div>
       </section>
     </div>
@@ -14624,7 +14666,7 @@
       copy.textContent = tutorial
         ? "Seu progresso nesta partida do tutorial será perdido. Quer sair e voltar ao menu?"
         : "Sua partida em andamento será encerrada. Quer voltar ao menu?";
-      confirm.textContent = "Abandonar e voltar ao menu";
+      confirm.textContent = "Abandonar batalha";
       veil.classList.remove("hidden");
       confirm.focus();
     }
