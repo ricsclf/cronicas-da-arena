@@ -3134,8 +3134,8 @@
         text:"Grito de Guerra: cura seu herói em 2 + 1 por aliado em campo.",
         detail:"Ela mesma conta como aliada em campo: sozinha, cura 3." },
       { id:"h16", race:"human", kind:"minion", name:"Arqueiro de Elite", cost:3, atk:5, hp:1, def:2, bc:"eliteArcher",
-        text:"Grito de Guerra: causa 2 de dano a um capanga inimigo à escolha.",
-        detail:"Ao jogar, você clica no capanga inimigo que será atingido. O dano é reduzido pela DEF do alvo." },
+        text:"Grito de Guerra: causa 1 de dano ignorando a DEF a um capanga inimigo à escolha.",
+        detail:"Ao jogar, escolha o capanga inimigo. A flecha ignora DEF, mas pode ser bloqueada por Escudo." },
       { id:"h17", race:"human", kind:"minion", name:"Ferreiro de Guerra", cost:4, atk:5, hp:3, def:2, bc:"warSmith",
         text:"Grito de Guerra: causa 3 de dano ignorando a DEF a um capanga inimigo à escolha e 3 de dano a cada outro capanga inimigo.",
         detail:"Ao jogar, você clica no capanga inimigo que sofre os 3 de dano direto. Os 3 de dano nos outros capangas inimigos são reduzidos pela DEF de cada um." },
@@ -3166,7 +3166,7 @@
     ];
     var ELF_CARDS = [
       { id:"e1", race:"elf", kind:"minion", name:"Batedor da Floresta", cost:1, atk:3, hp:1, def:1, text:"" },
-      { id:"e2", race:"elf", kind:"minion", name:"Sentinela Élfica", cost:2, atk:4, hp:2, def:2, text:"" },
+      { id:"e2", race:"elf", kind:"minion", name:"Sentinela Élfica", cost:2, atk:5, hp:2, def:2, text:"" },
       { id:"e3", race:"elf", kind:"minion", name:"Ladino do Crepúsculo", cost:2, atk:3, hp:1, def:1, bc:"drain1",
         text:"Grito de Guerra: drena 1 de elixir do oponente no próximo turno dele." },
       { id:"e4", race:"elf", kind:"minion", name:"Oráculo do Luto", cost:3, atk:3, hp:2, def:2, oracleWatch:true,
@@ -3201,7 +3201,7 @@
         detail:"Escolha um capanga inimigo de custo 4 ou menos. Ele volta para a mão do dono e perde os bônus de campo." },
       { id:"e15", race:"elf", kind:"minion", name:"Espião da Floresta", cost:2, atk:3, hp:1, def:1, bc:"forestSpy",
         text:"Grito de Guerra: os outros capangas aliados ganham +1 de ATK permanente." },
-      { id:"e16", race:"elf", kind:"minion", name:"Caçador do Alvorecer", cost:4, atk:5, hp:1, def:3, bc:"dawnHunter",
+      { id:"e16", race:"elf", kind:"minion", name:"Caçador do Alvorecer", cost:4, atk:6, hp:1, def:3, bc:"dawnHunter",
         text:"Grito de Guerra: se for dia, causa 4 de dano a um capanga inimigo.",
         detail:"Dia é das 06h às 17:59; à noite, o Grito não dispara. Ao jogar de dia, você clica no capanga inimigo atingido — o dano é reduzido pela DEF dele." },
       { id:"e17", race:"elf", kind:"minion", name:"Ancião da Nascente", cost:5, atk:4, hp:4, def:3, bc:"springElder",
@@ -6196,7 +6196,7 @@
       switch(pt.action){
         case "archerShot":
           logMsg("Grito de Guerra do Arqueiro de Elite: a flecha acerta " + target.name + ".");
-          damageMinion(foe, target, 2, "Arqueiro de Elite");
+          damageMinion(foe, target, 1, "Arqueiro de Elite", true);
           sweepDeaths(foe, "flecha do Arqueiro de Elite");
           break;
         case "leafBounce":
@@ -6916,9 +6916,9 @@
         case "eliteArcher": {
           if (!foe.board.length){ logMsg("Grito de Guerra do Arqueiro de Elite: nenhum capanga inimigo em campo — nada acontece."); break; }
           armOrAutoTarget(p, { kind:"bc", action:"archerShot", uid:m.uid, side:"enemy", label:"Arqueiro de Elite",
-            logMsg:"Grito de Guerra do Arqueiro de Elite: escolha um capanga INIMIGO para sofrer 2 de dano (reduzido pela DEF dele).",
-            hint:"🏹 Arqueiro de Elite: clique num capanga INIMIGO para ele sofrer 2 de dano." },
-            function(f){ return aiPickDamageTarget(f, 2, false); });
+            logMsg:"Grito de Guerra do Arqueiro de Elite: escolha um capanga INIMIGO para sofrer 1 de dano ignorando DEF.",
+            hint:"🏹 Arqueiro de Elite: clique num capanga INIMIGO para ele sofrer 1 de dano ignorando DEF." },
+            function(f){ return aiPickDamageTarget(f, 1, true); });
           break;
         }
         case "warSmith": {
