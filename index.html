@@ -2335,7 +2335,7 @@
         </div>
         <div class="topactions">
           <button class="btn" id="rulesBtn" type="button">Regras e cartas</button>
-          <button class="btn" id="restartBtn" type="button">Menu</button>
+          <button class="btn" id="restartBtn" type="button" aria-label="Voltar ao menu" title="Voltar ao menu">← Menu</button>
           <button class="btn hidden" id="logToggleBtn" type="button" title="Abrir ou fechar o registro completo da partida">Registro <span class="log-badge-count" id="logCountBadge">0</span></button>
           <button class="btn speed-btn hidden" id="speedBtn" type="button" title="Alternar velocidade das animações de combate (1x / 2x)">1x</button>
         </div>
@@ -11511,6 +11511,7 @@
       tutMoonCubPlayed = false;
       document.getElementById("tutMenu").classList.add("hidden");
       document.getElementById("game").classList.remove("hidden");
+      markCrownMatchHistory();
       document.getElementById("banner").classList.add("hidden");
       audioSetMode("battle");
       newGame(phase === 2 ? "human" : (phase === 3 ? "vampire" : (phase === 4 ? "werewolf" : "elf")));
@@ -11535,6 +11536,7 @@
       hideTutCoach();
       document.getElementById("tutMenu").classList.add("hidden");
       document.getElementById("game").classList.remove("hidden");
+      markCrownMatchHistory();
       document.getElementById("banner").classList.add("hidden");
       audioSetMode("battle");
       newGame(race);
@@ -12035,6 +12037,7 @@
       var spb = document.getElementById("speedBtn"); if (spb) spb.classList.add("hidden");
       document.getElementById("banner").classList.add("hidden");
       document.getElementById("game").classList.add("hidden");
+      markCrownLobbyHistory();
       buildTutMenu();
       buildFreeMenu();
       buildPvpMenu();
@@ -12311,6 +12314,7 @@
       hideTutCoach();
       document.getElementById("tutMenu").classList.add("hidden");
       document.getElementById("game").classList.remove("hidden");
+      markCrownMatchHistory();
       document.getElementById("banner").classList.add("hidden");
       var ltb = document.getElementById("logToggleBtn"); if (ltb) ltb.classList.remove("hidden");
       var spb = document.getElementById("speedBtn"); if (spb) spb.classList.remove("hidden");
@@ -12663,7 +12667,8 @@
       exitTutorial();
     });
     document.getElementById("restartBtn").addEventListener("click", function(){
-      // Botão "Menu" da barra superior
+      // Botão de retorno da barra superior: preserva a partida se a pessoa cancelar.
+      if (isCrownBattleActive() && !window.confirm("A partida ainda está em andamento. Quer voltar ao menu e abandonar esta partida?")) return;
       exitTutorial();
     });
     document.getElementById("endTurnBtn").addEventListener("click", async function(){
@@ -14523,6 +14528,16 @@
     });
     function setupLobbyTabs(){
       var tabs = document.querySelectorAll("[data-lobby-tab]");
+      var historySyncing = false;
+      function setLobbyHistory(tabKey, replace){
+        var next = Object.assign({}, history.state || {}, { crownGamePage: "lobby", crownLobbyTab: tabKey });
+        try {
+          if (replace) history.replaceState(next, "", location.href);
+          else history.pushState(next, "", location.href);
+        } catch (_) {}
+      }
+      var currentTab = document.querySelector("[data-lobby-tab].active");
+      setLobbyHistory(currentTab ? currentTab.getAttribute("data-lobby-tab") : "ai", true);
       var panels = {
         ai: document.getElementById("lobbyPanelAi"),
         tut: document.getElementById("lobbyPanelTut"),
@@ -14536,6 +14551,7 @@
         tab.addEventListener("click", function(){
           var key = tab.getAttribute("data-lobby-tab");
           var menu = document.getElementById("tutMenu");
+          if (!historySyncing && (!history.state || history.state.crownLobbyTab !== key || history.state.crownGamePage !== "lobby")) setLobbyHistory(key, false);
           if (["deck","pass","gacha","account","daily"].includes(key)) {
             menu.dataset.section = key;
             menu.scrollTop = 0;
@@ -14553,6 +14569,51 @@
           if (key === "deck") buildDeckBuilder();
         });
       });
+      window.addEventListener("popstate", function(event){
+        if (isCrownBattleActive()) {
+          if (window.confirm("A partida ainda está em andamento. Quer voltar ao menu e abandonar esta partida?")) {
+            exitTutorial();
+          } else {
+            var matchState = Object.assign({}, history.state || {}, { crownGamePage: "match" });
+            try { history.pushState(matchState, "", location.href); } catch (_) {}
+          }
+          return;
+        }
+        var target = event.state && event.state.crownGamePage === "lobby" ? event.state.crownLobbyTab : null;
+        if (target) {
+          var targetTab = document.querySelector('[data-lobby-tab="' + target + '"]');
+          if (targetTab) {
+            historySyncing = true;
+            targetTab.click();
+            historySyncing = false;
+          }
+        }
+      });
+      window.addEventListener("beforeunload", function(event){
+        if (!isCrownBattleActive()) return;
+        event.preventDefault();
+        event.returnValue = "";
+      });
+    }
+    function isCrownBattleActive(){
+      var game = document.getElementById("game");
+      return !!(game && !game.classList.contains("hidden") && G && !G.over);
+    }
+    function markCrownMatchHistory(){
+      var state = Object.assign({}, history.state || {}, { crownGamePage: "match" });
+      try {
+        if (history.state && history.state.crownGamePage === "match") history.replaceState(state, "", location.href);
+        else history.pushState(state, "", location.href);
+      } catch (_) {}
+    }
+    function markCrownLobbyHistory(){
+      var active = document.querySelector("[data-lobby-tab].active");
+      try {
+        history.replaceState(Object.assign({}, history.state || {}, {
+          crownGamePage: "lobby",
+          crownLobbyTab: active ? active.getAttribute("data-lobby-tab") : "ai"
+        }), "", location.href);
+      } catch (_) {}
     }
     setupLobbyTabs();
     (function bindLoginChoiceModals(){
@@ -14780,7 +14841,10 @@
       if (tutorial.step >= tutSteps().length - 1){ hideTutCoach(); return; }
       tutSetStep(tutorial.step + 1);
     });
-    document.getElementById("tutExitBtn").addEventListener("click", exitTutorial);
+    document.getElementById("tutExitBtn").addEventListener("click", function(){
+      if (isCrownBattleActive() && !window.confirm("Quer sair do tutorial e abandonar esta partida?")) return;
+      exitTutorial();
+    });
     // Recolher/mostrar a mensagem do treinador: recolhida, ela vira só a
     // barrinha do passo — nada fica na frente dos capangas e os círculos
     // somem junto; cada passo novo volta com a mensagem aberta.

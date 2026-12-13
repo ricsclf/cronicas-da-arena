@@ -438,6 +438,13 @@
             state.returnScreen = "home";
           }
 
+          if (!opts.fromHistory && screenId !== state.screen) {
+            var route = Object.assign({}, history.state || {}, { crownLobbyScreen: screenId });
+            try {
+              if (opts.replaceHistory) history.replaceState(route, "", location.href);
+              else history.pushState(route, "", location.href);
+            } catch (_) {}
+          }
           state.screen = screenId;
 
           document.querySelectorAll(".lt-screen[data-screen]").forEach(function (sec) {
@@ -844,7 +851,7 @@
             Aud.setContext("menu");
             Aud.crossfadeTo(state.activeTrack, 900);
           }
-          goTo("home");
+          goTo("home", { replaceHistory: true });
           sfx("turnPass");
           showToast("Batalha abandonada. Retornando ao Menu Principal.");
         }
@@ -925,9 +932,23 @@
           goTo("home");
         });
 
+        try {
+          history.replaceState(Object.assign({}, history.state || {}, { crownLobbyScreen: state.screen }), "", location.href);
+        } catch (_) {}
+        window.addEventListener("popstate", function (event) {
+          if (state.inMatch && state.screen === "match") {
+            try { history.pushState(Object.assign({}, event.state || {}, { crownLobbyScreen: "match" }), "", location.href); } catch (_) {}
+            openPauseMenu();
+            return;
+          }
+          var target = event.state && event.state.crownLobbyScreen;
+          if (target === "match" && !state.inMatch) target = "home";
+          goTo(target || "home", { fromHistory: true });
+        });
         document.getElementById("topBackBtn").addEventListener("click", function () {
           sfx("click");
-          handleBackNavigation();
+          if (history.state && history.state.crownLobbyScreen && state.screen !== "home") history.back();
+          else handleBackNavigation();
         });
 
         document.getElementById("accountStatusPill").addEventListener("click", function () {
