@@ -460,33 +460,41 @@ body:has(#game.patio-marco:not(.hidden)) .audio-btn :is(.ab-label, .ab-theme, .a
 }
 
 #game.patio-marco .minion {
+  isolation: isolate;
   width: calc(var(--fig-w) + 12px);
   padding: 2px 4px 10px;
 }
 
 #game.patio-marco .minion::after {
   content: "";
-  display: block;
-  width: var(--fig-w);
-  height: 8px;
-  margin: 4px auto 0;
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  z-index: 0;
+  transform: translateX(-50%);
+  width: calc(var(--fig-w) * .78);
+  height: clamp(8px, 1.15vw, 15px);
   border-radius: 50%;
-  border: 1px solid rgba(82, 136, 199, .48);
-  background: radial-gradient(ellipse, rgba(82, 136, 199, .28), transparent 72%);
+  border: 0;
+  background: radial-gradient(ellipse, rgba(3, 7, 11, .82) 0 18%, rgba(5, 9, 14, .54) 45%, rgba(5, 9, 14, 0) 78%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .42);
+  filter: blur(1px);
+  pointer-events: none;
 }
 
 #game.patio-marco #enemyBoard .minion::after {
-  border-color: rgba(168, 59, 70, .54);
-  background: radial-gradient(ellipse, rgba(168, 59, 70, .28), transparent 72%);
+  background: radial-gradient(ellipse, rgba(3, 7, 11, .86) 0 18%, rgba(37, 9, 13, .55) 45%, rgba(37, 9, 13, 0) 78%);
 }
 
 #game.patio-marco .minion-figure {
+  position: relative;
+  z-index: 1;
   width: var(--fig-w);
   height: var(--fig-h);
   border-radius: var(--r-md);
   border: 2px solid var(--gold-imperial);
   background: var(--bg-deep);
-  box-shadow: 0 6px 14px rgba(5, 9, 18, .72);
+  box-shadow: 0 2px 3px rgba(3, 7, 11, .88), 0 7px 8px rgba(3, 7, 11, .42);
 }
 
 #game.patio-marco .minion.can-attack .minion-figure {
