@@ -9,18 +9,19 @@ import { ToastHost } from "@components/ToastHost";
 import { TopBar } from "@components/TopBar";
 import { AccountScreen } from "@screens/AccountScreen";
 import { BattlePassScreen } from "@screens/BattlePassScreen";
+import { BattleScreen } from "@screens/BattleScreen";
 import { CollectionScreen } from "@screens/CollectionScreen";
 import { DailyLoginScreen } from "@screens/DailyLoginScreen";
 import { DecksScreen } from "@screens/DecksScreen";
 import { GachaScreen } from "@screens/GachaScreen";
 import { HeroSelectScreen } from "@screens/HeroSelectScreen";
 import { HomeScreen } from "@screens/HomeScreen";
-import { MatchPreviewScreen } from "@screens/MatchPreviewScreen";
 import { ModesScreen } from "@screens/ModesScreen";
 import { PvpScreen } from "@screens/PvpScreen";
 import { RulesScreen } from "@screens/RulesScreen";
 import { SettingsScreen } from "@screens/SettingsScreen";
 import { audioService } from "@services/audio";
+import { battleController } from "@services/battle";
 import { navigationService, type ScreenId } from "@services/navigation";
 import { visualPrefsService } from "@services/visualPrefs";
 
@@ -51,7 +52,7 @@ function renderScreen(screen: ScreenId) {
     case "pvp":
       return <PvpScreen />;
     case "match":
-      return <MatchPreviewScreen />;
+      return <BattleScreen />;
   }
 }
 
@@ -61,10 +62,26 @@ export function App() {
   const audioSnap = useSyncExternalStore(audioService.subscribe, audioService.getSnapshot);
   const [pauseTab, setPauseTab] = useState<"menu" | "settings" | "rules">("menu");
   const stageRef = useRef<HTMLElement | null>(null);
+  const activeMatchRef = useRef<typeof nav.activeMatch>(null);
 
+  const inBattleView = nav.screen === "match" && nav.activeMatch !== null;
   const showHeroOnBackdrop = nav.screen === "home" || nav.screen === "heroes";
   const heroId = nav.selectedHeroByFaction[nav.selectedFaction];
   const pauseCtx = nav.activeMatch ? PAUSE_CONTEXT_INFO[nav.activeMatch.mode] : PAUSE_CONTEXT_INFO.ai;
+
+  useEffect(() => {
+    if (nav.activeMatch && nav.activeMatch !== activeMatchRef.current) {
+      activeMatchRef.current = nav.activeMatch;
+      battleController.startMatch(nav.activeMatch);
+    } else if (!nav.activeMatch && activeMatchRef.current) {
+      activeMatchRef.current = null;
+      battleController.resetMatch();
+    }
+  }, [nav.activeMatch]);
+
+  useEffect(() => {
+    battleController.setPaused(nav.pauseOpen || nav.abandonModalOpen);
+  }, [nav.pauseOpen, nav.abandonModalOpen]);
 
   useEffect(() => {
     if (!nav.pauseOpen) setPauseTab("menu");
@@ -72,28 +89,35 @@ export function App() {
 
   useEffect(() => {
     const el = stageRef.current;
-    if (!el || vfxQuality === "off") return;
+    if (!el || vfxQuality === "off" || inBattleView) return;
     gsap.fromTo(
       el,
       { opacity: 0.01, y: vfxQuality === "high" ? 10 : 4 },
       { opacity: 1, y: 0, duration: 0.24, ease: "power2.out", clearProps: "transform" },
     );
-  }, [nav.screen, vfxQuality]);
+  }, [nav.screen, vfxQuality, inBattleView]);
 
   return (
     <div className="g5c-shell">
-      <CinematicBackdrop
-        faction={nav.selectedFaction}
-        heroId={heroId}
-        showHero={showHeroOnBackdrop}
-        dimmed={nav.screen !== "home" && nav.screen !== "heroes"}
-      />
+      {!inBattleView && (
+        <>
+          <CinematicBackdrop
+            faction={nav.selectedFaction}
+            heroId={heroId}
+            showHero={showHeroOnBackdrop}
+            dimmed={nav.screen !== "home" && nav.screen !== "heroes"}
+          />
+          <TopBar />
+        </>
+      )}
 
-      <TopBar />
-
-      <main ref={stageRef} className="g5c-stage">
-        {renderScreen(nav.screen)}
-      </main>
+      {inBattleView ? (
+        <BattleScreen />
+      ) : (
+        <main ref={stageRef} className="g5c-stage">
+          {renderScreen(nav.screen)}
+        </main>
+      )}
 
       {nav.activeMatch && (
         <Modal

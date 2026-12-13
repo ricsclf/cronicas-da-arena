@@ -193,11 +193,30 @@ test.describe("Nova Arquitetura v2 (React Nativa sem Iframe + P1.2 Audio + P1.3 
       await page.locator('[data-testid="modes-start-ai"]').click();
 
       await expect(page.locator('[data-screen="match"]')).toBeVisible();
-      await page.locator('[data-match-hour="00h"]').click();
-      await expect(page.locator('[data-testid="match-hour-badge"]')).toContainText("00H");
-      await page.locator('[data-match-hour="12h"]').click();
-      await expect(page.locator('[data-testid="match-hour-badge"]')).toContainText("12H");
+      await expect(page.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00");
+      await expect(page.locator('[data-hand-card]')).toHaveCount(5);
       await checkVisibleImagesLoaded();
+      await checkNoOverflow();
+
+      // Jogar uma carta jogável da mão se houver elixir disponível no turno 1
+      const playableCount = await page.locator('[data-hand-card][data-playable="true"]').count();
+      if (playableCount > 0) {
+        const logBeforeText = await page.locator('[data-testid="battle-log-toggle"]').innerText();
+        const logBefore = Number(logBeforeText.match(/\d+/)?.[0] ?? 0);
+        await page.locator('[data-hand-card][data-playable="true"]').first().click();
+        await expect
+          .poll(async () => {
+            const txt = await page.locator('[data-testid="battle-log-toggle"]').innerText();
+            return Number(txt.match(/\d+/)?.[0] ?? 0);
+          })
+          .toBeGreaterThan(logBefore);
+      }
+
+      // Passar Turno -> IA responde -> Relógio avança para 09:00
+      await page.locator('[data-testid="battle-end-turn"]').click();
+      await expect(page.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 09:00", { timeout: 10_000 });
+      await checkVisibleImagesLoaded();
+      await checkNoOverflow();
 
       await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog", { name: "Menu de Pausa" })).toBeVisible();

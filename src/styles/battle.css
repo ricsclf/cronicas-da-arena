@@ -1,0 +1,649 @@
+/* ==========================================================================
+   Guerra das Cinco Coroas — Arena de Batalha React (P2.1)
+   Proporções desktop (1920x1080, 1440x900, 1366x768) + mobile (390x844)
+   ========================================================================== */
+
+.g5c-battle-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--bg-deep);
+  color: var(--ivory);
+}
+
+/* ---- 1. Faixa Superior + Adversário ---- */
+.g5c-battle-top {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px;
+  background: linear-gradient(180deg, rgba(8, 15, 28, 0.96) 0%, rgba(14, 27, 46, 0.88) 100%);
+  border-bottom: 1px solid rgba(197, 165, 98, 0.42);
+}
+
+.g5c-enemy-plate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 4px 6px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(197, 165, 98, 0.36);
+  background: rgba(11, 20, 34, 0.82);
+  width: fit-content;
+  max-width: 100%;
+  transition: border-color var(--dur-fast) var(--ease-ui), box-shadow var(--dur-fast) var(--ease-ui);
+}
+
+.g5c-enemy-plate.is-targetable {
+  cursor: pointer;
+  border-color: #ff8e99;
+  box-shadow: 0 0 18px rgba(214, 72, 86, 0.55);
+}
+
+.g5c-hero-avatar-ring {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  padding: 3px;
+  background: radial-gradient(circle, rgba(234, 210, 150, 0.3), rgba(20, 38, 63, 0.92));
+  border: 1.5px solid var(--gold-imperial);
+}
+
+.g5c-hero-avatar-ring img.g5c-hero-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.g5c-hero-vitals {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.g5c-hero-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ivory-bright);
+  white-space: nowrap;
+}
+
+.g5c-hp-bar {
+  position: relative;
+  width: 128px;
+  height: 14px;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  background: rgba(5, 9, 18, 0.9);
+  border: 1px solid rgba(230, 215, 180, 0.25);
+}
+
+.g5c-hp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7e1f2a 0%, #c64452 100%);
+  transition: width 240ms var(--ease-ui);
+}
+
+.g5c-hp-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #fff6e6;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.g5c-enemy-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: rgba(230, 215, 180, 0.88);
+}
+
+.g5c-clock-hud {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(197, 165, 98, 0.52);
+  background: rgba(14, 27, 46, 0.9);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--gold-highlight);
+  white-space: nowrap;
+}
+
+.g5c-clock-hud.is-midnight {
+  border-color: var(--lunar-blue);
+  color: var(--lunar-ice);
+  box-shadow: 0 0 18px rgba(82, 136, 199, 0.35);
+}
+
+.g5c-battle-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ---- 2. Campo de Batalha Panorâmico ---- */
+.g5c-battle-arena {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 18px;
+  gap: 8px;
+}
+
+.g5c-arena-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  filter: brightness(0.76);
+  transition: opacity 450ms var(--ease-ui);
+}
+
+.g5c-arena-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(6, 11, 20, 0.45) 0%, rgba(6, 11, 20, 0.16) 50%, rgba(6, 11, 20, 0.56) 100%);
+}
+
+.g5c-lane-wrap {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 0;
+  flex: 1;
+}
+
+.g5c-lane {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  max-width: 100%;
+}
+
+.g5c-lane-empty {
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  border: 1px dashed rgba(197, 165, 98, 0.28);
+  background: rgba(8, 15, 28, 0.42);
+  font-size: 0.82rem;
+  color: rgba(230, 215, 180, 0.65);
+}
+
+/* Unidade no Campo */
+.g5c-unit {
+  position: relative;
+  width: clamp(106px, 11vw, 138px);
+  padding: 6px 7px 7px;
+  border-radius: var(--r-md);
+  border: 1.5px solid rgba(197, 165, 98, 0.55);
+  background: linear-gradient(180deg, rgba(20, 38, 63, 0.94), rgba(9, 17, 30, 0.98));
+  color: var(--ivory-bright);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.68);
+  transition: transform var(--dur-fast) var(--ease-ui), border-color var(--dur-fast) var(--ease-ui), box-shadow var(--dur-fast) var(--ease-ui);
+}
+
+.g5c-unit.can-attack {
+  border-color: #6ce09d;
+  box-shadow: 0 0 14px rgba(88, 200, 138, 0.36);
+}
+
+.g5c-unit.is-selected {
+  transform: translateY(-4px);
+  border-color: var(--gold-highlight);
+  box-shadow: 0 0 22px rgba(234, 210, 150, 0.55);
+}
+
+.g5c-unit.is-targetable {
+  cursor: pointer;
+  border-color: #ff8e99;
+  box-shadow: 0 0 20px rgba(214, 72, 86, 0.58);
+}
+
+.g5c-unit.is-taunt {
+  border-width: 2px;
+  border-color: var(--lunar-blue);
+}
+
+.g5c-unit-art {
+  position: relative;
+  width: 100%;
+  height: clamp(54px, 7.6dvh, 78px);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: #070d18;
+}
+
+.g5c-unit-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.g5c-unit-tags {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  display: flex;
+  gap: 3px;
+}
+
+.g5c-unit-tag {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(7, 13, 24, 0.86);
+  border: 1px solid rgba(234, 210, 150, 0.45);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.g5c-unit-name {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ivory-bright);
+  overflow-wrap: anywhere;
+}
+
+.g5c-unit-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.g5c-stat-pill {
+  padding: 2px 3px;
+  border-radius: 5px;
+  background: rgba(7, 13, 24, 0.88);
+  border: 1px solid rgba(197, 165, 98, 0.25);
+}
+
+.g5c-stat-pill--atk {
+  color: #f4be6b;
+}
+
+.g5c-stat-pill--def {
+  color: var(--lunar-ice);
+}
+
+.g5c-stat-pill--hp {
+  color: #ff9ba5;
+}
+
+/* Estrutura anã */
+.g5c-structure-slot {
+  position: relative;
+  z-index: 6;
+  width: 138px;
+  padding: 8px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(215, 164, 72, 0.65);
+  background: rgba(20, 34, 56, 0.9);
+  font-size: 0.76rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Faixa contextual central */
+.g5c-battle-banner {
+  position: relative;
+  z-index: 8;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--gold-highlight);
+  background: rgba(8, 15, 28, 0.92);
+  color: var(--ivory-bright);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72);
+}
+
+/* Floating FX */
+.g5c-fx-badge {
+  position: absolute;
+  top: -10px;
+  right: 6px;
+  z-index: 15;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  font-size: 0.75rem;
+  font-weight: 800;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+}
+
+.g5c-fx-badge--damage {
+  background: #9f2532;
+  color: #fff2f3;
+}
+
+.g5c-fx-badge--heal {
+  background: #236f48;
+  color: #e9fff1;
+}
+
+.g5c-fx-badge--buff {
+  background: #7c5c1f;
+  color: #fff4d4;
+}
+
+.g5c-fx-badge--sun {
+  background: #b5651d;
+  color: #fff2db;
+}
+
+.g5c-fx-badge--info {
+  background: #203650;
+  color: #e6f2ff;
+}
+
+/* ---- 3. Doca Unificada do Jogador ---- */
+.g5c-battle-dock {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 18px 10px;
+  background: linear-gradient(180deg, rgba(14, 27, 46, 0.94) 0%, rgba(8, 15, 28, 0.98) 100%);
+  border-top: 1.5px solid rgba(197, 165, 98, 0.56);
+}
+
+.g5c-dock-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.g5c-elixir-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(215, 164, 72, 0.55);
+  background: rgba(11, 20, 34, 0.88);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--gold-highlight);
+}
+
+.g5c-elixir-pill img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.g5c-power-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  max-width: 190px;
+  padding: 6px 12px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(82, 136, 199, 0.62);
+  background: linear-gradient(180deg, rgba(24, 52, 86, 0.92), rgba(11, 24, 44, 0.96));
+  color: var(--ivory-bright);
+  text-align: left;
+  font-size: 0.78rem;
+}
+
+.g5c-power-btn.is-ready {
+  border-color: var(--gold-highlight);
+  box-shadow: 0 0 14px rgba(215, 164, 72, 0.28);
+}
+
+.g5c-power-btn.is-armed {
+  border-color: var(--heroic-cyan);
+  box-shadow: 0 0 18px rgba(84, 224, 255, 0.45);
+}
+
+.g5c-power-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Mão do Jogador */
+.g5c-hand-strip {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px;
+}
+
+.g5c-hand-card {
+  position: relative;
+  flex: 0 0 clamp(104px, 9.6vw, 132px);
+  padding: 6px;
+  border-radius: var(--r-md);
+  border: 1.5px solid rgba(197, 165, 98, 0.42);
+  background: linear-gradient(180deg, rgba(20, 38, 63, 0.96), rgba(9, 17, 30, 0.98));
+  color: var(--ivory-bright);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  transition: transform var(--dur-fast) var(--ease-ui), border-color var(--dur-fast) var(--ease-ui);
+}
+
+.g5c-hand-card.is-playable {
+  border-color: var(--gold-highlight);
+  box-shadow: 0 4px 16px rgba(215, 164, 72, 0.26);
+}
+
+.g5c-hand-card.is-playable:hover {
+  transform: translateY(-4px);
+}
+
+.g5c-hand-card.is-cant-afford {
+  opacity: 0.56;
+}
+
+.g5c-hand-card-art {
+  position: relative;
+  height: clamp(46px, 6.4dvh, 66px);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: #070d18;
+}
+
+.g5c-hand-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.g5c-hand-card-name {
+  font-family: var(--font-display);
+  font-size: 0.71rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.g5c-hand-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  font-size: 0.69rem;
+  color: rgba(230, 215, 180, 0.85);
+}
+
+.g5c-inspect-btn {
+  border: 1px solid rgba(197, 165, 98, 0.45);
+  background: rgba(8, 15, 28, 0.85);
+  color: var(--gold-highlight);
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+  font-size: 0.66rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Turno + Deck */
+.g5c-dock-turn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.g5c-turn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 148px;
+  min-height: 46px;
+  padding: 8px 16px;
+  border-radius: var(--r-md);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1.5px solid rgba(234, 210, 150, 0.85);
+  background: linear-gradient(180deg, #dfbe74 0%, #b58d3f 56%, #886522 100%);
+  color: #130e04;
+}
+
+.g5c-turn-btn.is-waiting {
+  border-color: rgba(197, 165, 98, 0.42);
+  background: linear-gradient(180deg, #1b314f 0%, #101f35 100%);
+  color: var(--ivory);
+  cursor: wait;
+}
+
+.g5c-turn-btn img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Log Drawer */
+.g5c-log-drawer {
+  position: fixed;
+  top: 64px;
+  right: 16px;
+  bottom: 132px;
+  width: min(340px, calc(100vw - 32px));
+  z-index: 40;
+  padding: 14px;
+  border-radius: var(--r-lg);
+  border: var(--border-gold);
+  background: rgba(8, 15, 28, 0.95);
+  box-shadow: var(--shadow-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.g5c-log-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 1024px) {
+  .g5c-battle-shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .g5c-battle-top {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .g5c-battle-controls {
+    justify-content: flex-start;
+  }
+
+  .g5c-battle-dock {
+    grid-template-columns: 1fr;
+  }
+
+  .g5c-dock-player {
+    flex-wrap: wrap;
+  }
+
+  .g5c-hand-strip {
+    justify-content: flex-start;
+  }
+
+  .g5c-dock-turn {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .g5c-lane {
+    flex-wrap: wrap;
+  }
+}

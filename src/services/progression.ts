@@ -7,7 +7,7 @@ import {
   ORIGINAL_HERO_BY_FACTION,
   SECOND_HERO_BY_FACTION,
 } from "@factions/index";
-import type { CardDef, FactionId } from "@factions/types";
+import type { CardDef, DifficultyId, FactionId } from "@factions/types";
 import type { StorageLike } from "@services/audio";
 
 export const PROG_KEY = "cronicas-da-arena-progresso-v1";
@@ -966,6 +966,153 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
       persistProg();
       emit();
       return prog;
+    },
+
+    recordMatchResult(input: {
+      mode: "ai" | "tutorial" | "pvp";
+      race: FactionId;
+      won: boolean;
+      difficulty?: DifficultyId;
+      tutorialPhase?: 1 | 2 | 3 | 4;
+      minionsPlayed: number;
+      spellsPlayed: number;
+      powersUsed: number;
+      heroDamageDealt: number;
+    }): { rewardsText: string[] } {
+      const rewardsText: string[] = [];
+
+      if (input.mode === "tutorial") {
+        const phase = input.tutorialPhase;
+        if (input.won && phase && !prog.tut[`p${phase}`]) {
+          prog.tut[`p${phase}`] = 1;
+          if (phase < 4) {
+            const unlockedRace = RACE_ORDER[phase];
+            defaultDeckIds(unlockedRace).forEach((id) => {
+              prog.owned[id] = 1;
+            });
+            prog.freePulls[unlockedRace] = (prog.freePulls[unlockedRace] || 0) + 10;
+            rewardsText.push(
+              `Fase ${phase} concluída: ${FACTION_LABELS[unlockedRace]} desbloqueados + 10 invocações grátis.`,
+            );
+          } else {
+            prog.gold += 100;
+            defaultDeckIds("dwarf").forEach((id) => {
+              prog.owned[id] = 1;
+            });
+            if (!prog.dwarfGrant) {
+              prog.dwarfGrant = 1;
+              prog.freePulls.dwarf = (prog.freePulls.dwarf || 0) + 10;
+            }
+            rewardsText.push(
+              "Fase 4 concluída: +100 de ouro e Anões desbloqueados com 10 invocações grátis.",
+            );
+          }
+          persistProg();
+          emit();
+        }
+        return { rewardsText };
+      }
+
+      checkDailyAndSeasonResets();
+
+      const bumpMission = (period: "daily" | "weekly", id: string, amount: number) => {
+        if (amount <= 0) return;
+        const counts = prog[period].counts;
+        counts[id] = (counts[id] || 0) + amount;
+      };
+
+      const checkAch = (id: (typeof ACHIEVEMENTS)[number]["id"]) => {
+        if (prog.pass.ach.done[id]) return;
+        const def = ACHIEVEMENTS.find((a) => a.id === id);
+        if (!def) return;
+        const cur =
+          id === "races"
+            ? Object.keys(prog.pass.ach.races).length
+            : id === "streak"
+              ? prog.pass.ach.bestStreak
+              : prog.pass.ach[id] || 0;
+        if (cur >= def.goal) {
+          prog.pass.ach.done[id] = 1;
+          prog.stats.missions += 1;
+          prog.pass.xp += 500;
+          rewardsText.push(`Conquista concluída: ${def.label} (+500 XP).`);
+        }
+      };
+
+      const bumpAch = (
+        id: "wins" | "pvpWins" | "minions" | "spells" | "powers" | "heroDmg" | "dailyDays",
+        amount: number,
+      ) => {
+        if (amount <= 0) return;
+        prog.pass.ach[id] = (prog.pass.ach[id] || 0) + amount;
+        checkAch(id);
+      };
+
+      bumpMission("daily", "minions", input.minionsPlayed);
+      bumpMission("weekly", "minions", input.minionsPlayed);
+      bumpAch("minions", input.minionsPlayed);
+
+      bumpAch("spells", input.spellsPlayed);
+
+      bumpMission("daily", "power", input.powersUsed);
+      bumpMission("weekly", "power", input.powersUsed);
+      bumpAch("powers", input.powersUsed);
+
+      bumpAch("heroDmg", input.heroDamageDealt);
+
+      bumpMission("daily", "play", 1);
+      bumpMission("weekly", "play", 1);
+
+      if (input.won) {
+        bumpMission("daily", "win", 1);
+        bumpMission("weekly", "win", 1);
+        if (!prog.weekly.counts.races) prog.weekly.counts.races = {};
+        prog.weekly.counts.races[input.race] = 1;
+
+        bumpAch("wins", 1);
+        if (input.mode === "pvp" || input.difficulty === "dificil") {
+          bumpAch("pvpWins", 1);
+        }
+        if (!prog.pass.ach.races[input.race]) {
+          prog.pass.ach.races[input.race] = 1;
+          checkAch("races");
+        }
+        prog.pass.ach.streak = (prog.pass.ach.streak || 0) + 1;
+        if (prog.pass.ach.streak > prog.pass.ach.bestStreak) {
+          prog.pass.ach.bestStreak = prog.pass.ach.streak;
+        }
+        checkAch("streak");
+      } else {
+        prog.pass.ach.streak = 0;
+      }
+
+      (["daily", "weekly"] as const).forEach((period) => {
+        const data = prog[period];
+        if (data.xpDone) return;
+        const defs = period === "daily" ? DAILY_MISSIONS : WEEKLY_MISSIONS;
+        const xpEach = period === "daily" ? 50 : 100;
+        const getVal = (id: string) =>
+          id === "races" ? Object.keys(data.counts.races || {}).length : data.counts[id] || 0;
+
+        defs.forEach((def) => {
+          const key = `passXp_${def.id}`;
+          if (getVal(def.id) >= def.goal && !data.claimed[key]) {
+            data.claimed[key] = 1;
+            prog.stats.missions += 1;
+            prog.pass.xp += xpEach;
+            rewardsText.push(`Missão: ${def.label} (+${xpEach} XP).`);
+          }
+        });
+
+        if (defs.every((def) => getVal(def.id) >= def.goal)) {
+          data.xpDone = 1;
+          if (period === "daily") bumpAch("dailyDays", 1);
+        }
+      });
+
+      persistProg();
+      emit();
+      return { rewardsText };
     },
 
     resetProgress(): void {

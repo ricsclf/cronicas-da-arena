@@ -20,6 +20,9 @@ function resolveBridgeFile(urlPath: string): string | null {
   if (/^\/assets\/trilha-[a-z0-9-]+\.mp3$/i.test(clean)) {
     return path.join(__dirname, clean.slice(1));
   }
+  if (/^\/assets\/ui\/ui-[a-z0-9._-]+\.(png|svg)$/i.test(clean)) {
+    return path.join(__dirname, clean.slice(1));
+  }
   if (clean === "/previa/marca.png") {
     return path.join(__dirname, "previa", "marca.png");
   }
@@ -131,6 +134,11 @@ function legacyMediaBridge(): Plugin {
         path.resolve(__dirname, "previa", "art"),
         path.join(distDir, "previa", "art"),
         imgExts,
+      );
+      copyFilteredDir(
+        path.resolve(__dirname, "assets", "ui"),
+        path.join(distDir, "assets", "ui"),
+        new Set([".png", ".svg"]),
       );
     },
   };

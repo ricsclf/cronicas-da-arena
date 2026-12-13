@@ -120,3 +120,14 @@ Unifica música, 13 cues de interface/combate e paisagem sonora procedural em Ty
 - **Firebase & PvP sob demanda (`src/services/firebase.ts`, `src/multiplayer/pvp.ts`):** inicialização lazy via dynamic `import("firebase/*")` somente ao autenticar ou abrir/entrar em sala PvP de 4 caracteres, mantendo visitante local 100% funcional offline sem alterar dados ou regras de produção.
 - **Compatibilidade CI (PR #12):** `playwright.config.ts` usa `channel: process.env.CI ? undefined : "chrome"` para rodar localmente no Google Chrome e no runner `ubuntu-latest` de `.github/workflows/architecture.yml`.
 
+---
+
+## 7. Tela de Batalha React (`BattleScreen` + `BattleController`) — P2.1
+
+Conecta a UI em React diretamente ao motor puro `src/engine/` sem `<iframe>` e sem duplicar regras de combate:
+
+- **`src/services/battle.ts` (`createBattleController` / `battleController`):** store reativa (`subscribe`/`getSnapshot` estável para `useSyncExternalStore`) que encapsula `GameState`, gerencia seleção de atacante e alvos (`PendingTarget` + poderes com alvo `sacrifice`, `draculaDrain`, `lunaAmbush`), dispara `startAttackPhase` antes de ataques aliados, drena eventos do motor (`drainEvents`) para badges flutuantes, log de combate, toasts e cues de áudio, e respeita o estado de **Pausa** (adiando a resposta da IA contra máquina enquanto pausado).
+- **`src/screens/BattleScreen.tsx` + `src/styles/battle.css`:** layout jogável em 3 faixas (`100dvh` no desktop; scroll seguro em mobile) com placa do adversário clicável como alvo de ataque, indicador do relógio 24h (`Dia · Hora · Fase`), arena panorâmica WebP (`/assets/arena/cycle-*.webp`) reativa ao relógio, duas raias de até 4 capangas + estrutura anã, doca unificada com elixir (`assets/ui/ui-elixir-flask.png`), medalhão de poder de herói, mão centralizada com nomes sem truncamento, botão Passar Turno, drawer de Log e modal de fim de partida.
+- **Integração com Progressão (`progressionService.recordMatchResult`):** contabiliza missões diárias, semanais, conquistas e recompensas das 4 fases do Tutorial (desbloqueio de povos + giros grátis + 100 ouro).
+
+
