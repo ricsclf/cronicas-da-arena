@@ -116,7 +116,8 @@ export function PvpScreen() {
               data-testid="pvp-join-room"
               disabled={!isValidRoomCode(roomCodeInput) || pvp.status === "joining"}
               onClick={async () => {
-                const res = await pvpController.joinRoom(roomCodeInput, { race, heroId });
+                const deckIds = progressionService.getDeckIds(race);
+                const res = await pvpController.joinRoom(roomCodeInput, { race, heroId, deckIds });
                 if (!res.ok) toastService.show(pvpController.getSnapshot().message || "Não entrou na sala.", "warn");
               }}
             >
@@ -136,6 +137,27 @@ export function PvpScreen() {
               <div>{pvp.message}</div>
             </div>
             <div className="g5c-row">
+              {pvp.status === "connected" && (
+                <Button
+                  variant="gold"
+                  size="sm"
+                  data-testid="pvp-enter-battle"
+                  onClick={() => {
+                    if (pvp.role === "guest" && !pvp.initialRemoteState) {
+                      toastService.show("Aguardando o anfitrião iniciar a partida...", "info");
+                      return;
+                    }
+                    navigationService.startMatch({
+                      mode: "pvp",
+                      faction: pvp.race,
+                      heroId: pvp.heroId,
+                      roomCode: pvp.roomCode ?? undefined,
+                    });
+                  }}
+                >
+                  Entrar na Arena PvP
+                </Button>
+              )}
               {pvp.roomCode && (
                 <Button
                   variant="danger"

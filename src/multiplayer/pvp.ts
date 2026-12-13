@@ -1,3 +1,4 @@
+import type { GameState, PlayerState } from "@engine/types";
 import type { FactionId } from "@factions/types";
 import { firebaseService } from "@services/firebase";
 
@@ -6,13 +7,40 @@ const ROOM_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 export type PvpRole = "host" | "guest";
 export type PvpStatus = "idle" | "creating" | "waiting" | "joining" | "connected" | "error";
 
+export interface PvpWireAction {
+  kind: string;
+  detail: string;
+}
+
+export interface PvpWireState {
+  v: number;
+  matchId: number;
+  activeRole: PvpRole;
+  awaitingStart: PvpRole | null;
+  over: boolean;
+  day: number;
+  hour: number;
+  turnCount: number;
+  turnStamp: number;
+  uidCounter: number;
+  midnightWarnedDay: number;
+  host: PlayerState;
+  guest: PlayerState;
+  log: string[];
+  lastAction?: PvpWireAction | null;
+}
+
 export interface PvpSnapshot {
   status: PvpStatus;
   roomCode: string | null;
   role: PvpRole | null;
   race: FactionId;
   heroId: string;
+  opponentRace: FactionId | null;
+  opponentHeroId: string | null;
+  opponentDeckIds: string[] | null;
   opponentConnected: boolean;
+  initialRemoteState: PvpWireState | null;
   message: string | null;
 }
 
@@ -32,6 +60,91 @@ export function isValidRoomCode(code: string): boolean {
   return /^[A-HJ-NP-Z2-9]{4}$/.test(code);
 }
 
+function deepClone<T>(val: T): T {
+  return JSON.parse(JSON.stringify(val)) as T;
+}
+
+export function otherPvpRole(role: PvpRole): PvpRole {
+  return role === "host" ? "guest" : "host";
+}
+
+export function buildPvpSnapshot(
+  state: GameState,
+  myRole: PvpRole,
+  prevVersion: number,
+  matchId: number,
+  combatLog: string[],
+  awaitingStart: PvpRole | null,
+  lastAction: PvpWireAction | null = null,
+): PvpWireState {
+  const hostPlayer = deepClone(myRole === "host" ? state.player : state.ai);
+  const guestPlayer = deepClone(myRole === "host" ? state.ai : state.player);
+
+  return {
+    v: prevVersion + 1,
+    matchId,
+    activeRole: state.activeSide === "player" ? myRole : otherPvpRole(myRole),
+    awaitingStart,
+    over: Boolean(state.over),
+    day: state.day,
+    hour: state.hour,
+    turnCount: state.turnCount,
+    turnStamp: state.turnStamp,
+    uidCounter: state.uidCounter,
+    midnightWarnedDay: state.midnightWarnedDay,
+    host: hostPlayer,
+    guest: guestPlayer,
+    log: combatLog.slice(-60),
+    lastAction,
+  };
+}
+
+export function adoptPvpSnapshot(
+  wire: PvpWireState,
+  myRole: PvpRole,
+): { state: GameState; shouldStartMyTurn: boolean; combatLog: string[] } {
+  const localPlayer = deepClone(myRole === "host" ? wire.host : wire.guest);
+  const remotePlayer = deepClone(myRole === "host" ? wire.guest : wire.host);
+
+  localPlayer.side = "player";
+  localPlayer.isAI = false;
+  localPlayer.isRemote = false;
+
+  remotePlayer.side = "ai";
+  remotePlayer.isAI = false;
+  remotePlayer.isRemote = true;
+
+  const state: GameState = {
+    uidCounter: wire.uidCounter,
+    player: localPlayer,
+    ai: remotePlayer,
+    day: wire.day,
+    hour: wire.hour,
+    turnCount: wire.turnCount,
+    over: Boolean(wire.over),
+    started: true,
+    turnStamp: wire.turnStamp,
+    activeSide: wire.activeRole === myRole ? "player" : "ai",
+    difficulty: "medio",
+    tutorial: false,
+    pvp: true,
+    midnightWarnedDay: wire.midnightWarnedDay,
+    pendingTarget: null,
+    lastSummonedUid: null,
+    aiTurnLosses: [],
+    events: [],
+    _spellDmg: false,
+    _mirroring: false,
+    _replayingBC: false,
+  };
+
+  return {
+    state,
+    shouldStartMyTurn: wire.awaitingStart === myRole && !wire.over,
+    combatLog: Array.isArray(wire.log) ? [...wire.log] : [],
+  };
+}
+
 export function createPvpController() {
   let state: PvpSnapshot = {
     status: "idle",
@@ -39,12 +152,18 @@ export function createPvpController() {
     role: null,
     race: "elf",
     heroId: "sylvaris",
+    opponentRace: null,
+    opponentHeroId: null,
+    opponentDeckIds: null,
     opponentConnected: false,
+    initialRemoteState: null,
     message: null,
   };
 
+  let lastSeenVersion = 0;
   let unsubscribeRoom: (() => void) | null = null;
   const listeners = new Set<() => void>();
+  const remoteStateListeners = new Set<(wire: PvpWireState) => void>();
 
   function emit(patch?: Partial<PvpSnapshot>) {
     if (patch) state = { ...state, ...patch };
@@ -68,6 +187,46 @@ export function createPvpController() {
     }
   }
 
+  function handleRoomSnapshot(raw: Record<string, unknown> | null) {
+    if (!raw) return;
+    const role = state.role;
+    if (!role) return;
+
+    const presence = (raw.presence as Record<string, unknown> | undefined) || {};
+    const opponentPresent =
+      role === "host"
+        ? Boolean(presence.guest || raw.guestPresent)
+        : Boolean(presence.host || raw.hostPresent);
+
+    const oppRace = (role === "host" ? raw.guestRace : raw.hostRace) as FactionId | undefined;
+    const oppHero = (role === "host" ? raw.guestHero : raw.hostHero) as string | undefined;
+    const oppDeck = (role === "host" ? raw.guestDeck : raw.hostDeck) as string[] | undefined;
+
+    const wire = raw.state as PvpWireState | undefined;
+    if (wire && typeof wire.v === "number" && wire.v > lastSeenVersion) {
+      lastSeenVersion = wire.v;
+      emit({ initialRemoteState: wire });
+      remoteStateListeners.forEach((cb) => {
+        try {
+          cb(wire);
+        } catch {
+          // isolate remote listener error
+        }
+      });
+    }
+
+    emit({
+      status: opponentPresent ? "connected" : "waiting",
+      opponentConnected: opponentPresent,
+      opponentRace: oppRace ?? state.opponentRace,
+      opponentHeroId: oppHero ?? state.opponentHeroId,
+      opponentDeckIds: Array.isArray(oppDeck) ? oppDeck : state.opponentDeckIds,
+      message: opponentPresent
+        ? `Oponente conectado na sala ${state.roomCode}!`
+        : `Sala ${state.roomCode} pronta. Compartilhe o código com seu adversário.`,
+    });
+  }
+
   return {
     subscribe(listener: () => void): () => void {
       listeners.add(listener);
@@ -76,12 +235,28 @@ export function createPvpController() {
       };
     },
 
+    subscribeRemoteState(listener: (wire: PvpWireState) => void): () => void {
+      remoteStateListeners.add(listener);
+      return () => {
+        remoteStateListeners.delete(listener);
+      };
+    },
+
     getSnapshot(): PvpSnapshot {
       return state;
     },
 
+    getLastVersion(): number {
+      return lastSeenVersion;
+    },
+
+    markVersion(version: number): void {
+      if (version > lastSeenVersion) lastSeenVersion = version;
+    },
+
     async createRoom(opts: { race: FactionId; heroId: string; deckIds: string[] }): Promise<{ ok: boolean; code?: string }> {
       cleanupRoomListener();
+      lastSeenVersion = 0;
       const code = generateRoomCode();
       emit({
         status: "creating",
@@ -89,7 +264,11 @@ export function createPvpController() {
         role: "host",
         race: opts.race,
         heroId: opts.heroId,
+        opponentRace: null,
+        opponentHeroId: null,
+        opponentDeckIds: null,
         opponentConnected: false,
+        initialRemoteState: null,
         message: "Preparando sala PvP...",
       });
 
@@ -107,23 +286,15 @@ export function createPvpController() {
         await rtdb.api.set(roomRef, {
           v: 0,
           createdAt: Date.now(),
+          status: "waiting",
           hostRace: opts.race,
           hostHero: opts.heroId,
-          hostDeckCount: opts.deckIds.length,
-          hostPresent: true,
-          guestPresent: false,
+          hostDeck: opts.deckIds,
+          presence: { host: true, guest: false },
         });
 
-        const guestRef = rtdb.api.ref(rtdb.db, `rooms/${code}/guestPresent`);
-        unsubscribeRoom = rtdb.api.onValue(guestRef, (snap) => {
-          const present = Boolean(snap.val());
-          emit({
-            status: present ? "connected" : "waiting",
-            opponentConnected: present,
-            message: present
-              ? `Oponente conectado na sala ${code}!`
-              : `Sala ${code} pronta. Compartilhe o código com seu adversário.`,
-          });
+        unsubscribeRoom = rtdb.api.onValue(roomRef, (snap) => {
+          handleRoomSnapshot(snap.val() as Record<string, unknown> | null);
         });
 
         emit({
@@ -141,20 +312,25 @@ export function createPvpController() {
       }
     },
 
-    async joinRoom(rawCode: string, opts: { race: FactionId; heroId: string }): Promise<{ ok: boolean }> {
+    async joinRoom(rawCode: string, opts: { race: FactionId; heroId: string; deckIds?: string[] }): Promise<{ ok: boolean }> {
       const code = normalizeRoomCode(rawCode);
       if (!isValidRoomCode(code)) {
         emit({ status: "error", message: "Informe um código válido de 4 caracteres." });
         return { ok: false };
       }
       cleanupRoomListener();
+      lastSeenVersion = 0;
       emit({
         status: "joining",
         roomCode: code,
         role: "guest",
         race: opts.race,
         heroId: opts.heroId,
+        opponentRace: null,
+        opponentHeroId: null,
+        opponentDeckIds: null,
         opponentConnected: false,
+        initialRemoteState: null,
         message: `Conectando à sala ${code}...`,
       });
 
@@ -179,11 +355,19 @@ export function createPvpController() {
           });
           return { ok: false };
         }
+
         await rtdb.api.update(roomRef, {
           guestRace: opts.race,
           guestHero: opts.heroId,
-          guestPresent: true,
+          guestDeck: opts.deckIds ?? [],
+          "presence/guest": true,
         });
+
+        unsubscribeRoom = rtdb.api.onValue(roomRef, (roomSnap) => {
+          handleRoomSnapshot(roomSnap.val() as Record<string, unknown> | null);
+        });
+
+        handleRoomSnapshot(snap.val() as Record<string, unknown> | null);
         emit({
           status: "connected",
           roomCode: code,
@@ -200,22 +384,43 @@ export function createPvpController() {
       }
     },
 
+    async publishState(wire: PvpWireState): Promise<void> {
+      const code = state.roomCode;
+      if (!code) return;
+      if (wire.v > lastSeenVersion) lastSeenVersion = wire.v;
+      const rtdb = await firebaseService.getDatabase().catch(() => null);
+      if (!rtdb) return;
+      const roomRef = rtdb.api.ref(rtdb.db, `rooms/${code}`);
+      await rtdb.api
+        .update(roomRef, {
+          state: wire,
+          status: wire.over ? "finished" : "playing",
+        })
+        .catch(() => {});
+    },
+
     async leaveRoom(): Promise<void> {
       const code = state.roomCode;
       const role = state.role;
       cleanupRoomListener();
+      lastSeenVersion = 0;
       if (code && role) {
         const rtdb = await firebaseService.getDatabase().catch(() => null);
         if (rtdb) {
-          const field = role === "host" ? "hostPresent" : "guestPresent";
-          await rtdb.api.set(rtdb.api.ref(rtdb.db, `rooms/${code}/${field}`), false).catch(() => {});
+          await rtdb.api
+            .set(rtdb.api.ref(rtdb.db, `rooms/${code}/presence/${role}`), false)
+            .catch(() => {});
         }
       }
       emit({
         status: "idle",
         roomCode: null,
         role: null,
+        opponentRace: null,
+        opponentHeroId: null,
+        opponentDeckIds: null,
         opponentConnected: false,
+        initialRemoteState: null,
         message: null,
       });
     },
@@ -223,3 +428,4 @@ export function createPvpController() {
 }
 
 export const pvpController = createPvpController();
+export type PvpController = ReturnType<typeof createPvpController>;

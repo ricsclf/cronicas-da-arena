@@ -130,4 +130,18 @@ Conecta a UI em React diretamente ao motor puro `src/engine/` sem `<iframe>` e s
 - **`src/screens/BattleScreen.tsx` + `src/styles/battle.css`:** layout jogável em 3 faixas (`100dvh` no desktop; scroll seguro em mobile) com placa do adversário clicável como alvo de ataque, indicador do relógio 24h (`Dia · Hora · Fase`), arena panorâmica WebP (`/assets/arena/cycle-*.webp`) reativa ao relógio, duas raias de até 4 capangas + estrutura anã, doca unificada com elixir (`assets/ui/ui-elixir-flask.png`), medalhão de poder de herói, mão centralizada com nomes sem truncamento, botão Passar Turno, drawer de Log e modal de fim de partida.
 - **Integração com Progressão (`progressionService.recordMatchResult`):** contabiliza missões diárias, semanais, conquistas e recompensas das 4 fases do Tutorial (desbloqueio de povos + giros grátis + 100 ouro).
 
+---
+
+## 8. Arena 2.5D, PvP Realtime Sync & Code-Splitting — P2.2
+
+- **Palco 2.5D plugável (`src/animations/arenaVfx.ts`, `src/components/ArenaStage25D.tsx`):**
+  - Define o contrato `ArenaVfxAdapter` (`init`, `setMood`, `triggerBurst`, `destroy`) preparado para troca futura para PixiJS quando os ativos em camadas de `docs/ASSETS-25D-SPEC.md` chegarem.
+  - A implementação atual em Canvas 2D otimizado renderiza feixes solares diurnos (`06h–15h`), névoa crepuscular/lunar (`18h–03h`), vagalumes e bursts reativos ao combate respeitando `visualPrefsService` (`Alto`, `Reduzido`, `Desativado`).
+  - As trocas entre os 8 keyframes WebP 24h usam 2 camadas `<img>` sobrepostas com crossfade suave mantendo a arquitetura fixa sem cortes.
+- **PvP Realtime Sync (`src/multiplayer/pvp.ts`, `src/services/battle.ts`):**
+  - `buildPvpSnapshot` e `adoptPvpSnapshot` serializam `GameState` por papel (`host` / `guest`), espelham a visão local (`player` vs `ai.isRemote = true`), aplicam controle anti-eco por versão monotônica `v` e confirmam início de turno (`awaitingStart: null`) para impedir compra dupla em reconexões, mantendo compatibilidade estrita com `database.rules.json` (`/rooms/$code` com `createdAt`, `hostRace`, `status`, `presence/{host,guest}`).
+- **Code-Splitting (`src/App.tsx`, `vite.config.ts`):**
+  - Telas internas e `BattleScreen` são carregadas sob demanda via `React.lazy` + `Suspense`, com `manualChunks` separando `vendor-react` e `vendor-gsap` e carregamento lazy de Firebase apenas sob ação do usuário.
+
+
 

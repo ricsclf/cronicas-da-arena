@@ -1,13 +1,16 @@
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import gsap from "gsap";
 import { canAfford, heroOf, isMidnightWindow, padHour, phaseName, targetActionEligible, type MinionInstance } from "@engine/index";
 import { CARDS_BY_ID, FACTION_LABELS, HEROES_BY_ID } from "@factions/index";
 import type { CardDef } from "@factions/types";
+import { ArenaStage25D } from "@components/ArenaStage25D";
 import { Badge } from "@components/Badge";
 import { Button } from "@components/Button";
 import { Modal } from "@components/Modal";
 import { audioService } from "@services/audio";
-import { battleController, hourToArenaImage, type FloatingFxItem } from "@services/battle";
+import { battleController, type FloatingFxItem } from "@services/battle";
 import { navigationService } from "@services/navigation";
+import { visualPrefsService } from "@services/visualPrefs";
 
 function renderFxBadges(items: FloatingFxItem[]) {
   return items.map((fx) => (
@@ -77,10 +80,24 @@ function UnitCard({
 export function BattleScreen() {
   const battle = useSyncExternalStore(battleController.subscribe, battleController.getSnapshot);
   const audioSnap = useSyncExternalStore(audioService.subscribe, audioService.getSnapshot);
+  const vfxQuality = useSyncExternalStore(visualPrefsService.subscribe, visualPrefsService.getSnapshot);
   const [logOpen, setLogOpen] = useState(false);
   const [inspectedCard, setInspectedCard] = useState<CardDef | null>(null);
+  const clockRef = useRef<HTMLDivElement | null>(null);
 
   const state = battle.state;
+  const currentHour = state?.hour ?? 6;
+
+  useEffect(() => {
+    const el = clockRef.current;
+    if (!el || vfxQuality === "off") return;
+    gsap.fromTo(
+      el,
+      { scale: 1.08, filter: "brightness(1.3)" },
+      { scale: 1, filter: "brightness(1)", duration: 0.45, ease: "power2.out", clearProps: "transform,filter" },
+    );
+  }, [currentHour, vfxQuality]);
+
   if (!state) return null;
 
   const playerHero = HEROES_BY_ID[state.player.heroId] ?? heroOf(state.player);
@@ -92,7 +109,6 @@ export function BattleScreen() {
     playerHero.power === "lunaAmbush";
 
   const isPlayerTurn = battle.phase === "player" && !state.over;
-  const arenaImg = hourToArenaImage(state.hour);
   const midnightOn = isMidnightWindow(state);
 
   const enemyHeroAttackable =
@@ -111,7 +127,9 @@ export function BattleScreen() {
           ? battle.paused
             ? "Partida pausada aguardando retomada..."
             : "Turno do adversário em andamento..."
-          : null;
+          : battle.phase === "remote-waiting"
+            ? "Aguardando jogada do oponente na sala PvP..."
+            : null;
 
   const enemyHeroFx = battle.floatingFx.filter((f) => f.target === "enemy-hero");
   const playerHeroFx = battle.floatingFx.filter((f) => f.target === "player-hero");
@@ -157,6 +175,7 @@ export function BattleScreen() {
         </div>
 
         <div
+          ref={clockRef}
           className={`g5c-clock-hud ${midnightOn ? "is-midnight" : ""}`.trim()}
           data-testid="battle-clock"
         >
@@ -194,10 +213,14 @@ export function BattleScreen() {
         </div>
       </header>
 
-      {/* 2. Campo de Batalha Panorâmico */}
+      {/* 2. Campo de Batalha Panorâmico 2.5D */}
       <main className="g5c-battle-arena">
-        <img className="g5c-arena-bg" src={arenaImg} alt={`Arena Pátio do Marco às ${padHour(state.hour)}`} />
-        <div className="g5c-arena-veil" />
+        <ArenaStage25D
+          hour={state.hour}
+          faction={state.player.race}
+          burstNonce={battle.burstNonce}
+          burstKind={battle.burstKind}
+        />
 
         {/* Raia do Adversário */}
         <div className="g5c-lane-wrap" aria-label="Campo do adversário">
@@ -404,7 +427,13 @@ export function BattleScreen() {
             onClick={() => battleController.passTurn()}
           >
             <img src="/assets/ui/ui-hourglass-icon.png" alt="" />
-            <span>{isPlayerTurn ? "Passar Turno" : "Vez da IA..."}</span>
+            <span>
+              {isPlayerTurn
+                ? "Passar Turno"
+                : battle.phase === "remote-waiting"
+                  ? "Vez do Oponente"
+                  : "Vez da IA..."}
+            </span>
           </button>
         </div>
       </footer>

@@ -10,6 +10,7 @@ import {
   playCard,
   runAiTurn,
   startAttackPhase,
+  startTurn,
   targetActionEligible,
   useHeroPower,
   type GameEvent,
@@ -17,13 +18,23 @@ import {
   type GameState,
   type Rng,
 } from "@engine/index";
+import type { FactionId } from "@factions/types";
+import type { ArenaVfxBurstKind } from "@animations/arenaVfx";
+import {
+  adoptPvpSnapshot,
+  buildPvpSnapshot,
+  otherPvpRole,
+  type PvpRole,
+  type PvpWireAction,
+  type PvpWireState,
+} from "@multiplayer/pvp";
 import type { AmbiencePeriod, AudioService } from "@services/audio";
 import { audioService } from "@services/audio";
 import type { ActiveMatchInfo } from "@services/navigation";
 import { progressionService, type ProgressionService } from "@services/progression";
 import { toastService } from "@services/toast";
 
-export type BattlePhase = "idle" | "player" | "ai-thinking" | "over";
+export type BattlePhase = "idle" | "player" | "ai-thinking" | "remote-waiting" | "over";
 
 export interface FloatingFxItem {
   id: number;
@@ -46,13 +57,27 @@ export interface BattleSnapshot {
   state: GameState | null;
   phase: BattlePhase;
   paused: boolean;
+  pvpRole: PvpRole | null;
   selectedAttackerUid: number | null;
   heroPowerTargeting: boolean;
   combatLog: string[];
   floatingFx: FloatingFxItem[];
+  burstNonce: number;
+  burstKind: ArenaVfxBurstKind;
   result: GameResult | null;
   rewardsSummary: string[];
   stats: BattleMatchStats;
+}
+
+export interface StartBattleOptions {
+  rng?: Rng;
+  aiDelayMs?: number;
+  pvpRole?: PvpRole;
+  opponentRace?: FactionId;
+  opponentHeroId?: string;
+  opponentDeckIds?: string[];
+  initialWireState?: PvpWireState | null;
+  onPublishPvpState?: (wire: PvpWireState) => void;
 }
 
 export function hourToAmbiencePeriod(hour: number): AmbiencePeriod {
@@ -88,10 +113,17 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   let aiDelayMs = 520;
   let rng: Rng = Math.random;
 
+  let pvpRole: PvpRole | null = null;
+  let pvpVersion = 0;
+  let pvpMatchId = 1;
+  let publishPvpCb: ((wire: PvpWireState) => void) | null = null;
+
   let selectedAttackerUid: number | null = null;
   let heroPowerTargeting = false;
   let combatLog: string[] = [];
   let floatingFx: FloatingFxItem[] = [];
+  let burstNonce = 0;
+  let burstKind: ArenaVfxBurstKind = "clock";
   let result: GameResult | null = null;
   let rewardsSummary: string[] = [];
   let recordedResult = false;
@@ -115,10 +147,13 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       state,
       phase,
       paused,
+      pvpRole,
       selectedAttackerUid,
       heroPowerTargeting,
       combatLog: [...combatLog],
       floatingFx: [...floatingFx],
+      burstNonce,
+      burstKind,
       result,
       rewardsSummary: [...rewardsSummary],
       stats: { ...stats },
@@ -146,6 +181,11 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     }
     fxTimers.forEach((t) => clearTimeout(t));
     fxTimers.clear();
+  }
+
+  function triggerBurst(kind: ArenaVfxBurstKind) {
+    burstNonce += 1;
+    burstKind = kind;
   }
 
   function pushFx(item: Omit<FloatingFxItem, "id">) {
@@ -204,11 +244,13 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           break;
         case "summon":
           audio.playCue("summon");
+          triggerBurst("summon");
           pushFx({ target: "minion", uid: ev.uid, text: "Invocado!", tone: "buff" });
           break;
         case "dmgMinion":
           if (!playedAttackCue) {
             audio.playCue("attack");
+            triggerBurst("attack");
             playedAttackCue = true;
           }
           pushFx({
@@ -221,6 +263,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         case "dmgHero":
           if (!playedAttackCue) {
             audio.playCue("attack");
+            triggerBurst("attack");
             playedAttackCue = true;
           }
           if (ev.side === "enemy" && ev.amount > 0) {
@@ -259,6 +302,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         case "structSummon":
         case "structAct":
           audio.playCue("power");
+          triggerBurst("power");
           pushFx({ target: "arena", text: `${ev.name}: ${ev.text}`, tone: "info" });
           break;
         case "structGone":
@@ -266,6 +310,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           break;
         case "clock":
           audio.playCue("timeShift");
+          triggerBurst("clock");
           audio.setAmbience(hourToAmbiencePeriod(ev.hour), state.player.race);
           pushFx({
             target: "arena",
@@ -295,9 +340,24 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     }
   }
 
+  function publishPvpSnapshot(awaitingStart: PvpRole | null, lastAction: PvpWireAction | null = null) {
+    if (!state || !state.pvp || !pvpRole || !publishPvpCb) return;
+    const wire = buildPvpSnapshot(
+      state,
+      pvpRole,
+      pvpVersion,
+      pvpMatchId,
+      combatLog,
+      awaitingStart,
+      lastAction,
+    );
+    pvpVersion = wire.v;
+    publishPvpCb(wire);
+  }
+
   function executeAiTurnNow() {
-    if (!state || state.over) return;
-    if (paused && !state.pvp) {
+    if (!state || state.over || state.pvp) return;
+    if (paused) {
       aiPendingWhilePaused = true;
       emit();
       return;
@@ -324,11 +384,16 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       return cachedSnapshot;
     },
 
-    startMatch(info: ActiveMatchInfo, opts: { rng?: Rng; aiDelayMs?: number } = {}): void {
+    startMatch(info: ActiveMatchInfo, opts: StartBattleOptions = {}): void {
       clearTimers();
       matchInfo = { ...info };
       rng = opts.rng ?? Math.random;
       aiDelayMs = typeof opts.aiDelayMs === "number" ? opts.aiDelayMs : 520;
+      pvpRole = info.mode === "pvp" ? opts.pvpRole ?? "host" : null;
+      pvpVersion = 0;
+      pvpMatchId = 1;
+      publishPvpCb = opts.onPublishPvpState ?? null;
+
       paused = false;
       aiPendingWhilePaused = false;
       selectedAttackerUid = null;
@@ -340,23 +405,85 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       recordedResult = false;
       stats = { minionsPlayed: 0, spellsPlayed: 0, powersUsed: 0, heroDamageDealt: 0 };
 
+      if (info.mode === "pvp" && opts.initialWireState && pvpRole) {
+        this.adoptRemoteSnapshot(opts.initialWireState);
+        return;
+      }
+
       const deckIds = info.tutorialPhase ? undefined : progression.getDeckIds(info.faction);
       state = createGame({
         playerRace: info.faction,
         playerHeroId: info.heroId,
         playerDeckIds: deckIds,
+        aiRace: opts.opponentRace,
+        aiHeroId: opts.opponentHeroId,
+        aiDeckIds: opts.opponentDeckIds,
         difficulty: info.difficulty,
         tutorialPhase: info.tutorialPhase,
         pvp: info.mode === "pvp",
         rng,
       });
 
-      phase = state.over ? "over" : "player";
+      phase = state.over
+        ? "over"
+        : state.pvp && pvpRole === "guest"
+          ? "remote-waiting"
+          : "player";
+
       audio.setContext("combat");
       audio.setAmbience(hourToAmbiencePeriod(state.hour), state.player.race);
       const initEvents = drainEvents(state);
       processEvents(initEvents);
+      if (state.pvp && pvpRole === "host") {
+        publishPvpSnapshot(null, { kind: "start", detail: "host-init" });
+      }
       emit();
+    },
+
+    adoptRemoteSnapshot(wire: PvpWireState): boolean {
+      if (!matchInfo || matchInfo.mode !== "pvp" || !pvpRole) return false;
+      if (wire.v <= pvpVersion && state !== null) return false;
+
+      pvpVersion = wire.v;
+      pvpMatchId = wire.matchId;
+
+      const adopted = adoptPvpSnapshot(wire, pvpRole);
+      state = adopted.state;
+      combatLog = adopted.combatLog;
+      selectedAttackerUid = null;
+      heroPowerTargeting = false;
+
+      audio.setContext("combat");
+      audio.setAmbience(hourToAmbiencePeriod(state.hour), state.player.race);
+
+      if (wire.lastAction) {
+        if (wire.lastAction.kind === "attack") triggerBurst("attack");
+        else if (wire.lastAction.kind === "spell") triggerBurst("spell");
+        else if (wire.lastAction.kind === "power") triggerBurst("power");
+        else if (wire.lastAction.kind === "play") triggerBurst("summon");
+      }
+
+      if (adopted.shouldStartMyTurn && !state.over) {
+        startTurn(state, "player", { rng, autoPickTargets: false });
+        const events = drainEvents(state);
+        processEvents(events);
+        phase = state.over ? "over" : "player";
+        // Envia confirmação com awaitingStart = null para impedir compra dupla em reconexão
+        publishPvpSnapshot(null, { kind: "confirmTurn", detail: pvpRole });
+      } else if (state.over) {
+        const res: GameResult =
+          state.player.hp <= 0 && state.ai.hp <= 0
+            ? "draw"
+            : state.ai.hp <= 0
+              ? "win"
+              : "lose";
+        finalizeGameOver(res);
+      } else {
+        phase = state.activeSide === "player" ? "player" : "remote-waiting";
+      }
+
+      emit();
+      return true;
     },
 
     playHandCard(handIndex: number): boolean {
@@ -391,10 +518,14 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       else {
         stats.spellsPlayed += 1;
         audio.playCue("spell");
+        triggerBurst("spell");
       }
 
       const events = drainEvents(state);
       processEvents(events);
+      if (!state.pendingTarget && state.pvp) {
+        publishPvpSnapshot(null, { kind: card.kind === "spell" ? "spell" : "play", detail: card.id });
+      }
       emit();
       return true;
     },
@@ -459,8 +590,12 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       if (!ok) return false;
       stats.powersUsed += 1;
       audio.playCue(hero.power === "advanceMoon" ? "timeShift" : "power");
+      triggerBurst(hero.power === "advanceMoon" ? "clock" : "power");
       const events = drainEvents(state);
       processEvents(events);
+      if (state.pvp) {
+        publishPvpSnapshot(null, { kind: "power", detail: hero.power });
+      }
       emit();
       return true;
     },
@@ -484,6 +619,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         if (ok) {
           const events = drainEvents(state);
           processEvents(events);
+          if (state.pvp && !state.pendingTarget) {
+            publishPvpSnapshot(null, { kind: pt.kind, detail: pt.action });
+          }
           emit();
         }
         return ok;
@@ -507,8 +645,12 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         heroPowerTargeting = false;
         stats.powersUsed += 1;
         audio.playCue("power");
+        triggerBurst("power");
         const events = drainEvents(state);
         processEvents(events);
+        if (state.pvp) {
+          publishPvpSnapshot(null, { kind: "power", detail: hero.power });
+        }
         emit();
         return true;
       }
@@ -525,6 +667,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         if (ok) {
           const events = drainEvents(state);
           processEvents(events);
+          if (state.pvp) {
+            publishPvpSnapshot(null, { kind: "attack", detail: `minion:${uid}` });
+          }
           emit();
         } else {
           toast.show("Este ataque não pôde ser concluído.", "warn");
@@ -561,6 +706,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       if (ok) {
         const events = drainEvents(state);
         processEvents(events);
+        if (state.pvp) {
+          publishPvpSnapshot(null, { kind: "attack", detail: "hero" });
+        }
         emit();
       }
       return ok;
@@ -594,6 +742,16 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       processEvents(events);
 
       if (state.over) {
+        if (state.pvp) publishPvpSnapshot(null, { kind: "endTurn", detail: "over" });
+        emit();
+        return true;
+      }
+
+      if (state.pvp && pvpRole) {
+        const nextRole = otherPvpRole(pvpRole);
+        state.activeSide = "ai";
+        phase = "remote-waiting";
+        publishPvpSnapshot(nextRole, { kind: "endTurn", detail: nextRole });
         emit();
         return true;
       }
@@ -629,6 +787,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       phase = "idle";
       paused = false;
       aiPendingWhilePaused = false;
+      pvpRole = null;
+      pvpVersion = 0;
+      publishPvpCb = null;
       selectedAttackerUid = null;
       heroPowerTargeting = false;
       combatLog = [];

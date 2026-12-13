@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { PAUSE_CONTEXT_INFO } from "@factions/narrative";
 import { KEYWORDS } from "@factions/index";
@@ -7,23 +7,25 @@ import { CinematicBackdrop } from "@components/CinematicBackdrop";
 import { ConfirmModal, Modal } from "@components/Modal";
 import { ToastHost } from "@components/ToastHost";
 import { TopBar } from "@components/TopBar";
-import { AccountScreen } from "@screens/AccountScreen";
-import { BattlePassScreen } from "@screens/BattlePassScreen";
-import { BattleScreen } from "@screens/BattleScreen";
-import { CollectionScreen } from "@screens/CollectionScreen";
-import { DailyLoginScreen } from "@screens/DailyLoginScreen";
-import { DecksScreen } from "@screens/DecksScreen";
-import { GachaScreen } from "@screens/GachaScreen";
-import { HeroSelectScreen } from "@screens/HeroSelectScreen";
+import { pvpController } from "@multiplayer/pvp";
 import { HomeScreen } from "@screens/HomeScreen";
-import { ModesScreen } from "@screens/ModesScreen";
-import { PvpScreen } from "@screens/PvpScreen";
-import { RulesScreen } from "@screens/RulesScreen";
-import { SettingsScreen } from "@screens/SettingsScreen";
 import { audioService } from "@services/audio";
 import { battleController } from "@services/battle";
 import { navigationService, type ScreenId } from "@services/navigation";
 import { visualPrefsService } from "@services/visualPrefs";
+
+const ModesScreen = lazy(() => import("@screens/ModesScreen").then((m) => ({ default: m.ModesScreen })));
+const HeroSelectScreen = lazy(() => import("@screens/HeroSelectScreen").then((m) => ({ default: m.HeroSelectScreen })));
+const CollectionScreen = lazy(() => import("@screens/CollectionScreen").then((m) => ({ default: m.CollectionScreen })));
+const DecksScreen = lazy(() => import("@screens/DecksScreen").then((m) => ({ default: m.DecksScreen })));
+const GachaScreen = lazy(() => import("@screens/GachaScreen").then((m) => ({ default: m.GachaScreen })));
+const BattlePassScreen = lazy(() => import("@screens/BattlePassScreen").then((m) => ({ default: m.BattlePassScreen })));
+const DailyLoginScreen = lazy(() => import("@screens/DailyLoginScreen").then((m) => ({ default: m.DailyLoginScreen })));
+const RulesScreen = lazy(() => import("@screens/RulesScreen").then((m) => ({ default: m.RulesScreen })));
+const SettingsScreen = lazy(() => import("@screens/SettingsScreen").then((m) => ({ default: m.SettingsScreen })));
+const AccountScreen = lazy(() => import("@screens/AccountScreen").then((m) => ({ default: m.AccountScreen })));
+const PvpScreen = lazy(() => import("@screens/PvpScreen").then((m) => ({ default: m.PvpScreen })));
+const BattleScreen = lazy(() => import("@screens/BattleScreen").then((m) => ({ default: m.BattleScreen })));
 
 function renderScreen(screen: ScreenId) {
   switch (screen) {
@@ -56,6 +58,14 @@ function renderScreen(screen: ScreenId) {
   }
 }
 
+function ScreenFallback() {
+  return (
+    <div className="g5c-screen" style={{ paddingTop: 40, textAlign: "center", opacity: 0.78 }}>
+      Carregando cenário...
+    </div>
+  );
+}
+
 export function App() {
   const nav = useSyncExternalStore(navigationService.subscribe, navigationService.getSnapshot);
   const vfxQuality = useSyncExternalStore(visualPrefsService.subscribe, visualPrefsService.getSnapshot);
@@ -72,12 +82,33 @@ export function App() {
   useEffect(() => {
     if (nav.activeMatch && nav.activeMatch !== activeMatchRef.current) {
       activeMatchRef.current = nav.activeMatch;
-      battleController.startMatch(nav.activeMatch);
+      if (nav.activeMatch.mode === "pvp") {
+        const pvpSnap = pvpController.getSnapshot();
+        battleController.startMatch(nav.activeMatch, {
+          pvpRole: pvpSnap.role ?? "host",
+          opponentRace: pvpSnap.opponentRace ?? undefined,
+          opponentHeroId: pvpSnap.opponentHeroId ?? undefined,
+          opponentDeckIds: pvpSnap.opponentDeckIds ?? undefined,
+          initialWireState: pvpSnap.role === "guest" ? pvpSnap.initialRemoteState : null,
+          onPublishPvpState: (wire) => {
+            void pvpController.publishState(wire);
+          },
+        });
+      } else {
+        battleController.startMatch(nav.activeMatch);
+      }
     } else if (!nav.activeMatch && activeMatchRef.current) {
       activeMatchRef.current = null;
       battleController.resetMatch();
     }
   }, [nav.activeMatch]);
+
+  useEffect(() => {
+    if (nav.activeMatch?.mode !== "pvp") return;
+    return pvpController.subscribeRemoteState((wire) => {
+      battleController.adoptRemoteSnapshot(wire);
+    });
+  }, [nav.activeMatch?.mode]);
 
   useEffect(() => {
     battleController.setPaused(nav.pauseOpen || nav.abandonModalOpen);
@@ -112,10 +143,12 @@ export function App() {
       )}
 
       {inBattleView ? (
-        <BattleScreen />
+        <Suspense fallback={<ScreenFallback />}>
+          <BattleScreen />
+        </Suspense>
       ) : (
         <main ref={stageRef} className="g5c-stage">
-          {renderScreen(nav.screen)}
+          <Suspense fallback={<ScreenFallback />}>{renderScreen(nav.screen)}</Suspense>
         </main>
       )}
 
@@ -214,7 +247,12 @@ export function App() {
         cancelLabel="Continuar batalha"
         confirmLabel="Abandonar batalha"
         onCancel={() => navigationService.cancelAbandon()}
-        onConfirm={() => navigationService.confirmAbandon()}
+        onConfirm={() => {
+          if (nav.activeMatch?.mode === "pvp") {
+            void pvpController.leaveRoom();
+          }
+          navigationService.confirmAbandon();
+        }}
       />
 
       <ToastHost />

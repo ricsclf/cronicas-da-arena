@@ -165,6 +165,17 @@ export default defineConfig({
       input: {
         v2: path.resolve(__dirname, "v2.html"),
       },
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules/react") || id.includes("node_modules/react-dom")) {
+            return "vendor-react";
+          }
+          if (id.includes("node_modules/gsap")) {
+            return "vendor-gsap";
+          }
+          return undefined;
+        },
+      },
     },
   },
 });

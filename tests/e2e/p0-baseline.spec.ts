@@ -193,6 +193,7 @@ test.describe("Nova Arquitetura v2 (React Nativa sem Iframe + P1.2 Audio + P1.3 
       await page.locator('[data-testid="modes-start-ai"]').click();
 
       await expect(page.locator('[data-screen="match"]')).toBeVisible();
+      await expect(page.locator("[data-arena-vfx]")).toBeAttached();
       await expect(page.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00");
       await expect(page.locator('[data-hand-card]')).toHaveCount(5);
       await checkVisibleImagesLoaded();
@@ -212,9 +213,10 @@ test.describe("Nova Arquitetura v2 (React Nativa sem Iframe + P1.2 Audio + P1.3 
           .toBeGreaterThan(logBefore);
       }
 
-      // Passar Turno -> IA responde -> Relógio avança para 09:00
+      // Passar Turno -> IA responde -> Relógio avança (06:00 -> 09:00+ se IA usar poder/feitiço de relógio)
       await page.locator('[data-testid="battle-end-turn"]').click();
-      await expect(page.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 09:00", { timeout: 10_000 });
+      await expect(page.locator('[data-testid="battle-clock"]')).not.toContainText("Dia 1 · 06:00", { timeout: 10_000 });
+      await expect(page.locator('[data-testid="battle-end-turn"]')).toBeEnabled({ timeout: 10_000 });
       await checkVisibleImagesLoaded();
       await checkNoOverflow();
 
