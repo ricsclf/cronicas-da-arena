@@ -1,3 +1,83 @@
+
+/* Grades dos cards e painéis do lobby. A arena usa seu próprio layout. */
+#tutMenu[data-section=deck] .deckbuilder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(230px, 24vw, 302px);
+  gap: clamp(14px, 2vw, 28px);
+}
+
+#tutMenu[data-section=deck] :is(.db-main, .db-side) {
+  margin-bottom: 0;
+}
+
+#tutMenu[data-section=deck] .db-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--collection-card-min, 168px)), 1fr));
+  gap: clamp(20px, 3vw, 30px) clamp(14px, 2vw, 24px);
+}
+
+#tutMenu[data-section=deck] .db-grid .db-card {
+  max-width: none;
+  margin: 0;
+}
+
+#tutMenu[data-section=gacha] .gacha-banners,
+#tutMenu[data-section=gacha] .gacha-reveal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--summon-card-min, 164px)), 1fr));
+  gap: clamp(10px, 1.5vw, 18px);
+}
+
+#tutMenu[data-section=gacha] .gacha-banners {
+  overflow: visible;
+  padding: 0;
+}
+
+#tutMenu[data-section=gacha] :is(.gacha-banner, .reveal-tile) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 960px) {
+  #tutMenu[data-section=deck] .deckbuilder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #tutMenu[data-section=deck] .db-side {
+    position: static;
+  }
+
+  #tutMenu[data-section=gacha] .free-play > :is(h3, .sub) {
+    position: static;
+    width: auto;
+  }
+
+  #tutMenu[data-section=gacha] .free-play > h3 {
+    margin: 0 0 6px;
+  }
+
+  #tutMenu[data-section=gacha] .free-play > .sub {
+    margin: 0 0 18px;
+  }
+
+  #tutMenu[data-section=gacha] #summonArt {
+    margin-bottom: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  #tutMenu[data-section=deck] .db-grid {
+    --collection-card-min: clamp(110px, 34vw, 150px);
+    padding-inline: 8px;
+  }
+
+  #tutMenu[data-section=gacha] :is(.gacha-banners, .gacha-reveal) {
+    --summon-card-min: 120px;
+  }
+
+  #tutMenu[data-section=gacha] .gacha-banner {
+    min-height: clamp(174px, 50vw, 220px);
+  }
+}
 :is(#cardPreview,#deckPreview) .card-preview-box{
  background:radial-gradient(ellipse at 15% 30%,#29425b99,transparent 57%),linear-gradient(125deg,#152236,#070f1e)!important;
  border:1px solid #d9ad64;border-radius:8px;box-shadow:0 18px 65px #010409b0,inset 0 0 0 5px #0a1222,inset 0 0 0 6px #ae814448;
