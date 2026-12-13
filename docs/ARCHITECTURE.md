@@ -67,15 +67,81 @@ Novo Estado (GameState) + Eventos (GameEvent[])
 ```
 
 - **`src/engine/types.ts`:** contratos de `GameState`, `PlayerState`, `MinionInstance`, `StructureState`, `PendingTarget` serializável e união `GameEvent`.
+- **`src/engine/deck.ts`:** montagem/reembaralhamento de deck, mão inicial (priorizando custo ≤ 3), compra, fadiga após 30 cartas resgatadas e progressão de elixir.
 - **`src/engine/clock.ts`:** ciclo 24h (`+3h`/rodada), dia/noite (`06h–17:59`), janela da meia-noite (`00h` e `03h`), bônus dos Lobisomens (`+3/+3/+3` e `Emboscada Lunar`) e reversão às `06h`.
-- **`src/engine/damage.ts`:** implementação fiel do **DEF-escudo consumível** (`febf33d6`), passiva humana (`+2` dia / `+1` noite), passiva vampírica (queima solar `-5` e cura por aliado morto de dia), `Espelho de Dor`, imunidade a feitiços, mortes e fadiga.
+- **`src/engine/damage.ts`:** implementação fiel do **DEF-escudo consumível** (`febf33d6`), passiva humana (`+2` dia / `+1` noite), passiva vampírica (queima solar `-5` e cura por aliado morto), `Espelho de Dor`, imunidade a feitiços, mortes e verificação de fim de partida.
 - **`src/engine/structures.ts`:** Engenharia Ancestral dos Anões (`Torre Rúnica`, `Forja Ancestral`, `Balista`), reparo de durabilidade, substituição e disparo antes dos ataques ao passar o turno.
-- **`src/engine/abilities.ts`:** resolução de todos os Gritos de Guerra, Feitiços e os 10 Poderes de Herói das 5 facções, além da resolução de alvos pendentes.
-- **`src/engine/combat.ts`:** criação de partida, compra de cartas, elixir por turno, invocação, fluxo de turno e ataques com contra-ataque e `Provocação`.
-- **`src/engine/ai.ts`:** decisão síncrona da IA (`facil`, `medio`, `dificil`) retornando sequência de ações + eventos para playback animado posterior na UI.
+- **`src/engine/abilities.ts`:** resolução de todos os 64 Gritos de Guerra, 39 Feitiços e 10 Poderes de Herói das 5 facções, além da resolução de alvos pendentes.
+- **`src/engine/combat.ts`:** criação de partida, invocação, fluxo de turno (`startTurn`, `startAttackPhase`, `endTurn`) e ataques com contra-ataque e `Provocação`.
+- **`src/engine/ai.ts`:** decisão síncrona da IA (`facil`, `medio`, `dificil`) retornando lista de ações + eventos para playback animado posterior na UI.
+- **`src/engine/index.ts`:** barrel público do motor.
 
 ---
 
-## 4. Contrato de Paridade (`tests/engine/parity.test.ts`)
+## 4. Contrato de Paridade e Divergências para Revisão do Ricardo
 
-Um harness isolado (`tests/engine/legacy-harness.ts`) executa o bloco de regras de `index.html` (`febf33d6`) dentro de `node:vm` usando exatamente o mesmo PRNG seedado do motor TypeScript e compara estados normalizados para garantir 0% de regressão silenciosa em mecânicas.
+Um harness isolado (`tests/engine/legacy-harness.ts`) executa o bloco de regras de `index.html` (`febf33d6`) dentro de `node:vm` usando exatamente o mesmo PRNG seedado do motor TypeScript (`tests/engine/parity.test.ts` + `tests/engine/engine.test.ts`), cobrindo:
+- 100% dos valores distintos de `bc` (64), `spell` (39) e `power` (10) das 135 cartas / 10 heróis.
+- DEF-escudo consumível, ciclo 24h, estruturas anãs, poderes de herói, infiltrado e simulação multi-turno de combate + IA nas 3 dificuldades.
+
+### Divergências Texto × Execução encontradas em `febf33d6` (Decisão do Ricardo)
+O motor TypeScript em `src/engine/` replica **100% do comportamento de execução real** de `febf33d6:index.html` para manter paridade estrita, porém registra abaixo pontos onde o código numérico difere do texto/log antigo para o Ricardo confirmar o valor oficial:
+
+1. **Mártir Arcano (`deathGain`):** execução soma `+5` de elixir (`L6166`) e `resolveBattlecry` loga `5`, mas o log em `killMinion` (`L6167`) ainda imprime `"3 de elixir"`.
+2. **Forja Ancestral (`forge`):** execução concede `+4` de escudo e aplica `−2` de DEF (`L6871–6875`), enquanto a descrição em `STRUCT_DEFS.forge` (`L6801`) e em `brunhilda.powerText` cita `+2 de escudo e −1 de DEF`.
+3. **Ferreiro de Runas (`structBonusDmg`):** execução soma `+3` (`L7476`), enquanto o log (`L7477`) imprime `"+1 de dano"`.
+4. **Fundação Sólida (`solidFoundation`):** execução adiciona `+4` proteções (`L7814`), enquanto o log (`L7816`) cita `"próximas 2 ativações"`.
+5. **Marcha Forçada (`forcedMarch`):** execução reduz `−2` ATK (`L7693`), enquanto o log (`L7694`) cita `"3 de ATK"`.
+6. **Drácula na IA (`draculaDrain`):** poder passou a custar `6` de elixir (`HERO_LIST` e `executeDracula` `L6738`), mas o disparo automático em `aiTakeTurn` (`L8494`) ainda verifica `ai.elixir >= 9`.
+7. **Sentinela do Juízo na IA (`snipePickAI`):** o dano é `6` (`executeSnipe`), mas a heurística de abate na IA (`L6471`) ainda verifica `hp <= 4`.
+
+---
+
+## 5. Serviço Centralizado de Áudio (`src/services/audio.ts`) — P1.2
+
+Unifica música, 13 cues de interface/combate e paisagem sonora procedural em TypeScript estrito, com store reativa (`subscribe`/`getSnapshot` compatível com `useSyncExternalStore`):
+
+- **Mixagem padrão (`DEFAULT_AUDIO_PREFS`):** Geral `80%`, Música `25%`, Efeitos `60%`, Ambiente `35%`, Interface `40%`, `muted: false`, `trackId: "auto"`.
+- **Persistência e migração:** salva em `localStorage["g5c_audio_prefs"]` e migra chaves legadas (`cronicas-da-arena-audio-v1`, `bgmVol`) quando presentes; `resetDefaults()` restaura a mixagem oficial com música em `25%`.
+- **Crossfade 2-canais & garantia de faixa única:** pool de 2 elementos `<audio>` com `transitionEpoch` monotônico para impedir sobreposição durante trocas rápidas de contexto (`menu` ↔ `combat`) e `duckMusic(ratio, durationMs)` para momentos de destaque.
+- **Compatibilidade Safari / iPhone (iOS WebKit):**
+  - Suporte a `AudioContext || webkitAudioContext` com desbloqueio automático no primeiro gesto do usuário (`pointerdown`/`touchstart`/`touchend`/`click`/`keydown`) + buffer silencioso de 1 sample.
+  - Como o iOS ignora alterações em `HTMLAudioElement.volume`, cada canal `<audio>` é conectado via `MediaElementAudioSourceNode -> GainNode -> musicBus -> masterGain -> limiter -> destination` (com fallback automático para `.volume` caso `createMediaElementSource` não esteja disponível).
+  - Atributo `playsInline` / `playsinline`, tratamento silencioso de promessas rejeitadas (`NotAllowedError`) com retomada no `unlock()`, e suspensão/retomada limpa em `visibilitychange`.
+- **Ponte de mídia no Vite (`vite.config.ts`):** `legacyMediaBridge()` serve `/assets/trilha-*.mp3` (incluindo `Range` HTTP 206 para Safari/iOS) e `/previa/{marca.png,scenarios/*,heroes-full/*,art/*}` em dev/preview e copia apenas os ativos necessários para `dist/` no build, evitando duplicar binários no Git e mantendo intactos `assets/` e `previa/`.
+
+---
+
+## 6. Interface React Nativa sem Iframe & Serviços (`P1.3`)
+
+- **Eliminação completa de `<iframe>` em `v2.html`:** o lobby cinematográfico e todas as telas secundárias rodam nativamente em React 19 + Design System (`src/styles/tokens.css`, `src/styles/ui.css`, `src/styles/lobby.css`) sobre palco Canvas 2D + GSAP (`src/components/CinematicBackdrop.tsx`) respeitando qualidade visual (`Alto` / `Reduzido` / `Desativado`) e `prefers-reduced-motion`.
+- **Navegação centralizada (`src/services/navigation.ts`):** histórico, sincronização `#/<tela>` + `popstate`, controle contextual de `Esc` (abre/fecha Menu de Pausa apenas em partida ativa) e bloqueio contra saída/recarregamento acidental (`beforeunload` + `ConfirmModal` ornamentado **Abandonar batalha?**).
+- **Progressão e Economia (`src/services/progression.ts`):** compatível com `localStorage["cronicas-da-arena-progresso-v1"]` e `customDecks` (`cronicas-da-arena-decks-v1`), validando baralhos de 12 cartas (`8 capangas + 4 feitiços`), Invocações (`50/35/10/4/1%`, garantia no pacote 10x, loja de fragmentos), Passe de Batalha (`49 dias / 50 níveis + pós-50`), Login Diário (`30d + Novato 7d`) e Pacote Veterano.
+- **Firebase & PvP sob demanda (`src/services/firebase.ts`, `src/multiplayer/pvp.ts`):** inicialização lazy via dynamic `import("firebase/*")` somente ao autenticar ou abrir/entrar em sala PvP de 4 caracteres, mantendo visitante local 100% funcional offline sem alterar dados ou regras de produção.
+- **Compatibilidade CI (PR #12):** `playwright.config.ts` usa `channel: process.env.CI ? undefined : "chrome"` para rodar localmente no Google Chrome e no runner `ubuntu-latest` de `.github/workflows/architecture.yml`.
+
+---
+
+## 7. Tela de Batalha React (`BattleScreen` + `BattleController`) — P2.1
+
+Conecta a UI em React diretamente ao motor puro `src/engine/` sem `<iframe>` e sem duplicar regras de combate:
+
+- **`src/services/battle.ts` (`createBattleController` / `battleController`):** store reativa (`subscribe`/`getSnapshot` estável para `useSyncExternalStore`) que encapsula `GameState`, gerencia seleção de atacante e alvos (`PendingTarget` + poderes com alvo `sacrifice`, `draculaDrain`, `lunaAmbush`), dispara `startAttackPhase` antes de ataques aliados, drena eventos do motor (`drainEvents`) para badges flutuantes, log de combate, toasts e cues de áudio, e respeita o estado de **Pausa** (adiando a resposta da IA contra máquina enquanto pausado).
+- **`src/screens/BattleScreen.tsx` + `src/styles/battle.css`:** layout jogável em 3 faixas (`100dvh` no desktop; scroll seguro em mobile) com placa do adversário clicável como alvo de ataque, indicador do relógio 24h (`Dia · Hora · Fase`), arena panorâmica WebP (`/assets/arena/cycle-*.webp`) reativa ao relógio, duas raias de até 4 capangas + estrutura anã, doca unificada com elixir (`assets/ui/ui-elixir-flask.png`), medalhão de poder de herói, mão centralizada com nomes sem truncamento, botão Passar Turno, drawer de Log e modal de fim de partida.
+- **Integração com Progressão (`progressionService.recordMatchResult`):** contabiliza missões diárias, semanais, conquistas e recompensas das 4 fases do Tutorial (desbloqueio de povos + giros grátis + 100 ouro).
+
+---
+
+## 8. Arena 2.5D, PvP Realtime Sync & Code-Splitting — P2.2
+
+- **Palco 2.5D plugável (`src/animations/arenaVfx.ts`, `src/components/ArenaStage25D.tsx`):**
+  - Define o contrato `ArenaVfxAdapter` (`init`, `setMood`, `triggerBurst`, `destroy`) preparado para troca futura para PixiJS quando os ativos em camadas de `docs/ASSETS-25D-SPEC.md` chegarem.
+  - A implementação atual em Canvas 2D otimizado renderiza feixes solares diurnos (`06h–15h`), névoa crepuscular/lunar (`18h–03h`), vagalumes e bursts reativos ao combate respeitando `visualPrefsService` (`Alto`, `Reduzido`, `Desativado`).
+  - As trocas entre os 8 keyframes WebP 24h usam 2 camadas `<img>` sobrepostas com crossfade suave mantendo a arquitetura fixa sem cortes.
+- **PvP Realtime Sync (`src/multiplayer/pvp.ts`, `src/services/battle.ts`):**
+  - `buildPvpSnapshot` e `adoptPvpSnapshot` serializam `GameState` por papel (`host` / `guest`), espelham a visão local (`player` vs `ai.isRemote = true`), aplicam controle anti-eco por versão monotônica `v` e confirmam início de turno (`awaitingStart: null`) para impedir compra dupla em reconexões, mantendo compatibilidade estrita com `database.rules.json` (`/rooms/$code` com `createdAt`, `hostRace`, `status`, `presence/{host,guest}`).
+- **Code-Splitting (`src/App.tsx`, `vite.config.ts`):**
+  - Telas internas e `BattleScreen` são carregadas sob demanda via `React.lazy` + `Suspense`, com `manualChunks` separando `vendor-react` e `vendor-gsap` e carregamento lazy de Firebase apenas sob ação do usuário.
+
+
+

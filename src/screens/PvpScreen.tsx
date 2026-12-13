@@ -1,0 +1,176 @@
+import { useState, useSyncExternalStore } from "react";
+import { FACTION_IDS, FACTION_LABELS, HEROES_BY_ID, HERO_IDS_BY_FACTION } from "@factions/index";
+import type { FactionId } from "@factions/types";
+import { Badge } from "@components/Badge";
+import { Button } from "@components/Button";
+import { isValidRoomCode, normalizeRoomCode, pvpController } from "@multiplayer/pvp";
+import { navigationService } from "@services/navigation";
+import { progressionService } from "@services/progression";
+import { toastService } from "@services/toast";
+
+export function PvpScreen() {
+  const nav = useSyncExternalStore(navigationService.subscribe, navigationService.getSnapshot);
+  useSyncExternalStore(progressionService.subscribe, progressionService.getSnapshot);
+  const pvp = useSyncExternalStore(pvpController.subscribe, pvpController.getSnapshot);
+
+  const initialRace: FactionId = progressionService.isRaceUnlocked(nav.selectedFaction)
+    ? nav.selectedFaction
+    : "elf";
+  const [race, setRace] = useState<FactionId>(initialRace);
+  const [roomCodeInput, setRoomCodeInput] = useState("");
+  const heroId = nav.selectedHeroByFaction[race];
+
+  return (
+    <section className="g5c-screen" data-screen="pvp">
+      <div className="g5c-screen-head">
+        <div>
+          <p className="g5c-kicker">Duelo em Tempo Real · Firebase RTDB</p>
+          <h1 className="g5c-title">PvP Online</h1>
+        </div>
+        <Badge tone="lunar">Sala de 4 Caracteres</Badge>
+      </div>
+
+      <article className="g5c-panel" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <div>
+          <strong style={{ color: "var(--gold-highlight)" }}>Povo &amp; Herói para o Duelo</strong>
+          <div className="g5c-row" style={{ marginTop: 8 }}>
+            {FACTION_IDS.map((r) => {
+              const unlocked = progressionService.isRaceUnlocked(r);
+              return (
+                <button
+                  key={r}
+                  type="button"
+                  className={`g5c-pill-btn ${race === r ? "is-active" : ""}`.trim()}
+                  onClick={() => {
+                    if (!unlocked) {
+                      toastService.show(`Desbloqueie ${FACTION_LABELS[r]} no tutorial primeiro.`, "warn");
+                      return;
+                    }
+                    setRace(r);
+                    navigationService.selectFaction(r);
+                  }}
+                >
+                  {!unlocked && <span aria-hidden="true">🔒</span>}
+                  <span>{FACTION_LABELS[r]}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="g5c-row" style={{ marginTop: 8 }}>
+            {HERO_IDS_BY_FACTION[race].map((hid) => {
+              const h = HEROES_BY_ID[hid];
+              const hUnlocked = progressionService.isHeroUnlocked(hid);
+              return (
+                <button
+                  key={hid}
+                  type="button"
+                  className={`g5c-pill-btn ${heroId === hid ? "is-active" : ""}`.trim()}
+                  disabled={!hUnlocked}
+                  onClick={() => navigationService.selectHero(hid)}
+                >
+                  {hUnlocked ? h.name : `🔒 ${h.name}`}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="g5c-grid-2">
+          <div className="g5c-modal-detail" style={{ margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
+            <h2 className="g5c-modal-title" style={{ fontSize: "1.08rem" }}>
+              Criar Nova Sala
+            </h2>
+            <p style={{ margin: 0, fontSize: "0.88rem" }}>
+              Gera um código único de 4 caracteres em <code>rooms/&lt;código&gt;</code> para convidar um adversário.
+            </p>
+            <Button
+              variant="gold"
+              data-testid="pvp-create-room"
+              disabled={pvp.status === "creating"}
+              onClick={async () => {
+                const deckIds = progressionService.getDeckIds(race);
+                const res = await pvpController.createRoom({ race, heroId, deckIds });
+                if (!res.ok) toastService.show(pvpController.getSnapshot().message || "Erro ao criar sala.", "warn");
+              }}
+            >
+              {pvp.status === "creating" ? "Criando..." : "Criar Sala PvP"}
+            </Button>
+          </div>
+
+          <div className="g5c-modal-detail" style={{ margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
+            <h2 className="g5c-modal-title" style={{ fontSize: "1.08rem" }}>
+              Entrar com Código
+            </h2>
+            <input
+              className="g5c-input"
+              type="text"
+              maxLength={4}
+              placeholder="Ex.: K7M9"
+              aria-label="Código da sala PvP"
+              value={roomCodeInput}
+              onChange={(e) => setRoomCodeInput(normalizeRoomCode(e.target.value))}
+            />
+            <Button
+              variant="primary"
+              data-testid="pvp-join-room"
+              disabled={!isValidRoomCode(roomCodeInput) || pvp.status === "joining"}
+              onClick={async () => {
+                const deckIds = progressionService.getDeckIds(race);
+                const res = await pvpController.joinRoom(roomCodeInput, { race, heroId, deckIds });
+                if (!res.ok) toastService.show(pvpController.getSnapshot().message || "Não entrou na sala.", "warn");
+              }}
+            >
+              {pvp.status === "joining" ? "Conectando..." : "Entrar na Sala"}
+            </Button>
+          </div>
+        </div>
+
+        {(pvp.roomCode || pvp.message) && (
+          <div className="g5c-modal-detail" style={{ margin: 0, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+            <div>
+              {pvp.roomCode && (
+                <div style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--gold-highlight)" }}>
+                  Sala {pvp.roomCode}
+                </div>
+              )}
+              <div>{pvp.message}</div>
+            </div>
+            <div className="g5c-row">
+              {pvp.status === "connected" && (
+                <Button
+                  variant="gold"
+                  size="sm"
+                  data-testid="pvp-enter-battle"
+                  onClick={() => {
+                    if (pvp.role === "guest" && !pvp.initialRemoteState) {
+                      toastService.show("Aguardando o anfitrião iniciar a partida...", "info");
+                      return;
+                    }
+                    navigationService.startMatch({
+                      mode: "pvp",
+                      faction: pvp.race,
+                      heroId: pvp.heroId,
+                      roomCode: pvp.roomCode ?? undefined,
+                    });
+                  }}
+                >
+                  Entrar na Arena PvP
+                </Button>
+              )}
+              {pvp.roomCode && (
+                <Button
+                  variant="danger"
+                  size="sm"
+                  onClick={() => void pvpController.leaveRoom()}
+                >
+                  Sair da Sala
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
+      </article>
+    </section>
+  );
+}

@@ -1,0 +1,533 @@
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import gsap from "gsap";
+import { canAfford, heroOf, isMidnightWindow, padHour, phaseName, targetActionEligible, type MinionInstance } from "@engine/index";
+import { CARDS_BY_ID, FACTION_LABELS, HEROES_BY_ID } from "@factions/index";
+import type { CardDef } from "@factions/types";
+import { ArenaStage25D } from "@components/ArenaStage25D";
+import { Badge } from "@components/Badge";
+import { Button } from "@components/Button";
+import { Modal } from "@components/Modal";
+import { audioService } from "@services/audio";
+import { battleController, type FloatingFxItem } from "@services/battle";
+import { navigationService } from "@services/navigation";
+import { visualPrefsService } from "@services/visualPrefs";
+
+function renderFxBadges(items: FloatingFxItem[]) {
+  return items.map((fx) => (
+    <span key={fx.id} className={`g5c-fx-badge g5c-fx-badge--${fx.tone}`}>
+      {fx.text}
+    </span>
+  ));
+}
+
+function UnitCard({
+  minion,
+  side,
+  isSelected,
+  isTargetable,
+  fxItems,
+  onClick,
+}: {
+  minion: MinionInstance;
+  side: "ally" | "enemy";
+  isSelected: boolean;
+  isTargetable: boolean;
+  fxItems: FloatingFxItem[];
+  onClick: () => void;
+}) {
+  const def = CARDS_BY_ID[minion.defId];
+  const imgSrc = def?.artPath ?? `/previa/art/race-${minion.race}.webp`;
+
+  return (
+    <button
+      type="button"
+      data-board-side={side}
+      data-unit-uid={minion.uid}
+      data-can-attack={minion.canAttack ? "true" : "false"}
+      className={[
+        "g5c-unit",
+        side === "ally" && minion.canAttack ? "can-attack" : "",
+        isSelected ? "is-selected" : "",
+        isTargetable ? "is-targetable" : "",
+        minion.taunt ? "is-taunt" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      onClick={onClick}
+      title={`${minion.name} — ATK ${minion.atk} / DEF ${minion.def} / VIDA ${minion.hp}`}
+    >
+      {renderFxBadges(fxItems)}
+      <div className="g5c-unit-art">
+        <img src={imgSrc} alt={minion.name} />
+        <div className="g5c-unit-tags">
+          {minion.taunt && <span className="g5c-unit-tag">🛡</span>}
+          {minion.spellImmune && <span className="g5c-unit-tag">✦</span>}
+          {minion.moonBuffed && <span className="g5c-unit-tag">🌕</span>}
+        </div>
+      </div>
+
+      <div className="g5c-unit-name">{minion.name}</div>
+
+      <div className="g5c-unit-stats">
+        <span className="g5c-stat-pill g5c-stat-pill--atk">{minion.atk}</span>
+        <span className="g5c-stat-pill g5c-stat-pill--def">{minion.def}</span>
+        <span className="g5c-stat-pill g5c-stat-pill--hp">{minion.hp}</span>
+      </div>
+    </button>
+  );
+}
+
+export function BattleScreen() {
+  const battle = useSyncExternalStore(battleController.subscribe, battleController.getSnapshot);
+  const audioSnap = useSyncExternalStore(audioService.subscribe, audioService.getSnapshot);
+  const vfxQuality = useSyncExternalStore(visualPrefsService.subscribe, visualPrefsService.getSnapshot);
+  const [logOpen, setLogOpen] = useState(false);
+  const [inspectedCard, setInspectedCard] = useState<CardDef | null>(null);
+  const clockRef = useRef<HTMLDivElement | null>(null);
+
+  const state = battle.state;
+  const currentHour = state?.hour ?? 6;
+
+  useEffect(() => {
+    const el = clockRef.current;
+    if (!el || vfxQuality === "off") return;
+    gsap.fromTo(
+      el,
+      { scale: 1.08, filter: "brightness(1.3)" },
+      { scale: 1, filter: "brightness(1)", duration: 0.45, ease: "power2.out", clearProps: "transform,filter" },
+    );
+  }, [currentHour, vfxQuality]);
+
+  if (!state) return null;
+
+  const playerHero = HEROES_BY_ID[state.player.heroId] ?? heroOf(state.player);
+  const aiHero = HEROES_BY_ID[state.ai.heroId] ?? heroOf(state.ai);
+  const pt = state.pendingTarget;
+  const heroPowerUsesTarget =
+    playerHero.power === "sacrifice" ||
+    playerHero.power === "draculaDrain" ||
+    playerHero.power === "lunaAmbush";
+
+  const isPlayerTurn = battle.phase === "player" && !state.over;
+  const midnightOn = isMidnightWindow(state);
+
+  const enemyHeroAttackable =
+    isPlayerTurn &&
+    battle.selectedAttackerUid !== null &&
+    !pt &&
+    !battle.heroPowerTargeting;
+
+  const contextualPrompt = pt
+    ? `${pt.label}: ${pt.hint || "Clique em um capanga válido."}`
+    : battle.heroPowerTargeting
+      ? `Alvo de ${playerHero.powerName}: clique no capanga desejado.`
+      : battle.selectedAttackerUid !== null
+        ? "Atacante selecionado: clique em um capanga inimigo ou no herói adversário."
+        : battle.phase === "ai-thinking"
+          ? battle.paused
+            ? "Partida pausada aguardando retomada..."
+            : "Turno do adversário em andamento..."
+          : battle.phase === "remote-waiting"
+            ? "Aguardando jogada do oponente na sala PvP..."
+            : null;
+
+  const enemyHeroFx = battle.floatingFx.filter((f) => f.target === "enemy-hero");
+  const playerHeroFx = battle.floatingFx.filter((f) => f.target === "player-hero");
+
+  return (
+    <div className="g5c-battle-shell" data-screen="match">
+      {/* 1. Área Superior / Adversário */}
+      <header className="g5c-battle-top">
+        <div
+          className={`g5c-enemy-plate ${enemyHeroAttackable ? "is-targetable" : ""}`.trim()}
+          role={enemyHeroAttackable ? "button" : undefined}
+          tabIndex={enemyHeroAttackable ? 0 : undefined}
+          data-testid="enemy-hero-plate"
+          onClick={() => {
+            if (enemyHeroAttackable) battleController.attackEnemyHero();
+          }}
+        >
+          <div className="g5c-hero-avatar-ring">
+            {renderFxBadges(enemyHeroFx)}
+            <img className="g5c-hero-avatar-img" src={aiHero.img} alt={aiHero.name} />
+          </div>
+          <div className="g5c-hero-vitals">
+            <div className="g5c-hero-name-row">
+              <span>{aiHero.name}</span>
+              <span>({FACTION_LABELS[state.ai.race]})</span>
+            </div>
+            <div className="g5c-hp-bar">
+              <div
+                className="g5c-hp-fill"
+                style={{ width: `${Math.max(0, Math.min(100, (state.ai.hp / state.ai.maxHp) * 100))}%` }}
+              />
+              <span className="g5c-hp-label" data-testid="enemy-hero-hp">
+                {state.ai.hp}/{state.ai.maxHp}
+                {state.ai.shield > 0 ? ` (+${state.ai.shield}🛡)` : ""}
+              </span>
+            </div>
+          </div>
+          <div className="g5c-enemy-stats">
+            <span title="Elixir do adversário">💧 {state.ai.elixir}</span>
+            <span title="Cartas na mão do adversário">🃏 {state.ai.hand.length}</span>
+            <span title="Cartas no deck do adversário">📚 {state.ai.deck.length}</span>
+          </div>
+        </div>
+
+        <div
+          ref={clockRef}
+          className={`g5c-clock-hud ${midnightOn ? "is-midnight" : ""}`.trim()}
+          data-testid="battle-clock"
+        >
+          <span>{midnightOn ? "🌕" : state.hour >= 6 && state.hour < 18 ? "☀" : "🌙"}</span>
+          <span>
+            Dia {state.day} · {padHour(state.hour)} · {phaseName(state.hour)}
+          </span>
+        </div>
+
+        <div className="g5c-battle-controls">
+          <button
+            type="button"
+            className={`g5c-pill-btn ${logOpen ? "is-active" : ""}`.trim()}
+            data-testid="battle-log-toggle"
+            onClick={() => setLogOpen((v) => !v)}
+          >
+            Log ({battle.combatLog.length})
+          </button>
+          <button
+            type="button"
+            className="g5c-pill-btn"
+            onClick={() => audioService.toggleMute()}
+            aria-pressed={audioSnap.prefs.muted}
+          >
+            {audioSnap.prefs.muted ? "🔇" : "🔊"}
+          </button>
+          <button
+            type="button"
+            className="g5c-pill-btn is-active"
+            data-testid="battle-open-pause"
+            onClick={() => navigationService.togglePause(true)}
+          >
+            ⏸ Pausa (Esc)
+          </button>
+        </div>
+      </header>
+
+      {/* 2. Campo de Batalha Panorâmico 2.5D */}
+      <main className="g5c-battle-arena">
+        <ArenaStage25D
+          hour={state.hour}
+          faction={state.player.race}
+          burstNonce={battle.burstNonce}
+          burstKind={battle.burstKind}
+        />
+
+        {/* Raia do Adversário */}
+        <div className="g5c-lane-wrap" aria-label="Campo do adversário">
+          {state.ai.structure && (
+            <div className="g5c-structure-slot">
+              <strong style={{ color: "var(--gold-highlight)" }}>{state.ai.structure.name}</strong>
+              <span>Durabilidade: {state.ai.structure.durability}/{state.ai.structure.maxDurability}</span>
+            </div>
+          )}
+          <div className="g5c-lane">
+            {state.ai.board.length === 0 ? (
+              <div className="g5c-lane-empty">Campo adversário vazio</div>
+            ) : (
+              state.ai.board.map((m) => {
+                const targetable = Boolean(
+                  isPlayerTurn &&
+                    ((pt && pt.side === "enemy" && targetActionEligible(pt, m, state.ai)) ||
+                      (battle.heroPowerTargeting && playerHero.power === "draculaDrain") ||
+                      (battle.selectedAttackerUid !== null && !pt && !battle.heroPowerTargeting)),
+                );
+                return (
+                  <UnitCard
+                    key={m.uid}
+                    minion={m}
+                    side="enemy"
+                    isSelected={false}
+                    isTargetable={targetable}
+                    fxItems={battle.floatingFx.filter((f) => f.target === "minion" && f.uid === m.uid)}
+                    onClick={() => battleController.selectTargetMinion("enemy", m.uid)}
+                  />
+                );
+              })
+            )}
+          </div>
+        </div>
+
+        {contextualPrompt && (
+          <div className="g5c-battle-banner" role="status">
+            <span>{contextualPrompt}</span>
+            {(battle.selectedAttackerUid !== null || battle.heroPowerTargeting) && (
+              <Button size="sm" variant="ghost" onClick={() => battleController.cancelSelection()}>
+                Cancelar
+              </Button>
+            )}
+          </div>
+        )}
+
+        {/* Raia do Jogador */}
+        <div className="g5c-lane-wrap" aria-label="Seu campo">
+          {state.player.structure && (
+            <div className="g5c-structure-slot">
+              <strong style={{ color: "var(--gold-highlight)" }}>{state.player.structure.name}</strong>
+              <span>Durabilidade: {state.player.structure.durability}/{state.player.structure.maxDurability}</span>
+            </div>
+          )}
+          <div className="g5c-lane">
+            {state.player.board.length === 0 ? (
+              <div className="g5c-lane-empty">Jogue uma carta da sua mão para invocar aqui</div>
+            ) : (
+              state.player.board.map((m) => {
+                const targetable = Boolean(
+                  isPlayerTurn &&
+                    ((pt && pt.side === "ally" && targetActionEligible(pt, m, state.player)) ||
+                      (battle.heroPowerTargeting &&
+                        (playerHero.power === "sacrifice" || playerHero.power === "lunaAmbush"))),
+                );
+                return (
+                  <UnitCard
+                    key={m.uid}
+                    minion={m}
+                    side="ally"
+                    isSelected={battle.selectedAttackerUid === m.uid}
+                    isTargetable={targetable}
+                    fxItems={battle.floatingFx.filter((f) => f.target === "minion" && f.uid === m.uid)}
+                    onClick={() => battleController.selectTargetMinion("ally", m.uid)}
+                  />
+                );
+              })
+            )}
+          </div>
+        </div>
+      </main>
+
+      {/* 3. Doca Unificada do Jogador */}
+      <footer className="g5c-battle-dock">
+        <div className="g5c-dock-player">
+          <div className="g5c-hero-avatar-ring">
+            {renderFxBadges(playerHeroFx)}
+            <img className="g5c-hero-avatar-img" src={playerHero.img} alt={playerHero.name} />
+          </div>
+          <div className="g5c-hero-vitals">
+            <div className="g5c-hero-name-row">
+              <span>{playerHero.name}</span>
+            </div>
+            <div className="g5c-hp-bar">
+              <div
+                className="g5c-hp-fill"
+                style={{ width: `${Math.max(0, Math.min(100, (state.player.hp / state.player.maxHp) * 100))}%` }}
+              />
+              <span className="g5c-hp-label" data-testid="player-hero-hp">
+                {state.player.hp}/{state.player.maxHp}
+                {state.player.shield > 0 ? ` (+${state.player.shield}🛡)` : ""}
+              </span>
+            </div>
+          </div>
+
+          <div className="g5c-elixir-pill" data-testid="player-elixir" title="Elixir disponível">
+            <img src="/assets/ui/ui-elixir-flask.png" alt="" />
+            <span>{state.player.elixir}</span>
+          </div>
+
+          <button
+            type="button"
+            data-testid="hero-power-btn"
+            className={[
+              "g5c-power-btn",
+              !state.player.heroPowerUsed && state.player.elixir >= playerHero.powerCost && isPlayerTurn ? "is-ready" : "",
+              battle.heroPowerTargeting ? "is-armed" : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+            disabled={!isPlayerTurn || state.player.heroPowerUsed || state.player.elixir < playerHero.powerCost}
+            title={playerHero.powerText}
+            onClick={() => battleController.triggerHeroPower()}
+          >
+            <strong style={{ color: "var(--gold-highlight)" }}>
+              {playerHero.powerName.split("—")[0]?.trim()} · {playerHero.powerCost}💧
+            </strong>
+            <span style={{ opacity: 0.85 }}>
+              {state.player.heroPowerUsed
+                ? "Usado neste turno"
+                : battle.heroPowerTargeting
+                  ? "Selecione alvo"
+                  : heroPowerUsesTarget
+                    ? "Ativar (escolher alvo)"
+                    : "Ativar Poder"}
+            </span>
+          </button>
+        </div>
+
+        <div className="g5c-hand-strip" aria-label="Sua mão de cartas">
+          {state.player.hand.map((card, idx) => {
+            const affordable = canAfford(state.player, card);
+            const boardFull =
+              card.kind === "minion" &&
+              (card.bc === "infiltrate" ? state.ai.board.length >= 4 : state.player.board.length >= 4);
+            const playable = isPlayerTurn && affordable && !boardFull && !pt;
+            return (
+              <div
+                key={`${card.id}-${idx}`}
+                data-hand-card={card.id}
+                data-playable={playable ? "true" : "false"}
+                className={`g5c-hand-card ${playable ? "is-playable" : "is-cant-afford"}`.trim()}
+                role="button"
+                tabIndex={0}
+                onClick={() => battleController.playHandCard(idx)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    battleController.playHandCard(idx);
+                  }
+                }}
+              >
+                <div className="g5c-hand-card-art">
+                  <img
+                    src={card.artPath ?? `/previa/art/race-${card.race}.webp`}
+                    alt={card.name}
+                  />
+                  <span className="g5c-card-cost">{card.cost}</span>
+                </div>
+                <div className="g5c-hand-card-name">{card.name}</div>
+                <div className="g5c-hand-card-foot">
+                  <span>
+                    {card.kind === "minion"
+                      ? `${card.atk ?? 0}/${card.def ?? 0}/${card.hp ?? 0}`
+                      : "Feitiço"}
+                  </span>
+                  <button
+                    type="button"
+                    className="g5c-inspect-btn"
+                    aria-label={`Detalhes de ${card.name}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setInspectedCard(card);
+                    }}
+                  >
+                    ?
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="g5c-dock-turn">
+          <div style={{ fontSize: "0.78rem", color: "rgba(230,215,180,0.8)" }}>
+            📚 Deck {state.player.deck.length} · Resgatadas {state.player.cardsRescued}/30
+          </div>
+          <button
+            type="button"
+            data-testid="battle-end-turn"
+            className={`g5c-turn-btn ${!isPlayerTurn ? "is-waiting" : ""}`.trim()}
+            disabled={!isPlayerTurn}
+            onClick={() => battleController.passTurn()}
+          >
+            <img src="/assets/ui/ui-hourglass-icon.png" alt="" />
+            <span>
+              {isPlayerTurn
+                ? "Passar Turno"
+                : battle.phase === "remote-waiting"
+                  ? "Vez do Oponente"
+                  : "Vez da IA..."}
+            </span>
+          </button>
+        </div>
+      </footer>
+
+      {logOpen && (
+        <aside className="g5c-log-drawer" aria-label="Registro de combate">
+          <div className="g5c-modal-head" style={{ marginBottom: 4 }}>
+            <h2 className="g5c-modal-title" style={{ fontSize: "1rem" }}>
+              Registro de Combate
+            </h2>
+            <Button size="sm" variant="ghost" onClick={() => setLogOpen(false)}>
+              ✕
+            </Button>
+          </div>
+          <div className="g5c-log-list">
+            {battle.combatLog.slice().reverse().map((line, i) => (
+              <div key={i} style={{ paddingBottom: 4, borderBottom: "1px solid rgba(197,165,98,0.14)" }}>
+                {line}
+              </div>
+            ))}
+          </div>
+        </aside>
+      )}
+
+      <Modal open={Boolean(inspectedCard)} title={inspectedCard?.name ?? ""} onClose={() => setInspectedCard(null)}>
+        {inspectedCard && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <div className="g5c-row">
+              <Badge tone="gold">{FACTION_LABELS[inspectedCard.race]}</Badge>
+              <Badge tone="gold">{inspectedCard.cost} Elixir</Badge>
+              {inspectedCard.kind === "minion" && (
+                <Badge tone="lunar">
+                  ATK {inspectedCard.atk ?? 0} · DEF {inspectedCard.def ?? 0} · VIDA {inspectedCard.hp ?? 0}
+                </Badge>
+              )}
+            </div>
+            <img
+              src={inspectedCard.artPath ?? `/previa/art/race-${inspectedCard.race}.webp`}
+              alt={inspectedCard.name}
+              style={{ width: "100%", maxHeight: 220, objectFit: "cover", borderRadius: 10 }}
+            />
+            <p className="g5c-modal-copy" style={{ margin: 0 }}>
+              {inspectedCard.detail || inspectedCard.text || "Sem descrição adicional."}
+            </p>
+          </div>
+        )}
+      </Modal>
+
+      <Modal
+        open={battle.phase === "over"}
+        title={
+          battle.result === "win"
+            ? "Vitória das Cinco Coroas!"
+            : battle.result === "draw"
+              ? "Empate na Arena"
+              : "Derrota no Campo"
+        }
+        ornate
+        sigil={battle.result === "win" ? "♛" : "⚔"}
+      >
+        <p className="g5c-modal-copy">
+          {battle.result === "win"
+            ? "Seu exército prevaleceu sob o pulso do relógio."
+            : battle.result === "draw"
+              ? "Ambos os heróis tombaram no mesmo instante."
+              : "Seu herói caiu em combate. Ajuste seu baralho e tente novamente."}
+        </p>
+        {battle.rewardsSummary.length > 0 && (
+          <div className="g5c-modal-detail">
+            {battle.rewardsSummary.map((line, idx) => (
+              <div key={idx}>{line}</div>
+            ))}
+          </div>
+        )}
+        <div className="g5c-modal-actions">
+          {battle.matchInfo && (
+            <Button
+              variant="gold"
+              onClick={() => battleController.startMatch(battle.matchInfo!)}
+            >
+              Jogar Novamente
+            </Button>
+          )}
+          <Button
+            variant="primary"
+            onClick={() => {
+              battleController.resetMatch();
+              navigationService.confirmAbandon();
+            }}
+          >
+            Voltar ao Lobby
+          </Button>
+        </div>
+      </Modal>
+    </div>
+  );
+}

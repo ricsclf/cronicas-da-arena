@@ -18,7 +18,8 @@
       "@services/*": ["src/services/*"],
       "@components/*": ["src/components/*"],
       "@screens/*": ["src/screens/*"],
-      "@animations/*": ["src/animations/*"]
+      "@animations/*": ["src/animations/*"],
+      "@multiplayer/*": ["src/multiplayer/*"]
     }
   },
   "include": ["src", "tests", "vite.config.ts", "vitest.config.ts", "playwright.config.ts"]

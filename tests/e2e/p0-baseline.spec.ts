@@ -89,9 +89,9 @@ test.describe("Baseline Legado (index.html + lobby iframe)", () => {
   }
 });
 
-test.describe("Nova Arquitetura v2 (Vite + React + Assets extraídos)", () => {
+test.describe("Nova Arquitetura v2 (React Nativa sem Iframe + P1.2 Audio + P1.3 UI)", () => {
   for (const vp of VIEWPORTS) {
-    test(`renderiza v2.html limpo em ${vp.name} (${vp.width}x${vp.height})`, async ({ page }) => {
+    test(`renderiza e navega v2.html limpo em ${vp.name} (${vp.width}x${vp.height})`, async ({ page }) => {
       const pageErrors: string[] = [];
       const consoleErrors: string[] = [];
       page.on("pageerror", (err) => pageErrors.push(err.message));
@@ -99,40 +99,136 @@ test.describe("Nova Arquitetura v2 (Vite + React + Assets extraídos)", () => {
         if (msg.type() === "error") consoleErrors.push(msg.text());
       });
 
+      const checkNoOverflow = async () => {
+        const overflow = await page.evaluate(() => ({
+          scrollW: document.documentElement.scrollWidth,
+          clientW: document.documentElement.clientWidth,
+        }));
+        expect(overflow.scrollW).toBeLessThanOrEqual(overflow.clientW + 2);
+      };
+
+      const checkVisibleImagesLoaded = async () => {
+        const broken = await page.evaluate(() => {
+          const imgs = Array.from(document.querySelectorAll("img"));
+          return imgs
+            .filter((img) => {
+              const style = window.getComputedStyle(img);
+              if (style.display === "none" || style.visibility === "hidden") return false;
+              img.scrollIntoView({ block: "nearest" });
+              return img.complete && img.naturalWidth === 0;
+            })
+            .map((img) => img.getAttribute("src"));
+        });
+        expect(broken).toEqual([]);
+      };
+
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto("/v2.html", { waitUntil: "networkidle" });
 
-      await expect(page.getByRole("heading", { level: 1 })).toContainText("Guerra das Cinco Coroas");
+      // Zero iframe em v2.html
+      await expect(page.locator("iframe")).toHaveCount(0);
+      await expect(page.locator("h1")).toContainText("Guerra das Cinco Coroas");
+      await checkNoOverflow();
+      await checkVisibleImagesLoaded();
 
-      // Alternar horários da arena (06h -> 00h -> 12h) sem falha de imagem
-      await page.locator('[data-hour-btn="00h"]').click();
-      await expect(page.locator("section[aria-label='Ciclo de Horários da Arena'] strong")).toContainText("00h");
-      await page.locator('[data-hour-btn="12h"]').click();
-      await expect(page.locator("section[aria-label='Ciclo de Horários da Arena'] strong")).toContainText("12h");
+      // Alternar cenários na Home
+      await page.locator('[data-home-faction="elf"]').click();
+      await page.locator('[data-home-faction="human"]').click();
 
-      // Validar todas as 5 facções, seus 2 heróis e imagens sem erro de carregamento
+      // Coleção: 5 povos × 27 cartas
+      await page.locator('[data-nav="collection"]').click();
+      await expect(page.locator("h1")).toContainText("Coleção");
       for (const faction of ["human", "elf", "vampire", "werewolf", "dwarf"]) {
-        await page.locator(`[data-faction-tab="${faction}"]`).click();
-        await expect(page.locator("[data-hero-card]")).toHaveCount(2);
+        await page.locator(`[data-collection-faction="${faction}"]`).click();
         await expect(page.locator("[data-card-id]")).toHaveCount(27);
       }
+      await checkVisibleImagesLoaded();
+      await checkNoOverflow();
 
-      const brokenImgs = await page.evaluate(() => {
-        const imgs = Array.from(document.querySelectorAll("img"));
-        return imgs
-          .filter((img) => {
-            img.scrollIntoView();
-            return img.complete && img.naturalWidth === 0;
+      // Voltar -> Decks
+      await page.locator('[data-testid="topbar-back"]').click();
+      await page.locator('[data-nav="decks"]').click();
+      await expect(page.locator("h1")).toContainText("Montador de Decks");
+
+      // Invocações
+      await page.goto("/v2.html#/gacha", { waitUntil: "domcontentloaded" });
+      await expect(page.locator("h1")).toContainText("Invocações");
+
+      // Passe de Batalha
+      await page.goto("/v2.html#/pass", { waitUntil: "domcontentloaded" });
+      await expect(page.locator("h1")).toContainText("Passe de Batalha");
+
+      // Login Diário
+      await page.locator('[data-testid="topbar-daily"]').click();
+      await expect(page.locator("h1")).toContainText("Login Diário");
+
+      // Conta (Pacote Veterano & Visitante)
+      await page.locator('[data-testid="topbar-account"]').click();
+      await expect(page.locator("h1")).toContainText("Conta");
+
+      // PvP
+      await page.goto("/v2.html#/pvp", { waitUntil: "domcontentloaded" });
+      await expect(page.locator("h1")).toContainText("PvP Online");
+
+      // Regras
+      await page.goto("/v2.html#/rules", { waitUntil: "domcontentloaded" });
+      await expect(page.locator("h1")).toContainText("Regras, Povos e Heróis");
+
+      // Configurações: testar slider e Restaurar padrões (Música 25%)
+      await page.goto("/v2.html#/settings", { waitUntil: "domcontentloaded" });
+      await expect(page.locator("h1")).toContainText("Configurações");
+      await page.locator('[data-audio-slider="music"]').fill("65");
+      await expect(page.locator('[data-audio-output="music"]')).toHaveText("65%");
+      await page.locator('[data-testid="settings-reset-defaults"]').click();
+      await expect(page.locator('[data-audio-output="music"]')).toHaveText("25%");
+      await checkNoOverflow();
+
+      // Modos -> Heróis -> Iniciar Partida -> Horários WebP -> Pausa Esc -> Abandono -> Home
+      await page.goto("/v2.html#/heroes", { waitUntil: "domcontentloaded" });
+      for (const faction of ["human", "elf", "vampire", "werewolf", "dwarf"]) {
+        await page.locator(`[data-faction-select="${faction}"]`).click();
+      }
+      await page.goto("/v2.html#/modes", { waitUntil: "domcontentloaded" });
+      await expect(page.locator("h1")).toContainText("Modos de Jogo");
+      await page.locator('[data-testid="modes-start-ai"]').click();
+
+      await expect(page.locator('[data-screen="match"]')).toBeVisible();
+      await expect(page.locator("[data-arena-vfx]")).toBeAttached();
+      await expect(page.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00");
+      await expect(page.locator('[data-hand-card]')).toHaveCount(5);
+      await checkVisibleImagesLoaded();
+      await checkNoOverflow();
+
+      // Jogar uma carta jogável da mão se houver elixir disponível no turno 1
+      const playableCount = await page.locator('[data-hand-card][data-playable="true"]').count();
+      if (playableCount > 0) {
+        const logBeforeText = await page.locator('[data-testid="battle-log-toggle"]').innerText();
+        const logBefore = Number(logBeforeText.match(/\d+/)?.[0] ?? 0);
+        await page.locator('[data-hand-card][data-playable="true"]').first().click();
+        await expect
+          .poll(async () => {
+            const txt = await page.locator('[data-testid="battle-log-toggle"]').innerText();
+            return Number(txt.match(/\d+/)?.[0] ?? 0);
           })
-          .map((img) => img.getAttribute("src"));
-      });
-      expect(brokenImgs).toEqual([]);
+          .toBeGreaterThan(logBefore);
+      }
 
-      const overflow = await page.evaluate(() => ({
-        scrollW: document.documentElement.scrollWidth,
-        clientW: document.documentElement.clientWidth,
-      }));
-      expect(overflow.scrollW).toBeLessThanOrEqual(overflow.clientW + 2);
+      // Passar Turno -> IA responde -> Relógio avança (06:00 -> 09:00+ se IA usar poder/feitiço de relógio)
+      await page.locator('[data-testid="battle-end-turn"]').click();
+      await expect(page.locator('[data-testid="battle-clock"]')).not.toContainText("Dia 1 · 06:00", { timeout: 10_000 });
+      await expect(page.locator('[data-testid="battle-end-turn"]')).toBeEnabled({ timeout: 10_000 });
+      await checkVisibleImagesLoaded();
+      await checkNoOverflow();
+
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog", { name: "Menu de Pausa" })).toBeVisible();
+      await page.locator('[data-testid="pause-abandon"]').click();
+      await expect(page.getByRole("dialog", { name: "Abandonar batalha?" })).toBeVisible();
+      await page.getByRole("button", { name: "Abandonar batalha" }).click();
+
+      await expect(page.locator('[data-screen="home"]')).toBeVisible();
+      await expect(page.locator("iframe")).toHaveCount(0);
+      await checkNoOverflow();
       expect(pageErrors).toEqual([]);
       expect(consoleErrors).toEqual([]);
     });
