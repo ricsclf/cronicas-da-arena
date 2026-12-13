@@ -136,6 +136,12 @@
     #game.patio-marco #playerHand>.card{flex:0 0 clamp(92px,8vw,144px);width:clamp(92px,8vw,144px)}
     #game.patio-marco .patio-actions #endTurnBtn{min-width:170px;width:100%}
   }
+  @media (min-width:900px) and (max-height:560px) {
+    #game.patio-marco .battlefield { padding-top:100px; padding-bottom:14px; }
+    #game.patio-marco .board { min-height:0; flex:1 1 0; padding:2px 6px; }
+    #game.patio-marco .board .minion { --fig-w:clamp(44px,9svh,58px); --fig-h:calc(var(--fig-w)*1.16); }
+    #game.patio-marco #enemyBoard { transform:translateY(clamp(14px,4svh,22px)); }
+  }
   @media(max-width:1023px){
     #game.patio-marco .battlefield:has(.bf-phase-pill:not(.hidden)){padding-top:32px}
     #game.patio-marco .bf-phase-pill{top:4px}

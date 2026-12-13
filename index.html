@@ -2321,7 +2321,7 @@
         color:var(--ink) !important;
       }
     </style>
-    <link rel="stylesheet" href="assets/patio-marco.css?v=mobile3">
+    <link rel="stylesheet" href="assets/patio-marco.css?v=mobile4">
     
   <link rel="stylesheet" href="assets/secoes.css?v=5">
   <link rel="stylesheet" href="assets/cartas.css">
@@ -10751,7 +10751,12 @@
       var H = heroOf(p);
       document.getElementById(prefix + "HeroImg").src = H.img;
       document.getElementById(prefix + "HeroImg").alt = "Retrato de " + H.name;
-      document.getElementById(prefix + "HeroName").textContent = H.name + " · " + raceName(p.race);
+      var heroNameEl = document.getElementById(prefix + "HeroName");
+      var compactHeroName = H.name.split(",")[0].replace(/^(Comandante|Inquisidora|Regente|Sentinela|Conde)\s+/, "");
+      var fullHeroLabel = H.name + " · " + raceName(p.race);
+      heroNameEl.textContent = compactHeroName + " · " + raceName(p.race);
+      heroNameEl.title = fullHeroLabel;
+      heroNameEl.setAttribute("aria-label", fullHeroLabel);
       document.getElementById(prefix + "Passive").textContent = H.passive;
       var hpVal = Math.max(0, p.hp);
       document.getElementById(prefix + "Hp").textContent = hpVal;
@@ -14877,6 +14882,6 @@
     // Initialise turn bookkeeping fields used before the first newGame
     // (G is created in newGame; these defaults live on the state object.)
     </script>
-  <script src="assets/lobby.js?v=mobile3"></script>
+  <script src="assets/lobby.js?v=mobile4"></script>
   </body>
 </html>

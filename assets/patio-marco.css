@@ -239,8 +239,9 @@ body:has(#game.patio-marco:not(.hidden)) .audio-btn :is(.ab-label, .ab-theme, .a
 }
 
 #game.patio-marco .enemy-hero-row .hero-info h3 {
-  white-space: normal;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 #game.patio-marco .hero-card img {
@@ -1585,4 +1586,26 @@ body:has(#game.patio-marco:not(.hidden)) :is(#floatingTip .ft-title, #rulesVeil 
   #game.patio-marco .battlefield[data-time-phase="dawn"] #scene:not(.hour-ready) {
     filter:brightness(1.23) saturate(.9) !important;
   }
+}
+
+
+/* Partida em paisagem com pouca altura: preserva duas linhas de combate e ancoragem visual. */
+@media (min-width: 900px) and (max-height: 560px) {
+  #game.patio-marco:not(.hidden) {
+    grid-template-rows: minmax(0, 1fr) clamp(128px, 27svh, 148px);
+  }
+  #game.patio-marco .battlefield {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  #game.patio-marco .board {
+    min-height: 0;
+    flex: 1 1 0;
+    padding: 2px 6px;
+  }
+  #game.patio-marco .board .minion {
+    --fig-w: clamp(44px, 9svh, 58px);
+    --fig-h: calc(var(--fig-w) * 1.16);
+  }
+  #game.patio-marco #enemyBoard { transform: translateY(clamp(14px, 4svh, 22px)); }
 }
