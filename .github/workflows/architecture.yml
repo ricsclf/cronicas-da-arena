@@ -1,7 +1,7 @@
 name: Validar migração
 on:
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, arch/vite-ts-migration]
   push:
     branches: [arch/vite-ts-migration, integration/p0]
 permissions:
@@ -21,4 +21,5 @@ jobs:
       - run: git diff --exit-code --stat -- src/factions public/assets/extracted
       - run: npm run build
       - run: npm test
+      - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
