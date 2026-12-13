@@ -4,11 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="data:," />
-    <title>Protótipo Jogo de Cartas — Humanos × Elfos × Vampiros × Lobisomens × Anões</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="256x256" href="assets/favicon.png" />
+    <title>Guerra das Cinco Coroas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet" />
     <style>
       /* ==============================================================
          CRÔNICAS DA ARENA — FOLHA ÚNICA ESTILO HEARTHSTONE
@@ -195,6 +197,7 @@
         content:""; position:absolute; left:8px; right:8px; top:50%; height:2px;
         background:var(--danger); transform:rotate(-16deg); border-radius:2px;
       }
+      .audio-btn.audio-next-btn{ padding:0 8px; min-width:30px; justify-content:center; }
 
       /* ---------- 4. mesa de batalha ---------- */
       #game{
@@ -2269,22 +2272,22 @@
       .setup{
         background:
           radial-gradient(ellipse at 50% 0%, rgba(200,150,46,.12), transparent 60%),
-          linear-gradient(180deg, rgba(28,23,17,.98), rgba(16,13,10,.99)) !important;
-        color:var(--ink) !important;
+          linear-gradient(180deg, rgba(28,23,17,.98), rgba(16,13,10,.99));
+        color:var(--ink);
       }
-      .setup h1, .setup h2, .setup h3{ color:var(--gold-bright) !important; }
-      .setup p{ color:var(--ink-soft) !important; }
-      .lobby-title h1{ color:var(--gold-bright) !important; }
-      .lobby-tabs{ background:rgba(0,0,0,.35) !important; }
-      .lobby-tab{ color:var(--ink-soft) !important; }
+      .setup h1, .setup h2, .setup h3{ color:var(--gold-bright); }
+      .setup p{ color:var(--ink-soft); }
+      .lobby-title h1{ color:var(--gold-bright); }
+      .lobby-tabs{ background:rgba(0,0,0,.35); }
+      .lobby-tab{ color:var(--ink-soft); }
       .lobby-tab.active{
-        background:linear-gradient(180deg, #dfb147, #a47218) !important;
-        color:#1f1404 !important;
+        background:linear-gradient(180deg, #dfb147, #a47218);
+        color:#1f1404;
       }
       /* cartões de menu escuros com texto claro — inclui as 4 fases do Tutorial */
       .free-play, .account-bar, .acct-card, .deck-row, .hero-pick-opt, .gacha-banner, .gacha-detail, .mission-box{
-        background:linear-gradient(180deg, rgba(38,31,23,.94), rgba(24,19,14,.96)) !important;
-        color:var(--ink) !important;
+        background:linear-gradient(180deg, rgba(38,31,23,.94), rgba(24,19,14,.96));
+        color:var(--ink);
       }
       .tut-phase{
         background:linear-gradient(180deg, rgba(38,31,23,.94), rgba(24,19,14,.96)) !important;
@@ -2318,6 +2321,10 @@
         color:var(--ink) !important;
       }
     </style>
+    <link rel="stylesheet" href="assets/patio-marco.css?v=24h2">
+    
+  <link rel="stylesheet" href="assets/secoes.css?v=5">
+  <link rel="stylesheet" href="assets/cartas.css">
   </head>
   <body>
     <div class="wrap">
@@ -2332,6 +2339,7 @@
           <button class="btn hidden" id="logToggleBtn" type="button" title="Abrir ou fechar o registro completo da partida">Registro <span class="log-badge-count" id="logCountBadge">0</span></button>
           <button class="btn speed-btn hidden" id="speedBtn" type="button" title="Alternar velocidade das animações de combate (1x / 2x)">1x</button>
         </div>
+        <span id="clockHome" hidden></span>
         <div class="clockbox" id="clockBox" aria-label="Relógio da partida">
           <div class="astrolabe" id="clockAstrolabe" aria-hidden="true"></div>
           <div class="clockmeta">
@@ -2345,6 +2353,9 @@
           <button class="audio-btn" id="musicBtnTop" type="button" data-audio-toggle="music" aria-pressed="true" title="Ligar ou desligar a música temática da sessão atual.">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
             <span class="ab-label">Música</span><span class="ab-theme" id="musicThemeTop"></span><span class="ab-state">ligado</span>
+          </button>
+          <button class="audio-btn audio-next-btn" id="musicNextBtnTop" type="button" data-audio-next="true" aria-label="Próxima música" title="Trocar para a próxima música da trilha">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg>
           </button>
           <button class="audio-btn" id="sfxBtnTop" type="button" data-audio-toggle="sfx" aria-pressed="true" title="Ligar ou desligar os efeitos sonoros.">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
@@ -2364,6 +2375,10 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
               <span class="ab-label">Música</span><span class="ab-theme" id="musicThemeMenu"></span><span class="ab-state">ligado</span>
             </button>
+            <button class="audio-btn audio-next-btn" id="musicNextBtnMenu" type="button" data-audio-next="true" aria-label="Próxima música" title="Trocar para a próxima música da trilha">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg>
+              <span class="ab-label">Próxima</span>
+            </button>
             <button class="audio-btn" id="sfxBtnMenu" type="button" data-audio-toggle="sfx" aria-pressed="true" title="Ligar ou desligar os efeitos sonoros.">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
               <span class="ab-label">Sons</span><span class="ab-state">ligado</span>
@@ -2380,7 +2395,7 @@
           </div>
           <button class="btn primary" id="accountBarGuestBtn" type="button">Jogar como convidado</button>
           <button class="btn" id="accountBarBtn" type="button">Entrar / Criar conta</button>
-          <span class="gold-pill" id="menuGold" title="Ouro: moeda comum do jogo, usada nos giros do gacha">🪙 0 de ouro</span>
+          <span class="gold-pill" id="menuGold" title="Ouro: moeda comum do jogo, usada nas invocações">🪙 0 de ouro</span>
           <button class="btn hidden" id="accountBarLogout" type="button">Sair da conta</button>
         </div>
 
@@ -2388,10 +2403,11 @@
           <button class="lobby-tab active" id="tabBtnAi" type="button" role="tab" aria-selected="true" data-lobby-tab="ai">⚔ Batalha vs IA</button>
           <button class="lobby-tab" id="tabBtnTut" type="button" role="tab" aria-selected="false" data-lobby-tab="tut">📜 Tutorial (4 Fases)</button>
           <button class="lobby-tab" id="tabBtnPvp" type="button" role="tab" aria-selected="false" data-lobby-tab="pvp">🌐 PvP Online</button>
-          <button class="lobby-tab" id="tabBtnDeck" type="button" role="tab" aria-selected="false" data-lobby-tab="deck">🃏 Montador de Deck</button>
-          <button class="lobby-tab" id="tabBtnGacha" type="button" role="tab" aria-selected="false" data-lobby-tab="gacha">🎲 Gacha</button>
-          <button class="lobby-tab" id="tabBtnPass" type="button" role="tab" aria-selected="false" data-lobby-tab="pass">🎟️ Passe de Batalha</button>
-          <button class="lobby-tab" id="tabBtnAccount" type="button" role="tab" aria-selected="false" data-lobby-tab="account">👤 Conta</button>
+          <button class="lobby-tab" id="tabBtnDeck" type="button" role="tab" aria-selected="false" data-lobby-tab="deck">Coleção e Decks</button>
+          <button class="lobby-tab" id="tabBtnGacha" type="button" role="tab" aria-selected="false" data-lobby-tab="gacha">Invocações</button>
+          <button class="lobby-tab" id="tabBtnPass" type="button" role="tab" aria-selected="false" data-lobby-tab="pass">Passe de Batalha</button>
+          <button class="lobby-tab" id="tabBtnDaily" type="button" role="tab" aria-selected="false" data-lobby-tab="daily">Login Diário</button>
+          <button class="lobby-tab" id="tabBtnAccount" type="button" role="tab" aria-selected="false" data-lobby-tab="account">Conta</button>
         </div>
 
         <div class="lobby-panel" id="lobbyPanelAi" role="tabpanel" aria-labelledby="tabBtnAi">
@@ -2408,7 +2424,7 @@
         <div class="lobby-panel hidden" id="lobbyPanelTut" role="tabpanel" aria-labelledby="tabBtnTut">
           <div class="free-play">
             <h3>📜 Tutorial guiado · uma raça por vez</h3>
-            <p class="sub">Quatro fases em ordem para aprender cada mecânica sem pressa: <b>Elfos</b> (elixir), <b>Humanos</b> (Grito de Guerra), <b>Vampiros</b> (noite e sacrifício) e <b>Lobisomens</b> (meia-noite). Você começa só com as cartas básicas dos <b>Elfos</b>: concluir cada fase desbloqueia as cartas básicas da próxima raça e rende <b>10 giros grátis</b> no banner dela. Concluir a <b>Fase 4</b> desbloqueia também os <b>Anões</b> (básicas + 10 giros no banner anão).</p>
+            <p class="sub">Quatro fases em ordem para aprender cada mecânica sem pressa: <b>Elfos</b> (elixir), <b>Humanos</b> (Grito de Guerra), <b>Vampiros</b> (noite e sacrifício) e <b>Lobisomens</b> (meia-noite). Você começa só com as cartas básicas dos <b>Elfos</b>: concluir cada fase desbloqueia as cartas básicas da próxima raça e rende <b>10 invocações grátis</b> no banner dela. Concluir a <b>Fase 4</b> desbloqueia também os <b>Anões</b> (básicas + 10 giros no banner anão).</p>
             <div class="tut-phases" id="tutPhases"></div>
           </div>
         </div>
@@ -2433,8 +2449,8 @@
 
         <div class="lobby-panel hidden" id="lobbyPanelDeck" role="tabpanel" aria-labelledby="tabBtnDeck">
           <div class="free-play">
-            <h3>🃏 Montador de Deck</h3>
-            <p class="sub">Monte um deck por raça com as cartas da sua <b>coleção</b>: <b>8 capangas</b> e <b>4 feitiços</b>, com apenas <b>1 cópia</b> de cada carta. Carta cinza com cadeado ainda não é sua — consiga no <b>Gacha</b> ou na loja de troca dele. O deck montado vale contra a IA e no PvP; a IA joga com o deck padrão ou com um deck aleatório do mesmo conjunto. Sem um deck completo, vale o <b>deck padrão</b> da raça: os 8 capangas originais + os 4 feitiços originais.</p>
+            <h3>Coleção e Decks</h3>
+            <p class="sub">Escolha um povo. Monte o deck com 8 capangas e 4 feitiços, sem repetir cartas.</p>
             <div class="deck-races" id="deckRaces" role="group" aria-label="Raça do deck"></div>
             <div class="deckbuilder">
               <div class="db-main">
@@ -2471,8 +2487,8 @@
 
         <div class="lobby-panel hidden" id="lobbyPanelGacha" role="tabpanel" aria-labelledby="tabBtnGacha">
           <div class="free-play">
-            <h3>🎲 Gacha por raça <small>(versão de teste)</small></h3>
-            <p class="sub">Cada raça tem o próprio banner com as <b>27 cartas</b> dela e o <b>segundo herói da raça como item heroico</b> (o herói básico já vem desbloqueado). Giro avulso: <b>10 de ouro</b>; pacote de 10 giros: <b>100 de ouro</b> e garante pelo menos <b>1 item épico, lendário ou heroico</b>. Carta ou herói repetido vira <b>fragmentos da raça</b> na hora, e com fragmentos você resgata a carta épica (50), a carta lendária (100) ou o herói heroico (100) que escolher na loja de troca. Ouro vem do <b>Passe de Batalha</b>, do <b>login diário</b> e da Fase 4 do tutorial.</p>
+            <div id="summonArt" class="crown-art" aria-hidden="true"></div><h3>Invocações</h3>
+            <p class="sub">Escolha um povo para invocar cartas e heróis. Troque os fragmentos de itens repetidos na loja.</p>
             <div class="gacha-balances" id="gachaBalances"></div>
             <div class="gacha-banners" id="gachaBanners" role="group" aria-label="Banner de cada raça"></div>
             <div id="gachaDetail"></div>
@@ -2482,22 +2498,24 @@
 
         <div class="lobby-panel hidden" id="lobbyPanelPass" role="tabpanel" aria-labelledby="tabBtnPass">
           <div class="free-play">
-            <h3>🎟️ Passe de Batalha</h3>
-            <p class="sub">Temporada de <b>7 semanas</b> com <b>50 níveis</b>. Cada uma das <b>4 missões diárias</b> dá <b>50 XP</b> (200 no total), cada uma das <b>5 semanais</b> dá <b>100 XP</b> (500 no total) e cada <b>conquista da temporada</b> vale <b>500 XP</b>. O XP de cada item é creditado separadamente. Recompensas: nível comum <b>50 moedas</b>, nível terminado em 5 <b>200 moedas</b>, múltiplo de 10 <b>carta épica à escolha</b>, nível 50 <b>carta lendária à escolha</b> — e depois do 50, cada 1.000 XP rende mais 50 moedas. Contadores valem contra a IA e no PvP; o tutorial não conta.</p>
+            <h3>Passe de Batalha</h3>
+            <p class="sub">Cumpra missões, ganhe XP e resgate as recompensas dos 50 níveis.</p>
             <div id="passWrap"></div>
           </div>
         </div>
 
+        <div class="lobby-panel hidden" id="lobbyPanelDaily" role="tabpanel" aria-labelledby="tabBtnDaily">
+          <div class="free-play"><h3>Login Diário</h3><p class="sub">Volte a cada dia para resgatar uma recompensa. Seu progresso continua mesmo se você perder um dia.</p>
+          <div id="dailyRewards"></div></div></div>
         <div class="lobby-panel hidden" id="lobbyPanelAccount" role="tabpanel" aria-labelledby="tabBtnAccount">
           <div class="free-play">
-            <h3>👤 Sua conta</h3>
-            <p class="sub">A conta guarda seu <b>perfil de jogador</b>: nome, decks montados, heróis escolhidos, configurações de música e sons, moedas, coleção de cartas, missões e conquistas — tudo volta quando você entra, em qualquer aparelho, e você continua logado neste aparelho até sair da conta. Sem conta, você continua jogando como <b>visitante</b>, com o progresso salvo neste aparelho; ao criar a conta, esse progresso migra para ela. Sua senha fica só no <b>Firebase Authentication</b>: ela nunca é salva no banco do jogo.</p>
+            <h3>Minha conta</h3><p class="sub">Entre para sincronizar seus decks, sua coleção e seu progresso.</p>
 
             <div id="acctLoggedOut">
               <div class="acct-guest">
                 <div class="acct-guest-text">
                   <b>Jogar como convidado</b>
-                  <span>Não precisa de conta: jogue agora — Batalha vs IA, Tutorial, PvP Online, Montador de Deck, Gacha e Passe de Batalha. O progresso fica salvo neste aparelho.</span>
+                  <span>Seu progresso fica salvo neste aparelho.</span>
                 </div>
                 <button class="btn primary big" id="acctGuestBtn" type="button">Jogar como convidado</button>
               </div>
@@ -2560,7 +2578,7 @@
               <div class="acct-msg" id="acctMsgIn" role="alert"></div>
             </div>
             <div class="acct-veteran" id="veteranPack">
-              <span id="veteranPackText"><b>Pacote veterano (teste):</b> para quem já sabe jogar e não vai fazer o tutorial — desbloqueia as <b>5 raças</b> com as cartas básicas de cada uma (incluindo os Anões, com 10 giros grátis no banner anão), marca as 4 fases do tutorial como concluídas e credita <b>10.000 de ouro</b> (1.000 giros no Gacha). Resgatável uma única vez por perfil; jogadores novos seguem pelo tutorial normalmente.</span>
+              <span id="veteranPackText"><b>Pacote veterano (teste):</b> para quem já sabe jogar e não vai fazer o tutorial — desbloqueia as <b>5 raças</b> com as cartas básicas de cada uma (incluindo os Anões, com 10 invocações grátis no banner anão), marca as 4 fases do tutorial como concluídas e credita <b>10.000 de ouro</b> (1.000 giros em Invocações). Resgatável uma única vez por perfil; jogadores novos seguem pelo tutorial normalmente.</span>
               <button class="btn primary big" id="veteranPackBtn" type="button">Resgatar pacote veterano (teste)</button>
             </div>
             <div class="acct-reset">
@@ -2604,6 +2622,7 @@
         <div class="side-label"><span id="enemyLabel">Inimigo</span><span id="enemyHandInfo"></span></div>
         <div class="battlefield" id="battlefield" aria-label="Campo de batalha">
           <div id="scene" aria-hidden="true">
+            <video id="sceneCycleVideo" class="scene-cycle-video" data-film="assets/arena-ciclo-24h.mp4" poster="assets/patio-panorama.webp" muted playsinline preload="auto" aria-hidden="true"></video>
             <div class="scene-sky"></div>
             <div class="scene-stars" id="sceneStars"></div>
             <div class="scene-sun" id="sceneSun"></div>
@@ -2695,6 +2714,7 @@
 
         <div class="side-label hand-label"><span>Sua mão</span></div>
         <div class="hand" id="playerHand"></div>
+        <div id="patioActions" hidden></div>
 
         <div class="tut-coach hidden" id="tutCoach" role="dialog" aria-label="Treinador do tutorial">
           <div class="tut-coach-top">
@@ -2867,7 +2887,7 @@
     <div class="card-preview-veil hidden" id="heroPick">
       <div class="card-preview-box" role="dialog" aria-modal="true" aria-labelledby="heroPickTitle">
         <div class="preview-side">
-          <p class="preview-kind">Herói básico sempre desbloqueado · segundo herói é heroico do Gacha</p>
+          <p class="preview-kind">Herói básico sempre desbloqueado · segundo herói é heroico das Invocações</p>
           <h3 id="heroPickTitle">Escolha o herói</h3>
           <div class="hero-pick-options" id="heroPickOptions"></div>
           <div class="preview-actions">
@@ -3460,7 +3480,7 @@
         detail:"As duas ativações extras não consomem durabilidade: a estrutura termina com a durabilidade cheia. Na Torre Rúnica, é 1 de dano em cada ativação (2 no total), ignorando a DEF. Como toda construção anã, ela resolve por completo antes de qualquer capanga atacar. Sem estrutura em campo, o feitiço não faz nada." }
     ];
     /* HERÓIS — dois por raça: o básico (sempre desbloqueado) e o
-       segundo herói, item LENDÁRIO do banner da raça no Gacha (também
+       segundo herói, item LENDÁRIO do banner da raça em Invocações (também
        resgatável por 100 fragmentos da raça na loja de troca). A escolha
        é feita tocando no cartão da raça no menu (o cartão continua
        mostrando SÓ 1 herói: o selecionado). O tutorial usa sempre os
@@ -3529,7 +3549,7 @@
     }
     function heroLockText(race){
       var H = HERO_LIST[SECOND_HERO[race]];
-      return "🔒 " + (H ? H.name : "Segundo herói") + ": herói heroico dos " + raceName(race) + " — sorteie no banner da raça (aba Gacha), resgate na loja de troca por 100 fragmentos da raça ou escolha no dia 30 do login diário.";
+      return "🔒 " + (H ? H.name : "Segundo herói") + ": herói heroico dos " + raceName(race) + " — sorteie no banner da raça (aba Invocações), resgate na loja de troca por 100 fragmentos da raça ou escolha no dia 30 do login diário.";
     }
     function heroOf(p){
       if (p && p.heroId && HERO_LIST[p.heroId]) return HERO_LIST[p.heroId];
@@ -3925,16 +3945,80 @@
        Arquitetura com 5 submixes (pad, ostinato, metais, coro, percussão), agendador
        de alta precisão (25ms / lookahead 140ms), vozes formantes/metais/spiccato e
        camadas reativas à Meia-Noite (00h–02h) e Vida Crítica (<= 10 HP). */
+    var BGM_TRACKS = [
+      { id: "coroas",  src: "assets/trilha-cinco-coroas.mp3",   name: "Guerra das Cinco Coroas", moods: ["calm", "battle"], battlePriority: false },
+      { id: "saga",    src: "assets/trilha-coroas-alvorada.mp3", name: "Crônicas da Alvorada",    moods: ["calm", "battle"], battlePriority: false },
+      { id: "duelo",   src: "assets/trilha-duelo-tatico.mp3",    name: "Marcha do Pátio",         moods: ["battle"],         battlePriority: true  },
+      { id: "colosso", src: "assets/trilha-furia-tita.mp3",      name: "Fúria das Coroas",        moods: ["battle"],         battlePriority: true  }
+    ];
+    var BGM_TRACK_SRC = BGM_TRACKS[0].src;
+    var AUDIO_PREFS_KEY = "cronicas_audio_prefs";
     var AudioSys = {
       ctx: null, comp: null, musicGain: null, sfxGain: null, noiseBuf: null,
       padBus: null, ostinatoBus: null, brassBus: null, choirBus: null, percBus: null,
       reverb: null, reverbSend: null, delayNode: null, delaySend: null,
+      bgmEl: null, bgmOutEl: null, bgmFailed: false, bgmFailedIds: {},
+      bgmFadeTimer: null, bgmOutFadeTimer: null, bgmVol: 0.25, musicGainLevel: 0.25,
+      bgmTrackId: null, bgmLastBattleId: null, bgmQueue: { calm: [], battle: [], all: [] },
       musicOn: true, sfxOn: true,
       mode: "calm",                          // "calm" = menu · "battle" = partida
       race: "menu",                          // "menu" | "human" | "elf" | "vampire" | "werewolf"
       timer: null, step: 0, nextTime: 0,
       lastPlay: {}
     };
+    (function audioLoadLocalPrefs(){
+      try {
+        if (!window.localStorage) return;
+        var clamp01 = function(v){ return Math.max(0, Math.min(1, v)); };
+        var rawDirect = window.localStorage.getItem("bgmVol");
+        if (rawDirect !== null && rawDirect !== ""){
+          var vd = Number(rawDirect);
+          if (isFinite(vd)){
+            AudioSys.bgmVol = clamp01(vd);
+            AudioSys.musicGainLevel = AudioSys.bgmVol;
+          }
+        }
+        var rawShared = window.localStorage.getItem("g5c_audio_prefs");
+        if (rawShared){
+          var ps = JSON.parse(rawShared);
+          if (ps && typeof ps === "object"){
+            if (typeof ps.music === "number" && isFinite(ps.music)){
+              AudioSys.bgmVol = clamp01(ps.music);
+              AudioSys.musicGainLevel = AudioSys.bgmVol;
+            }
+            if (typeof ps.muted === "boolean" && ps.muted){
+              AudioSys.musicOn = false;
+              AudioSys.sfxOn = false;
+            }
+          }
+        }
+        var rawOwn = window.localStorage.getItem(AUDIO_PREFS_KEY);
+        if (rawOwn){
+          var po = JSON.parse(rawOwn);
+          if (po && typeof po === "object"){
+            if (typeof po.bgmVol === "number" && isFinite(po.bgmVol)){
+              AudioSys.bgmVol = clamp01(po.bgmVol);
+              AudioSys.musicGainLevel = (typeof po.musicGainLevel === "number" && isFinite(po.musicGainLevel))
+                ? clamp01(po.musicGainLevel)
+                : AudioSys.bgmVol;
+            }
+            if (typeof po.musicOn === "boolean") AudioSys.musicOn = po.musicOn;
+            if (typeof po.sfxOn === "boolean") AudioSys.sfxOn = po.sfxOn;
+          }
+        }
+      } catch (e){}
+    })();
+    function audioSaveLocalPrefs(){
+      try {
+        if (!window.localStorage) return;
+        window.localStorage.setItem(AUDIO_PREFS_KEY, JSON.stringify({
+          bgmVol: AudioSys.bgmVol,
+          musicGainLevel: AudioSys.musicGainLevel,
+          musicOn: !!AudioSys.musicOn,
+          sfxOn: !!AudioSys.sfxOn
+        }));
+      } catch (e){}
+    }
     var MUS_TRACK_NAMES = {
       menu: "Taverna do Lobo",
       human: "Marcha da Alvorada",
@@ -4097,7 +4181,7 @@
           AudioSys.comp.connect(ctx.destination);
 
           AudioSys.musicGain = ctx.createGain();
-          AudioSys.musicGain.gain.value = AudioSys.musicOn ? 0.58 : 0.0001;
+          AudioSys.musicGain.gain.value = AudioSys.musicOn ? AudioSys.musicGainLevel : 0.0001;
           AudioSys.musicGain.connect(AudioSys.comp);
 
           // 5 submixes temáticos roteados ao barramento principal de música
@@ -4492,9 +4576,209 @@
       }
     }
 
-    function audioStartMusic(){
+    function audioHealthyTracks(modeOrAll){
+      var healthy = BGM_TRACKS.filter(function(t){ return !AudioSys.bgmFailedIds[t.id]; });
+      if (!healthy.length || modeOrAll === "all") return healthy;
+      var filtered = healthy.filter(function(t){ return t.moods.indexOf(modeOrAll) !== -1; });
+      return filtered.length ? filtered : healthy;
+    }
+    function audioGetCurrentTrack(){
+      if (!AudioSys.bgmTrackId) return null;
+      for (var i = 0; i < BGM_TRACKS.length; i++){
+        if (BGM_TRACKS[i].id === AudioSys.bgmTrackId) return BGM_TRACKS[i];
+      }
+      return null;
+    }
+    function audioShuffleIds(ids){
+      var arr = ids.slice();
+      for (var i = arr.length - 1; i > 0; i--){
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      return arr;
+    }
+    function audioFindTrackInPool(pool, id){
+      for (var i = 0; i < pool.length; i++){
+        if (pool[i].id === id) return pool[i];
+      }
+      return null;
+    }
+    function audioPickNextTrack(modeOrAll, opts){
+      var bucket = (modeOrAll === "calm" || modeOrAll === "battle") ? modeOrAll : "all";
+      var pool = audioHealthyTracks(bucket);
+      if (!pool.length) return null;
+
+      if (opts && opts.preferBattleOpener){
+        var prios = pool.filter(function(t){ return t.battlePriority; });
+        if (prios.length){
+          var cands = prios.filter(function(t){
+            return t.id !== AudioSys.bgmLastBattleId && t.id !== AudioSys.bgmTrackId;
+          });
+          if (!cands.length) cands = prios.filter(function(t){ return t.id !== AudioSys.bgmTrackId; });
+          if (!cands.length) cands = prios;
+          var chosen = cands[Math.floor(Math.random() * cands.length)];
+          AudioSys.bgmLastBattleId = chosen.id;
+          AudioSys.bgmQueue.battle = AudioSys.bgmQueue.battle.filter(function(id){ return id !== chosen.id; });
+          return chosen;
+        }
+      }
+
+      if (bucket === "calm" && AudioSys.bgmTrackId === null){
+        var starter = audioFindTrackInPool(pool, "coroas");
+        if (starter){
+          var restCalm = pool.filter(function(t){ return t.id !== "coroas"; }).map(function(t){ return t.id; });
+          AudioSys.bgmQueue.calm = audioShuffleIds(restCalm);
+          return starter;
+        }
+      }
+
+      var poolIds = {};
+      pool.forEach(function(t){ poolIds[t.id] = true; });
+      var q = (AudioSys.bgmQueue[bucket] || []).filter(function(id){ return !!poolIds[id]; });
+      if (!q.length){
+        q = audioShuffleIds(pool.map(function(t){ return t.id; }));
+        if (pool.length > 1 && AudioSys.bgmTrackId){
+          var curIdx = q.indexOf(AudioSys.bgmTrackId);
+          if (curIdx !== -1 && curIdx < q.length - 1){
+            q.splice(curIdx, 1);
+            q.push(AudioSys.bgmTrackId);
+          }
+        }
+      } else if (pool.length > 1 && q[0] === AudioSys.bgmTrackId){
+        var first = q.shift();
+        q.push(first);
+      }
+
+      var nextId = q.shift();
+      AudioSys.bgmQueue[bucket] = q;
+      return audioFindTrackInPool(pool, nextId) || pool[0];
+    }
+    function audioClearFade(timerKey){
+      if (AudioSys[timerKey]){
+        clearInterval(AudioSys[timerKey]);
+        AudioSys[timerKey] = null;
+      }
+    }
+    function audioFadeEl(el, targetVol, durationMs, pauseAtZero, timerKey, onDone){
+      var key = timerKey || "bgmFadeTimer";
+      audioClearFade(key);
+      if (!el){ if (onDone) onDone(); return; }
+      var startVol = typeof el.volume === "number" ? el.volume : 0;
+      var steps = Math.max(1, Math.round((durationMs || 400) / 40));
+      var i = 0;
+      AudioSys[key] = setInterval(function(){
+        i += 1;
+        var p = Math.min(1, i / steps);
+        try {
+          el.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * p));
+        } catch (e){}
+        if (p >= 1){
+          audioClearFade(key);
+          if (pauseAtZero && targetVol <= 0.001){
+            try { el.pause(); el.volume = 0; } catch (e){}
+          }
+          if (onDone) onDone();
+        }
+      }, 40);
+    }
+    function audioPlayTrack(track, targetVol, crossfadeMs){
+      if (!track) return null;
+      var fadeMs = crossfadeMs || 650;
       try {
-        if (!AudioSys.musicOn || AudioSys.timer) return;
+        if (AudioSys.bgmOutEl){
+          audioClearFade("bgmOutFadeTimer");
+          try { AudioSys.bgmOutEl.pause(); AudioSys.bgmOutEl.volume = 0; } catch (e){}
+          AudioSys.bgmOutEl = null;
+        }
+        if (AudioSys.bgmEl){
+          audioClearFade("bgmFadeTimer");
+          var oldEl = AudioSys.bgmEl;
+          AudioSys.bgmEl = null;
+          AudioSys.bgmOutEl = oldEl;
+          audioFadeEl(oldEl, 0, fadeMs, true, "bgmOutFadeTimer", function(){
+            if (AudioSys.bgmOutEl === oldEl) AudioSys.bgmOutEl = null;
+          });
+        }
+
+        var el = new Audio(track.src);
+        el.loop = audioHealthyTracks("all").length <= 1;
+        el.preload = "auto";
+        el.volume = 0;
+        el.addEventListener("ended", function(){
+          if (AudioSys.bgmEl !== el || !AudioSys.musicOn) return;
+          var next = audioPickNextTrack(AudioSys.mode);
+          if (next) audioPlayTrack(next, AudioSys.bgmVol, 500);
+        });
+        el.addEventListener("error", function(){
+          if (AudioSys.bgmEl !== el) return;
+          AudioSys.bgmFailedIds[track.id] = true;
+          AudioSys.bgmEl = null;
+          var fallback = audioPickNextTrack(AudioSys.mode);
+          if (fallback){
+            audioPlayTrack(fallback, AudioSys.bgmVol, 300);
+            return;
+          }
+          AudioSys.bgmFailed = true;
+          audioSyncButtons();
+          if (AudioSys.musicOn) audioStartMusic();
+        });
+
+        AudioSys.bgmEl = el;
+        AudioSys.bgmTrackId = track.id;
+        BGM_TRACK_SRC = track.src;
+        audioSyncButtons();
+
+        var playPromise = el.play();
+        if (playPromise && typeof playPromise.then === "function"){
+          playPromise.then(function(){
+            if (AudioSys.bgmEl === el && AudioSys.musicOn) audioFadeEl(el, targetVol, fadeMs, false, "bgmFadeTimer");
+          }).catch(function(){});
+        } else {
+          audioFadeEl(el, targetVol, fadeMs, false, "bgmFadeTimer");
+        }
+        return el;
+      } catch (e){
+        AudioSys.bgmFailedIds[track.id] = true;
+        AudioSys.bgmEl = null;
+        var nextTry = audioPickNextTrack(AudioSys.mode);
+        if (nextTry) return audioPlayTrack(nextTry, targetVol, 300);
+        AudioSys.bgmFailed = true;
+        audioSyncButtons();
+        return null;
+      }
+    }
+    function audioStartMusic(){
+      if (document.getElementById("cinematicLobby")) return;
+      try {
+        if (!AudioSys.musicOn) return;
+        var targetVol = AudioSys.bgmVol;
+        var healthy = audioHealthyTracks("all");
+        if (!AudioSys.bgmFailed && healthy.length){
+          if (AudioSys.timer){ clearInterval(AudioSys.timer); AudioSys.timer = null; }
+          if (!AudioSys.bgmEl){
+            var firstTrack = audioPickNextTrack(AudioSys.mode, { preferBattleOpener: AudioSys.mode === "battle" });
+            if (firstTrack){
+              audioPlayTrack(firstTrack, targetVol, 500);
+              return;
+            }
+          } else {
+            var bgm = AudioSys.bgmEl;
+            if (bgm.paused){
+              var playPromise = bgm.play();
+              if (playPromise && typeof playPromise.then === "function"){
+                playPromise.then(function(){
+                  if (AudioSys.bgmEl === bgm && AudioSys.musicOn) audioFadeEl(bgm, targetVol, 500, false, "bgmFadeTimer");
+                }).catch(function(){});
+              } else {
+                audioFadeEl(bgm, targetVol, 500, false, "bgmFadeTimer");
+              }
+            } else {
+              audioFadeEl(bgm, targetVol, 400, false, "bgmFadeTimer");
+            }
+            return;
+          }
+        }
+        if (AudioSys.timer) return;
         if (!audioEnsure()) return;
         AudioSys.step = 0;
         AudioSys.nextTime = AudioSys.ctx.currentTime + 0.06;
@@ -4511,6 +4795,21 @@
       } catch (e){}
     }
     function audioStopMusic(){
+      audioClearFade("bgmFadeTimer");
+      audioClearFade("bgmOutFadeTimer");
+      if (AudioSys.bgmEl){
+        try {
+          AudioSys.bgmEl.pause();
+          AudioSys.bgmEl.volume = 0;
+        } catch (e){}
+      }
+      if (AudioSys.bgmOutEl){
+        try {
+          AudioSys.bgmOutEl.pause();
+          AudioSys.bgmOutEl.volume = 0;
+        } catch (e){}
+        AudioSys.bgmOutEl = null;
+      }
       if (AudioSys.timer){ clearInterval(AudioSys.timer); AudioSys.timer = null; }
       try {
         if (AudioSys.ctx && AudioSys.musicGain){
@@ -4522,7 +4821,27 @@
       } catch (e){}
     }
     function audioSetMode(mode){
+      var prevMode = AudioSys.mode;
       AudioSys.mode = mode;
+      var targetVol = AudioSys.bgmVol;
+      if (prevMode !== mode && AudioSys.musicOn && !AudioSys.bgmFailed && AudioSys.bgmEl){
+        var cur = audioGetCurrentTrack();
+        if (mode === "battle" && (!cur || !cur.battlePriority)){
+          var battleTrack = audioPickNextTrack("battle", { preferBattleOpener: true });
+          if (battleTrack){
+            audioPlayTrack(battleTrack, targetVol, 700);
+            audioSyncButtons();
+            return;
+          }
+        } else if (mode === "calm" && (!cur || cur.moods.indexOf("calm") === -1)){
+          var calmTrack = audioPickNextTrack("calm");
+          if (calmTrack){
+            audioPlayTrack(calmTrack, targetVol, 700);
+            audioSyncButtons();
+            return;
+          }
+        }
+      }
       audioSyncButtons();
       if (AudioSys.musicOn) audioStartMusic();
     }
@@ -4532,21 +4851,58 @@
       AudioSys.race = next;
       audioSyncButtons();
       if (!changed) return;
-      if (AudioSys.timer){ clearInterval(AudioSys.timer); AudioSys.timer = null; }
-      if (AudioSys.musicOn) audioStartMusic();
+      if (!AudioSys.bgmEl || AudioSys.bgmFailed){
+        if (AudioSys.timer){ clearInterval(AudioSys.timer); AudioSys.timer = null; }
+        if (AudioSys.musicOn) audioStartMusic();
+      }
+    }
+    function audioNextTrack(){
+      try {
+        if (!AudioSys.musicOn){
+          AudioSys.musicOn = true;
+          if (audioEnsure() && AudioSys.musicGain){
+            AudioSys.musicGain.gain.setTargetAtTime(AudioSys.musicGainLevel, AudioSys.ctx.currentTime, 0.15);
+          }
+          audioSaveLocalPrefs();
+          acctSaveConfig();
+        }
+        var healthy = audioHealthyTracks("all");
+        if (!AudioSys.bgmFailed && healthy.length){
+          var next = audioPickNextTrack("all");
+          if (next){
+            var targetVol = AudioSys.bgmVol;
+            audioPlayTrack(next, targetVol, 500);
+          }
+        } else {
+          if (AudioSys.timer){ clearInterval(AudioSys.timer); AudioSys.timer = null; }
+          audioStartMusic();
+        }
+        if (AudioSys.sfxOn){ audioEnsure(); sfx("click"); }
+      } catch (e){}
+      audioSyncButtons();
     }
     function audioUnlock(){
       if (!AudioSys.musicOn && !AudioSys.sfxOn) return;
-      if (audioEnsure() && AudioSys.musicOn) audioStartMusic();
+      if (AudioSys.sfxOn) audioEnsure();
+      if (AudioSys.musicOn) audioStartMusic();
     }
     /* ---------- botões de música / efeitos ---------- */
     function audioSyncButtons(){
-      var themeTxt = MUS_TRACK_NAMES[AudioSys.race] || "Taverna do Lobo";
-      var st = getBattleAudioState();
-      if (st.battle && st.midnight && (AudioSys.race === "werewolf" || AudioSys.race === "vampire")){
-        themeTxt += " 🌕";
+      var healthy = audioHealthyTracks("all");
+      var usingTrack = Boolean(!AudioSys.bgmFailed && healthy.length);
+      var themeTxt;
+      if (usingTrack){
+        var cur = audioGetCurrentTrack() || BGM_TRACKS[0];
+        var idx = BGM_TRACKS.indexOf(cur) + 1;
+        themeTxt = cur.name + " (" + idx + "/" + BGM_TRACKS.length + ")";
+      } else {
+        themeTxt = MUS_TRACK_NAMES[AudioSys.race] || "Taverna do Lobo";
+        var st = getBattleAudioState();
+        if (st.battle && st.midnight && (AudioSys.race === "werewolf" || AudioSys.race === "vampire")){
+          themeTxt += " 🌕";
+        }
+        if (st.lowHp) themeTxt += " 🔥";
       }
-      if (st.lowHp) themeTxt += " 🔥";
       document.querySelectorAll("[data-audio-toggle]").forEach(function(btn){
         var kind = btn.getAttribute("data-audio-toggle");
         var on = kind === "music" ? AudioSys.musicOn : AudioSys.sfxOn;
@@ -4556,6 +4912,14 @@
         if (stEl) stEl.textContent = on ? "ligado" : "desligado";
         var th = btn.querySelector(".ab-theme");
         if (th) th.textContent = "· " + themeTxt;
+        if (kind === "music" && usingTrack){
+          btn.setAttribute("title", "Ligar ou desligar música · " + themeTxt);
+        }
+      });
+      document.querySelectorAll("[data-audio-next]").forEach(function(btn){
+        if (usingTrack){
+          btn.setAttribute("title", "Próxima música · atual: " + themeTxt);
+        }
       });
     }
     function audioToggle(kind){
@@ -4564,7 +4928,7 @@
           AudioSys.musicOn = !AudioSys.musicOn;
           if (AudioSys.musicOn){
             if (audioEnsure() && AudioSys.musicGain){
-              AudioSys.musicGain.gain.setTargetAtTime(0.58, AudioSys.ctx.currentTime, 0.15);
+              AudioSys.musicGain.gain.setTargetAtTime(AudioSys.musicGainLevel, AudioSys.ctx.currentTime, 0.15);
             }
             audioStartMusic();
           } else audioStopMusic();
@@ -4577,10 +4941,14 @@
         }
       } catch (e){}
       audioSyncButtons();
+      audioSaveLocalPrefs();
       acctSaveConfig();
     }
     document.querySelectorAll("[data-audio-toggle]").forEach(function(btn){
       btn.addEventListener("click", function(){ audioToggle(btn.getAttribute("data-audio-toggle")); });
+    });
+    document.querySelectorAll("[data-audio-next]").forEach(function(btn){
+      btn.addEventListener("click", function(){ audioNextTrack(); });
     });
     audioSyncButtons();
     /* ---------- efeitos sonoros ---------- */
@@ -4830,12 +5198,38 @@
     function hasVampireHero(){
       return typeof G !== "undefined" && !!G && ((G.player && G.player.race === "vampire") || (G.ai && G.ai.race === "vampire"));
     }
+    var sceneTarget = null;
+    function syncSceneCycleVideo(hour){
+      var vid = document.getElementById("sceneCycleVideo");
+      if (!vid || !isFinite(hour)) return;
+      var target = [9.4,0.52,1.5,2.25,3,5,6.75,8.25][Math.floor(((hour%24+24)%24)/3)];
+      if (sceneTarget === target) return;
+      sceneTarget = target;
+      function seek(){ vid.currentTime = sceneTarget; }
+      vid.onloadedmetadata = seek;
+      vid.onseeked = function(){
+        if (!vid.error && Math.abs(vid.currentTime-sceneTarget)<0.1)
+          vid.parentElement.classList.add("hour-ready");
+      };
+      vid.onerror = function(){ vid.parentElement.classList.remove("hour-ready"); };
+      if (!vid.src && !vid.dataset.loading) {
+        vid.dataset.loading = "1";
+        if (location.protocol === "file:") vid.src = vid.dataset.film;
+        else fetch(vid.dataset.film).then(function(r){
+          if (!r.ok) throw Error("Vídeo indisponível");
+          return r.blob();
+        }).then(function(blob){vid.src = URL.createObjectURL(blob);})
+          .catch(function(){vid.src=vid.dataset.film;});
+      } else if (vid.readyState >= 1) seek();
+    }
     function syncBattlefieldAtmosphere(p){
       var bf = document.querySelector(".battlefield");
       if (!bf) return;
       var hour = (typeof G !== "undefined" && G) ? G.hour : 6;
       var phase = timePhaseForHour(hour);
       bf.setAttribute("data-time-phase", phase);
+      syncSceneCycleVideo(hour);
+      
       var darkVal = p ? p.dark : ((hour >= 18 || hour < 6) ? 0.5 : 0);
       bf.classList.toggle("is-night", darkVal >= 0.3 || hour >= 20 || hour < 6);
       // Dia (06h–17:59): mesmo tema escuro, só o tom do cenário muda.
@@ -4853,7 +5247,7 @@
           pill.textContent = "";
         } else if (wolfIn && inMid){
           pill.className = "bf-phase-pill midnight";
-          pill.textContent = "🌕 Meia-Noite · Lobisomens +3/+3/+3";
+          pill.textContent = "🌕 Lobisomens +3/+3/+3 até 06h";
         } else if (wolfIn && hour === 21){
           pill.className = "bf-phase-pill midnight";
           pill.textContent = "⚠ Próximo turno: Meia-Noite (00h)";
@@ -4865,7 +5259,7 @@
           pill.textContent = "🌙 Noite · O sol não queima o Vampiro";
         } else if (inMid){
           pill.className = "bf-phase-pill midnight";
-          pill.textContent = "🌕 Meia-Noite · 00h–05:59";
+          pill.textContent = "🌕 Bônus da meia-noite · 00h–05:59";
         } else {
           pill.className = "bf-phase-pill hidden";
           pill.textContent = "";
@@ -4912,7 +5306,7 @@
         var cls = "clock-phase-chip ";
         var label = "";
         if (wolfInGame && hour === 21){ cls += "warn"; label = "⚠ 00h no próx. turno"; }
-        else if (hour === 0 || hour === 3){ cls += "midnight"; label = "🌕 Meia-Noite"; }
+        else if (hour === 0){ cls += "midnight"; label = "🌕 Meia-Noite"; }
         else if (hour === 6){ cls += "day"; label = "🌅 Alvorada"; }
         else if (hour >= 9 && hour < 18){ cls += "day"; label = "☀ Dia"; }
         else if (hour === 18){ cls += "night"; label = "🌇 Entardecer"; }
@@ -9967,6 +10361,21 @@
 
     function render(){
       if (!G) return;
+      var patioActive = true;
+      var isMaera = Boolean(G.tutorial && tutorial && tutorial.phase === 4);
+      document.getElementById("game").classList.toggle("maera", isMaera);
+      document.getElementById("game").classList.toggle("patio-marco", patioActive);
+      var patioClock = document.getElementById("clockBox");
+      var clockHome = document.getElementById("clockHome");
+      var enemyHeader = document.querySelector("#game .enemy-hero-row");
+      if (patioActive && patioClock.parentElement !== enemyHeader) enemyHeader.appendChild(patioClock);
+      if (!patioActive && patioClock.previousElementSibling !== clockHome) clockHome.after(patioClock);
+      var patioActions = document.getElementById("patioActions");
+      var turnButton = document.getElementById("endTurnBtn");
+      var turnButtonParent = patioActive ? patioActions : document.getElementById("battlefield");
+      if (turnButton.parentElement !== turnButtonParent) turnButtonParent.appendChild(turnButton);
+      patioActions.hidden = !patioActive;
+      patioActions.classList.toggle("patio-actions", patioActive);
       updateRecap();
       // clock
       document.getElementById("clockText").textContent = "Dia " + G.day + " · " + padHour(G.hour);
@@ -9987,6 +10396,10 @@
       }
       updateAmbience(G.hour);
       renderAstrolabe(G.hour, wolfInGame, vampInGame);
+      if (patioActive){
+        document.getElementById("clockText").textContent = padHour(G.hour).replace(":00", "h");
+        if (G.hour === 21) document.getElementById("clockPhaseChip").textContent = "· Noite";
+      }
       // turn badge
       var isP = G.activeSide === "player";
       // SELO DA DIFICULDADE: visível durante toda a partida completa
@@ -10012,6 +10425,7 @@
       var P = G.player, A = G.ai;
       // heroes
       setHero("player", P); setHero("enemy", A);
+      if (isMaera) document.getElementById("playerHeroName").textContent = "Maera";
       document.getElementById("enemyLabel").textContent = G.pvp ? ("Seu amigo — " + heroOf(A).name + " (" + raceName(A.race) + ")") : ("IA — " + heroOf(A).name + " (" + raceName(A.race) + ")");
       document.getElementById("enemyHandInfo").textContent = A.hand.length + " carta(s) na mão " + (G.pvp ? "do seu amigo" : "da IA") + (A.isSecond ? " · 2º jogador: começou o 1º turno com 2 de elixir" : "");
       // Hearthstone-style opponent hand: fanned card backs peeking at the top of the board
@@ -10138,6 +10552,11 @@
         note = P.board.length >= MAX_BOARD_MINIONS
           ? "Campo cheio (4/4 capangas). Jogue feitiços, ative seu poder ou entre na fase de ataques."
           : "Passe o mouse para inspecionar · Clique para preparar ou arraste à arena · " + (readyMinions.length ? readyMinions.length + " pronto(s) para atacar ao passar." : "Gaste seu elixir antes de passar.");
+      }
+      if (patioActive && isP && !G.over && !attackPhase && !pendingTarget &&
+          !pendingDracula && pendingSnipeUid == null && pendingCharmUid == null &&
+          pendingConfessorUid == null && pendingGuardianUid == null && !pendingVampSacrifice){
+        note = P.board.length >= MAX_BOARD_MINIONS ? "Seu campo está cheio." : "";
       }
       document.getElementById("selectedNote").textContent = note;
       renderBoard("enemyBoard", A); renderBoard("playerBoard", P);
@@ -10607,10 +11026,10 @@
        na rodada das 03h tudo continua valendo, sem acumular. */
     var TUT4_STEPS = [
       { title:"Fase 4 — Lobisomens e a meia-noite", pos:"field-top",
-        text:"Última fase! Você joga de LOBISOMENS contra um Comandante com 10 de vida. A partida começa às 21h — a novidade é a MEIA-NOITE, a hora em que a alcateia fica forte. Zere a vida dele para vencer.",
+        text:"Você começa às 21h. À meia-noite, sua alcateia fica mais forte. Derrote o Comandante para vencer.",
         next:true, nextLabel:"Começar", ring:["#enemyHeroCard .pill.hp", ".clockbox"] },
       { title:"A janela da meia-noite (00h–05:59)", pos:"field-mid",
-        text:"À meia-noite (00h) a janela abre: seus capangas vivos ganham +3/+3/+3 — e o bônus continua na rodada das 03h, só some às 06h. O poder do Fenris, APRESSAR A LUA, avança o relógio em 3h por 1 de elixir.",
+        text:"À meia-noite (00h) a janela abre: seus capangas vivos ganham +3/+3/+3 — e o bônus continua na rodada das 03h, só some às 06h. Apressar a Lua avança o relógio em 3 horas e custa 1 de elixir.",
         next:true, nextLabel:"Entendi", glow:["#playerHeroCard", "#playerHand"],
         ring:[".clockbox"] },
       { title:"Jogue seu primeiro capanga", pos:"field-top", compact:true,
@@ -11368,10 +11787,10 @@
           (c.kind === "minion" ? '<span class="hs-atk">' + c.atk + '</span><span class="hs-hp"><span>' + c.hp + '</span></span>' : '') +
           '<span class="hs-tribe">' + raceName(c.race) + '</span>' +
           '<span class="rarity-badge r-' + rar + '">◆ ' + rarityName(rar) + '</span>' +
-          (inDeck ? '<span class="db-indeck-badge">✓ No deck</span>' : (owned ? '' : '<span class="db-lock-badge">🔒 Não possuída</span>'));
+          (inDeck ? '<span class="db-indeck-badge">✓ No deck</span>' : (owned ? '' : '<span class="db-lock-badge">Bloqueada</span>'));
         b.querySelector(".cname").textContent = c.name;
         b.querySelector(".ctext").innerHTML = cardTextHTML(c);
-        b.setAttribute("aria-label", c.name + ", raridade " + rarityName(rar) + (owned ? (inDeck ? " — já está no deck. Toque para ver a carta." : ". Toque para ver a carta e adicionar ao deck.") : " — carta não possuída, consiga no Gacha. Toque para ver a carta."));
+        b.setAttribute("aria-label", c.name + ", raridade " + rarityName(rar) + (owned ? (inDeck ? " — já está no deck. Toque para ver a carta." : ". Toque para ver a carta e adicionar ao deck.") : " — carta não possuída, consiga em Invocações. Toque para ver a carta."));
         b.addEventListener("click", function(){ deckCollectionTap(c); });
         grid.appendChild(b);
       });
@@ -11380,7 +11799,7 @@
     }
     function deckTryAdd(c){
       if (!cardOwned(c)){
-        toast("🔒 " + c.name + " ainda não está na sua coleção — consiga no banner dos " + raceName(c.race) + " (aba Gacha).");
+        toast("🔒 " + c.name + " ainda não está na sua coleção — consiga no banner dos " + raceName(c.race) + " (aba Invocações).");
         return "locked";
       }
       var cd = ensureDeckEdit(deckBuilderRace);
@@ -11498,7 +11917,7 @@
       if (!cardOwned(c)){
         btn.textContent = "🔒 Carta não possuída";
         btn.disabled = true;
-        hint.textContent = "Raridade " + rarityName(cardRarity(c)) + ". Consiga esta carta no banner dos " + raceName(c.race) + " (aba Gacha)" + ((cardRarity(c) === "epica" || cardRarity(c) === "lendaria") ? " ou resgate na loja de troca com " + FRAG_NAME[c.race] + "." : ".");
+        hint.textContent = "Raridade " + rarityName(cardRarity(c)) + ". Consiga esta carta no banner dos " + raceName(c.race) + " (aba Invocações)" + ((cardRarity(c) === "epica" || cardRarity(c) === "lendaria") ? " ou resgate na loja de troca com " + FRAG_NAME[c.race] + "." : ".");
       } else if (inDeck){
         btn.textContent = "Remover do deck";
         hint.textContent = "Esta carta já está no seu deck (máximo de 1 cópia de cada carta).";
@@ -11577,7 +11996,7 @@
         b.querySelector("b").textContent = (locked ? "🔒 " : "") + H.name;
         b.querySelector("i").textContent = H.powerName;
         b.querySelector("small").textContent = H.powerText + " Passiva: " + H.passive;
-        if (locked) b.querySelector(".hpo-lock-note").textContent = "Herói heroico do Gacha: sorteie no banner dos " + raceName(race) + ", resgate na loja de troca por 100 " + FRAG_NAME[race] + " ou escolha no dia 30 do login diário.";
+        if (locked) b.querySelector(".hpo-lock-note").textContent = "Herói heroico das Invocações: sorteie no banner dos " + raceName(race) + ", resgate na loja de troca por 100 " + FRAG_NAME[race] + " ou escolha no dia 30 do login diário.";
         b.addEventListener("click", function(){
           if (locked){ toast(heroLockText(race)); return; }
           selectedHero[race] = hid;
@@ -11596,6 +12015,9 @@
       if (v) v.classList.add("hidden");
     }
     function exitTutorial(){
+      var clockHome = document.getElementById("clockHome");
+      var clock = document.getElementById("clockBox");
+      if (clock.previousElementSibling !== clockHome) clockHome.after(clock);
       pvpLeaveRoom();
       tutorial = null;
       if (tutRingTimer){ clearInterval(tutRingTimer); tutRingTimer = null; }
@@ -11616,6 +12038,7 @@
       renderPass();
       updateMenuGold();
       document.getElementById("tutMenu").classList.remove("hidden");
+      if (window.openCrownLobby && location.protocol !== "file:" && !location.search.includes("classic=1")) openCrownLobby();
       setTimeout(loginModalMaybe, 400);
       audioSetRace("menu");
       audioSetMode("calm");
@@ -12731,11 +13154,11 @@
     function acctApplyAudioConfig(){
       try {
         if (AudioSys.ctx){
-          if (AudioSys.musicGain) AudioSys.musicGain.gain.setTargetAtTime(AudioSys.musicOn ? 0.58 : 0.0001, AudioSys.ctx.currentTime, 0.1);
+          if (AudioSys.musicGain) AudioSys.musicGain.gain.setTargetAtTime(AudioSys.musicOn ? AudioSys.musicGainLevel : 0.0001, AudioSys.ctx.currentTime, 0.1);
           if (AudioSys.sfxGain) AudioSys.sfxGain.gain.setTargetAtTime(AudioSys.sfxOn ? 0.85 : 0.0001, AudioSys.ctx.currentTime, 0.03);
-          if (!AudioSys.musicOn) audioStopMusic();
-          else audioStartMusic();
         }
+        if (!AudioSys.musicOn) audioStopMusic();
+        else audioStartMusic();
       } catch (e) {}
       audioSyncButtons();
     }
@@ -12836,6 +13259,7 @@
       // Jogar como convidado: continua em "Modo visitante", sem login e sem
       // bloquear nenhum modo — leva direto para a escolha de partida.
       acctRender();
+      if (window.openCrownLobby && location.protocol !== "file:"){ openCrownLobby(); return; }
       var tab = document.getElementById("tabBtnAi");
       if (tab) tab.click();
       toast("Você está jogando como convidado — o progresso fica salvo neste aparelho.");
@@ -12957,10 +13381,10 @@
     /* ============ PROGRESSO, GACHA, PASSE DE BATALHA E LOGINS ============
        Progressão: o jogador começa só com as 12 cartas BÁSICAS dos Elfos
        (o deck padrão da raça). Concluir a Fase 1 do tutorial desbloqueia
-       as básicas dos Humanos + 10 giros grátis no banner deles; Fase 2 →
+       as básicas dos Humanos + 10 invocações grátis no banner deles; Fase 2 →
        Vampiros, Fase 3 → Lobisomens, Fase 4 → +100 de ouro e os Anões.
        Raça bloqueada não joga (IA/PvP), não monta deck e o banner fica
-       travado. Gacha por raça: pool = 27 cartas da raça + o segundo
+       travado. Invocações por raça: pool = 27 cartas da raça + o segundo
        herói como item HEROICO (classificação própria, ciano; sorteado
        na faixa lendária com as 2 cartas lendárias; o herói básico já vem
        desbloqueado). Raridades comum 50%, incomum 35%, rara 10%, épica
@@ -13033,7 +13457,7 @@
         freePulls: { elf:0, human:0, vampire:0, werewolf:0, dwarf:0 },
         dwarfGrant: 0, // 1 quando as básicas dos Anões + 10 giros do banner anão já foram concedidos (uma vez)
         owned: owned,
-        heroes: {}, // segundos heróis desbloqueados no Gacha/loja: { helena:1, kaelith:1, ... } (básicos nunca entram: já vêm desbloqueados)
+        heroes: {}, // segundos heróis desbloqueados em Invocações/loja: { helena:1, kaelith:1, ... } (básicos nunca entram: já vêm desbloqueados)
         tut: {}, // p1..p4 = 1 quando a fase foi concluída (recompensa já paga)
         veteran: 0, // 1 quando o pacote veterano (teste) já foi resgatado neste perfil
         daily:  { key: progDateKey(now),   counts:{}, claimed:{}, xpDone:0 },
@@ -13079,7 +13503,7 @@
         }
       });
       // ANÕES: quem já resgatou o pacote veterano ou concluiu as 4
-      // fases do tutorial ganha as básicas dos Anões + 10 giros grátis
+      // fases do tutorial ganha as básicas dos Anões + 10 invocações grátis
       // no banner anão — uma única vez (flag dwarfGrant, salva junto).
       d.dwarfGrant = raw.dwarfGrant ? 1 : 0;
       if ((d.veteran || d.tut.p4) && !d.dwarfGrant){
@@ -13257,17 +13681,17 @@
         var race = RACE_ORDER[phase]; // fase 1→human, 2→vampire, 3→werewolf
         defaultDeckIds(race).forEach(function(id){ prog.owned[id] = 1; });
         prog.freePulls[race] = (prog.freePulls[race] || 0) + 10;
-        msg = " Recompensa: cartas básicas dos " + raceName(race) + " desbloqueadas + 10 giros grátis no banner dos " + raceName(race) + " (aba Gacha).";
+        msg = " Recompensa: cartas básicas dos " + raceName(race) + " desbloqueadas + 10 invocações grátis no banner dos " + raceName(race) + " (aba Invocações).";
       } else {
         // Fase 4 concluída: além dos +100 de ouro, desbloqueia os
-        // ANÕES — básicas + 10 giros grátis no banner anão (uma vez).
+        // ANÕES — básicas + 10 invocações grátis no banner anão (uma vez).
         prog.gold += 100;
         defaultDeckIds("dwarf").forEach(function(id){ prog.owned[id] = 1; });
         if (!prog.dwarfGrant){
           prog.dwarfGrant = 1;
           prog.freePulls.dwarf = (prog.freePulls.dwarf || 0) + 10;
         }
-        msg = " Recompensa: +100 de ouro para gastar no Gacha e os ANÕES desbloqueados — cartas básicas dos Anões + 10 giros grátis no banner dos Anões (aba Gacha).";
+        msg = " Recompensa: +100 de ouro para gastar em Invocações e os ANÕES desbloqueados — cartas básicas dos Anões + 10 invocações grátis no banner dos Anões (aba Invocações).";
       }
       progSave();
       progRefreshUI();
@@ -13291,8 +13715,8 @@
        tutorial. Uma vez por perfil (flag prog.veteran, salva no aparelho
        e sincronizada na conta): desbloqueia as 4 raças com as cartas
        básicas de cada uma, marca as 4 fases do tutorial como concluídas
-       SEM pagar as recompensas de fase (sem giros grátis nem os +100 da
-       Fase 4) e credita 10.000 de ouro = 1.000 giros no Gacha.
+       SEM pagar as recompensas de fase (sem invocações grátis nem os +100 da
+       Fase 4) e credita 10.000 de ouro = 1.000 giros em Invocações.
        Jogadores novos não são afetados: a progressão pelo tutorial
        continua exatamente como está. */
     var veteranPackDefaultText = null;
@@ -13302,7 +13726,7 @@
       if (txt && veteranPackDefaultText === null) veteranPackDefaultText = txt.innerHTML;
       if (prog.veteran){
         if (btn){ btn.disabled = true; btn.textContent = "Pacote veterano já resgatado"; }
-        if (txt) txt.innerHTML = "<b>✓ Pacote veterano resgatado.</b> As 5 raças estão desbloqueadas com as cartas básicas de cada uma, o tutorial está marcado como concluído e os <b>10.000 de ouro</b> (1.000 giros no Gacha) já entraram no seu saldo.";
+        if (txt) txt.innerHTML = "<b>✓ Pacote veterano resgatado.</b> As 5 raças estão desbloqueadas com as cartas básicas de cada uma, o tutorial está marcado como concluído e os <b>10.000 de ouro</b> (1.000 giros em Invocações) já entraram no seu saldo.";
       } else {
         if (btn){ btn.disabled = false; btn.textContent = "Resgatar pacote veterano (teste)"; }
         if (txt && veteranPackDefaultText !== null) txt.innerHTML = veteranPackDefaultText;
@@ -13327,7 +13751,7 @@
       progSave();
       if (acctUser && progSyncReady) progPush();
       progRefreshUI();
-      toast("🎁 Pacote veterano resgatado: 5 raças desbloqueadas com as cartas básicas (Anões incluídos, com 10 giros grátis no banner anão), tutorial marcado como concluído e +10.000 de ouro (1.000 giros no Gacha). Saldo: " + prog.gold + " de ouro.");
+      toast("🎁 Pacote veterano resgatado: 5 raças desbloqueadas com as cartas básicas (Anões incluídos, com 10 invocações grátis no banner anão), tutorial marcado como concluído e +10.000 de ouro (1.000 giros em Invocações). Saldo: " + prog.gold + " de ouro.");
     }
 
     /* ---------- Passe de Batalha: missões, conquistas, logins ----------
@@ -13368,7 +13792,7 @@
       { id:"races",     label:"Vença com cada uma das 5 raças", goal:5 },
       { id:"heroDmg",   label:"Cause 300 de dano a heróis inimigos", goal:300 },
       { id:"dailyDays", label:"Complete todas as missões diárias em 20 dias", goal:20 },
-      { id:"pulls",     label:"Gire o gacha 50 vezes", goal:50 },
+      { id:"pulls",     label:"Faça 50 invocações", goal:50 },
       { id:"streak",    label:"Vença 5 partidas seguidas", goal:5 }
     ];
     var PASS_SEASON_DAYS = 49; // 7 semanas
@@ -13705,14 +14129,14 @@
     function loginSectionsHTML(){
       var html = "";
       if (!prog.newbie.done){
-        html += '<div class="mission-box"><h4>🌱 Login de novato — dia ' + Math.min(prog.newbie.day + 1, 7) + ' de 7</h4>'
+        html += '<div class="mission-box"><h4>Boas-vindas · Dia ' + Math.min(prog.newbie.day + 1, 7) + ' de 7</h4>'
           + '<p class="mission-reset">Uma recompensa por dia de entrada: 100 moedas, e 200 no sétimo dia.</p>'
           + newbieGridHTML()
           + '<button type="button" class="btn primary" data-claim-newbie' + (newbieClaimable() ? "" : " disabled") + '>'
           + (newbieClaimable() ? "Resgatar dia " + (prog.newbie.day + 1) : "Volte amanhã para o próximo dia") + "</button></div>";
       }
       var nextDay = (prog.login.day % 30) + 1;
-      html += '<div class="mission-box"><h4>🎁 Login diário — dia ' + nextDay + ' de 30</h4>'
+      html += '<div class="mission-box"><h4>Recompensas · Dia ' + nextDay + ' de 30</h4>'
         + '<p class="mission-reset">50 moedas por dia de entrada; nos dias 10 e 20, 10 giros; no dia 30, um herói heroico à escolha. O ciclo repete e faltar um dia só atrasa.</p>'
         + loginGridHTML()
         + '<button type="button" class="btn primary" data-claim-login' + (dailyLoginClaimable() ? "" : " disabled") + '>'
@@ -13740,6 +14164,7 @@
       bindLoginButtons(body);
     }
     function loginModalMaybe(){
+      if (document.getElementById("cinematicLobby") || document.getElementById("tutMenu").dataset.section) return;
       if (loginModalShown) return;
       if (!dailyLoginClaimable() && !newbieClaimable()) return;
       var menu = document.getElementById("tutMenu");
@@ -13784,13 +14209,13 @@
       var nextXp = passXpForLevel(level + 1);
       var prevXp = passXpForLevel(level);
       var pct = nextXp > prevXp ? Math.min(100, (xp - prevXp) / (nextXp - prevXp) * 100) : 100;
-      var html = '<div class="mission-box"><h4>🎟️ Temporada atual — ' + daysLeft + (daysLeft === 1 ? " dia restante" : " dias restantes") + '</h4>'
+      var html = '<div class="mission-box"><h4>Temporada atual · ' + daysLeft + (daysLeft === 1 ? " dia restante" : " dias restantes") + '</h4>'
         + '<p class="mission-reset">A temporada dura 7 semanas; ao virar, XP, conquistas e recompensas resetam. Saldo: 🪙 ' + prog.gold + ' de ouro.</p>'
         + '<span class="mission-points">Nível ' + level + ' · ' + xp + ' XP'
         + (level < 50 ? " — faltam " + (nextXp - xp) + " XP para o nível " + (level + 1)
                       : " — nível extra a cada 1.000 XP (faltam " + (nextXp - xp) + ")") + '</span>'
         + '<div class="prog-bar" role="progressbar" aria-valuenow="' + Math.round(pct) + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>'
-        + '<div class="pass-track">';
+        + '<div class="pass-track" tabindex="0" aria-label="Recompensas por nível">';
       var maxTile = Math.max(50, level + 1);
       for (var lv = 1; lv <= maxTile; lv++){
         var reward = passReward(lv);
@@ -13805,9 +14230,9 @@
           + "</div>";
       }
       html += "</div></div>"
-        + missionSectionHTML("daily", "📅 Missões diárias", "Reiniciam à meia-noite (horário local).")
-        + missionSectionHTML("weekly", "🗓️ Missões semanais", "Reiniciam na segunda-feira (horário local).");
-      html += '<div class="mission-box"><h4>🏆 Conquistas da temporada</h4>'
+        + missionSectionHTML("daily", "Missões diárias", "Reiniciam à meia-noite (horário local).")
+        + missionSectionHTML("weekly", "Missões semanais", "Reiniciam na segunda-feira (horário local).");
+      html += '<div class="mission-box"><h4>Conquistas da temporada</h4>'
         + '<p class="mission-reset">Cada conquista completa vale 500 XP do Passe, uma vez por temporada.</p>'
         + '<div class="mission-list">';
       ACHIEVEMENTS.forEach(function(def){
@@ -13819,8 +14244,19 @@
           + '<span class="m-prog">' + Math.min(n, def.goal) + '/' + def.goal + '</span>'
           + '<span class="m-pts">' + (done ? "+500 XP ✓" : "+500 XP") + '</span></div>';
       });
-      html += "</div></div>" + loginSectionsHTML();
+      html += "</div></div>";
+      const daily = document.getElementById("dailyRewards");
+      daily.innerHTML = loginSectionsHTML();
+      bindLoginButtons(daily);
       wrap.innerHTML = html;
+      const track = wrap.querySelector(".pass-track");
+      const pager = document.createElement("div");
+      pager.className = "level-pager";
+      pager.innerHTML = '<strong>Recompensas</strong><button type="button" aria-label="Níveis anteriores">‹</button><button type="button" aria-label="Próximos níveis">›</button>';
+      track.before(pager);
+      pager.querySelectorAll("button").forEach(function(btn,i){
+        btn.onclick = function(){ track.scrollBy({left:(i?1:-1)*Math.max(148,Math.floor(track.clientWidth/148)*148),behavior:"smooth"}); };
+      });
       wrap.querySelectorAll("[data-pass-claim]").forEach(function(b){
         b.addEventListener("click", function(){
           claimPassReward(parseInt(b.getAttribute("data-pass-claim"), 10));
@@ -13952,13 +14388,14 @@
         var locked = !raceUnlocked(race);
         var b = document.createElement("button");
         b.type = "button";
+        b.style.setProperty("--portrait","url('../previa/art/race-"+race+".webp')");
         b.className = "gacha-banner" + (gachaRace === race ? " sel" : "") + (locked ? " race-locked" : "");
         b.setAttribute("aria-pressed", gachaRace === race ? "true" : "false");
         b.innerHTML = '<img src="' + HEROES[race].img + '" alt="Herói dos ' + raceName(race) + '">'
-          + '<b>' + (locked ? "🔒 " : "") + 'Banner dos ' + raceName(race) + '</b>'
+          + '<b>' + (locked ? "🔒 " : "") + '' + raceName(race) + '</b>'
           + '<span>Coleção: ' + ownedInRace(race) + '/27 cartas · Herói heroico: ' + (heroUnlocked(SECOND_HERO[race]) ? "✓ " : "🔒 ") + HERO_LIST[SECOND_HERO[race]].name + '</span>'
           + (locked ? '<span class="lock-note">' + raceLockText(race) + '</span>'
-                    : '<span>' + (prog.frag[race] || 0) + ' ' + FRAG_NAME[race] + ((prog.freePulls[race] || 0) > 0 ? ' · 🎁 ' + prog.freePulls[race] + ' giros grátis' : '') + '</span>');
+                    : '<span>' + (prog.frag[race] || 0) + ' ' + FRAG_NAME[race] + ((prog.freePulls[race] || 0) > 0 ? ' · 🎁 ' + prog.freePulls[race] + ' invocações grátis' : '') + '</span>');
         b.addEventListener("click", function(){
           if (locked){ toast("🔒 " + raceLockText(race)); return; }
           gachaRace = race;
@@ -13968,13 +14405,18 @@
         banners.appendChild(b);
       });
       var race = gachaRace;
+      var mural = document.getElementById("summonArt");
+      if (mural.dataset.race !== race) {
+        mural.dataset.race = race;
+        mural.innerHTML = race === "human" ? '<video src="previa/video/home-human-aldric.mp4" muted playsinline preload="auto"></video>' : '<img src="previa/art/coroa-'+race+'.webp" alt="">';
+      }
       var free = prog.freePulls[race] || 0;
-      var pull1Label = free >= 1 ? "🎁 1 giro grátis" : "1 giro · 10 de ouro";
-      var pull10Label = free >= 10 ? "🎁 10 giros grátis do tutorial" : "10 giros · 100 de ouro · épica garantida";
-      detail.innerHTML = '<div class="gacha-detail"><h4>Banner dos ' + raceName(race) + '</h4>'
+      var pull1Label = free >= 1 ? "🎁 1 invocação grátis" : "1 invocação · 10 de ouro";
+      var pull10Label = free >= 10 ? "🎁 10 invocações grátis do tutorial" : "10 invocações · 100 de ouro · épica garantida";
+      detail.innerHTML = '<div class="gacha-detail"><h4>' + raceName(race) + '</h4>'
         + '<p class="gacha-chances">Chances: <span class="rc-comum">◆ Comum ' + RARITY_INFO.comum.chance + '%</span> · <span class="rc-incomum">◆ Incomum ' + RARITY_INFO.incomum.chance + '%</span> · <span class="rc-rara">◆ Rara ' + RARITY_INFO.rara.chance + '%</span> · <span class="rc-epica">◆ Épica ' + RARITY_INFO.epica.chance + '%</span> · <span class="rc-lendaria">◆ Lendária ' + RARITY_INFO.lendaria.chance + '%</span><br>'
-        + 'Na faixa de ' + RARITY_INFO.lendaria.chance + '% dos giros avulsos podem sair as 2 cartas <span class="rc-lendaria">◆ lendárias</span> e o herói <span class="rc-heroica">◆ heroico</span> <b>' + HERO_LIST[SECOND_HERO[race]].name + '</b> (segundo herói dos ' + raceName(race) + (heroUnlocked(SECOND_HERO[race]) ? ', já desbloqueado' : ', ainda bloqueado') + '). Repetido vira ' + FRAG_NAME[race] + ': comum +1, incomum +2, rara +3, épica +5, lendária/heroico +10.'
-        + (free > 0 ? '<br>🎁 Você tem <b>' + free + ' giros grátis</b> neste banner (recompensa do tutorial).' : '')
+        + 'Na faixa de ' + RARITY_INFO.lendaria.chance + '% das invocações individuais podem sair as 2 cartas <span class="rc-lendaria">◆ lendárias</span> e o herói <span class="rc-heroica">◆ heroico</span> <b>' + HERO_LIST[SECOND_HERO[race]].name + '</b> (segundo herói dos ' + raceName(race) + (heroUnlocked(SECOND_HERO[race]) ? ', já desbloqueado' : ', ainda bloqueado') + '). Repetido vira ' + FRAG_NAME[race] + ': comum +1, incomum +2, rara +3, épica +5, lendária/heroico +10.'
+        + (free > 0 ? '<br>🎁 Você tem <b>' + free + ' invocações grátis</b> neste banner (recompensa do tutorial).' : '')
         + '</p><div class="gacha-actions">'
         + '<button type="button" class="btn big" id="gachaPull1"' + (gachaBusy || (free < 1 && prog.gold < 10) ? " disabled" : "") + '>' + pull1Label + '</button>'
         + '<button type="button" class="btn primary big" id="gachaPull10"' + (gachaBusy || (free < 10 && prog.gold < 100) ? " disabled" : "") + '>' + pull10Label + '</button>'
@@ -14083,11 +14525,16 @@
         deck: document.getElementById("lobbyPanelDeck"),
         gacha: document.getElementById("lobbyPanelGacha"),
         pass: document.getElementById("lobbyPanelPass"),
-        account: document.getElementById("lobbyPanelAccount")
+        daily: document.getElementById("lobbyPanelDaily"), account: document.getElementById("lobbyPanelAccount")
       };
       tabs.forEach(function(tab){
         tab.addEventListener("click", function(){
           var key = tab.getAttribute("data-lobby-tab");
+          var menu = document.getElementById("tutMenu");
+          if (["deck","pass","gacha","account","daily"].includes(key)) {
+            menu.dataset.section = key;
+            menu.scrollTop = 0;
+          } else delete menu.dataset.section;
           tabs.forEach(function(t){
             var on = t === tab;
             t.classList.toggle("active", on);
@@ -14097,7 +14544,7 @@
             if (panels[k]) panels[k].classList.toggle("hidden", k !== key);
           });
           if (key === "gacha") buildGacha();
-          if (key === "pass") renderPass();
+          if (key === "pass" || key === "daily") renderPass();
           if (key === "deck") buildDeckBuilder();
         });
       });
@@ -14361,5 +14808,6 @@
     // Initialise turn bookkeeping fields used before the first newGame
     // (G is created in newGame; these defaults live on the state object.)
     </script>
+  <script src="assets/lobby.js?v=5"></script>
   </body>
 </html>

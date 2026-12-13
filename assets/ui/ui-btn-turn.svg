@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" fill="none">
+  <defs>
+    <linearGradient id="turnFillGold" x1="0" y1="6" x2="0" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2C176"/>
+      <stop offset="48%" stop-color="#C5A562"/>
+      <stop offset="100%" stop-color="#7B561B"/>
+    </linearGradient>
+    <linearGradient id="turnRimGold" x1="0" y1="0" x2="300" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7E5AE"/>
+      <stop offset="50%" stop-color="#C5A562"/>
+      <stop offset="100%" stop-color="#8A6323"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Chamfered hexagonal primary plate -->
+  <path d="M26 8h248l18 28-18 28H26L8 36z" fill="url(#turnFillGold)" stroke="url(#turnRimGold)" stroke-width="2.6"/>
+  <path d="M29 14h242l14 22-14 22H29L15 36z" stroke="#FFF3C8" stroke-opacity=".46" stroke-width="1.2"/>
+
+  <!-- Left & right diamond finials -->
+  <path d="M10 36l6-6 6 6-6 6z" fill="#FFF3C8" stroke="#7B561B" stroke-width="1"/>
+  <path d="M278 36l6-6 6 6-6 6z" fill="#FFF3C8" stroke="#7B561B" stroke-width="1"/>
+</svg>

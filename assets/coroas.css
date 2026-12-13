@@ -1,0 +1,15 @@
+#heroMural{display:none;position:absolute;inset:0;z-index:80;pointer-events:none}
+#ltCineStage[data-menu=heroes][data-base-hero=true] #heroMural{display:block}
+#heroMural :is(img,video){width:100%;height:100%;object-fit:cover;object-position:69% 25%}
+#heroMural[data-race=vampire] img{transform:scaleX(-1);object-position:34% 25%}
+#heroMural:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#030915f5,rgba(3,10,24,.72) 32%,transparent 67%),linear-gradient(#0309188c,transparent 23%)}
+@media(max-width:760px){
+ #heroMural :is(img,video){height:45%;object-position:76% top}
+ #heroMural:after{background:linear-gradient(#040c1b7a,transparent 18%,#071120 45%)}
+ #screenHeroes{padding-top:clamp(210px,33dvh,350px)}
+}
+@media(max-width:760px){
+ #heroMural :is(img,video){margin-top:74px;height:37%;object-position:72% 12%}
+ #heroMural:after{background:linear-gradient(#061020 0,#061020 74px,transparent 115px,transparent 23%,#071120 42%)}
+ #screenHeroes{padding-top:max(250px,34dvh)}
+}

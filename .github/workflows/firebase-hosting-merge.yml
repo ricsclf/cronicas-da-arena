@@ -11,8 +11,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Copy index.html to public directory
-        run: mkdir -p public && cp index.html public/
+      - name: Copy game and assets to public directory
+        run: |
+          set -eu
+          mkdir -p public
+          cp index.html public/
+          if [ -d assets ] && [ -d previa ]; then
+            cp -R assets previa public/
+          else
+            for bundle in arena.zip lobby.zip trilhas.zip; do
+              unzip -q "$bundle" -d public
+            done
+          fi
+          test -s public/assets/lobby.js
+          test -s public/previa/code/lobby-showcase.html
+          test -s public/assets/arena-ciclo-24h.mp4
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

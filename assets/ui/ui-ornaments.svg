@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="none">
+  <defs>
+    <linearGradient id="ornGold" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C5A562" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#C5A562"/>
+      <stop offset="50%" stop-color="#EAD296"/>
+      <stop offset="75%" stop-color="#C5A562"/>
+      <stop offset="100%" stop-color="#C5A562" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Corner filigree L-bracket (top-left) -->
+  <path d="M14 54V14h40M14 26c8 0 12-4 12-12" stroke="#C5A562" stroke-width="2" stroke-linecap="round"/>
+  <path d="M14 14l7 7" stroke="#EAD296" stroke-width="1.6"/>
+  <circle cx="14" cy="14" r="2.6" fill="#EAD296"/>
+
+  <!-- Horizontal spear divider with center diamond -->
+  <line x1="80" y1="30" x2="340" y2="30" stroke="url(#ornGold)" stroke-width="1.6"/>
+  <path d="M210 23l7 7-7 7-7-7z" fill="#14263F" stroke="#EAD296" stroke-width="1.6"/>
+
+  <!-- Miniature heraldic faction pennant -->
+  <path d="M90 56h36v38l-18 14-18-14z" fill="#203650" stroke="#C5A562" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M96 62h24v28l-12 9-12-9z" stroke="#EAD296" stroke-opacity=".35" stroke-width="1"/>
+  <path d="M101 80l2.2-8.5 3.3 3.2L108 69l1.5 5.7 3.3-3.2 2.2 8.5z" fill="#EAD296"/>
+</svg>

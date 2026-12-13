@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 330" fill="none">
+  <defs>
+    <linearGradient id="cardGoldRim" x1="0" y1="0" x2="240" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EAD296"/>
+      <stop offset="48%" stop-color="#C5A562"/>
+      <stop offset="100%" stop-color="#765620"/>
+    </linearGradient>
+    <linearGradient id="cardPlateNavy" x1="0" y1="242" x2="0" y2="324" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3552"/>
+      <stop offset="100%" stop-color="#0B1422"/>
+    </linearGradient>
+    <mask id="artCutoutMask">
+      <rect width="240" height="330" fill="#FFFFFF"/>
+      <path d="M18 12h204l6 6v216l-6 6H18l-6-6V18z" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <!-- Outer card body masked to leave genuine transparent artwork window -->
+  <g mask="url(#artCutoutMask)">
+    <path d="M14 4h212l10 10v302l-10 10H14L4 316V14z" fill="#0B1422"/>
+    <path d="M14 4h212l10 10v302l-10 10H14L4 316V14z" stroke="url(#cardGoldRim)" stroke-width="4.5"/>
+    <path d="M17.5 10.5h205l7 7v295l-7 7h-205l-7-7v-295z" stroke="#EAD296" stroke-opacity=".42" stroke-width="1"/>
+  </g>
+
+  <!-- Lower nameplate plate -->
+  <path d="M11 242h218v72l-8 8H19l-8-8z" fill="url(#cardPlateNavy)" stroke="url(#cardGoldRim)" stroke-width="2"/>
+  <line x1="16" y1="242" x2="224" y2="242" stroke="#EAD296" stroke-width="1.5"/>
+
+  <!-- Subtle notched corner accents -->
+  <path d="M4 22l18-18M218 4l18 18M4 308l18 18M218 326l18-18" stroke="#EAD296" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M120 237l5 5-5 5-5-5z" fill="#EAD296" stroke="#765620" stroke-width="1"/>
+</svg>

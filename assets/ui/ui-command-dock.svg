@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="dockFill" x1="0" y1="0" x2="0" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14263F" stop-opacity=".96"/>
+      <stop offset="100%" stop-color="#0B1422"/>
+    </linearGradient>
+    <linearGradient id="dockGold" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8F6A26"/>
+      <stop offset="18%" stop-color="#EAD296"/>
+      <stop offset="50%" stop-color="#C5A562"/>
+      <stop offset="82%" stop-color="#EAD296"/>
+      <stop offset="100%" stop-color="#8F6A26"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sculpted panoramic dock sweeping around left hero bay -->
+  <path d="M0 44L82 44C108 16 144 6 196 6C248 6 286 18 320 44L1140 44C1168 30 1200 28 1236 28L1440 28V160H0Z" fill="url(#dockFill)"/>
+  <path d="M0 44L82 44C108 16 144 6 196 6C248 6 286 18 320 44L1140 44C1168 30 1200 28 1236 28L1440 28" stroke="url(#dockGold)" stroke-width="2.5"/>
+  <path d="M0 50L86 50C112 24 146 13 196 13C246 13 282 24 316 50L1144 50C1170 36 1202 34 1236 34L1440 34" stroke="#EAD296" stroke-opacity=".28" stroke-width="1"/>
+</svg>

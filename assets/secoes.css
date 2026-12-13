@@ -1,0 +1,130 @@
+/* Submenus do lobby. Preservar os controles e os eventos do jogo. */
+#tutMenu[data-section] {
+ --scene:url('../previa/scenarios/scenario-elf.webp');
+ --line:#dfb66e50; --gold-bright:#ffdc91; --parchment:#fff2d5; --ink:#f4ebd9; --ink-soft:#d3d6de;
+ position:fixed; inset:0; z-index:30; width:100%; height:100dvh; max-width:none; max-height:none;
+ display:block; overflow-y:auto; overscroll-behavior:contain; margin:0; box-sizing:border-box;
+ border:0; border-radius:0; padding:env(safe-area-inset-top) max(4vw,calc(50vw - 690px)) calc(48px + env(safe-area-inset-bottom));
+ background:linear-gradient(180deg,#050b17aa,#071124ad 260px,#050c19f5 700px),var(--scene) center top/cover fixed,#091429;
+ color:var(--ink); font:17px/1.4 'Alegreya Sans',sans-serif; scrollbar-color:#ae8951 #0b1422;
+}
+#tutMenu[data-section=pass]{--scene:url('../previa/scenarios/scenario-human.webp')}
+#tutMenu[data-section=gacha]{--scene:url('../previa/scenarios/scenario-vampire.webp')}
+body:has(#tutMenu[data-section]:not(.hidden)){overflow:hidden}
+body:has(#tutMenu[data-section]:not(.hidden)) .topbar,
+#tutMenu[data-section] :is(.lobby-head,.account-bar),
+#tutMenu:is([data-section=account],[data-section=daily]) .lobby-tab:not(:is(#tabBtnDaily,#tabBtnAccount)),
+#tutMenu:is([data-section=gacha],[data-section=pass],[data-section=deck]) .lobby-tab:not(:is(#tabBtnPass,#tabBtnDeck,#tabBtnGacha)){display:none!important}
+#tutMenu[data-section].hidden{display:none!important}
+#tutMenu[data-section] > button:first-child{position:relative;float:left;margin:12px 0;min-height:44px;color:#ffe4aa;background:#081326ab;border:1px solid var(--line);font:600 14px Cinzel,serif;border-radius:3px}
+#tutMenu[data-section] .lobby-tabs{display:flex;justify-content:flex-end;gap:3vw;padding:0;margin:0 0 24px;border:0;border-bottom:1px solid var(--line);background:none;box-shadow:none}
+#tutMenu[data-section] .lobby-tab{flex:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:0 3px;height:68px;background:none;color:#eee4cf;box-shadow:none;font:600 15px Cinzel,serif;text-shadow:0 1px 5px #000}
+#tutMenu[data-section] .lobby-tab:is(.active,:hover){border-color:#ffda88;color:#ffda88;background:linear-gradient(transparent 40%,#dfa3492b)}
+#tutMenu[data-section] :is(.lobby-panel,.free-play){clear:both;padding:0;margin:0;background:none;border:0;box-shadow:none;max-width:none;width:100%}
+#tutMenu[data-section] .free-play>h3{font:600 clamp(29px,4vw,54px)/1.15 Cinzel,Georgia,serif;color:#ffebbd;letter-spacing:.02em;text-shadow:0 3px 10px #000;margin:32px 0 6px}
+#tutMenu[data-section] .free-play>h3:before{content:"";display:block;width:120px;height:2px;background:linear-gradient(90deg,#edbd6b,transparent);margin-bottom:16px}
+#tutMenu[data-section] .free-play>.sub{font:italic 19px/1.35 Alegreya,Georgia,serif;color:#fff3d9;text-shadow:0 2px 6px black;max-width:720px;margin:0 0 26px}
+#tutMenu[data-section] :is(.mission-box,.gacha-detail,.db-side,.db-main){border:1px solid var(--line);border-top:2px solid #c89f60;background:linear-gradient(130deg,#13243af5,#070f1ef5);box-shadow:0 12px 32px #03061055;border-radius:4px;min-width:0;padding:clamp(12px,1.5vw,24px);margin-bottom:14px}
+#tutMenu[data-section] h4{font:600 19px Cinzel,serif;color:#ffdf9f;margin:0 0 9px}
+#tutMenu[data-section] :is(.db-chosen-row,.shop-row,.mission-row,.db-counter,.gold-pill,.db-search,.db-cost-btn,.db-seg-btn,.deck-race-btn,.btn:not(.primary)){background:#091424dc;color:#f5e8ce;border-color:var(--line);border-radius:4px}
+#tutMenu[data-section] :is(.deck-race-btn,.db-seg-btn,.btn,.db-search){min-height:44px;font-size:15px}
+#tutMenu[data-section] :is(.deck-race-btn.sel,.db-cost-btn.sel,.db-seg-btn.sel,.btn.primary){color:#291806;background:linear-gradient(#ffdf9d,#c18b47);border-color:#ffe9af;text-shadow:none}
+#tutMenu[data-section] button:focus-visible{outline:2px solid #ffe4a2;outline-offset:2px}
+#tutMenu[data-section] button:enabled:hover{border-color:#ffe4a2;filter:brightness(1.16)}
+#tutMenu[data-section] .deck-race-btn{flex:1;min-width:max-content}
+#tutMenu[data-section] .db-grid{gap:20px 12px}
+#tutMenu[data-section] .card.in-deck{box-shadow:0 0 0 2px #efc379,0 5px 16px #0008}
+#tutMenu[data-section] .db-curve-bar,.prog-bar i{background:linear-gradient(#ffe6a7,#ba8038)}
+#tutMenu[data-section] #passWrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+#passWrap .mission-box:is(:first-child,:last-child){grid-column:1/-1}
+#tutMenu[data-section] .pass-track{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:10px;padding:5px 3px 16px;margin-bottom:0;scrollbar-color:#c69b58 #090f1e}
+#tutMenu[data-section] .pass-tile{flex:0 0 138px;scroll-snap-align:start;min-height:153px;justify-content:space-between;background:radial-gradient(ellipse at top,#324667,#091322 78%);padding:14px 6px;border-radius:3px}
+#tutMenu[data-section] .pass-tile span{font-size:15px}
+#tutMenu[data-section] .pass-tile.ready{background:linear-gradient(#85432b,#39151a)}
+#tutMenu[data-section] .pass-tile button{min-height:38px;font-size:13px}
+#tutMenu[data-section] .pass-tile button:disabled{opacity:.82}
+#tutMenu[data-section] :is(.gacha-chances,.mission-reset,.mission-row,.shop-info span){font-size:15px;line-height:1.45}
+#tutMenu[data-section] .gacha-banners{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#tutMenu[data-section] .gacha-banner{position:relative;isolation:isolate;justify-content:flex-end;min-height:clamp(220px,21vw,295px);padding:12px 8px;border-radius:4px;background:linear-gradient(transparent 15%,#07101ddd 56%,#070e1b 90%),var(--portrait) center 18%/cover;overflow:hidden}
+#tutMenu[data-section] .gacha-banner img{display:none}
+#tutMenu[data-section] .gacha-banner b{font-size:clamp(14px,1.3vw,21px);color:#ffe1a1}
+#tutMenu[data-section] .gacha-banner span{font-size:14px;color:#f4ecdf}
+#tutMenu[data-section] .gacha-banner.race-locked{opacity:.88;filter:saturate(.56)}
+#tutMenu[data-section] .gacha-banner.sel{box-shadow:inset 0 0 22px #f6ba6140,0 0 0 1px #ffde98}
+#tutMenu[data-section] .shop-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:8px}
+@media(max-width:850px){
+ #tutMenu[data-section]{padding-inline:14px;background-attachment:scroll;background-size:100% 100%,auto 100vh;background-repeat:no-repeat;background-color:#060d1a}
+ #tutMenu[data-section] > button:first-child{float:none;margin:6px 0;padding:0 12px;font-size:13px}
+ #tutMenu[data-section] .lobby-tabs{justify-content:space-between;gap:4px;margin-bottom:0;flex-wrap:nowrap}
+ #tutMenu[data-section] .lobby-tab{height:48px;font-size:clamp(10px,3vw,14px);padding:0;white-space:normal;flex:1;min-width:0}
+ #tutMenu[data-section] .free-play>h3{margin-top:18px}
+ #tutMenu[data-section] .free-play>.sub{font-size:16px;margin-bottom:16px}
+ #tutMenu[data-section] #passWrap,#tutMenu[data-section] .deckbuilder{display:block}
+ #tutMenu[data-section] .gacha-banners,#tutMenu[data-section] .deck-races{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding:5px 3px 10px}
+ #tutMenu[data-section] .gacha-banner{flex:0 0 158px;scroll-snap-align:start}
+ #tutMenu[data-section] .db-grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+ #tutMenu[data-section] .db-seg{width:100%;display:flex}
+ #tutMenu[data-section] .db-seg-btn{flex:1;padding:4px;font-size:14px}
+ #tutMenu[data-section] .db-search{min-width:0;width:100%}
+ #tutMenu[data-section] .mission-row{flex-wrap:wrap}
+ #tutMenu[data-section] .db-side{position:static}
+}
+#tutMenu[data-section] .level-pager{display:flex;align-items:center;gap:8px;margin:18px 0 8px}
+.level-pager strong{margin-right:auto;color:#ffdf9f;font:600 16px Cinzel,serif}
+.level-pager button{font:25px Georgia,serif;color:#ffe1a1;border:1px solid #cfac70a6;background:#091427;width:44px;height:44px;cursor:pointer}
+#tutMenu[data-section] .lobby-tabs{border-radius:0}
+#tutMenu[data-section] .gacha-banner{background-color:#0c1829}
+#tutMenu[data-section] .btn.primary:disabled{opacity:.7}
+#tutMenu[data-section] .db-grid .card .hs-textbox{font-size:12px}
+#tutMenu[data-section] .gacha-chances{color:#dfe6f0}
+#tutMenu[data-section] .pass-track,#tutMenu[data-section] .gacha-banners,#tutMenu[data-section] .deck-races{scrollbar-width:thin}
+#deckGrid .db-card{padding:3px 3px 27px;min-height:240px;background:linear-gradient(#253650,#081120 80%)!important;border:1px solid #b38d58;border-radius:8px}
+#deckGrid .card-figure{width:100%;height:115px;flex:0 0 115px;border:0;border-radius:5px 5px 0 0;margin:0;box-shadow:none}
+#deckGrid .hs-ribbon{width:100%;max-width:none;margin:-12px 0 0;padding:5px 2px;display:grid;place-items:center;min-height:42px;clip-path:none;border:0;border-block:1px solid #b38d58;background:linear-gradient(#15243bf5,#0c1629)}
+#deckGrid .cname{font:600 12px/1.25 Cinzel,serif;color:#ffe3a5;white-space:normal;overflow-wrap:anywhere}
+#deckGrid .hs-textbox{width:100%;background:none;margin:0;padding:6px 3px;border:0;box-shadow:none;justify-content:flex-start}
+#deckGrid .ctext{color:#eee9de;font:14px/1.2 'Alegreya Sans',sans-serif;-webkit-line-clamp:3}
+#deckGrid .ctype,#deckGrid .hs-tribe{display:none}
+#deckGrid .rarity-badge{bottom:4px}
+#deckGrid .db-indeck-badge{background:#1c3c38;border-color:#bda264;color:#fff1c8}
+#deckGrid .db-lock-badge{font-size:11px}
+#tutMenu[data-section] .db-grid{gap:24px 15px}
+#tutMenu[data-section] .gacha-banner{background-image:linear-gradient(transparent 5%,#07101dba 34%,#070e1bfa 87%),var(--portrait)}
+#tutMenu[data-section] .gacha-banner.sel{background-image:linear-gradient(transparent 19%,#07101dc9 49%,#070e1bfa 94%),var(--portrait)}
+#tutMenu[data-section] .gacha-banner .lock-note{font-size:13px}
+#tutMenu[data-section=account]{--scene:url('../previa/scenarios/scenario-human.webp')}
+#tutMenu[data-section=daily]{--scene:url('../previa/scenarios/scenario-dwarf.webp')}
+#tutMenu[data-section] :is(.acct-card,.acct-guest,.acct-profile-head,.acct-stat,.acct-veteran,.acct-reset,.login-day){
+ background:linear-gradient(145deg,#192e47f5,#081326f5)!important;color:#ffeecf!important;border:1px solid var(--line);border-radius:5px;box-shadow:0 8px 20px #030b1944}
+#tutMenu[data-section] :is(.acct-guest,.acct-card,.acct-profile-head,.acct-veteran,.acct-reset){padding:clamp(14px,2vw,26px)}
+#tutMenu[data-section] .acct-input{background:#060f20;color:#fff3de;border:1px solid #997646;border-radius:3px;font-size:16px;min-height:45px;width:100%}
+#tutMenu[data-section] .acct-input:focus{outline:2px solid #ffd793}
+#tutMenu[data-section] .acct-grid{gap:18px}
+#tutMenu[data-section] :is(.acct-guest-text,.acct-form label,.mission-reset){font-size:16px}
+#dailyRewards .login-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:9px;margin:16px 0}
+#dailyRewards .mission-box:nth-last-child(2) .login-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+#dailyRewards .login-day{min-height:92px;justify-content:center;font-size:15px;text-align:center;padding:6px}
+#dailyRewards .login-day b{font:600 14px Cinzel,serif;color:#ffe1a6}
+#tutMenu #dailyRewards .today{border-color:#ffd48e;background:linear-gradient(150deg,#955928,#46201e)!important;box-shadow:0 0 14px #d8a45150}
+#tutMenu #dailyRewards .special{border-color:#83cde8}
+#summonArt{position:relative;height:clamp(220px,24vw,360px);border-block:1px solid #ceab69;margin:0 0 22px;overflow:hidden;background:#0a1324}
+#summonArt :is(img,video){width:100%;height:100%;object-fit:cover;object-position:70% 14%}
+#summonArt[data-race=vampire] img{transform:scaleX(-1);object-position:35% 9%}
+#summonArt:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#070e1bee,transparent 64%)}
+#tutMenu[data-section=gacha] .free-play{position:relative}
+#tutMenu[data-section=gacha] .free-play>h3,#tutMenu[data-section=gacha] .free-play>.sub{position:absolute;left:3%;top:0;margin-top:4%;width:46%}
+#tutMenu[data-section=gacha] .free-play>.sub{top:clamp(70px,6vw,96px);max-width:450px}
+@media(max-width:960px){
+ #dailyRewards .login-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #tutMenu[data-section=gacha] .free-play>.sub{font-size:16px}
+}
+@media(max-width:720px){
+ #dailyRewards .login-grid,#dailyRewards .mission-box:nth-last-child(2) .login-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #dailyRewards .login-day{font-size:14px}
+ #tutMenu[data-section] .acct-grid{grid-template-columns:minmax(0,1fr)}
+ #tutMenu[data-section] .acct-guest{display:grid}
+ #tutMenu[data-section=gacha] .free-play>.sub{position:static;width:auto;margin:12px 0}
+ #tutMenu[data-section=gacha] .free-play>h3{top:139px;margin:0}
+ #summonArt{height:205px;margin-top:12px}
+ #summonArt:after{background:linear-gradient(transparent 40%,#060d1af5)}
+}

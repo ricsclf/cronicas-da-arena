@@ -1,0 +1,521 @@
+/* ==========================================================================
+   Guerra das Cinco Coroas — Cine 2.5D Atmospheric Stage (cine-25d.css)
+   2ª Iteração: Pintura panorâmica íntegra (sem recortes defeituosos),
+   aditivos de braseiros/janelas em screen, câmera GSAP 1.03 -> 1.07 e
+   retrato 100% opaco (modo medallion heráldico ou fullbody RGBA futuro).
+   Depende de: tokens.css
+   ========================================================================== */
+
+:root {
+  --cine-faction-color: #D4B25A;
+  --cine-faction-glow: rgba(212, 178, 90, 0.34);
+  --cine-faction-rim: rgba(234, 210, 150, 0.28);
+  --cine-faction-accent: #F7EEDB;
+
+  --cine-ambient-tint: rgba(11, 20, 34, 0.14);
+  --cine-haze-color: rgba(82, 136, 199, 0.14);
+  --cine-castle-lights-opacity: 0.88;
+  --cine-braziers-opacity: 0.92;
+  --cine-scrim-left: rgba(6, 11, 20, 0.78);
+  --cine-scrim-mid: rgba(6, 11, 20, 0.36);
+}
+
+/* ==========================================================================
+   PALCO FULLSCREEN 2.5D (#ltCineStage)
+   ========================================================================== */
+#ltCineStage,
+.lt-cine-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  z-index: var(--z-scene, 0);
+  pointer-events: none;
+  user-select: none;
+  background-color: var(--bg-deep, #0B1422);
+  isolation: isolate;
+}
+
+.lt-cine-camera {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 54% 52%;
+  will-change: transform;
+}
+
+.lt-cine-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lt-cine-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* ==========================================================================
+   FUNDO ARQUITETÔNICO ÍNTEGRO + ADITIVOS (BRASEIROS & CASTELO)
+   ========================================================================== */
+.lt-layer-arch {
+  z-index: 1;
+}
+
+.lt-layer-arch .lt-arch-img,
+.lt-layer-arch .lt-arch-img-next {
+  /* 0px de deslocamento próprio — câmera controla pan/scale 1.03 -> 1.07 */
+  transform: none;
+  object-position: center center;
+}
+
+.lt-layer-arch .lt-arch-img-next {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#ltCineStage[data-exclusive-scenario="true"] .lt-layer-castle-lights,
+#ltCineStage[data-exclusive-scenario="true"] .lt-layer-braziers {
+  display: none;
+}
+
+.lt-layer-castle-lights {
+  z-index: 2;
+  mix-blend-mode: screen;
+  opacity: var(--cine-castle-lights-opacity);
+  transition: opacity var(--dur-sky, 1100ms) ease;
+  animation: ltCastleGlow 5.4s ease-in-out infinite alternate;
+}
+
+.lt-layer-braziers {
+  z-index: 3;
+  mix-blend-mode: screen;
+  opacity: var(--cine-braziers-opacity);
+  transition: opacity var(--dur-sky, 1100ms) ease;
+  animation: ltBrazierFlicker 2.8s ease-in-out infinite alternate;
+}
+
+/* ==========================================================================
+   VÍDEO CINEMATOGRÁFICO DO MENU PRINCIPAL (#ltHomeBgVideo / .lt-home-video)
+   ========================================================================== */
+.lt-home-video {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  display: block;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+#ltCineStage[data-home-video="active"] .lt-home-video {
+  opacity: 1;
+}
+
+.lt-match-cycle-video {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  display: block;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+#ltCineStage[data-match-video="active"] .lt-match-cycle-video {
+  opacity: 1;
+}
+
+/* Atmosfera sutil por facção e período (sem estragar a pintura base) */
+.lt-ambient-grade {
+  z-index: 5;
+  background:
+    radial-gradient(ellipse 68% 58% at 72% 52%, var(--cine-faction-glow), transparent 72%),
+    radial-gradient(ellipse 85% 46% at 50% 82%, var(--cine-haze-color), transparent 74%),
+    linear-gradient(180deg, var(--cine-ambient-tint) 0%, transparent 45%, rgba(6, 11, 20, 0.34) 100%);
+  transition: background var(--dur-sky, 1100ms) ease, opacity 420ms ease;
+}
+
+#ltCineStage[data-home-video="active"] .lt-ambient-grade {
+  opacity: 0;
+}
+
+/* Scrim lateral sutil para leitura tipográfica Overwatch à esquerda */
+.lt-faction-wash {
+  z-index: 6;
+  background: linear-gradient(
+    90deg,
+    var(--cine-scrim-left) 0%,
+    var(--cine-scrim-mid) 28%,
+    rgba(6, 11, 20, 0.1) 52%,
+    transparent 76%
+  );
+  transition: background var(--dur-sky, 1100ms) ease, opacity 420ms ease;
+}
+
+/* Na Home com vídeo, scrim restrito à extremidade esquerda sem escurecer Aldric */
+#ltCineStage[data-home-video="active"] .lt-faction-wash {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 10, 18, 0.72) 0%,
+    rgba(6, 10, 18, 0.36) 20%,
+    rgba(6, 10, 18, 0.08) 36%,
+    transparent 48%
+  );
+}
+
+/* ==========================================================================
+   CANVAS AMBIENTAL L4 (#ltCineFxCanvas)
+   ========================================================================== */
+#ltCineFxCanvas,
+.lt-layer-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  pointer-events: none;
+  display: block;
+}
+
+/* ==========================================================================
+   PALCO DO PERSONAGEM À DIREITA (.lt-hero-stage / .lt-hero-rig)
+   100% OPACO — SEM mask-image e SEM opacity < 1 no retrato!
+   ========================================================================== */
+.lt-hero-stage {
+  position: absolute;
+  z-index: 8;
+  right: clamp(3vw, 6.5vw, 9vw);
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(260px, 28vw, 360px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#ltCineStage[data-hero-visible="false"] .lt-hero-stage,
+.lt-hero-stage[hidden] {
+  display: none !important;
+}
+
+.lt-hero-rig {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1 !important;
+  will-change: transform;
+}
+
+/* Modo padrão atual: moldura heráldica vertical nítida (escala nativa, sem esticar) */
+.lt-hero-rig[data-hero-mode="medallion"] {
+  max-width: 360px;
+  padding: 6px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(20, 38, 63, 0.94), rgba(9, 17, 30, 0.98));
+  border: 1.5px solid var(--gold-imperial, #C5A562);
+  box-shadow:
+    0 24px 52px rgba(4, 8, 16, 0.78),
+    0 0 32px var(--cine-faction-glow),
+    inset 0 0 0 1px rgba(234, 210, 150, 0.22);
+}
+
+.lt-hero-rig[data-hero-mode="medallion"] .lt-hero-body {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0B1422;
+}
+
+.lt-hero-rig[data-hero-mode="medallion"] .lt-hero-body > img {
+  width: 100%;
+  height: auto;
+  max-height: min(62vh, 480px);
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  opacity: 1 !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  filter: none !important;
+}
+
+.lt-hero-rig[data-hero-mode="medallion"] .lt-hero-aura-back,
+.lt-hero-rig[data-hero-mode="medallion"] .lt-hero-cape,
+.lt-hero-rig[data-hero-mode="medallion"] .lt-hero-hair,
+.lt-hero-rig[data-hero-mode="medallion"] .lt-hero-accessory,
+.lt-hero-rig[data-hero-mode="medallion"] .lt-hero-magic-front {
+  display: none;
+}
+
+/* Modo futuro: personagem de corpo inteiro RGBA multi-camadas (1400x2000) */
+.lt-hero-stage[data-hero-mode="fullbody"] {
+  top: auto;
+  bottom: 0;
+  transform: none;
+  width: clamp(320px, 38vw, 560px);
+  height: clamp(440px, 84vh, 840px);
+  align-items: flex-end;
+}
+
+.lt-hero-rig[data-hero-mode="fullbody"] {
+  height: 100%;
+  align-items: flex-end;
+  transform-origin: 50% 90%;
+}
+
+.lt-hero-rig[data-hero-mode="fullbody"] .lt-hero-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.lt-hero-rig[data-hero-mode="fullbody"] .lt-hero-layer > img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  opacity: 1 !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+.lt-hero-rig[data-hero-mode="fullbody"] .lt-hero-aura-back { z-index: 1; animation: ltAuraPulse 5.2s ease-in-out infinite alternate; }
+.lt-hero-rig[data-hero-mode="fullbody"] .lt-hero-cape { z-index: 2; animation: ltCapeSway 4.8s ease-in-out infinite alternate; }
+.lt-hero-rig[data-hero-mode="fullbody"] .lt-hero-body { z-index: 3; animation: ltHeroBreathe 5.4s ease-in-out infinite alternate; }
+.lt-hero-rig[data-hero-mode="fullbody"] .lt-hero-hair { z-index: 4; animation: ltHairFlutter 3.9s ease-in-out infinite alternate; }
+.lt-hero-rig[data-hero-mode="fullbody"] .lt-hero-accessory { z-index: 5; animation: ltAccessoryFloat 4.4s ease-in-out infinite alternate; }
+.lt-hero-rig[data-hero-mode="fullbody"] .lt-hero-magic-front { z-index: 6; animation: ltMagicDrift 3.6s ease-in-out infinite alternate; }
+
+.lt-rive-slot {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   PERÍODOS SUTIS (SEM DIA ARTIFICIAL, SEM DESLOCAMENTO DE ARQUITETURA)
+   ========================================================================== */
+#ltCineStage[data-period="dawn"],
+[data-period="dawn"] #ltCineStage {
+  --cine-ambient-tint: rgba(214, 138, 89, 0.14);
+  --cine-haze-color: rgba(235, 160, 102, 0.2);
+  --cine-castle-lights-opacity: 0.48;
+  --cine-braziers-opacity: 0.68;
+  --cine-scrim-left: rgba(8, 12, 22, 0.82);
+  --cine-scrim-mid: rgba(8, 12, 22, 0.42);
+}
+
+#ltCineStage[data-period="day"],
+[data-period="day"] #ltCineStage {
+  --cine-ambient-tint: rgba(128, 168, 214, 0.08);
+  --cine-haze-color: rgba(212, 196, 158, 0.14);
+  --cine-castle-lights-opacity: 0.2;
+  --cine-braziers-opacity: 0.42;
+  --cine-scrim-left: rgba(6, 11, 20, 0.84);
+  --cine-scrim-mid: rgba(6, 11, 20, 0.44);
+}
+
+#ltCineStage[data-period="dusk"],
+[data-period="dusk"] #ltCineStage {
+  --cine-ambient-tint: rgba(182, 96, 54, 0.16);
+  --cine-haze-color: rgba(215, 118, 56, 0.22);
+  --cine-castle-lights-opacity: 0.72;
+  --cine-braziers-opacity: 0.88;
+  --cine-scrim-left: rgba(7, 11, 20, 0.8);
+  --cine-scrim-mid: rgba(7, 11, 20, 0.38);
+}
+
+#ltCineStage[data-period="night"],
+[data-period="night"] #ltCineStage {
+  --cine-ambient-tint: rgba(11, 20, 34, 0.14);
+  --cine-haze-color: rgba(82, 136, 199, 0.16);
+  --cine-castle-lights-opacity: 0.92;
+  --cine-braziers-opacity: 0.94;
+  --cine-scrim-left: rgba(6, 11, 20, 0.78);
+  --cine-scrim-mid: rgba(6, 11, 20, 0.36);
+}
+
+#ltCineStage[data-period="midnight"],
+[data-period="midnight"] #ltCineStage {
+  --cine-ambient-tint: rgba(6, 12, 24, 0.26);
+  --cine-haze-color: rgba(74, 122, 166, 0.22);
+  --cine-castle-lights-opacity: 1;
+  --cine-braziers-opacity: 1;
+  --cine-scrim-left: rgba(5, 9, 18, 0.82);
+  --cine-scrim-mid: rgba(5, 9, 18, 0.4);
+}
+
+/* ==========================================================================
+   ATMOSFERA SUTIL DOS 5 POVOS (data-faction)
+   ========================================================================== */
+#ltCineStage[data-faction="human"] {
+  --cine-faction-color: #D4B25A;
+  --cine-faction-glow: rgba(212, 178, 90, 0.24);
+  --cine-faction-rim: rgba(234, 210, 150, 0.28);
+  --cine-faction-accent: #F7EEDB;
+}
+
+#ltCineStage[data-faction="elf"] {
+  --cine-faction-color: #3D8A58;
+  --cine-faction-glow: rgba(61, 138, 88, 0.26);
+  --cine-faction-rim: rgba(114, 206, 146, 0.28);
+  --cine-faction-accent: #D7F5DF;
+}
+
+#ltCineStage[data-faction="vampire"] {
+  --cine-faction-color: #8A2E3F;
+  --cine-faction-glow: rgba(138, 46, 63, 0.28);
+  --cine-faction-rim: rgba(196, 72, 96, 0.3);
+  --cine-faction-accent: #F4CFD6;
+}
+
+#ltCineStage[data-faction="werewolf"] {
+  --cine-faction-color: #4A7AA6;
+  --cine-faction-glow: rgba(74, 122, 166, 0.26);
+  --cine-faction-rim: rgba(142, 194, 240, 0.3);
+  --cine-faction-accent: #CFE4FF;
+}
+
+#ltCineStage[data-faction="dwarf"] {
+  --cine-faction-color: #B66B2E;
+  --cine-faction-glow: rgba(182, 107, 46, 0.26);
+  --cine-faction-rim: rgba(232, 154, 84, 0.3);
+  --cine-faction-accent: #FFE0BD;
+}
+
+/* ==========================================================================
+   MODOS DE QUALIDADE VFX: [data-vfx="high" | "reduced" | "off"]
+   ========================================================================== */
+[data-vfx="off"] #ltCineStage *,
+#ltCineStage[data-vfx="off"] *,
+[data-vfx="off"] #ltCineStage *::before,
+#ltCineStage[data-vfx="off"] *::before,
+[data-vfx="off"] #ltCineStage *::after,
+#ltCineStage[data-vfx="off"] *::after {
+  animation: none !important;
+  transition-duration: 0ms !important;
+}
+
+[data-vfx="off"] #ltCineStage #ltCineFxCanvas,
+#ltCineStage[data-vfx="off"] #ltCineFxCanvas {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ltCineStage:not([data-vfx="high"]) .lt-layer-castle-lights,
+  #ltCineStage:not([data-vfx="high"]) .lt-layer-braziers {
+    animation-duration: 12s;
+  }
+}
+
+/* ==========================================================================
+   ANIMAÇÕES KEYFRAME SUTIS
+   ========================================================================== */
+@keyframes ltCastleGlow {
+  0% { opacity: calc(var(--cine-castle-lights-opacity) * 0.88); }
+  100% { opacity: var(--cine-castle-lights-opacity); }
+}
+
+@keyframes ltBrazierFlicker {
+  0% { opacity: calc(var(--cine-braziers-opacity) * 0.84); }
+  50% { opacity: calc(var(--cine-braziers-opacity) * 1.0); }
+  100% { opacity: calc(var(--cine-braziers-opacity) * 0.9); }
+}
+
+@keyframes ltAuraPulse {
+  0% { transform: scale(0.98); }
+  100% { transform: scale(1.03); }
+}
+
+@keyframes ltHeroBreathe {
+  0% { transform: translate3d(0, 0, 0) scaleY(1); }
+  100% { transform: translate3d(0, -3px, 0) scaleY(1.01); }
+}
+
+@keyframes ltCapeSway {
+  0% { transform: translate3d(-2px, 0, 0); }
+  100% { transform: translate3d(3px, -2px, 0); }
+}
+
+@keyframes ltHairFlutter {
+  0% { transform: translate3d(-2px, 0, 0); }
+  100% { transform: translate3d(2px, -1px, 0); }
+}
+
+@keyframes ltAccessoryFloat {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(1px, -2px, 0); }
+}
+
+@keyframes ltMagicDrift {
+  0% { transform: translate3d(-2px, 2px, 0); }
+  100% { transform: translate3d(3px, -4px, 0); }
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (1920x1080, 1440x900, 1366x768, 390x844)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .lt-hero-stage {
+    right: 2.5vw;
+    width: clamp(230px, 34vw, 320px);
+  }
+}
+
+@media (max-width: 768px) {
+  .lt-home-video {
+    object-position: 65% center;
+  }
+
+  .lt-hero-stage {
+    right: 50%;
+    top: auto;
+    bottom: 84px;
+    transform: translateX(50%);
+    width: min(76vw, 290px);
+  }
+
+  .lt-hero-rig[data-hero-mode="medallion"] .lt-hero-body > img {
+    max-height: min(36vh, 300px);
+  }
+}
