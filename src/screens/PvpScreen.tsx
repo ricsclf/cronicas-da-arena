@@ -104,6 +104,7 @@ export function PvpScreen() {
             </h2>
             <input
               className="g5c-input"
+              data-testid="pvp-room-input"
               type="text"
               maxLength={4}
               placeholder="Ex.: K7M9"
@@ -130,7 +131,7 @@ export function PvpScreen() {
           <div className="g5c-modal-detail" style={{ margin: 0, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
             <div>
               {pvp.roomCode && (
-                <div style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--gold-highlight)" }}>
+                <div data-testid="pvp-room-code" style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--gold-highlight)" }}>
                   Sala {pvp.roomCode}
                 </div>
               )}

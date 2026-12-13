@@ -82,6 +82,27 @@ export function createFirebaseService() {
     });
   }
 
+  let emulatorConnected = false;
+
+  function resolveRtdbEmulatorTarget(): { host: string; port: number } | null {
+    const envHost = (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_FIREBASE_DATABASE_EMULATOR_HOST;
+    let raw = envHost?.trim() || "";
+    if (!raw && typeof window !== "undefined") {
+      try {
+        const param = new URLSearchParams(window.location.search).get("rtdbEmulator");
+        if (param) raw = param.trim();
+      } catch {
+        // ignore URL parse error
+      }
+    }
+    if (!raw) return null;
+    const cleaned = raw.replace(/^https?:\/\//i, "");
+    const [host, portStr] = cleaned.split(":");
+    const port = Number(portStr || "9000");
+    if (!host || !Number.isFinite(port) || port <= 0) return null;
+    return { host, port };
+  }
+
   async function ensureInitialized() {
     if (initialized && authInstance && dbInstance && authApi && dbApi) {
       return { authApi, dbApi, auth: authInstance, db: dbInstance };
@@ -98,6 +119,11 @@ export function createFirebaseService() {
       const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(FIREBASE_CONFIG);
       authInstance = authMod.getAuth(app);
       dbInstance = dbMod.getDatabase(app);
+      const emulatorTarget = resolveRtdbEmulatorTarget();
+      if (emulatorTarget && !emulatorConnected && typeof dbMod.connectDatabaseEmulator === "function") {
+        dbMod.connectDatabaseEmulator(dbInstance, emulatorTarget.host, emulatorTarget.port);
+        emulatorConnected = true;
+      }
       authApi = authMod;
       dbApi = dbMod;
 

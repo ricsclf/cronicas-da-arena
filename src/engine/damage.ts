@@ -227,10 +227,10 @@ export function killMinion(state: GameState, owner: PlayerState, m: MinionInstan
     }
   }
 
-  // Nota febf33d6 L6166: Mártir Arcano devolve +5 de elixir no próximo turno do dono.
+  // PR #13 (14288ef): Mártir Arcano devolve +3 de elixir no próximo turno do dono.
   if (m.deathGain) {
-    owner.pendingBonusElixir = (owner.pendingBonusElixir || 0) + 5;
-    emitLog(state, `Último suspiro do Mártir Arcano: ${sideName(state, owner)} recuperará 5 de elixir no próximo turno dele.`);
+    owner.pendingBonusElixir = (owner.pendingBonusElixir || 0) + 3;
+    emitLog(state, `Último suspiro do Mártir Arcano: ${sideName(state, owner)} recuperará 3 de elixir no próximo turno dele.`);
   }
 
   for (const a of owner.board.slice()) {

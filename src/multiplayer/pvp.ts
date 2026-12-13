@@ -145,7 +145,146 @@ export function adoptPvpSnapshot(
   };
 }
 
-export function createPvpController() {
+export interface PvpRoomTransport {
+  setRoom(code: string, data: Record<string, unknown>): Promise<void>;
+  getRoom(code: string): Promise<Record<string, unknown> | null>;
+  updateRoom(code: string, patch: Record<string, unknown>): Promise<void>;
+  setPresence(code: string, role: PvpRole, present: boolean): Promise<void>;
+  watchRoom(code: string, onData: (data: Record<string, unknown> | null) => void): () => void;
+}
+
+function resolveHttpEmulatorUrl(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const param = new URLSearchParams(window.location.search).get("pvpEmulator");
+    if (!param) return null;
+    const url = new URL(param);
+    if (
+      (url.protocol === "http:" || url.protocol === "https:") &&
+      (url.hostname === "127.0.0.1" || url.hostname === "localhost")
+    ) {
+      return url.origin;
+    }
+  } catch {
+    // ignore invalid URL
+  }
+  return null;
+}
+
+async function assertHttpOk(res: Response, fallback: string): Promise<void> {
+  if (res.ok) return;
+  let detail = fallback;
+  try {
+    const body = (await res.json()) as { error?: string };
+    if (body?.error) detail = body.error;
+  } catch {
+    // keep fallback
+  }
+  throw new Error(detail);
+}
+
+function createHttpEmulatorTransport(baseUrl: string): PvpRoomTransport {
+  return {
+    async setRoom(code, data) {
+      const res = await fetch(`${baseUrl}/rooms/${code}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      await assertHttpOk(res, `Falha ao criar sala ${code} no emulador.`);
+    },
+
+    async getRoom(code) {
+      const res = await fetch(`${baseUrl}/rooms/${code}.json`);
+      await assertHttpOk(res, `Falha ao ler sala ${code} no emulador.`);
+      const val = (await res.json()) as Record<string, unknown> | null;
+      return val && typeof val === "object" ? val : null;
+    },
+
+    async updateRoom(code, patch) {
+      const res = await fetch(`${baseUrl}/rooms/${code}.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(patch),
+      });
+      await assertHttpOk(res, `Falha ao atualizar sala ${code} no emulador.`);
+    },
+
+    async setPresence(code, role, present) {
+      const res = await fetch(`${baseUrl}/rooms/${code}/presence/${role}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(present),
+      });
+      await assertHttpOk(res, `Falha ao atualizar presença em ${code}.`);
+    },
+
+    watchRoom(code, onData) {
+      let stopped = false;
+      let lastSerialized = "";
+
+      const poll = async () => {
+        if (stopped) return;
+        try {
+          const res = await fetch(`${baseUrl}/rooms/${code}.json`);
+          if (!res.ok || stopped) return;
+          const val = (await res.json()) as Record<string, unknown> | null;
+          if (stopped) return;
+          const serialized = JSON.stringify(val ?? null);
+          if (serialized !== lastSerialized) {
+            lastSerialized = serialized;
+            onData(val && typeof val === "object" ? val : null);
+          }
+        } catch {
+          // ignore transient poll error
+        }
+      };
+
+      void poll();
+      const timer = setInterval(() => {
+        void poll();
+      }, 180);
+
+      return () => {
+        stopped = true;
+        clearInterval(timer);
+      };
+    },
+  };
+}
+
+async function resolveRoomTransport(): Promise<PvpRoomTransport | null> {
+  const emulatorUrl = resolveHttpEmulatorUrl();
+  if (emulatorUrl) {
+    return createHttpEmulatorTransport(emulatorUrl);
+  }
+
+  const rtdb = await firebaseService.getDatabase();
+  if (!rtdb) return null;
+
+  return {
+    async setRoom(code, data) {
+      await rtdb.api.set(rtdb.api.ref(rtdb.db, `rooms/${code}`), data);
+    },
+    async getRoom(code) {
+      const snap = await rtdb.api.get(rtdb.api.ref(rtdb.db, `rooms/${code}`));
+      return snap.exists() ? (snap.val() as Record<string, unknown>) : null;
+    },
+    async updateRoom(code, patch) {
+      await rtdb.api.update(rtdb.api.ref(rtdb.db, `rooms/${code}`), patch);
+    },
+    async setPresence(code, role, present) {
+      await rtdb.api.set(rtdb.api.ref(rtdb.db, `rooms/${code}/presence/${role}`), present);
+    },
+    watchRoom(code, onData) {
+      return rtdb.api.onValue(rtdb.api.ref(rtdb.db, `rooms/${code}`), (snap) => {
+        onData(snap.val() as Record<string, unknown> | null);
+      });
+    },
+  };
+}
+
+export function createPvpController(customTransport?: PvpRoomTransport) {
   let state: PvpSnapshot = {
     status: "idle",
     roomCode: null,
@@ -160,10 +299,18 @@ export function createPvpController() {
     message: null,
   };
 
+  let activeTransport: PvpRoomTransport | null = customTransport ?? null;
   let lastSeenVersion = 0;
   let unsubscribeRoom: (() => void) | null = null;
   const listeners = new Set<() => void>();
   const remoteStateListeners = new Set<(wire: PvpWireState) => void>();
+
+  async function ensureTransport(): Promise<PvpRoomTransport | null> {
+    if (customTransport) return customTransport;
+    if (activeTransport) return activeTransport;
+    activeTransport = await resolveRoomTransport();
+    return activeTransport;
+  }
 
   function emit(patch?: Partial<PvpSnapshot>) {
     if (patch) state = { ...state, ...patch };
@@ -272,8 +419,8 @@ export function createPvpController() {
         message: "Preparando sala PvP...",
       });
 
-      const rtdb = await firebaseService.getDatabase();
-      if (!rtdb) {
+      const transport = await ensureTransport();
+      if (!transport) {
         emit({
           status: "error",
           message: "Não foi possível conectar ao Firebase Realtime Database. Verifique a internet.",
@@ -282,8 +429,7 @@ export function createPvpController() {
       }
 
       try {
-        const roomRef = rtdb.api.ref(rtdb.db, `rooms/${code}`);
-        await rtdb.api.set(roomRef, {
+        await transport.setRoom(code, {
           v: 0,
           createdAt: Date.now(),
           status: "waiting",
@@ -293,8 +439,8 @@ export function createPvpController() {
           presence: { host: true, guest: false },
         });
 
-        unsubscribeRoom = rtdb.api.onValue(roomRef, (snap) => {
-          handleRoomSnapshot(snap.val() as Record<string, unknown> | null);
+        unsubscribeRoom = transport.watchRoom(code, (raw) => {
+          handleRoomSnapshot(raw);
         });
 
         emit({
@@ -334,8 +480,8 @@ export function createPvpController() {
         message: `Conectando à sala ${code}...`,
       });
 
-      const rtdb = await firebaseService.getDatabase();
-      if (!rtdb) {
+      const transport = await ensureTransport();
+      if (!transport) {
         emit({
           status: "error",
           message: "Firebase Realtime Database indisponível neste momento.",
@@ -344,9 +490,8 @@ export function createPvpController() {
       }
 
       try {
-        const roomRef = rtdb.api.ref(rtdb.db, `rooms/${code}`);
-        const snap = await rtdb.api.get(roomRef);
-        if (!snap.exists()) {
+        const roomData = await transport.getRoom(code);
+        if (!roomData) {
           emit({
             status: "error",
             roomCode: null,
@@ -356,23 +501,31 @@ export function createPvpController() {
           return { ok: false };
         }
 
-        await rtdb.api.update(roomRef, {
-          guestRace: opts.race,
-          guestHero: opts.heroId,
-          guestDeck: opts.deckIds ?? [],
-          "presence/guest": true,
+        const alreadyPlaying = roomData.status === "playing" && Boolean(roomData.state);
+        if (alreadyPlaying) {
+          await transport.updateRoom(code, { "presence/guest": true });
+          const existingRace = (roomData.guestRace as FactionId | undefined) ?? opts.race;
+          const existingHero = (roomData.guestHero as string | undefined) ?? opts.heroId;
+          emit({ race: existingRace, heroId: existingHero });
+        } else {
+          await transport.updateRoom(code, {
+            guestRace: opts.race,
+            guestHero: opts.heroId,
+            guestDeck: opts.deckIds ?? [],
+            "presence/guest": true,
+          });
+        }
+
+        unsubscribeRoom = transport.watchRoom(code, (raw) => {
+          handleRoomSnapshot(raw);
         });
 
-        unsubscribeRoom = rtdb.api.onValue(roomRef, (roomSnap) => {
-          handleRoomSnapshot(roomSnap.val() as Record<string, unknown> | null);
-        });
-
-        handleRoomSnapshot(snap.val() as Record<string, unknown> | null);
+        handleRoomSnapshot(roomData);
         emit({
           status: "connected",
           roomCode: code,
           opponentConnected: true,
-          message: `Conectado à sala ${code}!`,
+          message: alreadyPlaying ? `Reconectado à sala ${code}!` : `Conectado à sala ${code}!`,
         });
         return { ok: true };
       } catch (err) {
@@ -384,15 +537,69 @@ export function createPvpController() {
       }
     },
 
+    async reconnectRoom(rawCode: string, role: PvpRole): Promise<{ ok: boolean }> {
+      const code = normalizeRoomCode(rawCode);
+      if (!isValidRoomCode(code)) {
+        emit({ status: "error", message: "Informe um código válido de 4 caracteres." });
+        return { ok: false };
+      }
+      cleanupRoomListener();
+      lastSeenVersion = 0;
+
+      const transport = await ensureTransport();
+      if (!transport) {
+        emit({ status: "error", message: "Firebase Realtime Database indisponível neste momento." });
+        return { ok: false };
+      }
+
+      try {
+        const roomData = await transport.getRoom(code);
+        if (!roomData) {
+          emit({ status: "error", roomCode: null, role: null, message: `Sala ${code} não encontrada.` });
+          return { ok: false };
+        }
+
+        const myRace = ((role === "host" ? roomData.hostRace : roomData.guestRace) as FactionId | undefined) ?? state.race;
+        const myHero = ((role === "host" ? roomData.hostHero : roomData.guestHero) as string | undefined) ?? state.heroId;
+
+        emit({
+          status: "joining",
+          roomCode: code,
+          role,
+          race: myRace,
+          heroId: myHero,
+          opponentRace: null,
+          opponentHeroId: null,
+          opponentDeckIds: null,
+          opponentConnected: false,
+          initialRemoteState: null,
+          message: `Reconectando à sala ${code}...`,
+        });
+
+        await transport.setPresence(code, role, true);
+        unsubscribeRoom = transport.watchRoom(code, (raw) => {
+          handleRoomSnapshot(raw);
+        });
+
+        handleRoomSnapshot(roomData);
+        return { ok: true };
+      } catch (err) {
+        emit({
+          status: "error",
+          message: err instanceof Error ? err.message : "Erro ao reconectar na sala PvP.",
+        });
+        return { ok: false };
+      }
+    },
+
     async publishState(wire: PvpWireState): Promise<void> {
       const code = state.roomCode;
       if (!code) return;
       if (wire.v > lastSeenVersion) lastSeenVersion = wire.v;
-      const rtdb = await firebaseService.getDatabase().catch(() => null);
-      if (!rtdb) return;
-      const roomRef = rtdb.api.ref(rtdb.db, `rooms/${code}`);
-      await rtdb.api
-        .update(roomRef, {
+      const transport = await ensureTransport().catch(() => null);
+      if (!transport) return;
+      await transport
+        .updateRoom(code, {
           state: wire,
           status: wire.over ? "finished" : "playing",
         })
@@ -405,11 +612,9 @@ export function createPvpController() {
       cleanupRoomListener();
       lastSeenVersion = 0;
       if (code && role) {
-        const rtdb = await firebaseService.getDatabase().catch(() => null);
-        if (rtdb) {
-          await rtdb.api
-            .set(rtdb.api.ref(rtdb.db, `rooms/${code}/presence/${role}`), false)
-            .catch(() => {});
+        const transport = await ensureTransport().catch(() => null);
+        if (transport) {
+          await transport.setPresence(code, role, false).catch(() => {});
         }
       }
       emit({

@@ -149,13 +149,13 @@ export function activateStructure(
       emitLog(state, "Torre Rúnica: nenhum capanga inimigo em campo.");
     }
   } else if (st.kind === "forge") {
-    const forgeShield = 4 * mult;
+    const forgeShield = 2 * mult;
     p.shield += forgeShield;
     emitLog(state, `Forja Ancestral: a heroína ganha +${forgeShield} de escudo (total ${p.shield}).`);
     if (p === state.player && !p.isRemote) {
       emitToast(state, `🛡 Forja Ancestral: +${forgeShield} de escudo.`);
     }
-    const defLoss = (2 + bonus) * mult;
+    const defLoss = (1 + bonus) * mult;
     if (foe.board.length) {
       for (const t of foe.board.slice()) {
         t.def = Math.max(0, t.def - defLoss);

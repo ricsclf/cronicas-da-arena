@@ -84,16 +84,16 @@ Um harness isolado (`tests/engine/legacy-harness.ts`) executa o bloco de regras 
 - 100% dos valores distintos de `bc` (64), `spell` (39) e `power` (10) das 135 cartas / 10 heróis.
 - DEF-escudo consumível, ciclo 24h, estruturas anãs, poderes de herói, infiltrado e simulação multi-turno de combate + IA nas 3 dificuldades.
 
-### Divergências Texto × Execução encontradas em `febf33d6` (Decisão do Ricardo)
-O motor TypeScript em `src/engine/` replica **100% do comportamento de execução real** de `febf33d6:index.html` para manter paridade estrita, porém registra abaixo pontos onde o código numérico difere do texto/log antigo para o Ricardo confirmar o valor oficial:
+### Divergências Texto × Execução encontradas em `febf33d6` — **Resolvidas no PR #13 (`14288ef` + `de1ece0`)**
+Todas as 7 divergências levantadas em `febf33d6` foram decididas oficialmente pelo Ricardo em `docs/regras-2026-12-13-valores-oficiais.md` (PR #13 · `gameplay-ricardo`) e já estão sincronizadas em `src/engine/`, no catálogo gerado por `npm run sync:legacy` e na suíte `tests/engine/parity.test.ts`:
 
-1. **Mártir Arcano (`deathGain`):** execução soma `+5` de elixir (`L6166`) e `resolveBattlecry` loga `5`, mas o log em `killMinion` (`L6167`) ainda imprime `"3 de elixir"`.
-2. **Forja Ancestral (`forge`):** execução concede `+4` de escudo e aplica `−2` de DEF (`L6871–6875`), enquanto a descrição em `STRUCT_DEFS.forge` (`L6801`) e em `brunhilda.powerText` cita `+2 de escudo e −1 de DEF`.
-3. **Ferreiro de Runas (`structBonusDmg`):** execução soma `+3` (`L7476`), enquanto o log (`L7477`) imprime `"+1 de dano"`.
-4. **Fundação Sólida (`solidFoundation`):** execução adiciona `+4` proteções (`L7814`), enquanto o log (`L7816`) cita `"próximas 2 ativações"`.
-5. **Marcha Forçada (`forcedMarch`):** execução reduz `−2` ATK (`L7693`), enquanto o log (`L7694`) cita `"3 de ATK"`.
-6. **Drácula na IA (`draculaDrain`):** poder passou a custar `6` de elixir (`HERO_LIST` e `executeDracula` `L6738`), mas o disparo automático em `aiTakeTurn` (`L8494`) ainda verifica `ai.elixir >= 9`.
-7. **Sentinela do Juízo na IA (`snipePickAI`):** o dano é `6` (`executeSnipe`), mas a heurística de abate na IA (`L6471`) ainda verifica `hp <= 4`.
+1. **Mártir Arcano (`deathGain`):** oficializado `+3` de elixir (custo `5`).
+2. **Forja Ancestral (`forge`):** oficializado `+2` de escudo aliado e `−1` de DEF nos capangas inimigos.
+3. **Ferreiro de Runas (`structBonusDmg`):** oficializado `+2` de dano (ou aumento equivalente na Forja) por ativação na próxima ativação.
+4. **Fundação Sólida (`solidFoundation`):** oficializado `+2` proteções (`freeActivations += 2`).
+5. **Marcha Forçada (`forcedMarch`):** oficializado `−2` de ATK em execução e texto.
+6. **Drácula (`draculaDrain`):** oficializado custo `9` de elixir para alinhamento com a IA e uso humano.
+7. **Sentinela do Juízo na IA (`snipePickAI`):** oficializada heurística de abate em `hp + def <= 6` sem `shieldNext`.
 
 ---
 
@@ -143,5 +143,19 @@ Conecta a UI em React diretamente ao motor puro `src/engine/` sem `<iframe>` e s
 - **Code-Splitting (`src/App.tsx`, `vite.config.ts`):**
   - Telas internas e `BattleScreen` são carregadas sob demanda via `React.lazy` + `Suspense`, com `manualChunks` separando `vendor-react` e `vendor-gsap` e carregamento lazy de Firebase apenas sob ação do usuário.
 
+---
 
+## 9. Estabilização P2.3 (`sync/gameplay-ricardo-p23`)
+
+- **Sincronização do PR #13 (`origin/gameplay-ricardo`, commits `14288ef` + `de1ece0`):**
+  - Merge isolado em `sync/gameplay-ricardo-p23` preservando `arch/vite-ts-migration` (`0e8ffa1`) e `main`.
+  - Catálogo (`src/factions/*.json`) regenerado exclusivamente via `npm run sync:legacy` incorporando os atributos atualizados de capangas e as 7 decisões oficiais.
+  - Motor puro atualizado em `src/engine/{damage,structures,abilities,ai}.ts`, com suíte de paridade estrita legado × TS ampliada em `tests/engine/parity.test.ts`.
+- **Auditoria do PR #12 (`origin/integration/p0`, Codex):**
+  - `.github/workflows/architecture.yml` executa `npm run test:e2e` em `ubuntu-latest` sem instalar o navegador antes (`npx playwright install --with-deps chromium`), o que deve ser corrigido ao integrar o PR #12.
+  - `docs/GAME-RULES.md` ainda referencia a base `febf33d` e deverá ser atualizado para `de1ece0` após o merge do PR #13.
+- **Emulador RTDB & Validação PvP com 2 Clientes Independentes:**
+  - `src/services/firebase.ts` agora conecta ao Firebase Realtime Database Emulator oficial via `connectDatabaseEmulator` quando `VITE_FIREBASE_DATABASE_EMULATOR_HOST` ou `?rtdbEmulator=host:port` estiver configurado.
+  - `src/multiplayer/pvp.ts` abstrai a comunicação em `PvpRoomTransport`, com suporte a `?pvpEmulator=http://127.0.0.1:<port>` (REST RTDB em localhost) e reconexão sem sobrescrever deck/raça quando `status === "playing"` (`joinRoom` + `reconnectRoom`).
+  - Como o ambiente local não possui JRE (necessário ao `firebase emulators:start`), a validação E2E em `tests/e2e/pvp-two-clients.spec.ts` sobe um servidor Node HTTP local em `127.0.0.1` que aplica estritamente todas as regras de `database.rules.json` e testa dois `BrowserContext` independentes: rejeição de códigos/status inválidos (`403`), criação/entrada de sala, entrada na arena, passagem de turno com confirmação (`awaitingStart: null`), `reload()` + reconexão do convidado sem compra dupla e abandono pelo anfitrião com `presence/host: false`.
 

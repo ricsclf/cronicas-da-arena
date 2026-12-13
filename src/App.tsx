@@ -89,7 +89,7 @@ export function App() {
           opponentRace: pvpSnap.opponentRace ?? undefined,
           opponentHeroId: pvpSnap.opponentHeroId ?? undefined,
           opponentDeckIds: pvpSnap.opponentDeckIds ?? undefined,
-          initialWireState: pvpSnap.role === "guest" ? pvpSnap.initialRemoteState : null,
+          initialWireState: pvpSnap.initialRemoteState,
           onPublishPvpState: (wire) => {
             void pvpController.publishState(wire);
           },
