@@ -130,6 +130,13 @@
     --summon-card-min: 120px;
   }
 
+  #tutMenu[data-section=gacha] .gacha-actions .btn {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   #tutMenu[data-section=gacha] .gacha-banner {
     min-height: clamp(174px, 50vw, 220px);
   }
