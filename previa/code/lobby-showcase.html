@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../art/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="../art/favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="256x256" href="../art/favicon.png" />
+    <title>Guerra das Cinco Coroas — Lobby Cinematográfico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&family=Alegreya+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="cine-25d.css" />
+    <link rel="stylesheet" href="lobby-taverna.css" />
+  <link rel="stylesheet" href="../../assets/coroas.css">
+</head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true" style="display:none">
+      <defs>
+        <linearGradient id="ltGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F7EEDB" />
+          <stop offset="50%" stop-color="#E2C176" />
+          <stop offset="100%" stop-color="#A68238" />
+        </linearGradient>
+        <linearGradient id="ltSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F7EEDB" />
+          <stop offset="100%" stop-color="#B9C8DC" />
+        </linearGradient>
+      </defs>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M16.8 15.6A7.3 7.3 0 0 1 9.6 4.1a7.8 7.8 0 1 0 9.9 10.6 7.4 7.4 0 0 1-2.7.9Z" fill="url(#ltSteel)"/><path d="m17.8 5.2.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6Z" fill="#EAD296"/></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="url(#ltGold)"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="#EAD296" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="icon-dawn" viewBox="0 0 24 24"><path d="M6 16a6 6 0 0 1 12 0Z" fill="url(#ltGold)"/><path d="M3 16.5h18M12 4.5v3M6.2 7.5l2 2M17.8 7.5l-2 2" stroke="#EAD296" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="icon-dusk" viewBox="0 0 24 24"><path d="M5.5 15.5a6.5 6.5 0 0 1 13 0" fill="#D78448" opacity="0.88"/><path d="M3 16h18M6.5 19h11" stroke="#EAD296" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="icon-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="url(#ltGold)" stroke="#FFF0C4" stroke-width="1.2"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#6B4D18" stroke-width="1.1"/><path d="M12 8.7 14.3 12 12 15.3 9.7 12Z" fill="#6B4D18"/></symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/></symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M12 3.4 21 19.2a1.3 1.3 0 0 1-1.1 1.9H4.1A1.3 1.3 0 0 1 3 19.2L12 3.4Z" fill="currentColor" opacity="0.2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.2v5.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.15" fill="currentColor"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    </svg>
+
+    <!-- PALCO 2.5D -->
+    <div id="ltCineStage" class="lt-cine-stage" data-period="night" data-faction="human" data-vfx="high"></div>
+
+    <!-- HUD SUPERIOR MINIMALISTA -->
+    <header class="lt-topbar">
+      <div class="lt-top-left">
+        <a class="lt-brand" href="#home" id="brandHomeLink" title="Guerra das Cinco Coroas">
+          <img src="../marca.png" alt="Guerra das Cinco Coroas" />
+        </a>
+        <button class="lt-back-btn hidden" id="topBackBtn" type="button">← MENU PRINCIPAL</button>
+      </div>
+
+      <div class="lt-top-utils">
+        <button class="lt-status-pill" id="accountStatusPill" type="button" title="Minha conta">
+          <svg class="lt-icon"><use href="#icon-coin" /></svg>
+          <span id="accountStatusLabel">Visitante · 120 Ouro</span>
+        </button>
+        <button class="lt-daily-btn" id="dailyLoginTopBtn" type="button">Login Diário</button>
+
+        <!-- SOMENTE VISIVEL QUANDO SCREEN === "match" -->
+        <button class="lt-clock-pill hidden" id="lobbyClockBtn" type="button" title="Alternar horário da partida">
+          <span class="lt-clock-orb"><svg class="lt-icon" id="lobbyClockIcon"><use href="#icon-moon" /></svg></span>
+          <span id="lobbyClockLabel">21H · NOITE</span>
+        </button>
+        <button class="lt-pause-btn hidden" id="pauseBtnTop" type="button" title="Menu de Pausa (Esc)">
+          <svg class="lt-icon"><use href="#icon-pause" /></svg>
+          <span>Pausa</span>
+          <kbd class="lt-kbd">Esc</kbd>
+        </button>
+      </div>
+    </header>
+
+    <main class="lt-stage-ui">
+      <!-- 1. HOME (MENU PRINCIPAL MINIMALISTA) -->
+      <section class="lt-screen lt-screen-home" id="screenHome" data-screen="home">
+        <div class="lt-home-wrap">
+          <p class="lt-home-era lt-menu-stagger">A coroa caiu. A guerra permaneceu. · Ano 137</p>
+          <nav class="lt-ow-menu" aria-label="Menu principal">
+            <button class="lt-ow-item is-primary lt-menu-stagger" type="button" data-go="modes">JOGAR</button>
+            <button class="lt-ow-item lt-menu-stagger" type="button" data-go="pass">PASSE DE BATALHA</button>
+            <button class="lt-ow-item lt-menu-stagger" type="button" data-go="decks">COLEÇÃO E DECKS</button>
+            <button class="lt-ow-item lt-menu-stagger" type="button" data-go="gacha">INVOCAÇÕES</button>
+            <button class="lt-ow-item lt-menu-stagger" type="button" data-go="rules">REGRAS</button>
+            <button class="lt-ow-item lt-menu-stagger" type="button" data-go="settings">CONFIGURAÇÕES</button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- 2. MODOS DE JOGO -->
+      <section class="lt-screen hidden" id="screenModes" data-screen="modes">
+        <div class="lt-screen-body">
+          <p class="lt-screen-kicker lt-menu-stagger">Escolha sua Frente</p>
+          <h1 class="lt-screen-title lt-menu-stagger">Modos de Jogo</h1>
+
+          <div class="lt-modes-stack">
+            <article class="lt-mode-row lt-menu-stagger">
+              <div class="lt-mode-head">
+                <h2>Batalha vs IA</h2>
+                <button class="lt-btn-gold" id="modeAiNextBtn" type="button">Escolher Povo e Herói →</button>
+              </div>
+              <p>Partida completa de 12 cartas e 30 de vida contra a inteligência artificial.</p>
+              <div class="lt-inline-group" id="diffPicker" role="group" aria-label="Dificuldade da IA">
+                <button class="lt-pill-btn" type="button" data-diff="facil" aria-pressed="false">Fácil</button>
+                <button class="lt-pill-btn" type="button" data-diff="medio" aria-pressed="true">Médio</button>
+                <button class="lt-pill-btn" type="button" data-diff="dificil" aria-pressed="false">Difícil</button>
+              </div>
+            </article>
+
+            <article class="lt-mode-row lt-menu-stagger">
+              <div class="lt-mode-head">
+                <h2>Tutorial (4 Fases)</h2>
+              </div>
+              <p>Aprenda cada povo passo a passo até a travessia das 21h no Vau da Lua.</p>
+              <div class="lt-inline-group" id="tutModeButtons"></div>
+            </article>
+
+            <article class="lt-mode-row lt-menu-stagger">
+              <div class="lt-mode-head">
+                <h2>PvP Online</h2>
+                <button class="lt-btn-ghost" id="modePvpNextBtn" type="button">Escolher Povo e Herói →</button>
+              </div>
+              <p>Crie ou entre numa sala por código usando seu deck de 12 cartas.</p>
+              <div class="lt-inline-group">
+                <input class="lt-input" id="pvpRoomCode" type="text" maxlength="4" placeholder="Código opcional" aria-label="Código da sala PvP" style="max-width:150px" />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SELECAO DE POVO E HEROI (TELA INDEPENDENTE) -->
+      <section class="lt-screen lt-screen-heroes hidden" id="screenHeroes" data-screen="heroes">
+        <div class="lt-screen-body">
+          <p class="lt-screen-kicker lt-menu-stagger" id="heroesModeKicker">Batalha vs IA · Médio</p>
+          <h1 class="lt-screen-title lt-menu-stagger" id="heroNameHeading">Comandante Aldric</h1>
+
+          <div class="lt-factions-row lt-menu-stagger" id="factionPicker" role="radiogroup" aria-label="Seleção dos 5 povos"></div>
+          <div class="lt-hero-duo-row lt-menu-stagger" id="heroDuoPicker" aria-label="Alternar herói do povo"></div>
+
+          <div class="lt-hero-info-block lt-menu-stagger">
+            <span class="lt-rarity-tag" id="heroRarityBadge">Herói Base · Legião da Coroa</span>
+            <p class="lt-hero-power-text" id="heroPowerDetail"></p>
+            <p class="lt-hero-passive-text" id="heroPassiveDetail"></p>
+          </div>
+
+          <div class="lt-menu-stagger">
+            <button class="lt-cta-beveled" id="startMatchBtn" type="button">Começar Partida</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PASSE DE BATALHA & LOGIN DIARIO -->
+      <section class="lt-screen hidden" id="screenPass" data-screen="pass">
+        <div class="lt-screen-body is-wide">
+          <p class="lt-screen-kicker lt-menu-stagger">Temporada · 7 Semanas · 50 Níveis</p>
+          <h1 class="lt-screen-title lt-menu-stagger">Passe de Batalha &amp; Login Diário</h1>
+          <div class="lt-clean-panel lt-menu-stagger" id="passContentArea"></div>
+        </div>
+      </section>
+
+      <!-- 5. COLECAO & DECKS -->
+      <section class="lt-screen hidden" id="screenDecks" data-screen="decks">
+        <div class="lt-screen-body is-wide">
+          <p class="lt-screen-kicker lt-menu-stagger">Baralho de 12 Cartas</p>
+          <h1 class="lt-screen-title lt-menu-stagger">Coleção &amp; Decks</h1>
+          <div class="lt-clean-panel lt-menu-stagger" id="decksContentArea"></div>
+        </div>
+      </section>
+
+      <!-- 6. GACHA -->
+      <section class="lt-screen hidden" id="screenGacha" data-screen="gacha">
+        <div class="lt-screen-body is-wide">
+          <p class="lt-screen-kicker lt-menu-stagger">Relicário das Cinco Coroas</p>
+          <h1 class="lt-screen-title lt-menu-stagger">Invocações</h1>
+          <div class="lt-clean-panel lt-menu-stagger" id="gachaContentArea"></div>
+        </div>
+      </section>
+
+      <!-- 7. REGRAS -->
+      <section class="lt-screen hidden" id="screenRules" data-screen="rules">
+        <div class="lt-screen-body is-wide">
+          <p class="lt-screen-kicker lt-menu-stagger">Códice da Arena · Ano 137</p>
+          <h1 class="lt-screen-title lt-menu-stagger">Regras, Povos e Heróis</h1>
+          <div class="lt-inline-group lt-menu-stagger" id="rulesSubTabs" style="margin-bottom:12px">
+            <button class="lt-pill-btn is-active" type="button" data-rules-tab="overview">Básico &amp; Relógio</button>
+            <button class="lt-pill-btn" type="button" data-rules-tab="factions">5 Povos</button>
+            <button class="lt-pill-btn" type="button" data-rules-tab="heroes">10 Heróis</button>
+            <button class="lt-pill-btn" type="button" data-rules-tab="lore">Cronologia</button>
+          </div>
+          <div class="lt-clean-panel lt-menu-stagger" id="rulesContentArea"></div>
+        </div>
+      </section>
+
+      <!-- 8. CONFIGURACOES (EXCLUSIVAMENTE AUDIO + QUALIDADE VISUAL) -->
+      <section class="lt-screen hidden" id="screenSettings" data-screen="settings">
+        <div class="lt-screen-body">
+          <p class="lt-screen-kicker lt-menu-stagger">Preferências do Jogador</p>
+          <h1 class="lt-screen-title lt-menu-stagger">Configurações</h1>
+
+          <div class="lt-clean-panel lt-menu-stagger">
+            <div class="lt-mode-head">
+              <h2 style="margin:0;font-family:var(--font-display);font-size:1.02rem;color:var(--gold-highlight)">Mixagem de Áudio</h2>
+              <button class="lt-pill-btn" id="resetAudioBtn" type="button">Restaurar padrões</button>
+            </div>
+
+            <div class="lt-slider-group">
+              <div class="lt-slider-row">
+                <label for="volMaster">Geral</label>
+                <input class="lt-range" id="volMaster" type="range" min="0" max="100" value="80" data-audio-ch="master" />
+                <output id="outMaster" for="volMaster">80%</output>
+              </div>
+              <div class="lt-slider-row">
+                <label for="volMusic">Música</label>
+                <input class="lt-range" id="volMusic" type="range" min="0" max="100" value="25" data-audio-ch="music" />
+                <output id="outMusic" for="volMusic">25%</output>
+              </div>
+              <div class="lt-slider-row">
+                <label for="volSfx">Efeitos</label>
+                <input class="lt-range" id="volSfx" type="range" min="0" max="100" value="60" data-audio-ch="sfx" />
+                <output id="outSfx" for="volSfx">60%</output>
+              </div>
+              <div class="lt-slider-row">
+                <label for="volAmbient">Ambiente</label>
+                <input class="lt-range" id="volAmbient" type="range" min="0" max="100" value="35" data-audio-ch="ambient" />
+                <output id="outAmbient" for="volAmbient">35%</output>
+              </div>
+              <div class="lt-slider-row">
+                <label for="volUi">Interface</label>
+                <input class="lt-range" id="volUi" type="range" min="0" max="100" value="40" data-audio-ch="ui" />
+                <output id="outUi" for="volUi">40%</output>
+              </div>
+            </div>
+
+            <div class="lt-inline-group" id="trackPicker">
+              <button class="lt-pill-btn is-active" type="button" data-track-id="coroas">Cinco Coroas</button>
+              <button class="lt-pill-btn" type="button" data-track-id="alvorada">Alvorada</button>
+              <button class="lt-pill-btn" type="button" data-track-id="duelo">Duelo</button>
+              <button class="lt-pill-btn" type="button" data-track-id="furia">Fúria</button>
+            </div>
+
+            <div class="lt-mode-head" style="margin-top:4px">
+              <h2 style="margin:0;font-family:var(--font-display);font-size:1.02rem;color:var(--gold-highlight)">Qualidade Visual</h2>
+            </div>
+            <div class="lt-inline-group" id="vfxQualityPicker" role="group" aria-label="Qualidade Visual">
+              <button class="lt-pill-btn" type="button" data-vfx-opt="high" aria-pressed="true">Alto</button>
+              <button class="lt-pill-btn" type="button" data-vfx-opt="reduced" aria-pressed="false">Reduzido</button>
+              <button class="lt-pill-btn" type="button" data-vfx-opt="off" aria-pressed="false">Desativado</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. PARTIDA ATIVA (SOMENTE ENTRA AO INICIAR BATALHA) -->
+      <section class="lt-screen hidden" id="screenMatch" data-screen="match">
+        <div class="lt-match-arena-hud">
+          <p class="lt-screen-kicker lt-menu-stagger" id="matchModeKicker">Batalha vs IA · Em andamento</p>
+          <h1 class="lt-screen-title lt-menu-stagger" id="matchTitleLabel">Comandante Aldric · Pátio do Marco</h1>
+          <p class="lt-screen-lead lt-menu-stagger" id="matchStatusDesc">
+            Relógio compartilhado e Pausa (Esc) ativos no topo. Pressione Esc ou clique em Pausa para acessar configurações, regras ou abandonar a batalha.
+          </p>
+          <div class="lt-inline-group lt-menu-stagger">
+            <button class="lt-btn-gold" id="matchOpenPauseBtn" type="button">Abrir Menu de Pausa (Esc)</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MENU DE PAUSA (SOMENTE DISPONIVEL EM match) -->
+    <div class="lt-modal-veil hidden" id="pauseOverlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <div class="lt-pause-card">
+        <div class="lt-modal-head">
+          <h2 class="lt-modal-title" id="pauseTitle">
+            <svg class="lt-icon"><use href="#icon-pause" /></svg>
+            <span>Menu de Pausa</span>
+          </h2>
+          <button class="lt-pill-btn" id="pauseCloseX" type="button" aria-label="Fechar pausa">
+            <svg class="lt-icon"><use href="#icon-close" /></svg>
+          </button>
+        </div>
+
+        <p class="lt-pause-status" id="pauseContextStatus">
+          Processamento da inteligência artificial pausado. O relógio da partida aguarda seu retorno.
+        </p>
+
+        <div class="lt-pause-actions">
+          <button class="lt-btn-gold" id="pauseResumeBtn" type="button">Continuar partida</button>
+          <button class="lt-btn-ghost" id="pauseSettingsBtn" type="button">Configurações</button>
+          <button class="lt-btn-ghost" id="pauseRulesBtn" type="button">Regras e cartas</button>
+          <button class="lt-btn-danger" id="pauseAbandonBtn" type="button">Abandonar partida</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL OBRIGATORIO DE ABANDONO -->
+    <div class="lt-modal-veil hidden" id="abandonModal" role="dialog" aria-modal="true" aria-labelledby="abandonTitle">
+      <div class="lt-abandon-card">
+        <div class="lt-modal-head">
+          <h2 class="lt-modal-title" id="abandonTitle">
+            <svg class="lt-icon"><use href="#icon-alert" /></svg>
+            <span>Abandonar batalha?</span>
+          </h2>
+        </div>
+        <p style="margin:0;font-size:0.95rem;line-height:1.45;color:var(--ivory-bright)" id="abandonBody">
+          Você está prestes a deixar o campo de batalha. O progresso desta partida será perdido.
+        </p>
+        <p style="margin:0;font-size:0.83rem;line-height:1.4;color:rgba(230,215,180,0.82)" id="abandonContextDetail"></p>
+        <div class="lt-abandon-actions">
+          <button class="lt-btn-gold" id="abandonCancelBtn" type="button">Continuar batalha</button>
+          <button class="lt-btn-danger" id="abandonConfirmBtn" type="button">Abandonar batalha</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINEL DE DESENVOLVIMENTO OCULTO (?dev=1 ou Ctrl+Shift+D) -->
+    <aside class="lt-dev-panel" id="devPanel" aria-label="Painel de desenvolvimento">
+      <div class="lt-modal-head">
+        <strong style="color:var(--lt-heroic);font-family:var(--font-display)">DEV INSPECTOR</strong>
+        <button class="lt-pill-btn" id="devCloseBtn" type="button">Fechar</button>
+      </div>
+      <div id="devTelemetryReadout">FPS: — | Frame: — ms | Partículas: — | Motor: —</div>
+      <div>
+        <div style="margin-bottom:4px;color:var(--gold-highlight)">Horário Manual:</div>
+        <div class="lt-dev-grid" id="devPeriodPicker"></div>
+      </div>
+      <div>
+        <div style="margin-bottom:4px;color:var(--gold-highlight)">Contexto de Pausa:</div>
+        <div class="lt-dev-grid" id="devContextPicker">
+          <button class="lt-pill-btn" type="button" data-dev-ctx="ai">IA</button>
+          <button class="lt-pill-btn" type="button" data-dev-ctx="pvp">PvP</button>
+          <button class="lt-pill-btn" type="button" data-dev-ctx="tutorial">Tutorial</button>
+        </div>
+      </div>
+      <div>
+        <div style="margin-bottom:4px;color:var(--gold-highlight)">Teste de Game Feel:</div>
+        <div class="lt-dev-grid" id="devGameFeelBar"></div>
+        <div id="devFeelFeedback" style="margin-top:6px;color:var(--lt-heroic)">Pronto.</div>
+      </div>
+    </aside>
+
+    <div class="lt-toast" id="ltToast" role="status" aria-live="polite"></div>
+
+    <script src="vendor/gsap.min.js"></script>
+    <script src="cine-fx-canvas.js"></script>
+    <script src="cine-25d.js"></script>
+    <script src="cine-audio.js"></script>
+    <script src="narrative-cinco-coroas.js"></script>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var N = window.NARRATIVE_C5C;
+        var Cine = window.CineStage25D;
+        var FX = window.CineFXCanvas;
+        var Aud = window.CineAudioSys;
+        var PERIODS = N.clockPeriods;
+
+        var state = {
+          screen: "home",
+          returnScreen: "home",
+          pendingMode: "ai", // "ai" | "pvp" | "tutorial"
+          diff: "medio",
+          faction: "human",
+          heroByRace: {
+            human: "aldric",
+            elf: "sylvaris",
+            vampire: "noctis",
+            werewolf: "fenris",
+            dwarf: "thorgar"
+          },
+          periodIdx: 3, // 21h Noite
+          gold: 120,
+          loggedIn: false,
+          rulesSubTab: "overview",
+          pauseOpen: false,
+          abandonOpen: false,
+          inMatch: false,
+          matchLabel: "",
+          audioUnlocked: false,
+          activeTrack: "coroas",
+          devOpen: false
+        };
+
+        var toastTimer = null;
+        var toastEl = document.getElementById("ltToast");
+        function showToast(msg) {
+          toastEl.textContent = msg;
+          toastEl.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.remove("show");
+          }, 2600);
+        }
+
+        const bridge = window.parent === window ? null : window.parent.crownGame;
+        function currentPeriod() { return PERIODS[state.periodIdx] || PERIODS[3]; }
+        function currentFaction() {
+          return N.factions.find(function (f) { return f.id === state.faction; }) || N.factions[0];
+        }
+        function currentHero() {
+          return N.heroes[state.heroByRace[state.faction]] || N.heroes[currentFaction().defaultHeroId];
+        }
+
+        function ensureAudioUnlocked() {
+          if (!Aud || state.audioUnlocked) return;
+          state.audioUnlocked = true;
+          Aud.unlock();
+          Aud.setAmbience({ period: currentPeriod().id, faction: state.faction });
+          if (!Aud.getPrefs().muted) {
+            Aud.playMusic(state.activeTrack, { fadeMs: 900 });
+          }
+        }
+
+        function sfx(cue) {
+          if (!Aud) return;
+          ensureAudioUnlocked();
+          Aud.playSfx(cue);
+        }
+
+        /* ================= NAVEGACAO PROGRESSIVA ================= */
+        function goTo(screenId, opts) {
+          if (bridge && ["decks","pass","gacha"].includes(screenId)) {
+            bridge.enter(screenId === "decks" ? "deck" : screenId);
+            return;
+          }
+          opts = opts || {};
+          if (opts.returnScreen) {
+            state.returnScreen = opts.returnScreen;
+          } else if (screenId === "modes") {
+            state.returnScreen = "home";
+          } else if (screenId === "heroes") {
+            state.returnScreen = "modes";
+          } else if (screenId !== "match" && !state.inMatch) {
+            state.returnScreen = "home";
+          }
+
+          state.screen = screenId;
+
+          document.querySelectorAll(".lt-screen[data-screen]").forEach(function (sec) {
+            sec.classList.toggle("hidden", sec.dataset.screen !== screenId);
+          });
+
+          // Top-left: na Home apenas logotipo; nas subtelas botao Voltar contextual
+          var backBtn = document.getElementById("topBackBtn");
+          var showBack = screenId !== "home" && screenId !== "match";
+          backBtn.classList.toggle("hidden", !showBack);
+          if (showBack) {
+            if (state.inMatch && (screenId === "settings" || screenId === "rules")) {
+              backBtn.textContent = "← VOLTAR À PARTIDA";
+            } else if (screenId === "heroes") {
+              backBtn.textContent = "← MODOS";
+            } else {
+              backBtn.textContent = "← MENU PRINCIPAL";
+            }
+          }
+
+          // Relogio e Pausa SOMENTE visiveis quando screen === "match"
+          var inMatchScreen = screenId === "match";
+          document.getElementById("lobbyClockBtn").classList.toggle("hidden", !inMatchScreen);
+          document.getElementById("pauseBtnTop").classList.toggle("hidden", !inMatchScreen);
+          document.getElementById("dailyLoginTopBtn").classList.toggle("hidden", inMatchScreen);
+
+          var activeEl = document.querySelector('.lt-screen[data-screen="' + screenId + '"]');
+          if (Cine) {
+            Cine.transitionMenu(screenId, activeEl);
+          }
+
+          if (screenId === "heroes") renderHeroesScreen();
+          if (screenId === "decks") renderDecksScreen();
+          if (screenId === "gacha") renderGachaScreen();
+          if (screenId === "pass") renderPassScreen();
+          if (screenId === "rules") renderRulesContent();
+        }
+
+        function handleBackNavigation() {
+          if (state.inMatch && (state.screen === "settings" || state.screen === "rules")) {
+            goTo("match");
+            return;
+          }
+          if (state.screen === "heroes") {
+            goTo("modes");
+            return;
+          }
+          if (state.screen !== "home" && state.screen !== "match") {
+            goTo("home");
+          }
+        }
+
+        /* ================= MODOS & TUTORIAL ================= */
+        function renderTutorialButtons() {
+          var wrap = document.getElementById("tutModeButtons");
+          wrap.innerHTML = "";
+          N.tutorialPhases.forEach(function (ph) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "lt-pill-btn" + (ph.highlight ? " is-heroic" : "");
+            btn.textContent = "Fase " + ph.n + " · " + ph.title.split(" — ")[0];
+            btn.title = ph.focus;
+            btn.addEventListener("click", function () {
+              sfx("click");
+              state.pendingMode = "tutorial";
+              selectFaction(ph.race, false);
+              applyClockPeriod(ph.n === 4 ? 3 : 1, false);
+              startMatch("Tutorial Fase " + ph.n + " — " + ph.title, ph.n);
+            });
+            wrap.appendChild(btn);
+          });
+        }
+
+        /* ================= SELECAO DE POVO E HEROI ================= */
+        function renderHeroesScreen() {
+          var f = currentFaction();
+          var h = currentHero();
+          var modeLabel = state.pendingMode === "pvp"
+            ? "PvP Online · Sala " + (document.getElementById("pvpRoomCode").value || "a definir").trim().toUpperCase()
+            : "Batalha vs IA · " + state.diff.toUpperCase();
+
+          const stage=document.getElementById("ltCineStage");
+          let mural=document.getElementById("heroMural");
+          if(!mural){mural=document.createElement("div"); mural.id="heroMural"; mural.className="crown-art"; mural.setAttribute("aria-hidden","true");stage.appendChild(mural);}
+          if(mural.dataset.race!==state.faction){
+            mural.dataset.race=state.faction;
+            mural.innerHTML=state.faction==="human"?'<video src="../video/home-human-aldric.mp4" muted playsinline preload="auto"></video>':'<img src="../art/coroa-'+state.faction+'.webp" alt="">';
+          }
+          stage.dataset.baseHero=String(h.id===f.defaultHeroId);
+          document.getElementById("heroesModeKicker").textContent = modeLabel;
+          document.getElementById("heroNameHeading").textContent = h.name;
+
+          var fRow = document.getElementById("factionPicker");
+          fRow.innerHTML = "";
+          N.factions.forEach(function (fac) {
+            var defHero = N.heroes[fac.defaultHeroId];
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "lt-faction-btn" + (fac.id === state.faction ? " is-selected" : "");
+            btn.setAttribute("role", "radio");
+            btn.setAttribute("aria-checked", fac.id === state.faction ? "true" : "false");
+            btn.setAttribute("data-faction-btn", fac.id);
+            btn.innerHTML = '<img src="' + defHero.thumb + '" alt="" /><span>' + fac.name + "</span>";
+            btn.addEventListener("click", function () {
+              selectFaction(fac.id, true);
+            });
+            fRow.appendChild(btn);
+          });
+
+          var duoRow = document.getElementById("heroDuoPicker");
+          duoRow.innerHTML = "";
+          f.heroIds.forEach(function (hid) {
+            var heroObj = N.heroes[hid];
+            var isHeroic = heroObj.tier === "heroic";
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "lt-pill-btn" + (isHeroic ? " is-heroic" : "") + (heroObj.id === h.id ? " is-active" : "");
+            b.setAttribute("aria-pressed", heroObj.id === h.id ? "true" : "false");
+            b.setAttribute("data-hero-btn", heroObj.id);
+            b.textContent = heroObj.name + (isHeroic ? " (Heroico)" : " (Base)");
+            b.addEventListener("click", function () {
+              selectHero(heroObj.id, true);
+            });
+            duoRow.appendChild(b);
+          });
+
+          var badge = document.getElementById("heroRarityBadge");
+          badge.className = "lt-rarity-tag" + (h.tier === "heroic" ? " is-heroic" : "");
+          badge.textContent = (h.tier === "heroic" ? "Heroico" : "Herói Base") + " · " + h.org;
+          document.getElementById("heroPowerDetail").innerHTML = "<strong>" + h.powerName + ":</strong> " + h.powerText;
+          document.getElementById("heroPassiveDetail").textContent = "Passiva: " + h.passive;
+        }
+
+        function syncHeroAndFactionEngine() {
+          var f = currentFaction();
+          var h = currentHero();
+          if (Cine) {
+            Cine.setFaction(f.id);
+            Cine.setHero({
+              id: h.id,
+              name: h.name,
+              faction: f.id,
+              image: h.img,
+              syncFaction: false
+            });
+          }
+          if (Aud) {
+            Aud.setAmbience({ period: currentPeriod().id, faction: f.id });
+          }
+        }
+
+        function selectFaction(factionId, withAudio) {
+          state.faction = factionId;
+          syncHeroAndFactionEngine();
+          if (state.screen === "heroes") renderHeroesScreen();
+          if (withAudio) sfx("heroSelect");
+        }
+
+        function selectHero(heroId, withAudio) {
+          var h = N.heroes[heroId];
+          if (!h) return;
+          state.faction = h.race;
+          state.heroByRace[h.race] = h.id;
+          syncHeroAndFactionEngine();
+          if (state.screen === "heroes") renderHeroesScreen();
+          if (withAudio) sfx("heroSelect");
+        }
+
+        /* ================= PASSE, DECKS, GACHA & REGRAS ================= */
+        function renderPassScreen() {
+          var bp = N.battlePass;
+          var dl = N.dailyLogin;
+          var pct = Math.round((bp.xpCurrent / bp.xpNeeded) * 100);
+          var area = document.getElementById("passContentArea");
+          area.innerHTML =
+            '<div class="lt-mode-head"><h3>' + bp.seasonTitle + "</h3><span>Nível " + bp.currentLevel + " / " + bp.maxLevel + " · " + bp.xpCurrent + "/" + bp.xpNeeded + " XP</span></div>" +
+            '<div class="lt-progress-track"><div class="lt-progress-fill" style="width:' + pct + '%"></div></div>' +
+            '<div class="lt-two-col">' +
+              bp.missions.map(function (m) {
+                return '<div class="lt-card-item"><h4>' + m.kind + " · " + m.title + "</h4><p>" + m.desc + "</p><p style='color:var(--gold-highlight)'>" + m.reward + "</p></div>";
+              }).join("") +
+              '<div class="lt-card-item"><h4>Conquistas</h4>' +
+                bp.achievements.map(function (a) { return "<p><b>" + a.title + ":</b> " + a.progress + " (" + a.reward + ")</p>"; }).join("") +
+              "</div>" +
+            "</div>" +
+            '<div class="lt-card-item">' +
+              '<div class="lt-mode-head"><h4>' + dl.noviceTitle + " · " + dl.cycleTitle + "</h4><button class='lt-btn-gold' id='claimDailyBtn' type='button'>Resgatar Dia " + dl.noviceDay + "</button></div>" +
+              '<div class="lt-login-strip">' +
+                dl.noviceRewards.map(function (d) {
+                  return '<div class="lt-day-tile' + (d.today ? " is-today" : "") + (d.claimed ? " is-claimed" : "") + '"><b>Dia ' + d.day + "</b><br/>" + d.label + "</div>";
+                }).join("") +
+              "</div>" +
+            "</div>";
+
+          document.getElementById("claimDailyBtn").addEventListener("click", function () {
+            state.gold += 50;
+            updateAccountStatus();
+            sfx("elixir");
+            showToast("Login Diário resgatado (+50 Ouro).");
+          });
+        }
+
+        function renderDecksScreen() {
+          var f = currentFaction();
+          var area = document.getElementById("decksContentArea");
+          area.innerHTML =
+            '<div class="lt-inline-group">' +
+              N.factions.map(function (fac) {
+                return '<button class="lt-pill-btn' + (fac.id === state.faction ? " is-active" : "") + '" type="button" data-deck-fac="' + fac.id + '">' + fac.name + "</button>";
+              }).join("") +
+            "</div>" +
+            '<div class="lt-two-col">' +
+              '<div class="lt-card-item"><h4>' + f.name + " · " + f.militaryOrg + "</h4><p>" + N.deckRules.summary + "</p><p><b>Passiva:</b> " + f.passiveText + "</p></div>" +
+              '<div class="lt-card-item"><h4>Baralho Padrão (8 Capangas + 4 Feitiços)</h4><p>1 cópia por carta dentre 27 cartas do povo. Reembaralhamento ativo até 30 cartas resgatadas.</p><div><button class="lt-btn-ghost" id="deckRestoreBtn" type="button">Restaurar deck padrão</button></div></div>' +
+            "</div>";
+
+          area.querySelectorAll("[data-deck-fac]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              selectFaction(b.dataset.deckFac, true);
+              renderDecksScreen();
+            });
+          });
+          document.getElementById("deckRestoreBtn").addEventListener("click", function () {
+            sfx("cardDraw");
+            showToast("Deck padrão de " + f.name + " restaurado.");
+          });
+        }
+
+        function renderGachaScreen() {
+          var f = currentFaction();
+          var heroic = N.heroes[f.heroIds[1]];
+          var area = document.getElementById("gachaContentArea");
+          area.innerHTML =
+            '<div class="lt-inline-group">' +
+              N.factions.map(function (fac) {
+                return '<button class="lt-pill-btn' + (fac.id === state.faction ? " is-active" : "") + '" type="button" data-gacha-fac="' + fac.id + '">' + fac.name + "</button>";
+              }).join("") +
+            "</div>" +
+            '<div class="lt-two-col">' +
+              '<div class="lt-card-item">' +
+                '<span class="lt-rarity-tag is-heroic">Destaque Heroico · #54e0ff</span>' +
+                "<h4>" + heroic.name + " (" + f.name + ")</h4>" +
+                "<p>" + heroic.powerName + " — " + heroic.powerText + "</p>" +
+                '<div class="lt-inline-group"><button class="lt-btn-ghost" id="spin1Btn" type="button">Girar 1x (10 Ouro)</button><button class="lt-btn-gold" id="spin10Btn" type="button">Girar 10x (100 Ouro)</button></div>' +
+              "</div>" +
+              '<div class="lt-card-item"><h4>Loja de Fragmentos</h4><p>Repetidas viram fragmentos para trocar por épicas (50), lendárias (100) ou herói <b>Heroico</b> (100).</p></div>' +
+            "</div>";
+
+          area.querySelectorAll("[data-gacha-fac]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              selectFaction(b.dataset.gachaFac, true);
+              renderGachaScreen();
+            });
+          });
+          document.getElementById("spin1Btn").addEventListener("click", function () {
+            if (state.gold < 10) { sfx("defeat"); showToast("Ouro insuficiente."); return; }
+            state.gold -= 10; updateAccountStatus(); sfx("elixir");
+            showToast("1 giro realizado no banner " + f.name + ".");
+          });
+          document.getElementById("spin10Btn").addEventListener("click", function () {
+            if (state.gold < 100) { sfx("defeat"); showToast("Ouro insuficiente."); return; }
+            state.gold -= 100; updateAccountStatus(); sfx("victory");
+            showToast("Pacote 10x aberto no banner " + f.name + "!");
+          });
+        }
+
+        function renderRulesContent() {
+          var area = document.getElementById("rulesContentArea");
+          area.innerHTML = "";
+          if (state.rulesSubTab === "overview") {
+            area.innerHTML =
+              '<div class="lt-card-item"><h4>Deck &amp; Combate</h4><p>' + N.deckRules.summary + "</p></div>" +
+              '<div class="lt-card-item"><h4>Relógio Compartilhado (3h por rodada)</h4><p>' +
+              N.clockPeriods.map(function (c) { return "<b>" + c.shortLabel + ":</b> " + c.ruleNote; }).join("<br/>") + "</p></div>";
+            return;
+          }
+          if (state.rulesSubTab === "factions") {
+            area.innerHTML = '<div class="lt-two-col">' +
+              N.factions.map(function (f) {
+                return '<div class="lt-card-item"><h4>' + f.name + "</h4><p><b>" + f.militaryOrg + "</b> · " + f.civilOrg + " · " + f.dissidentOrg + "</p><p>" + f.passiveText + "</p></div>";
+              }).join("") + "</div>";
+            return;
+          }
+          if (state.rulesSubTab === "heroes") {
+            area.innerHTML = '<div class="lt-two-col">' +
+              Object.keys(N.heroes).map(function (hid) {
+                var h = N.heroes[hid];
+                return '<div class="lt-card-item">' +
+                  '<span class="lt-rarity-tag' + (h.tier === "heroic" ? " is-heroic" : "") + '">' + h.tierLabel + "</span>" +
+                  "<h4>" + h.name + "</h4><p><b>" + h.powerName + ":</b> " + h.powerText + "</p><p><i>" + h.passive + "</i></p></div>";
+              }).join("") + "</div>";
+            return;
+          }
+          area.innerHTML = N.timeline.map(function (t) {
+            return '<div class="lt-card-item"><h4>' + t.period + "</h4><p>" + t.fact + "</p><p><i>" + t.tension + "</i></p></div>";
+          }).join("");
+        }
+
+        /* ================= CONFIGURACOES & AUDIO ================= */
+        function syncSlidersFromPrefs() {
+          if (!Aud) return;
+          var p = Aud.getPrefs();
+          [
+            { id: "volMaster", out: "outMaster", val: p.master },
+            { id: "volMusic", out: "outMusic", val: p.music },
+            { id: "volSfx", out: "outSfx", val: p.sfx },
+            { id: "volAmbient", out: "outAmbient", val: p.ambient },
+            { id: "volUi", out: "outUi", val: p.ui }
+          ].forEach(function (item) {
+            var pct = Math.round((item.val || 0) * 100);
+            document.getElementById(item.id).value = String(pct);
+            document.getElementById(item.out).textContent = pct + "%";
+          });
+        }
+
+        function syncVfxQualityUI(q) {
+          document.querySelectorAll("#vfxQualityPicker .lt-pill-btn").forEach(function (b) {
+            b.setAttribute("aria-pressed", b.dataset.vfxOpt === q ? "true" : "false");
+          });
+        }
+
+        /* ================= PARTIDA ATIVA, RELOGIO, PAUSA & ABANDONO ================= */
+        function applyClockPeriod(idx, withAudio) {
+          state.periodIdx = ((idx % PERIODS.length) + PERIODS.length) % PERIODS.length;
+          var p = currentPeriod();
+          document.getElementById("lobbyClockLabel").textContent = p.label;
+          document.getElementById("lobbyClockIcon").innerHTML = '<use href="' + p.icon + '"/>';
+          if (Cine) Cine.setPeriod(p.id);
+          if (Aud) Aud.setAmbience({ period: p.id, faction: state.faction });
+          if (withAudio) { sfx("timeShift"); showToast(p.label + " · " + p.phase); }
+        }
+
+        function syncPauseContextUI() {
+          var ctxObj = N.pauseContexts[state.pendingMode] || N.pauseContexts.ai;
+          document.getElementById("pauseContextStatus").textContent = "[" + ctxObj.badge + "] " + ctxObj.statusText;
+          document.getElementById("abandonTitle").querySelector("span").textContent = ctxObj.abandonTitle;
+          document.getElementById("abandonBody").textContent = ctxObj.abandonBody;
+          document.getElementById("abandonContextDetail").textContent = ctxObj.abandonDetail;
+          document.querySelectorAll("#devContextPicker [data-dev-ctx]").forEach(function (b) {
+            b.classList.toggle("is-active", b.dataset.devCtx === state.pendingMode);
+          });
+        }
+
+        function startMatch(customLabel, phase) {
+          if (bridge) {
+            const warning = bridge.enter(state.pendingMode, state.faction, currentHero().id, state.diff, phase, document.getElementById("pvpRoomCode").value);
+            if (warning) showToast(warning);
+            return;
+          }
+          var f = currentFaction();
+          var h = currentHero();
+          var ctxObj = N.pauseContexts[state.pendingMode] || N.pauseContexts.ai;
+          state.inMatch = true;
+          state.matchLabel = customLabel || (ctxObj.label + " · " + h.name);
+          document.getElementById("matchModeKicker").textContent = ctxObj.label + " · Partida Ativa";
+          document.getElementById("matchTitleLabel").textContent = h.name + " · " + f.militaryOrg;
+          syncPauseContextUI();
+          goTo("match");
+          if (Aud) {
+            ensureAudioUnlocked();
+            Aud.setContext("combat");
+            Aud.crossfadeTo("duelo", 900);
+          }
+          sfx("summon");
+        }
+
+        function openPauseMenu() {
+          if (!state.inMatch) return;
+          state.pauseOpen = true;
+          syncPauseContextUI();
+          document.getElementById("pauseOverlay").classList.remove("hidden");
+          if (Cine) Cine.setPaused(state.pendingMode !== "pvp");
+          sfx("click");
+        }
+
+        function closePauseMenu(silent) {
+          state.pauseOpen = false;
+          document.getElementById("pauseOverlay").classList.add("hidden");
+          if (Cine) Cine.setPaused(false);
+          if (!silent) sfx("click");
+        }
+
+        function openAbandonModal() {
+          state.abandonOpen = true;
+          syncPauseContextUI();
+          document.getElementById("abandonModal").classList.remove("hidden");
+          sfx("click");
+        }
+
+        function closeAbandonModal() {
+          state.abandonOpen = false;
+          document.getElementById("abandonModal").classList.add("hidden");
+          sfx("click");
+        }
+
+        function confirmAbandonBattle() {
+          state.abandonOpen = false;
+          state.pauseOpen = false;
+          state.inMatch = false;
+          document.getElementById("abandonModal").classList.add("hidden");
+          document.getElementById("pauseOverlay").classList.add("hidden");
+          if (Cine) Cine.setPaused(false);
+          if (Aud) {
+            Aud.setContext("menu");
+            Aud.crossfadeTo(state.activeTrack, 900);
+          }
+          goTo("home");
+          sfx("turnPass");
+          showToast("Batalha abandonada. Retornando ao Menu Principal.");
+        }
+
+        /* ================= PAINEL DEV OCULTO (?dev=1 ou Ctrl+Shift+D) ================= */
+        function toggleDevPanel(forceState) {
+          state.devOpen = typeof forceState === "boolean" ? forceState : !state.devOpen;
+          document.getElementById("devPanel").classList.toggle("is-open", state.devOpen);
+          if (state.devOpen) refreshDevTelemetry();
+        }
+
+        function refreshDevTelemetry() {
+          if (!state.devOpen || !Cine) return;
+          var st = Cine.getStats();
+          document.getElementById("devTelemetryReadout").textContent =
+            "FPS: " + (st.fps || 0) + " | Frame: " + (st.avgFrameMs || 0) + " ms | Partículas: " + (st.particleCount || 0) + " | Motor: " + (st.running ? "Ativo" : "Parado");
+        }
+
+        function initDevPanelControls() {
+          var pWrap = document.getElementById("devPeriodPicker");
+          PERIODS.forEach(function (p, idx) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "lt-pill-btn";
+            b.textContent = p.shortLabel;
+            b.addEventListener("click", function () { applyClockPeriod(idx, true); });
+            pWrap.appendChild(b);
+          });
+
+          var gfBar = document.getElementById("devGameFeelBar");
+          N.gameFeelCues.forEach(function (c) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "lt-pill-btn";
+            b.setAttribute("data-cue", c.id);
+            b.textContent = c.label;
+            b.addEventListener("click", function () {
+              sfx(c.id);
+              if (FX && Cine && Cine.getQuality() !== "off") {
+                FX.triggerBurst(0.74, 0.74, state.faction);
+              }
+              document.getElementById("devFeelFeedback").textContent = "Cue: " + c.label + " (" + c.id + ")";
+            });
+            gfBar.appendChild(b);
+          });
+
+          document.querySelectorAll("#devContextPicker [data-dev-ctx]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              state.pendingMode = b.dataset.devCtx;
+              syncPauseContextUI();
+            });
+          });
+          document.getElementById("devCloseBtn").addEventListener("click", function () { toggleDevPanel(false); });
+        }
+
+        function updateAccountStatus() {
+          if (bridge) {
+            document.getElementById("accountStatusLabel").textContent = "Conta · " + bridge.gold() + " Ouro";
+            return;
+          }
+          var name = state.loggedIn ? "Paulo" : "Visitante";
+          document.getElementById("accountStatusLabel").textContent = name + " · " + state.gold + " Ouro";
+        }
+
+        /* ================= EVENT BINDINGS ================= */
+        document.querySelectorAll("[data-go]").forEach(function (btn) {
+          btn.addEventListener("mouseenter", function () { if (Aud && state.audioUnlocked) Aud.playSfx("hover"); });
+          btn.addEventListener("click", function () {
+            sfx("click");
+            goTo(btn.dataset.go);
+          });
+        });
+
+        document.getElementById("brandHomeLink").addEventListener("click", function (e) {
+          e.preventDefault();
+          if (state.inMatch) { openPauseMenu(); return; }
+          sfx("click");
+          goTo("home");
+        });
+
+        document.getElementById("topBackBtn").addEventListener("click", function () {
+          sfx("click");
+          handleBackNavigation();
+        });
+
+        document.getElementById("accountStatusPill").addEventListener("click", function () {
+          sfx("click");
+          if (bridge) return bridge.enter("account");
+          state.loggedIn = !state.loggedIn;
+          updateAccountStatus();
+          showToast(state.loggedIn ? "Conta: Paulo sincronizada." : "Modo Visitante ativo.");
+        });
+
+        document.getElementById("dailyLoginTopBtn").addEventListener("click", function () {
+          sfx("click");
+          if (bridge) return bridge.enter("daily");
+          goTo("pass");
+        });
+
+        document.querySelectorAll("#diffPicker [data-diff]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            sfx("click");
+            state.diff = btn.dataset.diff;
+            document.querySelectorAll("#diffPicker [data-diff]").forEach(function (x) {
+              x.setAttribute("aria-pressed", x === btn ? "true" : "false");
+            });
+          });
+        });
+
+        document.getElementById("modeAiNextBtn").addEventListener("click", function () {
+          sfx("click");
+          state.pendingMode = "ai";
+          goTo("heroes");
+        });
+
+        document.getElementById("modePvpNextBtn").addEventListener("click", function () {
+          sfx("click");
+          state.pendingMode = "pvp";
+          goTo("heroes");
+        });
+
+        document.getElementById("startMatchBtn").addEventListener("click", function () {
+          startMatch();
+        });
+
+        document.getElementById("lobbyClockBtn").addEventListener("click", function () {
+          applyClockPeriod(state.periodIdx + 1, true);
+        });
+
+        document.querySelectorAll("#rulesSubTabs [data-rules-tab]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            sfx("click");
+            state.rulesSubTab = btn.dataset.rulesTab;
+            document.querySelectorAll("#rulesSubTabs [data-rules-tab]").forEach(function (x) {
+              x.classList.toggle("is-active", x === btn);
+            });
+            renderRulesContent();
+          });
+        });
+
+        document.querySelectorAll("#screenSettings input[data-audio-ch]").forEach(function (inp) {
+          inp.addEventListener("input", function () {
+            ensureAudioUnlocked();
+            var pct = Number(inp.value) || 0;
+            if (Aud) Aud.setVolume(inp.dataset.audioCh, pct / 100);
+            var out = inp.parentElement.querySelector("output");
+            if (out) out.textContent = pct + "%";
+          });
+        });
+
+        document.getElementById("resetAudioBtn").addEventListener("click", function () {
+          ensureAudioUnlocked();
+          if (Aud) Aud.resetDefaults();
+          syncSlidersFromPrefs();
+          sfx("click");
+          showToast("Mixagem restaurada para os padrões.");
+        });
+
+        document.querySelectorAll("#trackPicker [data-track-id]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            ensureAudioUnlocked();
+            state.activeTrack = btn.dataset.trackId;
+            document.querySelectorAll("#trackPicker [data-track-id]").forEach(function (x) {
+              x.classList.toggle("is-active", x === btn);
+            });
+            if (Aud) Aud.crossfadeTo(state.activeTrack, 750);
+            sfx("click");
+          });
+        });
+
+        document.querySelectorAll("#vfxQualityPicker [data-vfx-opt]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            sfx("click");
+            var q = btn.dataset.vfxOpt;
+            if (Cine) Cine.setQuality(q);
+            syncVfxQualityUI(q);
+          });
+        });
+
+        document.getElementById("pauseBtnTop").addEventListener("click", openPauseMenu);
+        document.getElementById("matchOpenPauseBtn").addEventListener("click", openPauseMenu);
+        document.getElementById("pauseCloseX").addEventListener("click", function () { closePauseMenu(false); });
+        document.getElementById("pauseResumeBtn").addEventListener("click", function () { closePauseMenu(false); });
+        document.getElementById("pauseSettingsBtn").addEventListener("click", function () {
+          closePauseMenu(true);
+          goTo("settings", { returnScreen: "match" });
+          sfx("click");
+        });
+        document.getElementById("pauseRulesBtn").addEventListener("click", function () {
+          closePauseMenu(true);
+          goTo("rules", { returnScreen: "match" });
+          sfx("click");
+        });
+        document.getElementById("pauseAbandonBtn").addEventListener("click", openAbandonModal);
+        document.getElementById("abandonCancelBtn").addEventListener("click", closeAbandonModal);
+        document.getElementById("abandonConfirmBtn").addEventListener("click", confirmAbandonBattle);
+
+        document.getElementById("pauseOverlay").addEventListener("click", function (e) {
+          if (e.target === this) closePauseMenu(false);
+        });
+        document.getElementById("abandonModal").addEventListener("click", function (e) {
+          if (e.target === this) closeAbandonModal();
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.ctrlKey && e.shiftKey && (e.key === "D" || e.key === "d")) {
+            e.preventDefault();
+            toggleDevPanel();
+            return;
+          }
+          if (e.key !== "Escape") return;
+          if (state.abandonOpen) { closeAbandonModal(); return; }
+          if (state.pauseOpen) { closePauseMenu(false); return; }
+          if (state.screen === "match") { openPauseMenu(); return; }
+          if (state.screen !== "home") { handleBackNavigation(); }
+        });
+
+        window.addEventListener("beforeunload", function (e) {
+          if (state.inMatch) {
+            e.preventDefault();
+            e.returnValue = "";
+          }
+        });
+
+        ["pointerdown", "keydown"].forEach(function (evName) {
+          window.addEventListener(evName, ensureAudioUnlocked, { once: true, passive: true });
+        });
+
+        /* ================= INICIALIZACAO ================= */
+        if (Cine) {
+          Cine.init(document.getElementById("ltCineStage"), {
+            period: currentPeriod().id,
+            faction: state.faction,
+            menu: "home",
+            layersBasePath: "../layers",
+            heroesBasePath: "../heroes-full"
+          });
+          syncVfxQualityUI(Cine.getQuality());
+        }
+
+        renderTutorialButtons();
+        initDevPanelControls();
+        syncSlidersFromPrefs();
+        updateAccountStatus();
+        applyClockPeriod(state.periodIdx, false);
+        syncHeroAndFactionEngine();
+        goTo("home");
+
+        if (window.location.search.indexOf("dev=1") !== -1) {
+          toggleDevPanel(true);
+        }
+
+        setInterval(refreshDevTelemetry, 900);
+      })();
+    </script>
+  </body>
+</html>

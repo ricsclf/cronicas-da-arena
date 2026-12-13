@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Guerra das Cinco Coroas — Design Tokens (Tela de Combate)
+   Direcao artistica: Fantasia medieval estilizada (Azul profundo, Ouro & Marfim)
+   ========================================================================== */
+
+:root {
+  /* Paleta oficial */
+  --bg-deep: #0B1422;
+  --surface-primary: #14263F;
+  --surface-secondary: #203650;
+  --gold-imperial: #C5A562;
+  --gold-highlight: #EAD296;
+  --gold-antique: #785821;
+  --ivory: #E6D7B4;
+  --ivory-bright: #F7EEDB;
+  --hp-crimson: #A83B46;
+  --hp-crimson-deep: #5E1A22;
+  --lunar-blue: #5288C7;
+  --lunar-ice: #CFE4FF;
+  --elixir-amber: #D7A448;
+
+  /* Tipografia */
+  --font-display: "Cinzel", Georgia, serif;
+  --font-ui: "Alegreya Sans", system-ui, sans-serif;
+  --font-narrative: "Alegreya", Georgia, serif;
+
+  /* Escala tipografica */
+  --fs-xs: 0.72rem;
+  --fs-sm: 0.85rem;
+  --fs-md: 0.96rem;
+  --fs-lg: 1.15rem;
+  --fs-xl: 1.4rem;
+
+  /* Espacamentos (base 4px) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* Raios e bordas */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+  --border-gold: 1px solid rgba(197, 165, 98, 0.58);
+  --border-gold-strong: 1.5px solid var(--gold-highlight);
+  --border-lunar: 1.5px solid var(--lunar-blue);
+
+  /* Elevacao e estados */
+  --shadow-panel: 0 8px 24px rgba(5, 9, 18, 0.65), inset 0 1px 0 rgba(230, 215, 180, 0.14);
+  --glow-gold: 0 0 16px rgba(197, 165, 98, 0.45);
+  --glow-select: 0 0 18px rgba(82, 136, 199, 0.65);
+  --glow-danger: 0 0 16px rgba(168, 59, 70, 0.65);
+
+  /* Transicoes */
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 260ms;
+  --dur-sky: 1100ms;
+
+  /* Camadas */
+  --z-scene: 0;
+  --z-board: 10;
+  --z-hud: 20;
+  --z-overlay: 40;
+  --z-modal: 60;
+}

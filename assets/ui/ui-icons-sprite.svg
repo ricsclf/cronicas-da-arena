@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none">
+  <defs>
+    <linearGradient id="sgGoldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAD296"/>
+      <stop offset="50%" stop-color="#C5A562"/>
+      <stop offset="100%" stop-color="#785821"/>
+    </linearGradient>
+    <radialGradient id="sgOrbBlue" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#6EA3E0"/>
+      <stop offset="45%" stop-color="#203650"/>
+      <stop offset="100%" stop-color="#0B1422"/>
+    </radialGradient>
+    <linearGradient id="sgRubyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D25260"/>
+      <stop offset="55%" stop-color="#A83B46"/>
+      <stop offset="100%" stop-color="#58141D"/>
+    </linearGradient>
+    <linearGradient id="sgElixirGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6D57E"/>
+      <stop offset="55%" stop-color="#D7A448"/>
+      <stop offset="100%" stop-color="#8C5916"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="icon-hourglass" viewBox="0 0 24 24">
+    <path d="M5 3h14M5 21h14" stroke="url(#sgGoldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M7 3v3.5c0 2.7 2.1 4.4 5 5.5-2.9 1.1-5 2.8-5 5.5V21h10v-3.5c0-2.7-2.1-4.4-5-5.5 2.9-1.1 5-2.8 5-5.5V3z" fill="#14263F" fill-opacity=".55" stroke="url(#sgGoldGrad)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M8.8 5.2h6.4L12 9.4zm0 13.8h6.4L12 14.8z" fill="url(#sgElixirGrad)"/>
+  </symbol>
+
+  <symbol id="icon-elixir" viewBox="0 0 24 24">
+    <rect x="9.2" y="2" width="5.6" height="2.8" rx="1" fill="url(#sgGoldGrad)"/>
+    <path d="M9.6 4.8v4.2L4.9 16.4A4.9 4.9 0 0 0 9.1 22h5.8a4.9 4.9 0 0 0 4.2-7.4L14.4 9V4.8z" fill="#14263F" stroke="url(#sgGoldGrad)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M6.4 15.8h11.2a3.7 3.7 0 0 1-2.7 4.7H9.1a3.7 3.7 0 0 1-2.7-4.7z" fill="url(#sgElixirGrad)"/>
+    <circle cx="9.8" cy="18.1" r="1" fill="#FFF4CC"/>
+  </symbol>
+
+  <symbol id="icon-sword-atk" viewBox="0 0 24 24">
+    <path d="M19.5 3.5l-4.2.9L6.8 13l3.9 3.9L19.2 8.4z" fill="url(#sgElixirGrad)" stroke="#EAD296" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M5.4 12.1l6.5 6.5M6.2 17.8L4 20" stroke="url(#sgGoldGrad)" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-shield-def" viewBox="0 0 24 24">
+    <path d="M12 2.5l7.5 2.8v6.2c0 4.9-3.2 8.8-7.5 10.3-4.3-1.5-7.5-5.4-7.5-10.3V5.3z" fill="#203650" stroke="url(#sgGoldGrad)" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M12 5v14.2c2.8-1.2 5-4.1 5-7.7V6.9z" fill="#5288C7" fill-opacity=".45"/>
+  </symbol>
+
+  <symbol id="icon-ruby-hp" viewBox="0 0 24 24">
+    <path d="M12 2.8c3.9 4.5 6.8 7.8 6.8 11.4a6.8 6.8 0 1 1-13.6 0c0-3.6 2.9-6.9 6.8-11.4z" fill="url(#sgRubyGrad)" stroke="url(#sgGoldGrad)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M9.6 12.4c-.6 1.5-.3 3.2.8 4.2" fill="none" stroke="#F8CED2" stroke-width="1.3" stroke-linecap="round" opacity=".75"/>
+  </symbol>
+
+  <symbol id="icon-cost-orb" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.2" fill="url(#sgOrbBlue)" stroke="url(#sgGoldGrad)" stroke-width="1.9"/>
+    <circle cx="12" cy="12" r="6.8" fill="none" stroke="#8CC0F8" stroke-opacity=".35" stroke-width="1"/>
+  </symbol>
+
+  <symbol id="icon-moon-power" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.5" fill="#14263F" stroke="url(#sgGoldGrad)" stroke-width="1.6"/>
+    <path d="M13.6 6.2a6.4 6.4 0 1 0 5 9.8 5.2 5.2 0 0 1-5-9.8z" fill="#DCE8FF" stroke="#5288C7" stroke-width=".9" stroke-linejoin="round"/>
+    <path d="M15.8 7.6l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z" fill="#EAD296"/>
+  </symbol>
+
+  <symbol id="icon-rules-book" viewBox="0 0 24 24">
+    <path d="M3.5 5.5c3 0 6 .8 8.5 2.4 2.5-1.6 5.5-2.4 8.5-2.4v12.8c-3 0-6 .8-8.5 2.4-2.5-1.6-5.5-2.4-8.5-2.4z" fill="#14263F" stroke="url(#sgGoldGrad)" stroke-width="1.7" stroke-linejoin="round"/>
+    <line x1="12" y1="8" x2="12" y2="20.4" stroke="url(#sgGoldGrad)" stroke-width="1.5"/>
+  </symbol>
+
+  <symbol id="icon-menu-banner" viewBox="0 0 24 24">
+    <path d="M6 3.5h12v14.8l-6-3.3-6 3.3z" fill="#203650" stroke="url(#sgGoldGrad)" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M9 8.5h6M10 11.5h4" stroke="#E6D7B4" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-log-scroll" viewBox="0 0 24 24">
+    <rect x="6" y="4" width="12" height="16" rx="2" fill="#14263F" stroke="url(#sgGoldGrad)" stroke-width="1.7"/>
+    <path d="M9 9h6M9 12.5h6M9 16h4" stroke="#E6D7B4" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-crown-crest" viewBox="0 0 24 24">
+    <path d="M3.5 17.5L5.2 7.5l4.4 4.2L12 5.2l2.4 6.5 4.4-4.2 1.7 10z" fill="url(#sgGoldGrad)" stroke="#EAD296" stroke-width="1" stroke-linejoin="round"/>
+    <rect x="4" y="18.2" width="16" height="2" rx="1" fill="#C5A562"/>
+  </symbol>
+
+  <symbol id="icon-elixir-diamond" viewBox="0 0 24 24">
+    <path d="M12 2.5L21 12l-9 9.5L3 12z" fill="url(#sgElixirGrad)" stroke="#FFF2C6" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+</svg>
