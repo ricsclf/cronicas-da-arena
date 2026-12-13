@@ -1,0 +1,150 @@
+{
+  "heroes": {
+    "aldric": {
+      "id": "aldric",
+      "img": "/assets/extracted/heroes/aldric.webp",
+      "name": "Comandante Aldric",
+      "passive": "Gritos de Guerra numéricos ganham +2 de dia e +1 à noite.",
+      "power": "echo",
+      "powerCost": 3,
+      "powerName": "Eco de Guerra — 3 de elixir",
+      "powerText": "Reativa os Gritos de Guerra de todos os seus aliados em campo.",
+      "race": "human"
+    },
+    "brunhilda": {
+      "id": "brunhilda",
+      "img": "/assets/extracted/heroes/brunhilda.webp",
+      "name": "Brunhilda, a Mestra da Forja",
+      "passive": "Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Ela ativa ao apertar Passar turno consumindo 1 de durabilidade — sempre antes de qualquer capanga atacar.",
+      "power": "summonForge",
+      "powerCost": 4,
+      "powerName": "Forja Ancestral — 4 de elixir",
+      "powerText": "Invoca a Forja Ancestral (durabilidade 3): ao apertar Passar turno, antes de qualquer capanga atacar, sua heroína ganha +2 de escudo e os capangas inimigos perdem 1 de DEF permanente (mínimo 0), consumindo 1 de durabilidade. Nova estrutura substitui a anterior.",
+      "race": "dwarf"
+    },
+    "dracula": {
+      "id": "dracula",
+      "img": "/assets/extracted/heroes/dracula.webp",
+      "name": "Drácula",
+      "passive": "Aliado morto cura você pelo custo dele; de dia (06h–17:59), perde 5 de vida no início do turno; à noite, o sol não queima, mas não há cura.",
+      "power": "draculaDrain",
+      "powerCost": 9,
+      "powerName": "Dominação — 9 de elixir",
+      "powerText": "Elimina um capanga inimigo e recupera vida igual ao custo dele.",
+      "race": "vampire"
+    },
+    "fenris": {
+      "id": "fenris",
+      "img": "/assets/extracted/heroes/fenris.webp",
+      "name": "Fenris, o Alfa",
+      "passive": "À meia-noite, lobos aliados em campo ganham +3/+3/+3 temporário — o bônus dura pelas rodadas das 00h e das 03h, até às 06h.",
+      "power": "advanceMoon",
+      "powerCost": 1,
+      "powerName": "Apressar a Lua — 1 de elixir",
+      "powerText": "Avança o relógio em +3h imediatamente.",
+      "race": "werewolf"
+    },
+    "helena": {
+      "id": "helena",
+      "img": "/assets/extracted/heroes/helena.webp",
+      "name": "Inquisidora Helena",
+      "passive": "Gritos de Guerra numéricos ganham +2 de dia e +1 à noite.",
+      "power": "vetoBC",
+      "powerCost": 2,
+      "powerName": "Veto de Guerra — 2 de elixir",
+      "powerText": "Bloqueia os Gritos de Guerra do oponente no próximo turno dele: os capangas dele entram em campo, mas os Gritos de Guerra não disparam.",
+      "race": "human"
+    },
+    "kaelith": {
+      "id": "kaelith",
+      "img": "/assets/extracted/heroes/kaelith.webp",
+      "name": "Sentinela Kaelith",
+      "passive": "+1 de elixir extra por rodada, só de dia.",
+      "power": "elfBlast",
+      "powerCost": 3,
+      "powerName": "Rajada da Reserva — mínimo 3 de elixir",
+      "powerText": "Gasta todo o seu elixir (mínimo 3) e causa a mesma quantidade de dano a todos os capangas inimigos, reduzido pela DEF de cada um.",
+      "race": "elf"
+    },
+    "luna": {
+      "id": "luna",
+      "img": "/assets/extracted/heroes/luna.webp",
+      "name": "Luna, a Vigia",
+      "passive": "À meia-noite, lobos aliados em campo ganham +3/+3/+3 temporário — o bônus dura pelas rodadas das 00h e das 03h, até às 06h.",
+      "power": "lunaAmbush",
+      "powerCost": 3,
+      "powerName": "Emboscada Lunar — 3 de elixir",
+      "powerText": "Dá Investida a um capanga aliado à escolha, sem limite de custo. Às 00h e 03h, os ataques dele também ignoram DEF até às 06h.",
+      "race": "werewolf"
+    },
+    "noctis": {
+      "id": "noctis",
+      "img": "/assets/extracted/heroes/noctis.webp",
+      "name": "Conde Noctis",
+      "passive": "Aliado morto cura você pelo custo dele; de dia (06h–17:59), perde 5 de vida no início do turno; à noite, o sol não queima, mas não há cura.",
+      "power": "sacrifice",
+      "powerCost": 0,
+      "powerName": "Sacrifício Sanguinário — 0 de elixir",
+      "powerText": "Sacrifique um aliado e cause o custo dele em dano direto ao herói inimigo.",
+      "race": "vampire"
+    },
+    "sylvaris": {
+      "id": "sylvaris",
+      "img": "/assets/extracted/heroes/sylvaris.webp",
+      "name": "Regente Sylvaris",
+      "passive": "+1 de elixir extra por rodada, só de dia.",
+      "power": "draw2",
+      "powerCost": 3,
+      "powerName": "Visão da Floresta — 3 de elixir",
+      "powerText": "Compre 2 cartas aleatórias do seu deck.",
+      "race": "elf"
+    },
+    "thorgar": {
+      "id": "thorgar",
+      "img": "/assets/extracted/heroes/thorgar.webp",
+      "name": "Thorgar, o Engenheiro Real",
+      "passive": "Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Ela ativa ao apertar Passar turno consumindo 1 de durabilidade — sempre antes de qualquer capanga atacar.",
+      "power": "summonTower",
+      "powerCost": 3,
+      "powerName": "Torre Rúnica — 3 de elixir",
+      "powerText": "Invoca a Torre Rúnica (durabilidade 3): ao apertar Passar turno, antes de qualquer capanga atacar, ela causa 1 de dano a todos os capangas inimigos ignorando a DEF, consumindo 1 de durabilidade. Nova estrutura substitui a anterior.",
+      "race": "dwarf"
+    }
+  },
+  "originalHero": {
+    "dwarf": "thorgar",
+    "elf": "sylvaris",
+    "human": "aldric",
+    "vampire": "noctis",
+    "werewolf": "fenris"
+  },
+  "raceHeroes": {
+    "dwarf": [
+      "thorgar",
+      "brunhilda"
+    ],
+    "elf": [
+      "sylvaris",
+      "kaelith"
+    ],
+    "human": [
+      "aldric",
+      "helena"
+    ],
+    "vampire": [
+      "noctis",
+      "dracula"
+    ],
+    "werewolf": [
+      "fenris",
+      "luna"
+    ]
+  },
+  "secondHero": {
+    "dwarf": "brunhilda",
+    "elf": "kaelith",
+    "human": "helena",
+    "vampire": "dracula",
+    "werewolf": "luna"
+  }
+}

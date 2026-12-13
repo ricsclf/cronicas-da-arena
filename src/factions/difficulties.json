@@ -1,0 +1,20 @@
+{
+  "dificil": {
+    "aiHp": 40,
+    "desc": "Para quem já domina: herói da IA com 40 de vida e uma IA de torneio — calcula trocas e letal, antecipa a meia-noite limpando o seu campo e drenando o seu elixir na hora certa, guarda feitiço em área para a enxurrada e usa o poder de herói só com valor real.",
+    "id": "dificil",
+    "name": "Difícil"
+  },
+  "facil": {
+    "aiHp": 20,
+    "desc": "Para aprender e ganhar com calma: herói da IA com 20 de vida, no máximo 1 carta por turno, sem poder de herói e com jogadas e ataques aleatórios.",
+    "id": "facil",
+    "name": "Fácil"
+  },
+  "medio": {
+    "aiHp": 30,
+    "desc": "O jogo como ele é hoje: herói da IA com 30 de vida e a IA no comportamento normal.",
+    "id": "medio",
+    "name": "Médio"
+  }
+}

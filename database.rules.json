@@ -1,0 +1,35 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      ".read": false,
+      ".write": false,
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "moedas": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9999999"
+        },
+        "config": {
+          ".validate": "newData.hasChildren()"
+        }
+      }
+    },
+    "rooms": {
+      ".read": false,
+      ".write": false,
+      "$code": {
+        ".read": "$code.matches(/^[A-Z0-9]{4}$/)",
+        ".write": "$code.matches(/^[A-Z0-9]{4}$/) && (!newData.exists() || (newData.hasChild('createdAt') && newData.child('createdAt').isNumber() && newData.child('hostRace').isString()))",
+        "status": {
+          ".validate": "newData.isString() && (newData.val() === 'waiting' || newData.val() === 'playing' || newData.val() === 'finished')"
+        },
+        "presence": {
+          "host": { ".validate": "newData.isBoolean()" },
+          "guest": { ".validate": "newData.isBoolean()" }
+        }
+      }
+    }
+  }
+}

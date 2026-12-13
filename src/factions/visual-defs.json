@@ -1,0 +1,1079 @@
+{
+  "figures": {
+    "e1": {
+      "accent": "#8a5a2b",
+      "armor": "#2e7d4f",
+      "bg": "#d8f5d0",
+      "bg2": "#5aa873",
+      "hair": "#5a7a2e",
+      "helm": "leaf",
+      "skin": "#f2d0a0",
+      "weapon": "bow",
+      "weaponLabel": "Arco"
+    },
+    "e10": {
+      "accent": "#8a5a2b",
+      "armor": "#3c5634",
+      "bg": "#dcebd2",
+      "bg2": "#4a6b34",
+      "hair": "#4a5a2e",
+      "helm": "leaf",
+      "skin": "#e8c090",
+      "weapon": "towerShield",
+      "weaponLabel": "Sentinela de carvalho"
+    },
+    "e11": {
+      "accent": "#cbbcff",
+      "armor": "#3a2c5e",
+      "bg": "#efe6ff",
+      "bg2": "#5e4a8a",
+      "hair": "#e8e2f2",
+      "helm": "circlet",
+      "skin": "#efe0c8",
+      "weapon": "staffCrystal",
+      "weaponLabel": "Guardião antimagia"
+    },
+    "e12": {
+      "accent": "#a8c686",
+      "armor": "#274a2c",
+      "bg": "#d2ecd8",
+      "bg2": "#2e6b3a",
+      "hair": "#2e4a22",
+      "helm": "antlers",
+      "skin": "#d8b088",
+      "weapon": "bigSwordShield",
+      "weaponLabel": "Titã da floresta"
+    },
+    "e13": {
+      "accent": "#a8c686",
+      "armor": "#2e5a1e",
+      "bg": "#dcf2c8",
+      "bg2": "#4a7a2e",
+      "hair": "#3a5a1e",
+      "helm": "leaf",
+      "skin": "#f2d0a0",
+      "weapon": "spearLeaf",
+      "weaponLabel": "Broto espinhoso"
+    },
+    "e14": {
+      "accent": "#7ed6a2",
+      "armor": "#1c5634",
+      "bg": "#d2f2dc",
+      "bg2": "#2e8a5a",
+      "hair": "#2e6b3a",
+      "helm": "leaf",
+      "skin": "#f6dcb0",
+      "weapon": "dualDaggers",
+      "weaponLabel": "Dançarina das folhas"
+    },
+    "e15": {
+      "accent": "#7ed6a2",
+      "armor": "#1a2c20",
+      "bg": "#d8e2d0",
+      "bg2": "#2c4632",
+      "hair": "#14231a",
+      "helm": "hood",
+      "skin": "#e8c090",
+      "weapon": "dagger",
+      "weaponLabel": "Espião da floresta"
+    },
+    "e16": {
+      "accent": "#ffb03a",
+      "armor": "#7a4a1c",
+      "bg": "#ffe9c2",
+      "bg2": "#c97a2e",
+      "hair": "#8a5a1e",
+      "helm": "circlet",
+      "skin": "#f2d0a0",
+      "weapon": "bow",
+      "weaponLabel": "Caçador do alvorecer"
+    },
+    "e17": {
+      "accent": "#5ec8e6",
+      "armor": "#1f5a4a",
+      "bg": "#d0f0e8",
+      "bg2": "#2e7d6b",
+      "hair": "#d8e8e0",
+      "helm": "antlers",
+      "skin": "#e8c090",
+      "weapon": "staffWater",
+      "weaponLabel": "Ancião da nascente"
+    },
+    "e18": {
+      "accent": "#4cb877",
+      "armor": "#0e2c1c",
+      "bg": "#c2e2c8",
+      "bg2": "#14402a",
+      "hair": "#0e2416",
+      "helm": "antlers",
+      "skin": "#e8d0a8",
+      "weapon": "staffCrystal",
+      "weaponLabel": "Senhor da tempestade verde"
+    },
+    "e2": {
+      "accent": "#d9f2c2",
+      "armor": "#1c5634",
+      "bg": "#e2f7e6",
+      "bg2": "#7ed6a2",
+      "hair": "#e8e8e8",
+      "helm": "leaf",
+      "skin": "#f6dcb0",
+      "weapon": "spearLeaf",
+      "weaponLabel": "Lança folha"
+    },
+    "e3": {
+      "accent": "#b89cff",
+      "armor": "#3a245e",
+      "bg": "#e6dcff",
+      "bg2": "#6b4fa8",
+      "hair": "#241a3a",
+      "helm": "hood",
+      "skin": "#e8c090",
+      "weapon": "dagger",
+      "weaponLabel": "Adaga crepuscular"
+    },
+    "e4": {
+      "accent": "#9a8ac2",
+      "armor": "#232336",
+      "bg": "#d9d9e6",
+      "bg2": "#3a3a52",
+      "hair": "#f2f2f2",
+      "helm": "hoodDark",
+      "skin": "#efe0c8",
+      "weapon": "staffOrb",
+      "weaponLabel": "Orbe do luto"
+    },
+    "e5": {
+      "accent": "#ffb3a0",
+      "armor": "#6e2434",
+      "bg": "#ffe0d6",
+      "bg2": "#b85a6a",
+      "hair": "#7a1f2b",
+      "helm": "circlet",
+      "skin": "#f0c090",
+      "weapon": "staffGlow",
+      "weaponLabel": "Cajado mártir"
+    },
+    "e6": {
+      "accent": "#2ec4cf",
+      "armor": "#0e5a63",
+      "bg": "#c8f7f0",
+      "bg2": "#0e7d86",
+      "hair": "#0e4a52",
+      "helm": "circletTeal",
+      "skin": "#f2d0a0",
+      "weapon": "staffCrystal",
+      "weaponLabel": "Cristal de elixir"
+    },
+    "e7": {
+      "accent": "#a8e6ff",
+      "armor": "#1f5a52",
+      "bg": "#d0f0ff",
+      "bg2": "#2e7d8a",
+      "hair": "#3a6b2e",
+      "helm": "antlers",
+      "skin": "#e8b98a",
+      "weapon": "staffWater",
+      "weaponLabel": "Cajado da nascente"
+    },
+    "e8": {
+      "accent": "#ff6a3a",
+      "armor": "#1a1210",
+      "bg": "#ffd6c2",
+      "bg2": "#7a1f12",
+      "hair": "#1a0a08",
+      "helm": "hornsDark",
+      "skin": "#d98a5a",
+      "weapon": "devastation",
+      "weaponLabel": "Devastação"
+    },
+    "e9": {
+      "accent": "#a8e6ff",
+      "armor": "#1f4a5e",
+      "bg": "#e2f2ff",
+      "bg2": "#2e6b8a",
+      "hair": "#d8e8f0",
+      "helm": "circletTeal",
+      "skin": "#f2d0a0",
+      "weapon": "bow",
+      "weaponLabel": "Sentinela do juízo"
+    },
+    "h1": {
+      "accent": "#c9971c",
+      "armor": "#2f5aa8",
+      "bg": "#cfe0ff",
+      "bg2": "#8fb0e8",
+      "hair": "#5a3a1a",
+      "helm": "cap",
+      "skin": "#e8b98a",
+      "weapon": "spear",
+      "weaponLabel": "Lança"
+    },
+    "h10": {
+      "accent": "#9db4d4",
+      "armor": "#3d4654",
+      "bg": "#dfe4ea",
+      "bg2": "#5a6573",
+      "hair": "#241c12",
+      "helm": "greatHelm",
+      "skin": "#d99e6a",
+      "weapon": "towerShield",
+      "weaponLabel": "Guardião da muralha"
+    },
+    "h11": {
+      "accent": "#f0bc3a",
+      "armor": "#7a2e1c",
+      "bg": "#ffe9c8",
+      "bg2": "#b35a2e",
+      "hair": "#5a2c10",
+      "helm": "plumeRed",
+      "skin": "#f0c090",
+      "weapon": "banner",
+      "weaponLabel": "Capitão de assalto"
+    },
+    "h12": {
+      "accent": "#dfe6ef",
+      "armor": "#2f5aa8",
+      "bg": "#e6ecf7",
+      "bg2": "#7d9cc8",
+      "hair": "#6b4a12",
+      "helm": "helmet",
+      "skin": "#e8b98a",
+      "weapon": "swordShield",
+      "weaponLabel": "Escudeiro jurado"
+    },
+    "h13": {
+      "accent": "#c9971c",
+      "armor": "#4a5a2e",
+      "bg": "#e8dfc8",
+      "bg2": "#7a6a42",
+      "hair": "#4a3319",
+      "helm": "cap",
+      "skin": "#e8b98a",
+      "weapon": "spear",
+      "weaponLabel": "Batedor de fronteira"
+    },
+    "h14": {
+      "accent": "#fff3b0",
+      "armor": "#6e5a14",
+      "bg": "#f2ead2",
+      "bg2": "#8a6d1b",
+      "hair": "#2b2118",
+      "helm": "greatHelm",
+      "skin": "#d99e6a",
+      "weapon": "hammer",
+      "weaponLabel": "Cavaleiro do julgamento"
+    },
+    "h15": {
+      "accent": "#fff3b0",
+      "armor": "#8a6d1b",
+      "bg": "#fff3d0",
+      "bg2": "#d9a92c",
+      "hair": "#c9971c",
+      "helm": "circlet",
+      "skin": "#f0c090",
+      "weapon": "staffGlow",
+      "weaponLabel": "Clériga da aurora"
+    },
+    "h16": {
+      "accent": "#aebfff",
+      "armor": "#24344c",
+      "bg": "#d8e2f2",
+      "bg2": "#3a5a8c",
+      "hair": "#1f1a14",
+      "helm": "hood",
+      "skin": "#e8b98a",
+      "weapon": "bow",
+      "weaponLabel": "Arqueiro de elite"
+    },
+    "h17": {
+      "accent": "#ff8a3a",
+      "armor": "#4a3421",
+      "bg": "#ffe0c2",
+      "bg2": "#b35a2e",
+      "hair": "#241407",
+      "helm": "cap",
+      "skin": "#d99e6a",
+      "weapon": "hammer",
+      "weaponLabel": "Ferreiro de guerra"
+    },
+    "h18": {
+      "accent": "#f0bc3a",
+      "armor": "#e8e2cc",
+      "bg": "#fdf6dc",
+      "bg2": "#c9a227",
+      "hair": "#e8d9a0",
+      "helm": "crown",
+      "skin": "#f2d0a0",
+      "weapon": "bigSwordShield",
+      "weaponLabel": "Anjo da guarda"
+    },
+    "h2": {
+      "accent": "#d9d9d9",
+      "armor": "#34495e",
+      "bg": "#d7e2f2",
+      "bg2": "#7d9cc8",
+      "hair": "#2b2118",
+      "helm": "helmet",
+      "skin": "#d99e6a",
+      "weapon": "swordShield",
+      "weaponLabel": "Espada e escudo"
+    },
+    "h3": {
+      "accent": "#b3372c",
+      "armor": "#2f5aa8",
+      "bg": "#ffe9a8",
+      "bg2": "#e0a83a",
+      "hair": "#c9971c",
+      "helm": "plumeBlue",
+      "skin": "#f0c090",
+      "weapon": "banner",
+      "weaponLabel": "Estandarte"
+    },
+    "h4": {
+      "accent": "#9a7414",
+      "armor": "#5a6573",
+      "bg": "#e6ddc0",
+      "bg2": "#9a8a5a",
+      "hair": "#3a2a18",
+      "helm": "greatHelm",
+      "skin": "#e8b98a",
+      "weapon": "towerShield",
+      "weaponLabel": "Escudo torre"
+    },
+    "h5": {
+      "accent": "#b3372c",
+      "armor": "#1e3f78",
+      "bg": "#f3d1c2",
+      "bg2": "#b35a3a",
+      "hair": "#1f1a14",
+      "helm": "plumeRed",
+      "skin": "#e8b98a",
+      "weapon": "sword",
+      "weaponLabel": "Espada do capitão"
+    },
+    "h6": {
+      "accent": "#fff3b0",
+      "armor": "#8a6d1b",
+      "bg": "#fff0b8",
+      "bg2": "#d9a92c",
+      "hair": "#6b4a12",
+      "helm": "crown",
+      "skin": "#d99e6a",
+      "weapon": "hammer",
+      "weaponLabel": "Martelo da justiça"
+    },
+    "h7": {
+      "accent": "#7df0ff",
+      "armor": "#20242c",
+      "bg": "#c8f4ff",
+      "bg2": "#2ec4cf",
+      "hair": "#111111",
+      "helm": "spiky",
+      "skin": "#f0c090",
+      "weapon": "dualDaggers",
+      "weaponLabel": "Adagas relâmpago"
+    },
+    "h8": {
+      "accent": "#c9971c",
+      "armor": "#2e2a24",
+      "bg": "#d8d2c4",
+      "bg2": "#5a5346",
+      "hair": "#111111",
+      "helm": "horned",
+      "skin": "#c98d5a",
+      "weapon": "bigSwordShield",
+      "weaponLabel": "Colosso"
+    },
+    "h9": {
+      "accent": "#d9a92c",
+      "armor": "#2c2144",
+      "bg": "#e8e2f2",
+      "bg2": "#4a3a6e",
+      "hair": "#3a2c50",
+      "helm": "hood",
+      "skin": "#e8d8c8",
+      "weapon": "staffOrb",
+      "weaponLabel": "Cronista da batalha"
+    },
+    "undead": {
+      "accent": "#a8c686",
+      "armor": "#2e3626",
+      "bg": "#dde8d2",
+      "bg2": "#4a5a3a",
+      "hair": "#22281c",
+      "helm": "hoodDark",
+      "skin": "#c8d4ae",
+      "weapon": "sword",
+      "weaponLabel": "Morto-Vivo"
+    },
+    "v1": {
+      "accent": "#c9971c",
+      "armor": "#2a1218",
+      "bg": "#e8d8dc",
+      "bg2": "#5e1420",
+      "hair": "#171014",
+      "helm": "hoodDark",
+      "skin": "#efe0d2",
+      "weapon": "dagger",
+      "weaponLabel": "Servo da cripta"
+    },
+    "v10": {
+      "accent": "#9a8ac2",
+      "armor": "#241a38",
+      "bg": "#e2d8ea",
+      "bg2": "#3a2c4e",
+      "hair": "#14101f",
+      "helm": "horned",
+      "skin": "#e6d4c2",
+      "weapon": "bigSwordShield",
+      "weaponLabel": "Cavaleiro da cripta"
+    },
+    "v11": {
+      "accent": "#d9a92c",
+      "armor": "#2c2110",
+      "bg": "#e8dcc8",
+      "bg2": "#4e3a14",
+      "hair": "#0f0a06",
+      "helm": "spiky",
+      "skin": "#dcc4a4",
+      "weapon": "dualDaggers",
+      "weaponLabel": "Glutão da cripta"
+    },
+    "v12": {
+      "accent": "#b9c8ff",
+      "armor": "#1a1a36",
+      "bg": "#dcd8f2",
+      "bg2": "#2c2c52",
+      "hair": "#0d0d1c",
+      "helm": "hoodDark",
+      "skin": "#e8d8e0",
+      "weapon": "staffOrb",
+      "weaponLabel": "Senhor do espelho"
+    },
+    "v13": {
+      "accent": "#ff5a6a",
+      "armor": "#24080e",
+      "bg": "#f2d2d8",
+      "bg2": "#4a0e18",
+      "hair": "#12060a",
+      "helm": "hoodDark",
+      "skin": "#efe0d2",
+      "weapon": "dagger",
+      "weaponLabel": "Morcego sangrento"
+    },
+    "v14": {
+      "accent": "#a8c686",
+      "armor": "#222c14",
+      "bg": "#e2e8d2",
+      "bg2": "#3a4a22",
+      "hair": "#1a2210",
+      "helm": "spiky",
+      "skin": "#d8dcb8",
+      "weapon": "dualDaggers",
+      "weaponLabel": "Carniçal faminto"
+    },
+    "v15": {
+      "accent": "#9a8ac2",
+      "armor": "#0d0a18",
+      "bg": "#dcd2e8",
+      "bg2": "#16102a",
+      "hair": "#08060f",
+      "helm": "hoodDark",
+      "skin": "#e6d4c2",
+      "weapon": "devastation",
+      "weaponLabel": "Ceifador da noite"
+    },
+    "v16": {
+      "accent": "#c2d44c",
+      "armor": "#232a0e",
+      "bg": "#e8e2c8",
+      "bg2": "#3f4a16",
+      "hair": "#141a08",
+      "helm": "crown",
+      "skin": "#e0d4b8",
+      "weapon": "staffOrb",
+      "weaponLabel": "Barão da peste"
+    },
+    "v17": {
+      "accent": "#f0bc3a",
+      "armor": "#33090f",
+      "bg": "#f7dce2",
+      "bg2": "#5e1420",
+      "hair": "#0d0407",
+      "helm": "crown",
+      "skin": "#f2d8c8",
+      "weapon": "staffGlow",
+      "weaponLabel": "Vampira anciã"
+    },
+    "v18": {
+      "accent": "#ff3a2e",
+      "armor": "#180508",
+      "bg": "#ffd9d4",
+      "bg2": "#2b0d12",
+      "hair": "#0d0204",
+      "helm": "hornsDark",
+      "skin": "#eed8cc",
+      "weapon": "bigSwordShield",
+      "weaponLabel": "Cavaleiro do caos"
+    },
+    "v2": {
+      "accent": "#9a8ac2",
+      "armor": "#1d1428",
+      "bg": "#dcd2e8",
+      "bg2": "#3a245e",
+      "hair": "#0f0a14",
+      "helm": "hood",
+      "skin": "#e8d8c8",
+      "weapon": "staffOrb",
+      "weaponLabel": "Necromante"
+    },
+    "v3": {
+      "accent": "#f0bc3a",
+      "armor": "#3d1620",
+      "bg": "#f7d2d8",
+      "bg2": "#8e2434",
+      "hair": "#2b0a10",
+      "helm": "circlet",
+      "skin": "#f2d8c8",
+      "weapon": "banner",
+      "weaponLabel": "Arauto carmesim"
+    },
+    "v4": {
+      "accent": "#7ed6a2",
+      "armor": "#141a10",
+      "bg": "#d8e2d0",
+      "bg2": "#24301c",
+      "hair": "#101408",
+      "helm": "spiky",
+      "skin": "#dcd2b8",
+      "weapon": "dualDaggers",
+      "weaponLabel": "Devorador"
+    },
+    "v5": {
+      "accent": "#ffb3a0",
+      "armor": "#42161c",
+      "bg": "#ffe2da",
+      "bg2": "#7a2430",
+      "hair": "#40101a",
+      "helm": "circlet",
+      "skin": "#f0d0b8",
+      "weapon": "staffGlow",
+      "weaponLabel": "Confessor"
+    },
+    "v6": {
+      "accent": "#ff5a6a",
+      "armor": "#180a0e",
+      "bg": "#ffd8de",
+      "bg2": "#5e0f1c",
+      "hair": "#0d0508",
+      "helm": "hoodDark",
+      "skin": "#eed8cc",
+      "weapon": "dualDaggers",
+      "weaponLabel": "Assassino carmesim"
+    },
+    "v7": {
+      "accent": "#e8cf6a",
+      "armor": "#5a4a26",
+      "bg": "#f2e6c8",
+      "bg2": "#8a6d2e",
+      "hair": "#3a2c10",
+      "helm": "crown",
+      "skin": "#d8c090",
+      "weapon": "staffCrystal",
+      "weaponLabel": "Senhor das múmias"
+    },
+    "v8": {
+      "accent": "#d9a92c",
+      "armor": "#120a1a",
+      "bg": "#e2d4ea",
+      "bg2": "#241430",
+      "hair": "#0a0610",
+      "helm": "hornsDark",
+      "skin": "#e6d4c2",
+      "weapon": "bigSwordShield",
+      "weaponLabel": "Patriarca da noite"
+    },
+    "v9": {
+      "accent": "#f0a8d8",
+      "armor": "#38102a",
+      "bg": "#f2d8ea",
+      "bg2": "#6e1c46",
+      "hair": "#1c0a16",
+      "helm": "crown",
+      "skin": "#f2d8cc",
+      "weapon": "staffGlow",
+      "weaponLabel": "Dominadora da noite"
+    },
+    "w1": {
+      "accent": "#c9971c",
+      "armor": "#4a3a26",
+      "bg": "#d8e2f2",
+      "bg2": "#3a5a8c",
+      "hair": "#8a6a4a",
+      "helm": "cap",
+      "skin": "#e8d8c8",
+      "weapon": "dagger",
+      "weaponLabel": "Filhote da alcateia"
+    },
+    "w10": {
+      "accent": "#d9e2ff",
+      "armor": "#332e52",
+      "bg": "#e4e0f2",
+      "bg2": "#4a4470",
+      "hair": "#c8ccd8",
+      "helm": "circlet",
+      "skin": "#e6ddc8",
+      "weapon": "staffWater",
+      "weaponLabel": "Anciã do luar"
+    },
+    "w11": {
+      "accent": "#aebfff",
+      "armor": "#24344c",
+      "bg": "#dce8f7",
+      "bg2": "#34506e",
+      "hair": "#5a4632",
+      "helm": "leaf",
+      "skin": "#e8d8c8",
+      "weapon": "banner",
+      "weaponLabel": "Convocadora da alcateia"
+    },
+    "w12": {
+      "accent": "#f0bc3a",
+      "armor": "#1c2440",
+      "bg": "#d4dcff",
+      "bg2": "#1c2a52",
+      "hair": "#10182c",
+      "helm": "spiky",
+      "skin": "#d8dce8",
+      "weapon": "spear",
+      "weaponLabel": "Arauto do luar"
+    },
+    "w13": {
+      "accent": "#d9a441",
+      "armor": "#4a3421",
+      "bg": "#e8dcc8",
+      "bg2": "#6b4a2a",
+      "hair": "#6b4a2a",
+      "helm": "cap",
+      "skin": "#e0c8a4",
+      "weapon": "dagger",
+      "weaponLabel": "Filhote faminto"
+    },
+    "w14": {
+      "accent": "#8ab86e",
+      "armor": "#24382a",
+      "bg": "#dce8dc",
+      "bg2": "#34503a",
+      "hair": "#3a3a2e",
+      "helm": "leaf",
+      "skin": "#e8d8c8",
+      "weapon": "spear",
+      "weaponLabel": "Rastreador da alcateia"
+    },
+    "w15": {
+      "accent": "#d9e2ff",
+      "armor": "#2c3648",
+      "bg": "#e2e8f2",
+      "bg2": "#3c4a66",
+      "hair": "#22283a",
+      "helm": "horned",
+      "skin": "#e6ddc8",
+      "weapon": "spear",
+      "weaponLabel": "Uivador da caça"
+    },
+    "w16": {
+      "accent": "#aebfff",
+      "armor": "#1e2c44",
+      "bg": "#e4eaf7",
+      "bg2": "#2c3e5a",
+      "hair": "#c8ccd8",
+      "helm": "circlet",
+      "skin": "#f0e2d0",
+      "weapon": "bow",
+      "weaponLabel": "Caçadora da lua cheia"
+    },
+    "w17": {
+      "accent": "#d9a92c",
+      "armor": "#3a3428",
+      "bg": "#e8e4da",
+      "bg2": "#5a5142",
+      "hair": "#4a3a22",
+      "helm": "horned",
+      "skin": "#e0d0b0",
+      "weapon": "sword",
+      "weaponLabel": "Lobo alfa jovem"
+    },
+    "w18": {
+      "accent": "#c9971c",
+      "armor": "#0d0a16",
+      "bg": "#dcd8ea",
+      "bg2": "#141024",
+      "hair": "#0a0812",
+      "helm": "hornsDark",
+      "skin": "#dcc4a4",
+      "weapon": "bigSwordShield",
+      "weaponLabel": "Lobo ancestral"
+    },
+    "w2": {
+      "accent": "#aebfff",
+      "armor": "#3a4656",
+      "bg": "#cfdce8",
+      "bg2": "#2c3e5a",
+      "hair": "#5a5a5a",
+      "helm": "leaf",
+      "skin": "#e8d8c8",
+      "weapon": "spear",
+      "weaponLabel": "Vigia da clareira"
+    },
+    "w3": {
+      "accent": "#aebfff",
+      "armor": "#232c44",
+      "bg": "#d4dcff",
+      "bg2": "#1c2a52",
+      "hair": "#141a2c",
+      "helm": "spiky",
+      "skin": "#d8dce8",
+      "weapon": "dagger",
+      "weaponLabel": "Filhote da meia-noite"
+    },
+    "w4": {
+      "accent": "#7df0ff",
+      "armor": "#101828",
+      "bg": "#c8d8f0",
+      "bg2": "#16233c",
+      "hair": "#0d1018",
+      "helm": "spiky",
+      "skin": "#e0d4c4",
+      "weapon": "dualDaggers",
+      "weaponLabel": "Predador do luar"
+    },
+    "w5": {
+      "accent": "#b9c8ff",
+      "armor": "#2c2438",
+      "bg": "#e2dcf0",
+      "bg2": "#3a3452",
+      "hair": "#4a4238",
+      "helm": "hood",
+      "skin": "#e6ddc8",
+      "weapon": "staffOrb",
+      "weaponLabel": "Guardião do retorno"
+    },
+    "w6": {
+      "accent": "#c9971c",
+      "armor": "#33241a",
+      "bg": "#d8cfc0",
+      "bg2": "#4a3421",
+      "hair": "#2b1c10",
+      "helm": "horned",
+      "skin": "#dcc4a4",
+      "weapon": "bigSwordShield",
+      "weaponLabel": "Bruto da alcateia"
+    },
+    "w7": {
+      "accent": "#d9e2ff",
+      "armor": "#3c4666",
+      "bg": "#e4e8f7",
+      "bg2": "#5a6a9c",
+      "hair": "#c8ccd8",
+      "helm": "circlet",
+      "skin": "#f0e2d0",
+      "weapon": "staffGlow",
+      "weaponLabel": "Matriarca do uivo"
+    },
+    "w8": {
+      "accent": "#f0bc3a",
+      "armor": "#0d0a16",
+      "bg": "#d9d4ea",
+      "bg2": "#141024",
+      "hair": "#060410",
+      "helm": "hornsDark",
+      "skin": "#e6d4c2",
+      "weapon": "bigSwordShield",
+      "weaponLabel": "Alfa da meia-noite"
+    },
+    "w9": {
+      "accent": "#e8e0c8",
+      "armor": "#4a4a42",
+      "bg": "#e8e8e2",
+      "bg2": "#6b6b5e",
+      "hair": "#d8d4c8",
+      "helm": "cap",
+      "skin": "#e0d4c4",
+      "weapon": "dagger",
+      "weaponLabel": "Lobo em pele de cordeiro"
+    }
+  },
+  "spellArt": {
+    "ds1": {
+      "accent": "#f0a83a",
+      "bg": "#3a2c1c",
+      "bg2": "#171008",
+      "tag": "Reparo rápido"
+    },
+    "ds2": {
+      "accent": "#d9b45a",
+      "bg": "#2c2418",
+      "bg2": "#120d06",
+      "tag": "Planta da fortaleza"
+    },
+    "ds3": {
+      "accent": "#ff9a2e",
+      "bg": "#33200f",
+      "bg2": "#140a04",
+      "tag": "Sobrecarga rúnica"
+    },
+    "ds4": {
+      "accent": "#c8b89a",
+      "bg": "#2e2a26",
+      "bg2": "#100e0c",
+      "tag": "Chuva de pedras"
+    },
+    "ds5": {
+      "accent": "#9a8a72",
+      "bg": "#26221e",
+      "bg2": "#0d0b09",
+      "tag": "Muralha de pedra"
+    },
+    "ds6": {
+      "accent": "#f0bc3a",
+      "bg": "#30240f",
+      "bg2": "#120c04",
+      "tag": "Fundação sólida"
+    },
+    "ds7": {
+      "accent": "#e07a3a",
+      "bg": "#2c1c12",
+      "bg2": "#100806",
+      "tag": "Demolição controlada"
+    },
+    "ds8": {
+      "accent": "#ff7a2e",
+      "bg": "#2a1608",
+      "bg2": "#0e0602",
+      "tag": "Terremoto"
+    },
+    "ds9": {
+      "accent": "#ffd24a",
+      "bg": "#38280e",
+      "bg2": "#140e04",
+      "tag": "Obra-prima"
+    },
+    "es1": {
+      "accent": "#2e7d4f",
+      "bg": "#eaffd8",
+      "bg2": "#5aa873",
+      "tag": "Dádiva"
+    },
+    "es2": {
+      "accent": "#8a6ae0",
+      "bg": "#efe8ff",
+      "bg2": "#6b4fa8",
+      "tag": "Dreno"
+    },
+    "es3": {
+      "accent": "#ff6a3a",
+      "bg": "#ffe3c8",
+      "bg2": "#8a2a12",
+      "tag": "Ira da floresta"
+    },
+    "es4": {
+      "accent": "#9a8ac2",
+      "bg": "#e2dcf7",
+      "bg2": "#3a2a5e",
+      "tag": "Silêncio"
+    },
+    "es5": {
+      "accent": "#2ec4cf",
+      "bg": "#d8f7e8",
+      "bg2": "#2e8a6b",
+      "tag": "Dádiva da nascente"
+    },
+    "es6": {
+      "accent": "#c9971c",
+      "bg": "#eaffd8",
+      "bg2": "#5aa873",
+      "tag": "Cântico de guerra"
+    },
+    "es7": {
+      "accent": "#d42a6a",
+      "bg": "#eaffd8",
+      "bg2": "#4a8a3a",
+      "tag": "Semente da vida"
+    },
+    "es8": {
+      "accent": "#5a8a2e",
+      "bg": "#e2f2d8",
+      "bg2": "#2e5a1e",
+      "tag": "Teia de espinhos"
+    },
+    "es9": {
+      "accent": "#aebfff",
+      "bg": "#e8ecf7",
+      "bg2": "#34506e",
+      "tag": "Bênção da lua"
+    },
+    "hs1": {
+      "accent": "#0e7d86",
+      "bg": "#fff3c4",
+      "bg2": "#e0a83a",
+      "tag": "Suprimento"
+    },
+    "hs2": {
+      "accent": "#c9971c",
+      "bg": "#fffbe8",
+      "bg2": "#e8cf6a",
+      "tag": "Bênção"
+    },
+    "hs3": {
+      "accent": "#5a6573",
+      "bg": "#e8eef7",
+      "bg2": "#7d9cc8",
+      "tag": "Chuva de aço"
+    },
+    "hs4": {
+      "accent": "#b3372c",
+      "bg": "#ffe8d2",
+      "bg2": "#c95a2e",
+      "tag": "Mobilização"
+    },
+    "hs5": {
+      "accent": "#b3372c",
+      "bg": "#ffe8c8",
+      "bg2": "#b35a2e",
+      "tag": "Incentivo de guerra"
+    },
+    "hs6": {
+      "accent": "#d9a92c",
+      "bg": "#e8e4da",
+      "bg2": "#4a4438",
+      "tag": "Julgamento da arena"
+    },
+    "hs7": {
+      "accent": "#b3372c",
+      "bg": "#ffe9c8",
+      "bg2": "#8a5a1e",
+      "tag": "Marcha forçada"
+    },
+    "hs8": {
+      "accent": "#7a9a3a",
+      "bg": "#fdf6dc",
+      "bg2": "#a89a5a",
+      "tag": "Tratado de paz"
+    },
+    "hs9": {
+      "accent": "#d42a1e",
+      "bg": "#f2e8c8",
+      "bg2": "#6e5a14",
+      "tag": "Decreto real"
+    },
+    "vs1": {
+      "accent": "#5e1420",
+      "bg": "#ffe4e8",
+      "bg2": "#8e2434",
+      "tag": "Pacto"
+    },
+    "vs2": {
+      "accent": "#d42a1e",
+      "bg": "#ffd9d4",
+      "bg2": "#7a1410",
+      "tag": "Nova de sangue"
+    },
+    "vs3": {
+      "accent": "#8e2434",
+      "bg": "#e4eaf7",
+      "bg2": "#2f5aa8",
+      "tag": "Escudo carmesim"
+    },
+    "vs4": {
+      "accent": "#c9971c",
+      "bg": "#e8d8ea",
+      "bg2": "#2b1030",
+      "tag": "Sacrifício final"
+    },
+    "vs5": {
+      "accent": "#d42a1e",
+      "bg": "#ffd9d4",
+      "bg2": "#7a2430",
+      "tag": "Sede de guerra"
+    },
+    "vs6": {
+      "accent": "#ff5a6a",
+      "bg": "#f7d2d8",
+      "bg2": "#5e1420",
+      "tag": "Colheita de sangue"
+    },
+    "vs7": {
+      "accent": "#ff5a6a",
+      "bg": "#ffd9de",
+      "bg2": "#5e0f1c",
+      "tag": "Mordida vampírica"
+    },
+    "vs8": {
+      "accent": "#d42a1e",
+      "bg": "#f2d8dc",
+      "bg2": "#33090f",
+      "tag": "Pacto de sangue"
+    },
+    "vs9": {
+      "accent": "#9a8ac2",
+      "bg": "#dcd8ea",
+      "bg2": "#0d0a18",
+      "tag": "Eclipse total"
+    },
+    "ws1": {
+      "accent": "#2ec4cf",
+      "bg": "#d8f7f0",
+      "bg2": "#0e5a63",
+      "tag": "Instinto selvagem"
+    },
+    "ws2": {
+      "accent": "#aebfff",
+      "bg": "#e4eaf7",
+      "bg2": "#2c3e5a",
+      "tag": "Fúria do luar"
+    },
+    "ws3": {
+      "accent": "#b9c8ff",
+      "bg": "#e2dcf7",
+      "bg2": "#3a3452",
+      "tag": "Uivo de caçada"
+    },
+    "ws4": {
+      "accent": "#f0bc3a",
+      "bg": "#dfe8ff",
+      "bg2": "#1c2a52",
+      "tag": "Corrida da lua"
+    },
+    "ws5": {
+      "accent": "#f0bc3a",
+      "bg": "#e4eaf7",
+      "bg2": "#2c3e5a",
+      "tag": "Uivo de guerra"
+    },
+    "ws6": {
+      "accent": "#aebfff",
+      "bg": "#dfe8ff",
+      "bg2": "#34506e",
+      "tag": "Escudo do luar"
+    },
+    "ws7": {
+      "accent": "#ff5a6a",
+      "bg": "#f7d2d8",
+      "bg2": "#5e1420",
+      "tag": "Faro de sangue"
+    },
+    "ws8": {
+      "accent": "#d9a441",
+      "bg": "#e8dcc8",
+      "bg2": "#4a3421",
+      "tag": "Mordida selvagem"
+    },
+    "ws9": {
+      "accent": "#ff3a2e",
+      "bg": "#ffd9d4",
+      "bg2": "#7a1410",
+      "tag": "Lua de sangue"
+    }
+  }
+}
