@@ -144,6 +144,19 @@
     #game.patio-marco .empty-struct .struct-info span{display:none}
   }`;
   document.head.appendChild(style);
+  // A descrição continua disponível ao tocar ou usar o teclado no celular.
+  ['enemyStruct', 'playerStruct'].forEach(id => {
+    const structure = document.getElementById(id);
+    structure.tabIndex = 0;
+    structure.setAttribute('role', 'button');
+    structure.addEventListener('click', () => { if (structure.title) alert(structure.title); });
+    structure.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        if (structure.title) alert(structure.title);
+      }
+    });
+  });
   room.querySelectorAll('.diff-step,.sub').forEach(el=>el.remove());
   room.querySelector('h3').textContent='Duelo entre amigos';
   const chosen=document.createElement('div');
