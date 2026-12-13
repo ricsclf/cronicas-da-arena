@@ -1527,3 +1527,62 @@ body:has(#game.patio-marco:not(.hidden)) :is(#floatingTip .ft-title, #rulesVeil 
 #game .battlefield[data-time-phase] #scene.hour-ready.hour-ready {filter:none!important}
 
 #game.patio-marco.maera #playerHeroImg {content:url("maera-retrato.webp")}
+
+/* Composição compacta para partidas em celulares na vertical. */
+@media (max-width: 600px) and (orientation: portrait) {
+  body:has(#game.patio-marco:not(.hidden)) .topbar {
+    min-height: 40px; height: 40px; padding: 2px 4px; gap: 2px;
+    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  body:has(#game.patio-marco:not(.hidden)) .topbar::-webkit-scrollbar { display:none }
+  body:has(#game.patio-marco:not(.hidden)) .topbar :is(.btn,.audio-btn) {
+    min-height: 36px; padding: 3px 4px; font-size: .53rem; white-space: nowrap;
+  }
+  body:has(#game.patio-marco:not(.hidden)) .topbar :is(.topactions,.audio-controls) { gap:2px }
+  body:has(#game.patio-marco:not(.hidden)) .topbar > * { flex-shrink: 0 }
+  #game.patio-marco:not(.hidden) {
+    box-sizing:border-box; height:calc(100dvh - 40px); min-height:0;
+    flex:0 0 auto; padding:3px 5px max(4px,env(safe-area-inset-bottom)); gap:3px;
+    --hero-h:40px; --card-h:clamp(82px, 15dvh, 112px);
+  }
+  #game.patio-marco .enemy-hero-row { flex:0 0 auto; min-height:42px }
+  #game.patio-marco .enemy-hero-row .hero-card { min-height:40px; padding:2px 5px 2px 2px }
+  #game.patio-marco #clockBox { min-height:34px; padding:2px 6px 2px 4px }
+  #game.patio-marco .battlefield,
+  #game.patio-marco:not(:has(#tutCoach:not(.hidden):not(.collapsed))) .battlefield {
+    height:auto; min-height:120px; flex:1 1 0; overflow:hidden;
+  }
+  #game.patio-marco #tutCoach { flex:0 1 auto; max-height:22dvh; overflow-y:auto; padding:4px 8px }
+  #game.patio-marco #tutCoach p { font-size:.76rem; line-height:1.15 }
+  #game.patio-marco #playerHeroRow {
+    flex:0 0 auto; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(72px,auto);
+    grid-template-rows:auto; gap:3px; align-items:center; min-height:48px;
+  }
+  #game.patio-marco #playerHeroCard { grid-column:1; min-width:0; gap:5px; padding:0 }
+  #game.patio-marco #playerHeroRow .hero-info h3 { max-width:10ch; font-size:.65rem }
+  #game.patio-marco #playerPowerBox { grid-column:2; padding:0; gap:3px }
+  #game.patio-marco #powerBtn { width:44px; height:44px; flex-basis:44px }
+  #game.patio-marco #playerPowerName { display:none }
+  #game.patio-marco #playerElixirTray { grid-column:3; width:auto; padding:4px; gap:3px; flex-direction:column }
+  #game.patio-marco #playerElixirGems { gap:2px; flex-wrap:wrap; max-width:72px }
+  #game.patio-marco #playerHand { flex:0 0 auto; min-height:calc(var(--card-h) + 8px); padding:4px 3px; overflow-x:auto }
+  #game.patio-marco .patio-actions { flex:0 0 auto; padding:0 }
+  #game.patio-marco .patio-actions #endTurnBtn { width:min(80vw,260px); min-height:44px }
+  #game.patio-marco .struct-slot:not(.hidden) { max-width:130px; padding:3px; gap:3px; cursor:pointer }
+  #game.patio-marco .struct-slot .struct-info span { display:none }
+  #game.patio-marco .struct-slot .struct-info b { font-size:.58rem }
+  #game.patio-marco .struct-slot .struct-dur { font-size:.58rem }
+  body:has(#game.patio-marco:not(.hidden)) #toast {
+    bottom:auto; top:42px; max-width:calc(100vw - 20px); max-height:3.5em;
+    overflow:hidden; padding:5px 10px; font-size:.72rem; pointer-events:none;
+  }
+  body:has(#game.patio-marco:not(.hidden)) #spellBanner {
+    top:44px; left:50%; transform:translateX(-50%); width:min(88vw,300px);
+    padding:5px 8px; font-size:.7rem; pointer-events:none;
+  }
+  #game.patio-marco .battlefield[data-time-phase="day"] #scene:not(.hour-ready),
+  #game.patio-marco .battlefield[data-time-phase="dawn"] #scene:not(.hour-ready) {
+    filter:brightness(1.23) saturate(.9) !important;
+  }
+}

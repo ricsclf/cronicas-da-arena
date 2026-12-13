@@ -2321,7 +2321,7 @@
         color:var(--ink) !important;
       }
     </style>
-    <link rel="stylesheet" href="assets/patio-marco.css?v=24h2">
+    <link rel="stylesheet" href="assets/patio-marco.css?v=mobile3">
     
   <link rel="stylesheet" href="assets/secoes.css?v=5">
   <link rel="stylesheet" href="assets/cartas.css">
@@ -5203,9 +5203,14 @@
       var vid = document.getElementById("sceneCycleVideo");
       if (!vid || !isFinite(hour)) return;
       var target = [9.4,0.52,1.5,2.25,3,5,6.75,8.25][Math.floor(((hour%24+24)%24)/3)];
-      if (sceneTarget === target) return;
+      if (sceneTarget === target && vid.parentElement.classList.contains("hour-ready")) return;
       sceneTarget = target;
-      function seek(){ vid.currentTime = sceneTarget; }
+      vid.parentElement.classList.remove("hour-ready");
+      function seek(){
+        if (Math.abs(vid.currentTime - sceneTarget) < 0.05 && vid.readyState >= 2) {
+          vid.parentElement.classList.add("hour-ready");
+        } else { vid.currentTime = sceneTarget; }
+      }
       vid.onloadedmetadata = seek;
       vid.onseeked = function(){
         if (!vid.error && Math.abs(vid.currentTime-sceneTarget)<0.1)
@@ -14808,6 +14813,6 @@
     // Initialise turn bookkeeping fields used before the first newGame
     // (G is created in newGame; these defaults live on the state object.)
     </script>
-  <script src="assets/lobby.js?v=5"></script>
+  <script src="assets/lobby.js?v=mobile3"></script>
   </body>
 </html>
