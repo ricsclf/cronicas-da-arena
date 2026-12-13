@@ -2622,7 +2622,7 @@
         <div class="side-label"><span id="enemyLabel">Inimigo</span><span id="enemyHandInfo"></span></div>
         <div class="battlefield" id="battlefield" aria-label="Campo de batalha">
           <div id="scene" aria-hidden="true">
-            <video id="sceneCycleVideo" class="scene-cycle-video" data-film="assets/arena-ciclo-24h.mp4" poster="assets/patio-panorama.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+            <video id="sceneCycleVideo" class="scene-cycle-video" data-film="assets/arena-ciclo-24h.mp4?v=4k-20261213" poster="assets/patio-panorama.webp" muted playsinline preload="auto" aria-hidden="true"></video>
             <div class="scene-sky"></div>
             <div class="scene-stars" id="sceneStars"></div>
             <div class="scene-sun" id="sceneSun"></div>
@@ -5202,7 +5202,7 @@
     function syncSceneCycleVideo(hour){
       var vid = document.getElementById("sceneCycleVideo");
       if (!vid || !isFinite(hour)) return;
-      var target = [9.4,0.52,1.5,2.25,3,5,6.75,8.25][Math.floor(((hour%24+24)%24)/3)];
+      var target = [4.7,0.26,0.75,1.125,1.5,2.5,3.375,4.125][Math.floor(((hour%24+24)%24)/3)];
       if (sceneTarget === target && vid.parentElement.classList.contains("hour-ready")) return;
       sceneTarget = target;
       vid.parentElement.classList.remove("hour-ready");
