@@ -94,3 +94,29 @@ O motor TypeScript em `src/engine/` replica **100% do comportamento de execuçã
 5. **Marcha Forçada (`forcedMarch`):** execução reduz `−2` ATK (`L7693`), enquanto o log (`L7694`) cita `"3 de ATK"`.
 6. **Drácula na IA (`draculaDrain`):** poder passou a custar `6` de elixir (`HERO_LIST` e `executeDracula` `L6738`), mas o disparo automático em `aiTakeTurn` (`L8494`) ainda verifica `ai.elixir >= 9`.
 7. **Sentinela do Juízo na IA (`snipePickAI`):** o dano é `6` (`executeSnipe`), mas a heurística de abate na IA (`L6471`) ainda verifica `hp <= 4`.
+
+---
+
+## 5. Serviço Centralizado de Áudio (`src/services/audio.ts`) — P1.2
+
+Unifica música, 13 cues de interface/combate e paisagem sonora procedural em TypeScript estrito, com store reativa (`subscribe`/`getSnapshot` compatível com `useSyncExternalStore`):
+
+- **Mixagem padrão (`DEFAULT_AUDIO_PREFS`):** Geral `80%`, Música `25%`, Efeitos `60%`, Ambiente `35%`, Interface `40%`, `muted: false`, `trackId: "auto"`.
+- **Persistência e migração:** salva em `localStorage["g5c_audio_prefs"]` e migra chaves legadas (`cronicas-da-arena-audio-v1`, `bgmVol`) quando presentes; `resetDefaults()` restaura a mixagem oficial com música em `25%`.
+- **Crossfade 2-canais & garantia de faixa única:** pool de 2 elementos `<audio>` com `transitionEpoch` monotônico para impedir sobreposição durante trocas rápidas de contexto (`menu` ↔ `combat`) e `duckMusic(ratio, durationMs)` para momentos de destaque.
+- **Compatibilidade Safari / iPhone (iOS WebKit):**
+  - Suporte a `AudioContext || webkitAudioContext` com desbloqueio automático no primeiro gesto do usuário (`pointerdown`/`touchstart`/`touchend`/`click`/`keydown`) + buffer silencioso de 1 sample.
+  - Como o iOS ignora alterações em `HTMLAudioElement.volume`, cada canal `<audio>` é conectado via `MediaElementAudioSourceNode -> GainNode -> musicBus -> masterGain -> limiter -> destination` (com fallback automático para `.volume` caso `createMediaElementSource` não esteja disponível).
+  - Atributo `playsInline` / `playsinline`, tratamento silencioso de promessas rejeitadas (`NotAllowedError`) com retomada no `unlock()`, e suspensão/retomada limpa em `visibilitychange`.
+- **Ponte de mídia no Vite (`vite.config.ts`):** `legacyMediaBridge()` serve `/assets/trilha-*.mp3` (incluindo `Range` HTTP 206 para Safari/iOS) e `/previa/{marca.png,scenarios/*,heroes-full/*,art/*}` em dev/preview e copia apenas os ativos necessários para `dist/` no build, evitando duplicar binários no Git e mantendo intactos `assets/` e `previa/`.
+
+---
+
+## 6. Interface React Nativa sem Iframe & Serviços (`P1.3`)
+
+- **Eliminação completa de `<iframe>` em `v2.html`:** o lobby cinematográfico e todas as telas secundárias rodam nativamente em React 19 + Design System (`src/styles/tokens.css`, `src/styles/ui.css`, `src/styles/lobby.css`) sobre palco Canvas 2D + GSAP (`src/components/CinematicBackdrop.tsx`) respeitando qualidade visual (`Alto` / `Reduzido` / `Desativado`) e `prefers-reduced-motion`.
+- **Navegação centralizada (`src/services/navigation.ts`):** histórico, sincronização `#/<tela>` + `popstate`, controle contextual de `Esc` (abre/fecha Menu de Pausa apenas em partida ativa) e bloqueio contra saída/recarregamento acidental (`beforeunload` + `ConfirmModal` ornamentado **Abandonar batalha?**).
+- **Progressão e Economia (`src/services/progression.ts`):** compatível com `localStorage["cronicas-da-arena-progresso-v1"]` e `customDecks` (`cronicas-da-arena-decks-v1`), validando baralhos de 12 cartas (`8 capangas + 4 feitiços`), Invocações (`50/35/10/4/1%`, garantia no pacote 10x, loja de fragmentos), Passe de Batalha (`49 dias / 50 níveis + pós-50`), Login Diário (`30d + Novato 7d`) e Pacote Veterano.
+- **Firebase & PvP sob demanda (`src/services/firebase.ts`, `src/multiplayer/pvp.ts`):** inicialização lazy via dynamic `import("firebase/*")` somente ao autenticar ou abrir/entrar em sala PvP de 4 caracteres, mantendo visitante local 100% funcional offline sem alterar dados ou regras de produção.
+- **Compatibilidade CI (PR #12):** `playwright.config.ts` usa `channel: process.env.CI ? undefined : "chrome"` para rodar localmente no Google Chrome e no runner `ubuntu-latest` de `.github/workflows/architecture.yml`.
+
