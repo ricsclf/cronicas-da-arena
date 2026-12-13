@@ -9,7 +9,7 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:4173",
     headless: true,
-    channel: "chrome",
+    channel: process.env.CI ? undefined : "chrome",
     actionTimeout: 10_000,
   },
   webServer: {
@@ -23,7 +23,7 @@ export default defineConfig({
       name: "chromium",
       use: {
         browserName: "chromium",
-        channel: "chrome",
+        channel: process.env.CI ? undefined : "chrome",
       },
     },
   ],
