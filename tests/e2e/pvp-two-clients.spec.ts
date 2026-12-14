@@ -309,7 +309,7 @@ test.describe("PvP 2 Clientes Independentes (Emulador RTDB + database.rules.json
 
       // 8. Reconexão do Guest sem compra dupla
       const handCountBefore = await guestPage.locator("[data-hand-card]").count();
-      const clockBefore = await guestPage.locator('[data-testid="battle-clock"]').innerText();
+      const clockBefore = await guestPage.locator('[data-testid="battle-clock"]').textContent();
       const deckLenBefore = emulator.rooms.get(roomCode)?.state?.guest.deck.length;
       expect(handCountBefore).toBe(6);
       expect(typeof deckLenBefore).toBe("number");
