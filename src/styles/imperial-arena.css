@@ -178,3 +178,20 @@
 .g5c-battle-shell .g5c-clock-hud{border:1px solid #d6ae69;box-shadow:inset 0 0 0 3px #060c16,0 3px 10px #0008;background:linear-gradient(#15243a,#050e1c)}
 .g5c-clock-hud .imperial-dial{filter:drop-shadow(0 3px 5px #000a)}
 @media(min-width:1025px){.g5c-clock-hud .imperial-dial{width:min(8vw,11.5dvh)}}
+
+/* Peças imperiais transparentes */
+.crest-banner[data-faction=human]{--flag:url('/assets/imperial/humanos.webp')}
+.crest-banner[data-faction=elf]{--flag:url('/assets/imperial/elfos.webp')}
+.crest-banner[data-faction=vampire]{--flag:url('/assets/imperial/eterianos.webp')}
+.crest-banner[data-faction=werewolf]{--flag:url('/assets/imperial/orcs.webp')}
+.crest-banner[data-faction=dwarf]{--flag:url('/assets/imperial/anoes.webp')}
+.crest-banner[data-faction]{color:transparent;text-shadow:none;clip-path:none;background:var(--flag) center/100% 100% no-repeat;left:-39%;width:46%;height:103%;filter:drop-shadow(0 2px 2px #0009)}
+.crest-banner:before,.g5c-battle-shell .g5c-unit-stats:after{display:none}
+.g5c-battle-shell .g5c-unit[data-board-side]::before{width:124%;height:21%;bottom:-12%;left:-12%;background:transparent url('/assets/imperial/pedestal.webp') center/100% 100% no-repeat;box-shadow:none;border:0;border-radius:0;filter:drop-shadow(0 3px 3px #000c)}
+.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn{background:transparent url('/assets/imperial/turno.webp') center/100% 100% no-repeat;box-shadow:none;border:0;border-radius:0;filter:drop-shadow(0 3px 5px #000b);padding:0 11%;min-height:clamp(54px,7.6dvh,91px);font-size:clamp(14px,1.35vw,25px)}
+.g5c-battle-shell .g5c-turn-btn:disabled{opacity:.66}
+.g5c-battle-shell .g5c-turn-btn:enabled:hover{filter:brightness(1.2) drop-shadow(0 0 6px #feb44b88)}
+@media(max-width:1024px){
+.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn{width:100%;min-height:49px;font-size:12px;line-height:1.05;gap:3px}
+.g5c-turn-btn img{width:14px}
+}
