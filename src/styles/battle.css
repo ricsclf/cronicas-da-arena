@@ -697,7 +697,7 @@
 
 /* Arena imperial A3 */
 .imperial-dial { width: clamp(36px, 6vh, 64px); flex: none; }
-.g5c-arena-stage25d .g5c-arena-bg { object-fit: fill; filter: var(--imperial-light, none); }
+.g5c-arena-stage25d .g5c-arena-bg { object-fit: cover; object-position: center top; filter: var(--imperial-light, none); }
 .g5c-arena-stage25d[data-hour="3"] { --imperial-light: brightness(1.07) saturate(.9); }
 .g5c-arena-stage25d[data-hour="6"] { --imperial-light: brightness(.91) sepia(.18); }
 .g5c-arena-stage25d[data-hour="12"] { --imperial-light: brightness(1.08); }
@@ -725,4 +725,22 @@
   .g5c-unit-stats { font-size:10px; gap:1px; }
   .g5c-stat-pill { padding:2px 0; }
   .g5c-structure-slot { width:18vw; flex:none; overflow-wrap:anywhere; padding:3px; }
+}
+
+.g5c-battle-arena { container-type: inline-size; }
+.g5c-unit-art img, .g5c-hand-card-art img { object-position: 50% 24%; }
+.g5c-unit-art { height: clamp(60px, 11dvh, 112px); }
+.g5c-lane-empty { color: #fff1d3; background: #081423df; border: 1px solid #bf9c62; }
+.g5c-unit-name, .g5c-hand-card-name { cursor: help; }
+.g5c-unit-name:hover, .g5c-hand-card-name:hover { text-decoration: underline; }
+.g5c-inspect-btn { width: 30px; height: 30px; font-size: 14px; }
+.g5c-hand-card.is-cant-afford { opacity: .82; cursor: help; }
+.g5c-unit-stats { font-size: 12px; }
+.g5c-stat-pill--atk::before { content: "⚔ "; }
+.g5c-stat-pill--def::before { content: "◇ "; }
+.g5c-stat-pill--hp::before { content: "♥ "; }
+@container (max-width: 600px) {
+  .g5c-unit-stats { font-size: 11px; }
+  .g5c-stat-pill::before { display: none; }
+  .g5c-unit-art { height: 65px; }
 }

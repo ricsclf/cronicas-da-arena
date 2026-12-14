@@ -15,3 +15,6 @@ Para cada alteração, registrar carta, estado inicial, ação, estado final e e
 
 ## Arena imperial A3
 Exemplo visual sem alteração de regras. Às 09h o pátio recebe luz diurna. Às 21h a lua aparece e o ponteiro acompanha a hora do motor. Selecionar uma unidade mantém sua base no piso.
+
+## Inspeção em combate
+Toque no nome ou em ? para consultar uma carta mesmo sem elixir. A arte continua disponível para jogar ou escolher alvos válidos. O cenário mantém a proporção e recorta o excedente inferior em telas largas.

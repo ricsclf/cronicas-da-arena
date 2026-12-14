@@ -65,6 +65,7 @@ function UnitCard({
         onInspect();
       }}
       onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           onClick();
@@ -94,12 +95,12 @@ function UnitCard({
         </div>
       </div>
 
-      <div className="g5c-unit-name">{displayName}</div>
+      <div className="g5c-unit-name" title="Ver detalhes" onClick={(e) => { e.stopPropagation(); onInspect(); }}>{displayName}</div>
 
       <div className="g5c-unit-stats">
-        <span className="g5c-stat-pill g5c-stat-pill--atk">{minion.atk}</span>
-        <span className="g5c-stat-pill g5c-stat-pill--def">{minion.def}</span>
-        <span className="g5c-stat-pill g5c-stat-pill--hp">{minion.hp}</span>
+        <span title="Ataque" className="g5c-stat-pill g5c-stat-pill--atk">{minion.atk}</span>
+        <span title="Defesa" className="g5c-stat-pill g5c-stat-pill--def">{minion.def}</span>
+        <span title="Vida" className="g5c-stat-pill g5c-stat-pill--hp">{minion.hp}</span>
       </div>
     </div>
   );
@@ -305,7 +306,7 @@ export function BattleScreen() {
                     isSelected={false}
                     isTargetable={targetable}
                     fxItems={battle.floatingFx.filter((f) => f.target === "minion" && f.uid === m.uid)}
-                    onClick={() => battleController.selectTargetMinion("enemy", m.uid)}
+                    onClick={() => targetable ? battleController.selectTargetMinion("enemy", m.uid) : inspectMinion(m)}
                     onInspect={() => inspectMinion(m)}
                   />
                 );
@@ -352,7 +353,7 @@ export function BattleScreen() {
                     isSelected={battle.selectedAttackerUid === m.uid}
                     isTargetable={targetable}
                     fxItems={battle.floatingFx.filter((f) => f.target === "minion" && f.uid === m.uid)}
-                    onClick={() => battleController.selectTargetMinion("ally", m.uid)}
+                    onClick={() => targetable || (isPlayerTurn && m.canAttack && !pt && !battle.heroPowerTargeting) || battle.selectedAttackerUid === m.uid ? battleController.selectTargetMinion("ally", m.uid) : inspectMinion(m)}
                     onInspect={() => inspectMinion(m)}
                   />
                 );
@@ -435,15 +436,17 @@ export function BattleScreen() {
                 className={`g5c-hand-card ${playable ? "is-playable" : "is-cant-afford"}`.trim()}
                 role="button"
                 tabIndex={0}
-                onClick={() => battleController.playHandCard(idx)}
+                onClick={() => playable ? battleController.playHandCard(idx) : setInspectedCard(presented)}
                 onContextMenu={(e) => {
                   e.preventDefault();
                   setInspectedCard(presented);
                 }}
                 onKeyDown={(e) => {
+                  if (e.target !== e.currentTarget) return;
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    battleController.playHandCard(idx);
+                    if (playable) battleController.playHandCard(idx);
+                    else setInspectedCard(presented);
                   }
                 }}
                 title={`${presented.name} — Botão direito ou ? para detalhes`}
@@ -455,7 +458,7 @@ export function BattleScreen() {
                   />
                   <span className="g5c-card-cost">{card.cost}</span>
                 </div>
-                <div className="g5c-hand-card-name">{presented.name}</div>
+                <div className="g5c-hand-card-name" title="Ver detalhes" onClick={(e) => { e.stopPropagation(); setInspectedCard(presented); }}>{presented.name}</div>
                 <div className="g5c-hand-card-foot">
                   <span>
                     {card.kind === "minion"
