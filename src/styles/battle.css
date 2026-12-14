@@ -673,3 +673,35 @@
     flex-wrap: wrap;
   }
 }
+
+/* Arena imperial A3 */
+.imperial-dial { width: clamp(36px, 6vh, 64px); flex: none; }
+.g5c-arena-stage25d .g5c-arena-bg { object-fit: fill; filter: var(--imperial-light, none); }
+.g5c-arena-stage25d[data-hour="3"] { --imperial-light: brightness(1.07) saturate(.9); }
+.g5c-arena-stage25d[data-hour="6"] { --imperial-light: brightness(.91) sepia(.18); }
+.g5c-arena-stage25d[data-hour="12"] { --imperial-light: brightness(1.08); }
+.g5c-arena-stage25d[data-hour="15"] { --imperial-light: sepia(.15); }
+.g5c-arena-stage25d[data-hour="18"] { --imperial-light: sepia(.38) brightness(1.15); }
+.g5c-arena-stage25d[data-hour="21"] { --imperial-light: brightness(1.04); }
+.g5c-arena-veil { background: linear-gradient(transparent 72%, #060e223d); }
+.g5c-battle-arena { min-height: 360px; }
+.g5c-lane-wrap { align-items: end; padding-bottom: 3vh; }
+.g5c-lane { align-items: end; flex-wrap: nowrap; min-width: 0; gap: clamp(4px, 1.6vw, 28px); }
+.g5c-unit { min-width: 0; padding: 3px; border-color: #dbb562; }
+.g5c-unit.is-selected { transform: none; }
+.g5c-unit::before {
+  content: ""; position: absolute; pointer-events: none; z-index: -1;
+  bottom: -7px; left: -3%; width: 106%; height: 13px;
+  border-radius: 50%; border: 1px solid #edca7d;
+  background: linear-gradient(#736043,#182337 56%,#a67a35);
+  box-shadow: 0 3px #171728, 0 6px 6px #130e0cb3;
+}
+.g5c-unit-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width:100%; }
+@media(max-width: 700px){
+  .g5c-battle-arena { padding-inline: 6px; min-height: 395px; }
+  .g5c-lane-wrap { gap:4px; padding-bottom:16px; }
+  .g5c-unit { width:21vw; }
+  .g5c-unit-stats { font-size:10px; gap:1px; }
+  .g5c-stat-pill { padding:2px 0; }
+  .g5c-structure-slot { width:18vw; flex:none; overflow-wrap:anywhere; padding:3px; }
+}

@@ -12,3 +12,6 @@ Para cada alteração, registrar carta, estado inicial, ação, estado final e e
 - Marcha Forçada reduz o ataque em 2, com mínimo zero.
 - Dominação custa 9. A IA da Sentinela avalia vida mais DEF até 6 e considera o escudo que bloqueia o próximo dano.
 - Ao integrar, regenerar o catálogo e comparar os atributos dos 90 lacaios com a tabela do PR #13.
+
+## Arena imperial A3
+Exemplo visual sem alteração de regras. Às 09h o pátio recebe luz diurna. Às 21h a lua aparece e o ponteiro acompanha a hora do motor. Selecionar uma unidade mantém sua base no piso.
