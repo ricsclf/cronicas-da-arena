@@ -1,4 +1,8 @@
+import { HEROES_BY_ID } from "@factions/index";
 import type { FactionId } from "@factions/types";
+import { audioService, type AudioPrefs } from "@services/audio";
+import { isLocalEmulatorAllowed, parseLocalHostPort } from "@services/localEmulator";
+import { navigationService } from "@services/navigation";
 import { progressionService, type PlayerProgress } from "@services/progression";
 
 export const FIREBASE_CONFIG = {
@@ -82,25 +86,24 @@ export function createFirebaseService() {
     });
   }
 
-  let emulatorConnected = false;
+  let rtdbEmulatorConnected = false;
+  let authEmulatorConnected = false;
 
-  function resolveRtdbEmulatorTarget(): { host: string; port: number } | null {
-    const envHost = (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_FIREBASE_DATABASE_EMULATOR_HOST;
-    let raw = envHost?.trim() || "";
+  function resolveEmulatorHostPort(envKey: string, queryKey: string, defaultPort: number): { host: string; port: number } | null {
+    const metaEnv = (import.meta as { env?: Record<string, string | undefined>; dev?: boolean }).env;
+    if (!isLocalEmulatorAllowed({ isDev: Boolean(metaEnv?.DEV) })) {
+      return null;
+    }
+    let raw = metaEnv?.[envKey]?.trim() || "";
     if (!raw && typeof window !== "undefined") {
       try {
-        const param = new URLSearchParams(window.location.search).get("rtdbEmulator");
+        const param = new URLSearchParams(window.location.search).get(queryKey);
         if (param) raw = param.trim();
       } catch {
         // ignore URL parse error
       }
     }
-    if (!raw) return null;
-    const cleaned = raw.replace(/^https?:\/\//i, "");
-    const [host, portStr] = cleaned.split(":");
-    const port = Number(portStr || "9000");
-    if (!host || !Number.isFinite(port) || port <= 0) return null;
-    return { host, port };
+    return parseLocalHostPort(raw, defaultPort);
   }
 
   async function ensureInitialized() {
@@ -119,11 +122,21 @@ export function createFirebaseService() {
       const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(FIREBASE_CONFIG);
       authInstance = authMod.getAuth(app);
       dbInstance = dbMod.getDatabase(app);
-      const emulatorTarget = resolveRtdbEmulatorTarget();
-      if (emulatorTarget && !emulatorConnected && typeof dbMod.connectDatabaseEmulator === "function") {
-        dbMod.connectDatabaseEmulator(dbInstance, emulatorTarget.host, emulatorTarget.port);
-        emulatorConnected = true;
+
+      const authTarget = resolveEmulatorHostPort("VITE_FIREBASE_AUTH_EMULATOR_HOST", "authEmulator", 9099);
+      if (authTarget && !authEmulatorConnected && typeof authMod.connectAuthEmulator === "function") {
+        authMod.connectAuthEmulator(authInstance, `http://${authTarget.host}:${authTarget.port}`, {
+          disableWarnings: true,
+        });
+        authEmulatorConnected = true;
       }
+
+      const rtdbTarget = resolveEmulatorHostPort("VITE_FIREBASE_DATABASE_EMULATOR_HOST", "rtdbEmulator", 9000);
+      if (rtdbTarget && !rtdbEmulatorConnected && typeof dbMod.connectDatabaseEmulator === "function") {
+        dbMod.connectDatabaseEmulator(dbInstance, rtdbTarget.host, rtdbTarget.port);
+        rtdbEmulatorConnected = true;
+      }
+
       authApi = authMod;
       dbApi = dbMod;
 
@@ -176,12 +189,34 @@ export function createFirebaseService() {
       if (snap.exists()) {
         const val = snap.val() as {
           progresso?: unknown;
+          config?: {
+            heroes?: Record<FactionId, string>;
+            decks?: unknown;
+            audio?: Partial<AudioPrefs>;
+          };
           criadoEm?: number;
         };
         if (val.progresso) {
           progressionService.applyCloudProgress(val.progresso);
         } else {
           await syncProfileToCloud(user.uid, progressionService.getSnapshot().prog);
+        }
+        if (val.config && typeof val.config === "object") {
+          if (val.config.decks) {
+            progressionService.applyCloudDecks(val.config.decks);
+          }
+          if (val.config.audio) {
+            audioService.applyRemotePrefs(val.config.audio);
+          }
+          if (val.config.heroes && typeof val.config.heroes === "object") {
+            const validHeroes: Partial<Record<FactionId, string>> = {};
+            Object.entries(val.config.heroes).forEach(([r, hid]) => {
+              if (typeof hid === "string" && HEROES_BY_ID[hid]?.race === r) {
+                validHeroes[r as FactionId] = hid;
+              }
+            });
+            navigationService.applySelectedHeroes(validHeroes);
+          }
         }
         emit({
           syncStatus: "synced",
@@ -190,7 +225,8 @@ export function createFirebaseService() {
         });
       } else {
         const nowTs = Date.now();
-        const prog = progressionService.getSnapshot().prog;
+        const progSnap = progressionService.getSnapshot();
+        const prog = progSnap.prog;
         const nome = user.displayName || (user.email ? user.email.split("@")[0] : "Jogador");
         await dbApi.set(userRef, {
           nome,
@@ -200,6 +236,11 @@ export function createFirebaseService() {
           colecao: { totalCartas: Object.keys(prog.owned).length },
           missoes: { concluidas: prog.stats.missions },
           conquistas: { desbloqueadas: Object.keys(prog.pass.ach.done).length },
+          config: {
+            heroes: navigationService.getSnapshot().selectedHeroByFaction,
+            decks: progSnap.customDecks,
+            audio: audioService.getSnapshot().prefs,
+          },
           progresso: prog,
         });
         emit({ syncStatus: "synced", createdAt: nowTs, error: null });
@@ -222,6 +263,7 @@ export function createFirebaseService() {
         moedas: prog.gold,
         "colecao/totalCartas": Object.keys(prog.owned).length,
         "missoes/concluidas": prog.stats.missions,
+        "conquistas/desbloqueadas": Object.keys(prog.pass.ach.done).length,
       });
       emit({ syncStatus: "synced", error: null });
       return true;
@@ -324,10 +366,12 @@ export function createFirebaseService() {
     async syncSelectedHeroesAndDecks(heroes: Record<FactionId, string>): Promise<boolean> {
       if (!snapshot.user || !dbInstance || !dbApi) return false;
       const customDecks = progressionService.getSnapshot().customDecks;
+      const audioPrefs = audioService.getSnapshot().prefs;
       try {
         await dbApi.update(dbApi.ref(dbInstance, `users/${snapshot.user.uid}/config`), {
           heroes,
           decks: customDecks,
+          audio: audioPrefs,
         });
         await syncProfileToCloud(snapshot.user.uid, progressionService.getSnapshot().prog);
         return true;
@@ -335,6 +379,10 @@ export function createFirebaseService() {
         emit({ syncStatus: "offline-error", error: friendlyFirebaseError(err) });
         return false;
       }
+    },
+
+    async syncProfileNow(): Promise<boolean> {
+      return this.syncSelectedHeroesAndDecks(navigationService.getSnapshot().selectedHeroByFaction);
     },
 
     clearError(): void {

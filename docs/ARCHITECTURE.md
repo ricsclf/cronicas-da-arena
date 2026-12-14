@@ -159,3 +159,31 @@ Conecta a UI em React diretamente ao motor puro `src/engine/` sem `<iframe>` e s
   - `src/multiplayer/pvp.ts` abstrai a comunicação em `PvpRoomTransport`, com suporte a `?pvpEmulator=http://127.0.0.1:<port>` (REST RTDB em localhost) e reconexão sem sobrescrever deck/raça quando `status === "playing"` (`joinRoom` + `reconnectRoom`).
   - Como o ambiente local não possui JRE (necessário ao `firebase emulators:start`), a validação E2E em `tests/e2e/pvp-two-clients.spec.ts` sobe um servidor Node HTTP local em `127.0.0.1` que aplica estritamente todas as regras de `database.rules.json` e testa dois `BrowserContext` independentes: rejeição de códigos/status inválidos (`403`), criação/entrada de sala, entrada na arena, passagem de turno com confirmação (`awaitingStart: null`), `reload()` + reconexão do convidado sem compra dupla e abandono pelo anfitrião com `presence/host: false`.
 
+---
+
+## 10. Estabilização e Segurança Multiplayer (P2.4)
+
+- **Emuladores Oficiais Local-Only (`firebase.emulators.local.json`, `scripts/run-firebase-emulator-tests.mjs`):**
+  - OpenJDK 21 (`21.0.13.1`) e Firebase CLI (`15.39.0`) configurados localmente sem alterar `firebase.json` ou `database.rules.json`.
+  - O script `npm run test:e2e:emulator` sobe os emuladores oficiais de **Authentication (`127.0.0.1:9099`)** e **Realtime Database (`127.0.0.1:9000`)** aplicando `database.rules.json` e executa `tests/e2e/pvp-official-emulator.spec.ts`.
+  - `src/services/localEmulator.ts` restringe estritamente `connectAuthEmulator`, `connectDatabaseEmulator` e `?pvpEmulator=` a `127.0.0.1` / `localhost`, bloqueando redirecionamento em domínios públicos de produção.
+- **Bug real capturado pelo RTDB Emulator oficial (`normalizePlayerState`):**
+  - O servidor HTTP simulado preservava arrays vazios (`[]`) e chaves `null`, mascarando o comportamento real do Firebase RTDB, que remove propriedades `[]`/`{}`/`null` ao armazenar e sincronizar via `onValue`. Isso deixava `board`, `graveyard`, `bcEvents` e `log` como `undefined` no cliente convidado ao entrar na arena. Corrigido em `adoptPvpSnapshot()` / `normalizePlayerState()` (`src/multiplayer/pvp.ts`) e coberto por teste unitário em `tests/engine/pvp-sync.test.ts`.
+- **Estabilidade de Sessão PvP, Abandono, Revanche e Conta (`src/multiplayer/pvp.ts`, `src/services/battle.ts`, `src/services/progression.ts`, `src/services/firebase.ts`):**
+  - `onDisconnect(rooms/$code/presence/$role).set(false)` registrado no RTDB oficial e persistência de papel/sala em `sessionStorage["g5c_pvp_session"]` para permitir **reconexão simultânea** de Anfitrião e Convidado sem perder papel nem duplicar compras.
+  - Abandono chama `forfeitPvpMatch()` publicando `over: true` (`status: "finished"`) antes de `leaveRoom()`. Revanche sincronizada em `rematch/{host,guest}` incrementa `matchId` mantendo `v` monotônico e resetando o estado do resultado.
+  - Deduplicação idempotente de recompensas PvP no cliente via `pvpMatchKey = "${roomCode}:${pvpMatchId}"` em `prog.lastPvpEnd` impede contagem repetida após `reload()` ou reconexão à sala encerrada, preservando contagem separada para a revanche.
+  - Conta em nuvem sincroniza e restaura `progresso`, `config/decks` (validados via `applyCloudDecks`), `config/audio` (`applyRemotePrefs`) e `config/heroes`.
+
+### Matriz de Evidências (Validado × Simulado × Pendente)
+1. **Validado no Firebase Emulator Suite Oficial (`Auth + RTDB` — `npm run test:e2e:emulator`):**
+   - Fluxo PvP com 2 clientes independentes (`Host` e `Guest`): criação/entrada de sala, entrada na arena, passagem de turno com confirmação `awaitingStart: null`, avanço de relógio (`06:00 → 09:00`), desconexões simultâneas com reconexão sem compra dupla, abandono pelo convidado, anti-duplicação de vitória/XP após recarregamento, revanche (`matchId: 1 → 2`) e limpeza de `presence`.
+   - Persistência de conta, coleção, decks customizados, áudio (`40%`) e progresso em `users/$uid` com restauração em segundo navegador limpo (`localStorage` vazio) e bloqueio HTTP `401` cross-user (`users/$uidA` inacessível por usuário B).
+   - Evidência empírica de leitura REST anônima de `rooms/$code` expondo `hostDeck`, `guestDeck` e `state.{host,guest}.hand` sob `database.rules.json` atual.
+2. **Validado no Servidor HTTP Simulado + Vitest (`npm run test:e2e`, `npm test`):**
+   - `tests/e2e/pvp-two-clients.spec.ts` (rejeição HTTP `403` de regras de sala no servidor local, turnos, reconexão e abandono — complementar para CI rápida sem JRE) e `tests/e2e/p0-baseline.spec.ts`.
+   - 45 testes unitários/paridade (`npm test`), incluindo normalização RTDB, restrição de emulador a localhost, revanche e anti-duplicação.
+3. **Pendente (Proposta para Aprovação Prévia — `docs/MULTIPLAYER-SECURITY.md`):**
+   - Migração para servidor autoritativo (Cloud Functions v2 / Cloud Run reutilizando `src/engine/`), separação RTDB `matches_private` / `matches_public` / `matches_hands/{uid}`, autenticação obrigatória em salas e bloqueio de escrita direta em `users/$uid/economy`.
+
+

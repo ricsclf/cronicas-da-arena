@@ -300,6 +300,27 @@ export function createNavigationService(deps: NavigationDeps = {}) {
       return true;
     },
 
+    applySelectedHeroes(heroes: Partial<Record<FactionId, string>> | null | undefined): void {
+      if (!heroes || typeof heroes !== "object") return;
+      const next = { ...state.selectedHeroByFaction };
+      let changed = false;
+      (Object.keys(HERO_IDS_BY_FACTION) as FactionId[]).forEach((race) => {
+        const candidate = heroes[race];
+        if (
+          typeof candidate === "string" &&
+          HERO_IDS_BY_FACTION[race].includes(candidate) &&
+          prog.isHeroUnlocked(candidate) &&
+          next[race] !== candidate
+        ) {
+          next[race] = candidate;
+          changed = true;
+        }
+      });
+      if (changed) {
+        emit({ selectedHeroByFaction: next });
+      }
+    },
+
     setDifficulty(diff: DifficultyId): void {
       audio.playCue("click");
       emit({ difficulty: diff });

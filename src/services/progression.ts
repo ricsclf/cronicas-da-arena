@@ -968,18 +968,50 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
       return prog;
     },
 
+    applyCloudDecks(remoteDecks: unknown): CustomDecksMap {
+      const nextDecks: CustomDecksMap = {};
+      if (remoteDecks && typeof remoteDecks === "object") {
+        const rawMap = remoteDecks as Record<string, unknown>;
+        RACE_ORDER.forEach((race) => {
+          const val = rawMap[race];
+          if (!val || typeof val !== "object") return;
+          const obj = val as Partial<CustomDeckMapValue>;
+          const normalized: CustomDeckMapValue = {
+            minions: obj.minions && typeof obj.minions === "object" ? { ...obj.minions } : {},
+            spells: obj.spells && typeof obj.spells === "object" ? { ...obj.spells } : {},
+          };
+          const ids = customDeckValueToIds(race, normalized);
+          if (validateDeckSelection(race, ids, prog.owned).valid) {
+            nextDecks[race] = normalized;
+          }
+        });
+      }
+      customDecks = nextDecks;
+      persistDecks();
+      emit();
+      return { ...customDecks };
+    },
+
     recordMatchResult(input: {
       mode: "ai" | "tutorial" | "pvp";
       race: FactionId;
       won: boolean;
       difficulty?: DifficultyId;
       tutorialPhase?: 1 | 2 | 3 | 4;
+      pvpMatchKey?: string;
       minionsPlayed: number;
       spellsPlayed: number;
       powersUsed: number;
       heroDamageDealt: number;
-    }): { rewardsText: string[] } {
+    }): { rewardsText: string[]; duplicate: boolean } {
       const rewardsText: string[] = [];
+
+      if (input.mode === "pvp" && input.pvpMatchKey) {
+        if (prog.lastPvpEnd === input.pvpMatchKey) {
+          return { rewardsText, duplicate: true };
+        }
+        prog.lastPvpEnd = input.pvpMatchKey;
+      }
 
       if (input.mode === "tutorial") {
         const phase = input.tutorialPhase;
@@ -1010,7 +1042,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
           persistProg();
           emit();
         }
-        return { rewardsText };
+        return { rewardsText, duplicate: false };
       }
 
       checkDailyAndSeasonResets();
@@ -1112,7 +1144,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
 
       persistProg();
       emit();
-      return { rewardsText };
+      return { rewardsText, duplicate: false };
     },
 
     resetProgress(): void {

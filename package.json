@@ -11,7 +11,8 @@
     "sync:legacy": "node scripts/sync-from-legacy.mjs",
     "extract:arena-frames": "node scripts/extract-arena-frames.mjs",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:emulator": "node scripts/run-firebase-emulator-tests.mjs"
   },
   "dependencies": {
     "firebase": "^13.5.0",

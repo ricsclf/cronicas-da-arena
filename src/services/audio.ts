@@ -1451,6 +1451,26 @@ export function createAudioService(deps: AudioServiceDeps = {}) {
       return { ...prefs };
     },
 
+    applyRemotePrefs(raw: Partial<AudioPrefs> | null | undefined): AudioPrefs {
+      if (!raw || typeof raw !== "object") return { ...prefs };
+      prefs = {
+        master: clamp01(raw.master, prefs.master),
+        music: clamp01(raw.music, prefs.music),
+        sfx: clamp01(raw.sfx, prefs.sfx),
+        ambient: clamp01(raw.ambient, prefs.ambient),
+        ui: clamp01(raw.ui, prefs.ui),
+        muted: typeof raw.muted === "boolean" ? raw.muted : prefs.muted,
+        trackId:
+          raw.trackId === "auto" || (typeof raw.trackId === "string" && isValidTrackId(raw.trackId))
+            ? raw.trackId
+            : prefs.trackId,
+      };
+      savePrefs(prefs);
+      syncAllMusicVolumes();
+      emitChange();
+      return { ...prefs };
+    },
+
     setTrackPreference(trackId: TrackPreference): AudioPrefs {
       if (trackId !== "auto" && !isValidTrackId(trackId)) return { ...prefs };
       prefs = { ...prefs, trackId };

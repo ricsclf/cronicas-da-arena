@@ -76,6 +76,8 @@ export interface StartBattleOptions {
   opponentRace?: FactionId;
   opponentHeroId?: string;
   opponentDeckIds?: string[];
+  matchId?: number;
+  initialVersion?: number;
   initialWireState?: PvpWireState | null;
   onPublishPvpState?: (wire: PvpWireState) => void;
 }
@@ -117,6 +119,11 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   let pvpVersion = 0;
   let pvpMatchId = 1;
   let publishPvpCb: ((wire: PvpWireState) => void) | null = null;
+  let lastOpponentOpts: {
+    race?: FactionId;
+    heroId?: string;
+    deckIds?: string[];
+  } | null = null;
 
   let selectedAttackerUid: number | null = null;
   let heroPowerTargeting = false;
@@ -216,6 +223,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         won: res === "win",
         difficulty: matchInfo.difficulty,
         tutorialPhase: matchInfo.tutorialPhase,
+        pvpMatchKey:
+          matchInfo.mode === "pvp" && matchInfo.roomCode
+            ? `${matchInfo.roomCode}:${pvpMatchId}`
+            : undefined,
         minionsPlayed: stats.minionsPlayed,
         spellsPlayed: stats.spellsPlayed,
         powersUsed: stats.powersUsed,
@@ -390,9 +401,14 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       rng = opts.rng ?? Math.random;
       aiDelayMs = typeof opts.aiDelayMs === "number" ? opts.aiDelayMs : 520;
       pvpRole = info.mode === "pvp" ? opts.pvpRole ?? "host" : null;
-      pvpVersion = 0;
-      pvpMatchId = 1;
+      pvpVersion = typeof opts.initialVersion === "number" ? opts.initialVersion : 0;
+      pvpMatchId = typeof opts.matchId === "number" ? opts.matchId : 1;
       publishPvpCb = opts.onPublishPvpState ?? null;
+      lastOpponentOpts = {
+        race: opts.opponentRace,
+        heroId: opts.opponentHeroId,
+        deckIds: opts.opponentDeckIds ? [...opts.opponentDeckIds] : undefined,
+      };
 
       paused = false;
       aiPendingWhilePaused = false;
@@ -443,6 +459,13 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     adoptRemoteSnapshot(wire: PvpWireState): boolean {
       if (!matchInfo || matchInfo.mode !== "pvp" || !pvpRole) return false;
       if (wire.v <= pvpVersion && state !== null) return false;
+
+      if (wire.matchId > pvpMatchId) {
+        recordedResult = false;
+        result = null;
+        rewardsSummary = [];
+        stats = { minionsPlayed: 0, spellsPlayed: 0, powersUsed: 0, heroDamageDealt: 0 };
+      }
 
       pvpVersion = wire.v;
       pvpMatchId = wire.matchId;
@@ -767,6 +790,57 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           executeAiTurnNow();
         }, aiDelayMs);
       }
+      return true;
+    },
+
+    forfeitPvpMatch(): boolean {
+      if (!state || !state.pvp || state.over || !pvpRole) return false;
+      state.player.hp = 0;
+      state.over = true;
+      appendLog(`${heroOf(state.player).name} abandonou a arena.`);
+      finalizeGameOver("lose");
+      publishPvpSnapshot(null, { kind: "abandon", detail: pvpRole });
+      emit();
+      return true;
+    },
+
+    startPvpRematch(): boolean {
+      if (!matchInfo || matchInfo.mode !== "pvp" || pvpRole !== "host" || !state || !state.over) {
+        return false;
+      }
+      clearTimers();
+      pvpMatchId += 1;
+      paused = false;
+      aiPendingWhilePaused = false;
+      selectedAttackerUid = null;
+      heroPowerTargeting = false;
+      combatLog = [];
+      floatingFx = [];
+      result = null;
+      rewardsSummary = [];
+      recordedResult = false;
+      stats = { minionsPlayed: 0, spellsPlayed: 0, powersUsed: 0, heroDamageDealt: 0 };
+
+      const deckIds = progression.getDeckIds(matchInfo.faction);
+      state = createGame({
+        playerRace: matchInfo.faction,
+        playerHeroId: matchInfo.heroId,
+        playerDeckIds: deckIds,
+        aiRace: lastOpponentOpts?.race,
+        aiHeroId: lastOpponentOpts?.heroId,
+        aiDeckIds: lastOpponentOpts?.deckIds,
+        difficulty: matchInfo.difficulty,
+        tutorialPhase: undefined,
+        pvp: true,
+        rng,
+      });
+
+      phase = state.over ? "over" : "player";
+      audio.setContext("combat");
+      audio.setAmbience(hourToAmbiencePeriod(state.hour), state.player.race);
+      processEvents(drainEvents(state));
+      publishPvpSnapshot(null, { kind: "rematch", detail: String(pvpMatchId) });
+      emit();
       return true;
     },
 

@@ -105,9 +105,21 @@ export function App() {
 
   useEffect(() => {
     if (nav.activeMatch?.mode !== "pvp") return;
-    return pvpController.subscribeRemoteState((wire) => {
+    const unsubWire = pvpController.subscribeRemoteState((wire) => {
       battleController.adoptRemoteSnapshot(wire);
     });
+    const unsubRoom = pvpController.subscribe(() => {
+      const pvp = pvpController.getSnapshot();
+      const b = battleController.getSnapshot();
+      if (pvp.role === "host" && pvp.rematch.host && pvp.rematch.guest && b.phase === "over") {
+        void pvpController.clearRematch();
+        battleController.startPvpRematch();
+      }
+    });
+    return () => {
+      unsubWire();
+      unsubRoom();
+    };
   }, [nav.activeMatch?.mode]);
 
   useEffect(() => {
@@ -249,6 +261,7 @@ export function App() {
         onCancel={() => navigationService.cancelAbandon()}
         onConfirm={() => {
           if (nav.activeMatch?.mode === "pvp") {
+            battleController.forfeitPvpMatch();
             void pvpController.leaveRoom();
           }
           navigationService.confirmAbandon();

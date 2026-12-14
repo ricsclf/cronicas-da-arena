@@ -7,9 +7,11 @@ import { ArenaStage25D } from "@components/ArenaStage25D";
 import { Badge } from "@components/Badge";
 import { Button } from "@components/Button";
 import { Modal } from "@components/Modal";
+import { pvpController } from "@multiplayer/pvp";
 import { audioService } from "@services/audio";
 import { battleController, type FloatingFxItem } from "@services/battle";
 import { navigationService } from "@services/navigation";
+import { toastService } from "@services/toast";
 import { visualPrefsService } from "@services/visualPrefs";
 
 function renderFxBadges(items: FloatingFxItem[]) {
@@ -512,7 +514,14 @@ export function BattleScreen() {
           {battle.matchInfo && (
             <Button
               variant="gold"
-              onClick={() => battleController.startMatch(battle.matchInfo!)}
+              onClick={() => {
+                if (battle.matchInfo?.mode === "pvp") {
+                  void pvpController.requestRematch();
+                  toastService.show("Revanche solicitada! Aguardando o adversário...", "info");
+                  return;
+                }
+                battleController.startMatch(battle.matchInfo!);
+              }}
             >
               Jogar Novamente
             </Button>
@@ -520,6 +529,9 @@ export function BattleScreen() {
           <Button
             variant="primary"
             onClick={() => {
+              if (battle.matchInfo?.mode === "pvp") {
+                void pvpController.leaveRoom();
+              }
               battleController.resetMatch();
               navigationService.confirmAbandon();
             }}

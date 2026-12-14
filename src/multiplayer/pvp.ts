@@ -1,6 +1,7 @@
 import type { GameState, PlayerState } from "@engine/types";
 import type { FactionId } from "@factions/types";
 import { firebaseService } from "@services/firebase";
+import { isLocalEmulatorAllowed, parseLocalOrigin } from "@services/localEmulator";
 
 const ROOM_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
@@ -40,6 +41,7 @@ export interface PvpSnapshot {
   opponentHeroId: string | null;
   opponentDeckIds: string[] | null;
   opponentConnected: boolean;
+  rematch: { host: boolean; guest: boolean };
   initialRemoteState: PvpWireState | null;
   message: string | null;
 }
@@ -99,20 +101,29 @@ export function buildPvpSnapshot(
   };
 }
 
+function normalizePlayerState(raw: PlayerState, side: "player" | "ai", isRemote: boolean): PlayerState {
+  const cloned = deepClone(raw);
+  cloned.side = side;
+  cloned.isAI = false;
+  cloned.isRemote = isRemote;
+  cloned.deckList = Array.isArray(cloned.deckList) ? cloned.deckList : [];
+  cloned.deck = Array.isArray(cloned.deck) ? cloned.deck : [];
+  cloned.hand = Array.isArray(cloned.hand) ? cloned.hand : [];
+  cloned.board = Array.isArray(cloned.board) ? cloned.board : [];
+  cloned.bcEvents = Array.isArray(cloned.bcEvents) ? cloned.bcEvents : [];
+  cloned.graveyard = Array.isArray(cloned.graveyard) ? cloned.graveyard : [];
+  cloned.hasteAuraUid = cloned.hasteAuraUid ?? null;
+  cloned.pvpRole = cloned.pvpRole ?? null;
+  cloned.structure = cloned.structure ?? null;
+  return cloned;
+}
+
 export function adoptPvpSnapshot(
   wire: PvpWireState,
   myRole: PvpRole,
 ): { state: GameState; shouldStartMyTurn: boolean; combatLog: string[] } {
-  const localPlayer = deepClone(myRole === "host" ? wire.host : wire.guest);
-  const remotePlayer = deepClone(myRole === "host" ? wire.guest : wire.host);
-
-  localPlayer.side = "player";
-  localPlayer.isAI = false;
-  localPlayer.isRemote = false;
-
-  remotePlayer.side = "ai";
-  remotePlayer.isAI = false;
-  remotePlayer.isRemote = true;
+  const localPlayer = normalizePlayerState(myRole === "host" ? wire.host : wire.guest, "player", false);
+  const remotePlayer = normalizePlayerState(myRole === "host" ? wire.guest : wire.host, "ai", true);
 
   const state: GameState = {
     uidCounter: wire.uidCounter,
@@ -140,7 +151,7 @@ export function adoptPvpSnapshot(
 
   return {
     state,
-    shouldStartMyTurn: wire.awaitingStart === myRole && !wire.over,
+    shouldStartMyTurn: (wire.awaitingStart ?? null) === myRole && !wire.over,
     combatLog: Array.isArray(wire.log) ? [...wire.log] : [],
   };
 }
@@ -150,25 +161,60 @@ export interface PvpRoomTransport {
   getRoom(code: string): Promise<Record<string, unknown> | null>;
   updateRoom(code: string, patch: Record<string, unknown>): Promise<void>;
   setPresence(code: string, role: PvpRole, present: boolean): Promise<void>;
+  registerDisconnect?: (code: string, role: PvpRole) => Promise<void>;
   watchRoom(code: string, onData: (data: Record<string, unknown> | null) => void): () => void;
+}
+
+const PVP_SESSION_KEY = "g5c_pvp_session";
+
+function savePvpSession(code: string, role: PvpRole): void {
+  try {
+    if (typeof window !== "undefined" && window.sessionStorage) {
+      window.sessionStorage.setItem(PVP_SESSION_KEY, JSON.stringify({ code, role }));
+    }
+  } catch {
+    // ignore storage failures
+  }
+}
+
+function readPvpSession(): { code: string; role: PvpRole } | null {
+  try {
+    if (typeof window === "undefined" || !window.sessionStorage) return null;
+    const raw = window.sessionStorage.getItem(PVP_SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { code?: unknown; role?: unknown };
+    if (
+      typeof parsed.code === "string" &&
+      (parsed.role === "host" || parsed.role === "guest")
+    ) {
+      return { code: parsed.code, role: parsed.role };
+    }
+  } catch {
+    // ignore invalid session JSON
+  }
+  return null;
+}
+
+function clearPvpSession(): void {
+  try {
+    if (typeof window !== "undefined" && window.sessionStorage) {
+      window.sessionStorage.removeItem(PVP_SESSION_KEY);
+    }
+  } catch {
+    // ignore
+  }
 }
 
 function resolveHttpEmulatorUrl(): string | null {
   if (typeof window === "undefined") return null;
+  const metaEnv = (import.meta as { env?: Record<string, unknown> }).env;
+  if (!isLocalEmulatorAllowed({ isDev: Boolean(metaEnv?.DEV) })) return null;
   try {
     const param = new URLSearchParams(window.location.search).get("pvpEmulator");
-    if (!param) return null;
-    const url = new URL(param);
-    if (
-      (url.protocol === "http:" || url.protocol === "https:") &&
-      (url.hostname === "127.0.0.1" || url.hostname === "localhost")
-    ) {
-      return url.origin;
-    }
+    return parseLocalOrigin(param);
   } catch {
-    // ignore invalid URL
+    return null;
   }
-  return null;
 }
 
 async function assertHttpOk(res: Response, fallback: string): Promise<void> {
@@ -276,6 +322,11 @@ async function resolveRoomTransport(): Promise<PvpRoomTransport | null> {
     async setPresence(code, role, present) {
       await rtdb.api.set(rtdb.api.ref(rtdb.db, `rooms/${code}/presence/${role}`), present);
     },
+    async registerDisconnect(code, role) {
+      if (typeof rtdb.api.onDisconnect === "function") {
+        await rtdb.api.onDisconnect(rtdb.api.ref(rtdb.db, `rooms/${code}/presence/${role}`)).set(false);
+      }
+    },
     watchRoom(code, onData) {
       return rtdb.api.onValue(rtdb.api.ref(rtdb.db, `rooms/${code}`), (snap) => {
         onData(snap.val() as Record<string, unknown> | null);
@@ -295,6 +346,7 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
     opponentHeroId: null,
     opponentDeckIds: null,
     opponentConnected: false,
+    rematch: { host: false, guest: false },
     initialRemoteState: null,
     message: null,
   };
@@ -349,7 +401,15 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
     const oppHero = (role === "host" ? raw.guestHero : raw.hostHero) as string | undefined;
     const oppDeck = (role === "host" ? raw.guestDeck : raw.hostDeck) as string[] | undefined;
 
+    const rawRematch = (raw.rematch as Record<string, unknown> | undefined) || {};
+    const nextRematch = {
+      host: Boolean(rawRematch.host),
+      guest: Boolean(rawRematch.guest),
+    };
+
     const wire = raw.state as PvpWireState | undefined;
+    const alreadyStarted =
+      (raw.status === "playing" || raw.status === "finished") && Boolean(wire);
     if (wire && typeof wire.v === "number" && wire.v > lastSeenVersion) {
       lastSeenVersion = wire.v;
       emit({ initialRemoteState: wire });
@@ -363,14 +423,17 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
     }
 
     emit({
-      status: opponentPresent ? "connected" : "waiting",
+      status: opponentPresent || alreadyStarted ? "connected" : "waiting",
       opponentConnected: opponentPresent,
       opponentRace: oppRace ?? state.opponentRace,
       opponentHeroId: oppHero ?? state.opponentHeroId,
       opponentDeckIds: Array.isArray(oppDeck) ? oppDeck : state.opponentDeckIds,
+      rematch: nextRematch,
       message: opponentPresent
         ? `Oponente conectado na sala ${state.roomCode}!`
-        : `Sala ${state.roomCode} pronta. Compartilhe o código com seu adversário.`,
+        : alreadyStarted
+          ? `Reconectado à sala ${state.roomCode}. Aguardando retorno do oponente...`
+          : `Sala ${state.roomCode} pronta. Compartilhe o código com seu adversário.`,
     });
   }
 
@@ -415,6 +478,7 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
         opponentHeroId: null,
         opponentDeckIds: null,
         opponentConnected: false,
+        rematch: { host: false, guest: false },
         initialRemoteState: null,
         message: "Preparando sala PvP...",
       });
@@ -438,6 +502,8 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
           hostDeck: opts.deckIds,
           presence: { host: true, guest: false },
         });
+        await transport.registerDisconnect?.(code, "host").catch(() => {});
+        savePvpSession(code, "host");
 
         unsubscribeRoom = transport.watchRoom(code, (raw) => {
           handleRoomSnapshot(raw);
@@ -464,6 +530,11 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
         emit({ status: "error", message: "Informe um código válido de 4 caracteres." });
         return { ok: false };
       }
+      const savedSession = readPvpSession();
+      if (savedSession && savedSession.code === code && savedSession.role === "host") {
+        return this.reconnectRoom(code, "host");
+      }
+
       cleanupRoomListener();
       lastSeenVersion = 0;
       emit({
@@ -476,6 +547,7 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
         opponentHeroId: null,
         opponentDeckIds: null,
         opponentConnected: false,
+        rematch: { host: false, guest: false },
         initialRemoteState: null,
         message: `Conectando à sala ${code}...`,
       });
@@ -501,7 +573,8 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
           return { ok: false };
         }
 
-        const alreadyPlaying = roomData.status === "playing" && Boolean(roomData.state);
+        const alreadyPlaying =
+          (roomData.status === "playing" || roomData.status === "finished") && Boolean(roomData.state);
         if (alreadyPlaying) {
           await transport.updateRoom(code, { "presence/guest": true });
           const existingRace = (roomData.guestRace as FactionId | undefined) ?? opts.race;
@@ -515,6 +588,8 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
             "presence/guest": true,
           });
         }
+        await transport.registerDisconnect?.(code, "guest").catch(() => {});
+        savePvpSession(code, "guest");
 
         unsubscribeRoom = transport.watchRoom(code, (raw) => {
           handleRoomSnapshot(raw);
@@ -572,11 +647,14 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
           opponentHeroId: null,
           opponentDeckIds: null,
           opponentConnected: false,
+          rematch: { host: false, guest: false },
           initialRemoteState: null,
           message: `Reconectando à sala ${code}...`,
         });
 
         await transport.setPresence(code, role, true);
+        await transport.registerDisconnect?.(code, role).catch(() => {});
+        savePvpSession(code, role);
         unsubscribeRoom = transport.watchRoom(code, (raw) => {
           handleRoomSnapshot(raw);
         });
@@ -592,24 +670,44 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
       }
     },
 
+    async requestRematch(): Promise<void> {
+      const code = state.roomCode;
+      const role = state.role;
+      if (!code || !role) return;
+      const transport = await ensureTransport().catch(() => null);
+      if (!transport) return;
+      await transport.updateRoom(code, { [`rematch/${role}`]: true }).catch(() => {});
+    },
+
+    async clearRematch(): Promise<void> {
+      const code = state.roomCode;
+      if (!code) return;
+      const transport = await ensureTransport().catch(() => null);
+      if (!transport) return;
+      await transport.updateRoom(code, { rematch: { host: false, guest: false } }).catch(() => {});
+    },
+
     async publishState(wire: PvpWireState): Promise<void> {
       const code = state.roomCode;
       if (!code) return;
       if (wire.v > lastSeenVersion) lastSeenVersion = wire.v;
       const transport = await ensureTransport().catch(() => null);
       if (!transport) return;
-      await transport
-        .updateRoom(code, {
-          state: wire,
-          status: wire.over ? "finished" : "playing",
-        })
-        .catch(() => {});
+      const patch: Record<string, unknown> = {
+        state: wire,
+        status: wire.over ? "finished" : "playing",
+      };
+      if (wire.lastAction?.kind === "rematch") {
+        patch.rematch = { host: false, guest: false };
+      }
+      await transport.updateRoom(code, patch).catch(() => {});
     },
 
     async leaveRoom(): Promise<void> {
       const code = state.roomCode;
       const role = state.role;
       cleanupRoomListener();
+      clearPvpSession();
       lastSeenVersion = 0;
       if (code && role) {
         const transport = await ensureTransport().catch(() => null);
@@ -625,6 +723,7 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
         opponentHeroId: null,
         opponentDeckIds: null,
         opponentConnected: false,
+        rematch: { host: false, guest: false },
         initialRemoteState: null,
         message: null,
       });
