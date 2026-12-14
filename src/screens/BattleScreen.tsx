@@ -86,6 +86,7 @@ function UnitCard({
       >
         ?
       </button>
+      <div aria-hidden="true" className="imperial-jewel" />
       <div className="g5c-unit-art">
         <img src={imgSrc} alt={displayName} />
         <div className="g5c-unit-tags">
@@ -217,8 +218,8 @@ export function BattleScreen() {
           </div>
           <div className="g5c-hero-vitals">
             <div className="g5c-hero-name-row">
-              <span>{aiHero.name}</span>
-              <span>({editorialService.getFactionLabel(state.ai.race)})</span>
+              <span>{aiHero.name.split(",")[0]}</span><small>{[aiHero.name.split(",").slice(1).join(",").trim(), editorialService.getFactionLabel(state.ai.race)].filter(Boolean).join(" · ")}</small>
+              
             </div>
             <div className="g5c-hp-bar">
               <div
@@ -243,9 +244,9 @@ export function BattleScreen() {
           className={`g5c-clock-hud ${midnightOn ? "is-midnight" : ""}`.trim()}
           data-testid="battle-clock"
         >
-          <span className="imperial-time">Dia {state.day} · {padHour(state.hour)}</span>
+          <span className="imperial-time">Dia {state.day}</span>
           <Astrolabe hour={currentHour} />
-          <span className="imperial-phase">{phaseName(state.hour)}</span>
+          <span className="imperial-phase"><strong>{padHour(state.hour)}</strong>{phaseName(state.hour)}</span>
         </div>
 
         <div className="g5c-battle-controls">
@@ -371,7 +372,7 @@ export function BattleScreen() {
           </div>
           <div className="g5c-hero-vitals">
             <div className="g5c-hero-name-row">
-              <span>{playerHero.name}</span>
+              <span>{playerHero.name.split(",")[0]}</span><small>{[playerHero.name.split(",").slice(1).join(",").trim(), editorialService.getFactionLabel(state.player.race)].filter(Boolean).join(" · ")}</small>
             </div>
             <div className="g5c-hp-bar">
               <div
