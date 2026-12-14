@@ -1,0 +1,399 @@
+import { DIFFICULTIES } from "@factions/index";
+import {
+  advanceClock,
+  applyMidnightBuffToMinion,
+  applyMidnightPassive,
+  capitalize,
+  emitLog,
+  emitToast,
+  foeOf,
+  isDaytime,
+  isMoonForceActive,
+  maybeWarnMidnightApproaching,
+  padHour,
+  playerOf,
+  raceName,
+  revertTempTurnBuffs,
+  sideName,
+  uiSide,
+} from "./clock";
+import {
+  MAX_BOARD_MINIONS,
+  checkGameOver,
+  createMinionFromCard,
+  damageHero,
+  damageMinion,
+  defenseTarget,
+  isSpellImmune,
+  killMinion,
+  spellImmuneNames,
+  sweepDeaths,
+  vampireSunLoss,
+} from "./damage";
+import {
+  createPlayer,
+  drawCard,
+  drawOpeningHand,
+  grantTurnElixir,
+  otherRace,
+  randomDeckIds,
+} from "./deck";
+import { resolveBattlecry, resolveSpell, summonGenerated } from "./abilities";
+import { activateStructure, restoreStructure } from "./structures";
+import type {
+  AttackTarget,
+  CreateGameOptions,
+  EngineOptions,
+  GameState,
+  PlayerState,
+  Side,
+} from "./types";
+
+function tutorialPreset(phase: 1 | 2 | 3 | 4) {
+  if (phase === 1) {
+    return {
+      aiRace: "human" as const,
+      aiHp: 10,
+      pDeck: ["e1", "e1", "e1", "e1", "e2", "e2", "e2", "e2", "es1", "es1", "es3", "es3"],
+      aDeck: ["h1", "h1", "h1", "h1", "h2", "h2", "h2", "h2", "h1", "h2", "h1", "h2"],
+      hour: 6,
+    };
+  }
+  if (phase === 2) {
+    return {
+      aiRace: "elf" as const,
+      aiHp: 10,
+      pDeck: ["h1", "h1", "h1", "h2", "h2", "h2", "h3", "h3", "h5", "h5", "h6", "h6"],
+      aDeck: ["e1", "e1", "e1", "e1", "e1", "e1", "e2", "e2", "e2", "e2", "e2", "e2"],
+      hour: 6,
+    };
+  }
+  if (phase === 3) {
+    return {
+      aiRace: "human" as const,
+      aiHp: 10,
+      pDeck: ["v1", "v1", "v1", "v2", "v2", "v3", "v3", "v5", "vs1", "vs1", "vs2", "vs2"],
+      aDeck: ["h1", "h1", "h1", "h1", "h2", "h2", "h2", "h2", "h1", "h2", "h1", "h2"],
+      hour: 12,
+    };
+  }
+  return {
+    aiRace: "human" as const,
+    aiHp: 10,
+    pDeck: ["w1", "w1", "w1", "w2", "w2", "w3", "w3", "w4", "w6", "ws4", "ws4", "ws2"],
+    aDeck: ["h1", "h1", "h1", "h1", "h2", "h2", "h2", "h2", "h1", "h2", "h1", "h2"],
+    hour: 21,
+  };
+}
+
+export function createGame(options: CreateGameOptions): GameState {
+  const rng = options.rng ?? Math.random;
+  const tutPhase = options.tutorialPhase;
+  const preset = tutPhase ? tutorialPreset(tutPhase) : null;
+  const aiRace = preset ? preset.aiRace : options.aiRace ?? otherRace(options.playerRace, rng);
+  const difficulty = tutPhase ? "medio" : options.difficulty ?? "medio";
+
+  const aiDeck = preset
+    ? preset.aDeck
+    : options.aiDeckIds ?? (rng() < 0.5 ? undefined : randomDeckIds(aiRace, rng));
+
+  const player = createPlayer(
+    "player",
+    options.playerRace,
+    false,
+    tutPhase ? null : options.playerHeroId,
+    preset ? preset.pDeck : options.playerDeckIds,
+    rng
+  );
+  const ai = createPlayer(
+    "ai",
+    aiRace,
+    !options.pvp,
+    tutPhase ? null : options.aiHeroId,
+    aiDeck,
+    rng
+  );
+
+  if (preset) {
+    ai.hp = preset.aiHp;
+    ai.maxHp = preset.aiHp;
+  } else {
+    const diffDef = DIFFICULTIES[difficulty] || DIFFICULTIES.medio;
+    ai.hp = diffDef.aiHp;
+    ai.maxHp = diffDef.aiHp;
+    ai.isSecond = true;
+    ai.endsRound = true;
+  }
+
+  if (options.pvp) {
+    player.pvpRole = "host";
+    ai.pvpRole = "guest";
+    ai.isAI = false;
+  }
+
+  const state: GameState = {
+    uidCounter: 1,
+    player,
+    ai,
+    day: 1,
+    hour: options.startingHour ?? preset?.hour ?? 6,
+    turnCount: 1,
+    over: false,
+    started: false,
+    turnStamp: 1,
+    activeSide: "player",
+    difficulty,
+    tutorial: !!tutPhase,
+    tutorialPhase: tutPhase,
+    pvp: !!options.pvp,
+    midnightWarnedDay: -1,
+    pendingTarget: null,
+    lastSummonedUid: null,
+    aiTurnLosses: [],
+    events: [],
+    _spellDmg: false,
+    _mirroring: false,
+    _replayingBC: false,
+  };
+
+  drawOpeningHand(state, state.player, 5, rng);
+  drawOpeningHand(state, state.ai, 5, rng);
+  state.started = true;
+
+  grantTurnElixir(state, state.player, true);
+  grantTurnElixir(state, state.ai, true);
+
+  for (const p of [state.player, state.ai]) {
+    if (p.race === "vampire" && isDaytime(state.hour)) vampireSunLoss(state, p);
+  }
+  state.ai.skipNextElixirGrant = true;
+  state.ai.sunPaidOpening = true;
+
+  emitLog(
+    state,
+    `Partida iniciada: ${raceName(options.playerRace)} (você) × ${raceName(aiRace)}. Dia 1, ${padHour(state.hour)}.`
+  );
+  return state;
+}
+
+export function drainEvents(state: GameState) {
+  const out = state.events.slice();
+  state.events.length = 0;
+  return out;
+}
+
+export function canAfford(p: PlayerState, card: { cost: number }): boolean {
+  return p.elixir >= card.cost;
+}
+
+export function playCard(
+  state: GameState,
+  side: Side,
+  handIndex: number,
+  explicitTargetUid?: number,
+  opts: EngineOptions = {}
+): boolean {
+  if (state.over) return false;
+  const p = playerOf(state, side);
+  const foe = foeOf(state, side);
+  const card = p.hand[handIndex];
+  if (!card || !canAfford(p, card)) return false;
+
+  if (card.bc === "infiltrate" && foe.board.length >= MAX_BOARD_MINIONS) return false;
+  if (card.kind === "minion" && card.bc !== "infiltrate" && p.board.length >= MAX_BOARD_MINIONS) return false;
+
+  p.elixir -= card.cost;
+  p.hand.splice(handIndex, 1);
+
+  if (card.kind === "minion") {
+    const m = createMinionFromCard(state, card);
+    p.board.push(m);
+    state.lastSummonedUid = m.uid;
+    state.events.push({ type: "summon", side: uiSide(side), uid: m.uid, name: m.name });
+    emitLog(
+      state,
+      `${capitalize(sideName(state, p))} invocou ${m.name} (ATK ${m.atk} · DEF ${m.def} · Vida ${m.hp}).`
+    );
+
+    resolveBattlecry(state, p, foe, card, m, explicitTargetUid, opts);
+
+    if (p.hasteAura) {
+      for (const x of p.board) {
+        if (x.uid !== p.hasteAuraUid && x.playedTurnStamp === state.turnStamp && x.cost <= 3) {
+          x.canAttack = true;
+        }
+      }
+    }
+    if (p.race === "werewolf" && isMoonForceActive(state) && p.board.indexOf(m) !== -1) {
+      if (applyMidnightBuffToMinion(state, p, m)) {
+        emitLog(state, `🌕 ${m.name} entrou com a Força da Meia-Noite ativa (${padHour(state.hour)}).`);
+      }
+    }
+  } else {
+    emitLog(state, `${capitalize(sideName(state, p))} lançou o feitiço ${card.name}.`);
+    resolveSpell(state, p, foe, card, explicitTargetUid, opts);
+  }
+
+  sweepDeaths(state, state.player);
+  sweepDeaths(state, state.ai);
+  checkGameOver(state);
+  return true;
+}
+
+export function performAttack(
+  state: GameState,
+  attSide: Side,
+  attackerUid: number,
+  target: AttackTarget
+): boolean {
+  const attPlayer = playerOf(state, attSide);
+  const defPlayer = foeOf(state, attSide);
+  const attacker = attPlayer.board.find((m) => m.uid === attackerUid);
+  if (!attacker || state.over) return false;
+
+  state._spellDmg = false;
+  if (attPlayer.attackBlockedTurn === state.turnStamp && !isSpellImmune(attPlayer, attacker)) {
+    return false;
+  }
+  if (!attacker.canAttack || attacker.hp <= 0) return false;
+
+  let resolvedTarget = target;
+  if (resolvedTarget.type === "hero" && defPlayer.board.length > 0) {
+    const forced = defenseTarget(defPlayer.board)!;
+    emitLog(
+      state,
+      `${attacker.name} não pode bater no herói: ${forced.name} está defendendo e recebe o ataque primeiro.`
+    );
+    resolvedTarget = { type: "minion", minionUid: forced.uid };
+  }
+
+  if (resolvedTarget.type === "minion") {
+    const t = defPlayer.board.find((m) => m.uid === resolvedTarget.minionUid);
+    if (!t) return false;
+    damageMinion(state, defPlayer, t, attacker.atk, attacker.name);
+    if (t.hp > 0) {
+      damageMinion(state, attPlayer, attacker, t.atk, `${t.name} (revide do combate)`);
+    }
+    sweepDeaths(state, defPlayer);
+    sweepDeaths(state, attPlayer);
+  } else {
+    damageHero(state, defPlayer, attacker.atk, attacker.name, "attack");
+  }
+
+  if (
+    attacker.doubleAttack &&
+    !attacker.usedExtraAttack &&
+    attacker.hp > 0 &&
+    attPlayer.board.indexOf(attacker) !== -1
+  ) {
+    attacker.usedExtraAttack = true;
+    attacker.canAttack = true;
+    emitLog(state, `${attacker.name} tem ATAQUE DUPLO da meia-noite: pode atacar mais uma vez!`);
+  } else {
+    attacker.canAttack = false;
+  }
+
+  checkGameOver(state);
+  return true;
+}
+
+export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}): void {
+  const p = playerOf(state, side);
+  const rng = opts.rng ?? Math.random;
+  state.turnStamp += 1;
+  state.activeSide = side;
+
+  const sunPaidOpening = !!p.sunPaidOpening;
+  p.sunPaidOpening = false;
+  p.bcThisTurn = 0;
+  p.heroPowerUsed = false;
+  p.hasteAura = false;
+  p.hasteAuraUid = null;
+  state.pendingTarget = null;
+
+  p.bcBlocked = !!p.bcBlockNext;
+  p.bcBlockNext = false;
+  if (p.bcBlocked) {
+    emitLog(state, `Veto de Guerra: os Gritos de Guerra de ${sideName(state, p)} estão BLOQUEADOS neste turno.`);
+  }
+
+  for (const gm of p.board.slice()) {
+    if (gm.generator && p.board.length < MAX_BOARD_MINIONS) {
+      summonGenerated(state, p, gm, opts);
+    }
+  }
+
+  for (const m of p.board) {
+    m.canAttack = true;
+    m.usedExtraAttack = false;
+  }
+
+  if (p.attackBlockNext) {
+    p.attackBlockNext = false;
+    p.attackBlockedTurn = state.turnStamp;
+    for (const m of p.board) {
+      if (!isSpellImmune(p, m)) m.canAttack = false;
+    }
+    emitLog(
+      state,
+      `🌙 Escudo do Luar: os capangas de ${sideName(state, p)} não podem atacar neste turno${
+        spellImmuneNames(p) ? ` — exceto ${spellImmuneNames(p)}` : ""
+      }.`
+    );
+  }
+
+  if (p.race === "werewolf" && isMoonForceActive(state)) {
+    applyMidnightPassive(state, p, `o turno começou com a Força da Meia-Noite ativa (${padHour(state.hour)})`);
+    if (checkGameOver(state)) return;
+  }
+
+  maybeWarnMidnightApproaching(state, "o turno começou às 21h");
+
+  if (p.race === "vampire" && !sunPaidOpening && isDaytime(state.hour)) {
+    vampireSunLoss(state, p);
+    if (!p.isAI) emitToast(state, `☀️ Dia (${padHour(state.hour)}): seu herói vampiro perdeu 5 de vida para o sol.`);
+    if (checkGameOver(state)) return;
+  }
+
+  drawCard(state, p, false, rng);
+  if (state.over) return;
+  grantTurnElixir(state, p, false);
+}
+
+export function startAttackPhase(state: GameState, side: Side, opts: EngineOptions = {}): boolean {
+  const p = playerOf(state, side);
+  if (state.over || p.attackStartedStamp === state.turnStamp) return false;
+  p.attackStartedStamp = state.turnStamp;
+  if (!p.structure) return false;
+  return activateStructure(state, p, "início da fase de ataques", 1, opts.rng ?? Math.random);
+}
+
+export function endTurn(state: GameState, side: Side): void {
+  const p = playerOf(state, side);
+  if (p.structure && p.board.some((m) => m.structRepairEnd && m.hp > 0)) {
+    restoreStructure(state, p, 1, "Guardião do Cofre (fim do turno)");
+  }
+  revertTempTurnBuffs(state, p);
+
+  for (const inf of p.board.filter((x) => x.infiltratorTurns > 0)) {
+    if (p.board.indexOf(inf) === -1) continue;
+    inf.infiltratorTurns -= 1;
+    if (inf.infiltratorTurns > 0) {
+      emitLog(state, `Lobo em Pele de Cordeiro infiltrado: faltam ${inf.infiltratorTurns} turno(s) para a traição.`);
+      continue;
+    }
+    const othersInf = p.board.filter((x) => x !== inf);
+    for (const x of othersInf.slice()) killMinion(state, p, x, "traído pelo Lobo em Pele de Cordeiro");
+    killMinion(state, p, inf, "o Lobo em Pele de Cordeiro cai na própria traição");
+    emitLog(state, "🐺 TRAIÇÃO DO LOBO EM PELE DE CORDEIRO: destruiu todo o lado infiltrado.");
+  }
+
+  if (checkGameOver(state)) return;
+
+  const dying = p.board.filter((m) => m.diesAtEndOfTurn);
+  for (const m of dying) killMinion(state, p, m, "se desfaz no fim do turno");
+  if (checkGameOver(state)) return;
+
+  if (p.isAI || p.endsRound) advanceClock(state);
+  state.turnCount += 1;
+}

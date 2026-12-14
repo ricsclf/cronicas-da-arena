@@ -1,0 +1,66 @@
+[
+  {
+    "hour": 0,
+    "code": "00h",
+    "label": "Meia-noite",
+    "timestampSec": 4.7,
+    "path": "/assets/arena/cycle-00h.webp",
+    "bytes": 367850
+  },
+  {
+    "hour": 3,
+    "code": "03h",
+    "label": "Madrugada",
+    "timestampSec": 0.26,
+    "path": "/assets/arena/cycle-03h.webp",
+    "bytes": 236852
+  },
+  {
+    "hour": 6,
+    "code": "06h",
+    "label": "Alvorada",
+    "timestampSec": 0.75,
+    "path": "/assets/arena/cycle-06h.webp",
+    "bytes": 267938
+  },
+  {
+    "hour": 9,
+    "code": "09h",
+    "label": "Manhã",
+    "timestampSec": 1.125,
+    "path": "/assets/arena/cycle-09h.webp",
+    "bytes": 280064
+  },
+  {
+    "hour": 12,
+    "code": "12h",
+    "label": "Meio-dia",
+    "timestampSec": 1.5,
+    "path": "/assets/arena/cycle-12h.webp",
+    "bytes": 295674
+  },
+  {
+    "hour": 15,
+    "code": "15h",
+    "label": "Tarde",
+    "timestampSec": 2.5,
+    "path": "/assets/arena/cycle-15h.webp",
+    "bytes": 348204
+  },
+  {
+    "hour": 18,
+    "code": "18h",
+    "label": "Crepúsculo",
+    "timestampSec": 3.375,
+    "path": "/assets/arena/cycle-18h.webp",
+    "bytes": 360274
+  },
+  {
+    "hour": 21,
+    "code": "21h",
+    "label": "Noite",
+    "timestampSec": 4.125,
+    "path": "/assets/arena/cycle-21h.webp",
+    "bytes": 368162
+  }
+]

@@ -1,0 +1,303 @@
+{
+  "source": "hellopaulovitor-arch/cinco-coroas-archive",
+  "baseUrl": "https://hellopaulovitor-arch.github.io/cinco-coroas-archive",
+  "count": 37,
+  "entries": [
+    {
+      "id": "char-aldric",
+      "title": "Comandante Aldric",
+      "category": "personagens",
+      "status": "canonico",
+      "era": "Pós-Queda (Ano 137 no Card Game; marco cronológico do RPG em aberto)",
+      "summary": "Comandante da Legião da Coroa no Card Game e cavaleiro humano que, no RPG, salva dois irmãos órfãos após a falha de uma barreira mágica, cria-os no vilarejo inicial e os treina em combate."
+    },
+    {
+      "id": "char-sylvaris",
+      "title": "Regente Sylvaris",
+      "category": "personagens",
+      "status": "provisorio",
+      "era": "Pós-Queda (Ano 137)",
+      "summary": "Liderança diplomática e alquímica ligada a Verdemora, empenhada em conter a degradação ecológica provocada pela exploração abusiva do éter primordial."
+    },
+    {
+      "id": "char-thorgar",
+      "title": "Thorgar, Guardião das Runas",
+      "category": "personagens",
+      "status": "provisorio",
+      "era": "Pós-Queda (Ano 137)",
+      "summary": "Mestre rúnico das Cidadelas de Ferrolume, dedicado à preservação de manuscritos, oficinas e instrumentos astronômicos sobreviventes à regressão pós-imperial de Asterian."
+    },
+    {
+      "id": "civ-abissais",
+      "title": "Os Abissais (Hipótese de Expansão)",
+      "category": "civilizacoes",
+      "status": "provisorio",
+      "era": "Horizonte de expansão",
+      "summary": "Hipótese em aberto no horizonte de expansão: possível civilização aquática inteligente cuja biologia, cultura e tecnologia estariam ligadas aos oceanos, às marés e à influência lunar."
+    },
+    {
+      "id": "civ-cidadelas-de-ferrolume",
+      "title": "Cidadelas de Ferrolume",
+      "category": "civilizacoes",
+      "status": "canonico",
+      "era": "Pós-Queda (Ano 137)",
+      "summary": "Uma das três grandes potências pós-imperiais e principal potência tecnológica no Ano 137: os anões preservaram bibliotecas, oficinas e estruturas rúnicas do antigo império, interpretando os astros de forma matemática."
+    },
+    {
+      "id": "civ-eterianos",
+      "title": "Os Eterianos",
+      "category": "civilizacoes",
+      "status": "canonico",
+      "era": "Pós-Queda (Ano 137)",
+      "summary": "Povo originado de populações humanas transformadas pela exposição ao éter desestabilizado durante a exploração imperial, com identidade própria, tradições ligadas ao Culto Lunar e moralidade individual."
+    },
+    {
+      "id": "civ-forjados",
+      "title": "Os Forjados (Hipótese de Expansão)",
+      "category": "civilizacoes",
+      "status": "provisorio",
+      "era": "Pós-Queda (horizonte de expansão)",
+      "summary": "Hipótese em aberto no horizonte de expansão: seres artificiais que desenvolveram consciência a partir de prováveis tecnologias do antigo império, possivelmente dependentes de energia solar ou fenômenos celestes."
+    },
+    {
+      "id": "civ-orcs",
+      "title": "Os Orcs",
+      "category": "civilizacoes",
+      "status": "canonico",
+      "era": "Pós-Queda (Ano 137)",
+      "summary": "Povo originado de populações élficas transformadas pela exposição ao éter desestabilizado durante a exploração imperial, com tradições de autonomia, vigor físico e moralidade individual."
+    },
+    {
+      "id": "civ-velaria-coroa-humana",
+      "title": "Reino de Solária",
+      "category": "civilizacoes",
+      "status": "canonico",
+      "era": "Pós-Queda (Ano 137)",
+      "summary": "Uma das três grandes potências pós-imperiais no Ano 137: centrada na capital Velária e nas antigas Estradas Reais, formada majoritariamente por humanos sob o Conselho Solar, o Culto Solar e a Legião da Coroa."
+    },
+    {
+      "id": "civ-verdemora-elfos",
+      "title": "Verdemora e o Círculo Alquímico",
+      "category": "civilizacoes",
+      "status": "canonico",
+      "era": "Pós-Queda (Ano 137)",
+      "summary": "Uma das três grandes potências pós-imperiais no Ano 137: civilização élfica das Florestas de Verdemora detentora de alquimia avançada, controle do Elixir (possível forma refinada da energia ancestral) e leitura dos ciclos naturais e celestes."
+    },
+    {
+      "id": "cre-elementais",
+      "title": "Elementais e Criaturas da Calamidade (Hipótese)",
+      "category": "criaturas",
+      "status": "provisorio",
+      "era": "Trans-era (horizonte de expansão)",
+      "summary": "Registro em aberto da fauna e entidades extraordinárias do horizonte de expansão: Elementais constituídos diretamente por fogo, água, terra ou ar, além de dragões reais, lobos gigantes e monstros alterados pela Calamidade."
+    },
+    {
+      "id": "doc-tradicao-solar",
+      "title": "Tradições solares e cidades do Reino de Solária",
+      "category": "obras",
+      "status": "provisorio",
+      "era": "Pós-Queda (Ano 137)",
+      "summary": "Estudo sobre a interpretação solar do princípio primordial e a diversidade territorial da tradição religiosa."
+    },
+    {
+      "id": "doc-tratado-primeiros-principios",
+      "title": "Fragmento do Tratado dos Primeiros Princípios",
+      "category": "obras",
+      "status": "provisorio",
+      "era": "Era Imperial / Pós-Queda",
+      "summary": "Texto filosófico produzido dentro do universo que expõe os eixos ontológicos clássicos — Uno, Logos, Formas, Potência e Ato e Causas Finais — como fundamento da leitura dos astros e da energia ancestral."
+    },
+    {
+      "id": "evt-grande-calamidade",
+      "title": "A Grande Calamidade",
+      "category": "cronologia",
+      "status": "canonico",
+      "era": "Trans-era (iniciada antes do Ano 0 e ativa no Ano 137)",
+      "summary": "Processo contínuo de deterioração ambiental, biológica e mágica desencadeado pela exploração excessiva do éter primordial, gerando transformações em seres vivos e dependência de barreiras de contenção até o Ano 137."
+    },
+    {
+      "id": "evt-imperio-asterion",
+      "title": "Império de Asterian",
+      "category": "cronologia",
+      "status": "provisorio",
+      "era": "Era Imperial / Pós-Queda",
+      "summary": "Império de origem humana que se tornou cosmopolita, unindo soberania central e autonomia regional antes da Queda."
+    },
+    {
+      "id": "evt-queda-da-coroa",
+      "title": "A Queda da Coroa Primordial",
+      "category": "cronologia",
+      "status": "provisorio",
+      "era": "Ano 0 (marco zero da era pós-imperial)",
+      "summary": "Desintegração multicausal da autoridade imperial de Asterian após crises interligadas, separatismo e pressões externas, convencionalmente marcada pelo Ano 0."
+    },
+    {
+      "id": "evt-regressao-tecnologica",
+      "title": "Regressão Tecnológica Pós-Imperial",
+      "category": "cronologia",
+      "status": "canonico",
+      "era": "Pós-Queda (Ano 0 → Ano 137)",
+      "summary": "Perda massiva de ciência imperial, engenharia arcana e medicina após a Queda do Império no Ano 0, dando origem a sociedades medievais construídas sobre ruínas e tecnologias esquecidas."
+    },
+    {
+      "id": "evt-revolucao-eterica",
+      "title": "Revolução Etérica",
+      "category": "cronologia",
+      "status": "provisorio",
+      "era": "Era Imperial / Pós-Queda",
+      "summary": "Transformação científica e econômica de Asterian impulsionada pela exploração do éter primordial, que ampliou a prosperidade e desencadeou quatro crises interdependentes."
+    },
+    {
+      "id": "fil-cosmognosia",
+      "title": "Cosmognosia",
+      "category": "filosofias",
+      "status": "provisorio",
+      "era": "Trans-era (auge em Asterian; fragmentada após o Ano 0)",
+      "summary": "Tradição intelectual unificada do Império de Asterian que reúne filosofia, metafísica, lógica, observação empírica, astronomia arcana, alquimia e engenharia rúnica sem fragmentação entre ciência e contemplação."
+    },
+    {
+      "id": "fil-escolas-de-finalidade",
+      "title": "Escolas Filosóficas e Cultos de Finalidade",
+      "category": "filosofias",
+      "status": "provisorio",
+      "era": "Pós-Queda (Ano 137)",
+      "summary": "Mapeamento plural das correntes filosóficas e religiosas que interpretam de formas concorrentes a finalidade da existência no mundo pós-imperial — afirmando a moralidade individual e recusando reduzir espécies a ideologias únicas."
+    },
+    {
+      "id": "fil-primeiros-principios",
+      "title": "Primeiros Princípios e Ontologia",
+      "category": "filosofias",
+      "status": "provisorio",
+      "era": "Trans-era",
+      "summary": "Síntese metafísica proposta na v0.6 articulando Primeiro Princípio (natureza pessoal ou impessoal em aberto), Formas inteligíveis, Primeiro Motor, Potência e Ato, Causas Finais, Emanação do Uno e Logos como fundamento da realidade."
+    },
+    {
+      "id": "loc-aurelis",
+      "title": "Aurelis",
+      "category": "geografia",
+      "status": "provisorio",
+      "era": "Era Imperial / Pós-Queda",
+      "summary": "Centro de peregrinação e formação religiosa."
+    },
+    {
+      "id": "loc-heliara",
+      "title": "Heliara",
+      "category": "geografia",
+      "status": "provisorio",
+      "era": "Era Imperial / Pós-Queda",
+      "summary": "Cidade de estudos astronômicos e filosofia natural."
+    },
+    {
+      "id": "loc-ruinas-de-asterion",
+      "title": "Ruínas de Asterian",
+      "category": "geografia",
+      "status": "provisorio",
+      "era": "Era Imperial → Ano 137",
+      "summary": "Vestígios monumentais de observatórios, arcos de contenção e oficinas celestes da Era Imperial dispersos pelo continente e parcialmente retomados pela vegetação."
+    },
+    {
+      "id": "loc-solaria",
+      "title": "Fortaleza solar (nome em aberto)",
+      "category": "geografia",
+      "status": "provisorio",
+      "era": "Era Imperial / Pós-Queda",
+      "summary": "Cidade fortificada de tradição solar."
+    },
+    {
+      "id": "loc-valdora",
+      "title": "Valdora",
+      "category": "geografia",
+      "status": "provisorio",
+      "era": "Era Imperial / Pós-Queda",
+      "summary": "Centro agrícola de tradição solar."
+    },
+    {
+      "id": "loc-vale-disputado",
+      "title": "O Vale Disputado",
+      "category": "geografia",
+      "status": "provisorio",
+      "era": "Marco cronológico do RPG (Capítulo 2 · em alinhamento com DEC-023)",
+      "summary": "Território humano de fronteira do Capítulo 2 do RPG onde uma aldeia vive sob tutela condicional entre duas forças conflitantes sem lado inocente, introduzindo o sistema de reputação."
+    },
+    {
+      "id": "loc-velaria",
+      "title": "Velária",
+      "category": "geografia",
+      "status": "provisorio",
+      "era": "Pós-Queda (Ano 137)",
+      "summary": "Centro político e territorial do Reino de Solária no Ano 137, construído diretamente sobre antigas fundações, estradas pavimentadas e dispositivos de contenção da Era Imperial."
+    },
+    {
+      "id": "mag-crise-ontologica",
+      "title": "Energia Ancestral e a Hipótese da Crise Ontológica",
+      "category": "magia",
+      "status": "provisorio",
+      "era": "Trans-era (iniciada em Asterion; ativa no Ano 137)",
+      "summary": "Hipótese da v0.6 que interpreta a energia ancestral como elo entre o plano metafísico e o material e a Grande Calamidade como uma crise ontológica provocada por interferência excessiva nas essências e propriedades estáveis da realidade."
+    },
+    {
+      "id": "mag-energia-ancestral-e-barreiras",
+      "title": "Energia Ancestral, Barreiras e Ritos",
+      "category": "magia",
+      "status": "provisorio",
+      "era": "Trans-era (até Ano 137)",
+      "summary": "Síntese pública dos sistemas e manifestações mágicas ligadas ao éter primordial (energia ancestral) nos dois jogos: contenção por barreiras, Elixir de Verdemora, engenharia rúnica e ritos de ciclo."
+    },
+    {
+      "id": "mag-eter-primordial",
+      "title": "Éter primordial",
+      "category": "magia",
+      "status": "provisorio",
+      "era": "Era Imperial / Pós-Queda",
+      "summary": "Energia fundamental da realidade, também chamada energia ancestral, da qual matéria, energia e consciência são manifestações."
+    },
+    {
+      "id": "mag-ressonancia-cosmica",
+      "title": "Ressonância Cósmica e Astrologia Arcana",
+      "category": "magia",
+      "status": "provisorio",
+      "era": "Trans-era",
+      "summary": "Modelo cosmológico proposto (Modelo C) segundo o qual a energia ancestral permeia todo o universo e tem sua intensidade, concentração e manifestação moduladas pela interação entre o planeta e os corpos celestes."
+    },
+    {
+      "id": "mag-transformacoes-etericas",
+      "title": "Transformações etéricas",
+      "category": "magia",
+      "status": "provisorio",
+      "era": "Era Imperial / Pós-Queda",
+      "summary": "Origens dos Eterianos e Orcs por exposição ao éter desestabilizado durante a exploração imperial em Asterian, preservando a moralidade individual."
+    },
+    {
+      "id": "org-os-esquecidos",
+      "title": "Os Esquecidos",
+      "category": "organizacoes",
+      "status": "canonico",
+      "era": "Em aberto (ver pendência DEC-023)",
+      "summary": "Movimento rebelde clandestino presente na narrativa do RPG, caçado pela Coroa e pela Guarda Real por enfrentar abusos estatais e resgatar pessoas ameaçadas nas disputas em torno das barreiras."
+    },
+    {
+      "id": "rel-culto-aos-astros",
+      "title": "Culto aos Astros",
+      "category": "religioes",
+      "status": "provisorio",
+      "era": "Era Imperial / Pós-Queda",
+      "summary": "Tradição religiosa do Império de Asterian que contempla os astros como manifestações visíveis da unidade primordial e da ordem inteligível do cosmos."
+    },
+    {
+      "id": "rel-culto-lunar",
+      "title": "Culto Lunar",
+      "category": "religioes",
+      "status": "canonico",
+      "era": "Pós-Queda (Ano 137)",
+      "summary": "Visão religiosa e filosófica influente entre os Eterianos que interpreta a Lua como símbolo de transformação, transcendência e evolução além das limitações biológicas originais."
+    },
+    {
+      "id": "rel-culto-solar",
+      "title": "Culto Solar",
+      "category": "religioes",
+      "status": "canonico",
+      "era": "Pós-Queda (Ano 137)",
+      "summary": "Tradição religiosa central na identidade do Reino de Solária que associa o Sol à vitalidade, à ordem, à estabilidade e à preservação da vida diante da Grande Calamidade."
+    }
+  ]
+}

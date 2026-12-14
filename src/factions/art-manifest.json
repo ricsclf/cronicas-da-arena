@@ -1,0 +1,956 @@
+{
+  "art-d1": {
+    "bytes": 45320,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d1.webp"
+  },
+  "art-d10": {
+    "bytes": 51590,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d10.webp"
+  },
+  "art-d11": {
+    "bytes": 43782,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d11.webp"
+  },
+  "art-d12": {
+    "bytes": 44850,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d12.webp"
+  },
+  "art-d13": {
+    "bytes": 48084,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d13.webp"
+  },
+  "art-d14": {
+    "bytes": 48432,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d14.webp"
+  },
+  "art-d15": {
+    "bytes": 55638,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d15.webp"
+  },
+  "art-d16": {
+    "bytes": 45162,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d16.webp"
+  },
+  "art-d17": {
+    "bytes": 46766,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d17.webp"
+  },
+  "art-d18": {
+    "bytes": 46424,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d18.webp"
+  },
+  "art-d2": {
+    "bytes": 42960,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d2.webp"
+  },
+  "art-d3": {
+    "bytes": 38570,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d3.webp"
+  },
+  "art-d4": {
+    "bytes": 46914,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d4.webp"
+  },
+  "art-d5": {
+    "bytes": 43532,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d5.webp"
+  },
+  "art-d6": {
+    "bytes": 43038,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d6.webp"
+  },
+  "art-d7": {
+    "bytes": 36972,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d7.webp"
+  },
+  "art-d8": {
+    "bytes": 38938,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d8.webp"
+  },
+  "art-d9": {
+    "bytes": 38300,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-d9.webp"
+  },
+  "art-ds1": {
+    "bytes": 39750,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ds1.webp"
+  },
+  "art-ds2": {
+    "bytes": 41826,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ds2.webp"
+  },
+  "art-ds3": {
+    "bytes": 45460,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ds3.webp"
+  },
+  "art-ds4": {
+    "bytes": 34220,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ds4.webp"
+  },
+  "art-ds5": {
+    "bytes": 34902,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ds5.webp"
+  },
+  "art-ds6": {
+    "bytes": 42856,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ds6.webp"
+  },
+  "art-ds7": {
+    "bytes": 38050,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ds7.webp"
+  },
+  "art-ds8": {
+    "bytes": 46858,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ds8.webp"
+  },
+  "art-ds9": {
+    "bytes": 49164,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ds9.webp"
+  },
+  "art-e1": {
+    "bytes": 57404,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e1.webp"
+  },
+  "art-e10": {
+    "bytes": 57916,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e10.webp"
+  },
+  "art-e11": {
+    "bytes": 49126,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e11.webp"
+  },
+  "art-e12": {
+    "bytes": 53122,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e12.webp"
+  },
+  "art-e13": {
+    "bytes": 37024,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e13.webp"
+  },
+  "art-e14": {
+    "bytes": 40214,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e14.webp"
+  },
+  "art-e15": {
+    "bytes": 26200,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e15.webp"
+  },
+  "art-e16": {
+    "bytes": 46250,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e16.webp"
+  },
+  "art-e17": {
+    "bytes": 44004,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e17.webp"
+  },
+  "art-e18": {
+    "bytes": 43632,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e18.webp"
+  },
+  "art-e2": {
+    "bytes": 54612,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e2.webp"
+  },
+  "art-e3": {
+    "bytes": 29680,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e3.webp"
+  },
+  "art-e4": {
+    "bytes": 32532,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e4.webp"
+  },
+  "art-e5": {
+    "bytes": 42274,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e5.webp"
+  },
+  "art-e6": {
+    "bytes": 53902,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e6.webp"
+  },
+  "art-e7": {
+    "bytes": 59238,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e7.webp"
+  },
+  "art-e8": {
+    "bytes": 166510,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e8.webp"
+  },
+  "art-e9": {
+    "bytes": 57334,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-e9.webp"
+  },
+  "art-es1": {
+    "bytes": 64342,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-es1.webp"
+  },
+  "art-es2": {
+    "bytes": 62298,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-es2.webp"
+  },
+  "art-es3": {
+    "bytes": 170756,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-es3.webp"
+  },
+  "art-es4": {
+    "bytes": 61066,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-es4.webp"
+  },
+  "art-es5": {
+    "bytes": 53874,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-es5.webp"
+  },
+  "art-es6": {
+    "bytes": 62254,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-es6.webp"
+  },
+  "art-es7": {
+    "bytes": 31824,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-es7.webp"
+  },
+  "art-es8": {
+    "bytes": 40318,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-es8.webp"
+  },
+  "art-es9": {
+    "bytes": 31740,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-es9.webp"
+  },
+  "art-h1": {
+    "bytes": 39388,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h1.webp"
+  },
+  "art-h10": {
+    "bytes": 46398,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h10.webp"
+  },
+  "art-h11": {
+    "bytes": 53658,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h11.webp"
+  },
+  "art-h12": {
+    "bytes": 49390,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h12.webp"
+  },
+  "art-h13": {
+    "bytes": 29636,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h13.webp"
+  },
+  "art-h14": {
+    "bytes": 43944,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h14.webp"
+  },
+  "art-h15": {
+    "bytes": 29584,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h15.webp"
+  },
+  "art-h16": {
+    "bytes": 36194,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h16.webp"
+  },
+  "art-h17": {
+    "bytes": 37714,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h17.webp"
+  },
+  "art-h18": {
+    "bytes": 34752,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h18.webp"
+  },
+  "art-h2": {
+    "bytes": 43588,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h2.webp"
+  },
+  "art-h3": {
+    "bytes": 42578,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h3.webp"
+  },
+  "art-h4": {
+    "bytes": 35766,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h4.webp"
+  },
+  "art-h5": {
+    "bytes": 48512,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h5.webp"
+  },
+  "art-h6": {
+    "bytes": 43934,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h6.webp"
+  },
+  "art-h7": {
+    "bytes": 52614,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h7.webp"
+  },
+  "art-h8": {
+    "bytes": 43472,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h8.webp"
+  },
+  "art-h9": {
+    "bytes": 40888,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-h9.webp"
+  },
+  "art-hs1": {
+    "bytes": 100786,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-hs1.webp"
+  },
+  "art-hs2": {
+    "bytes": 72314,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-hs2.webp"
+  },
+  "art-hs3": {
+    "bytes": 73618,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-hs3.webp"
+  },
+  "art-hs4": {
+    "bytes": 95904,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-hs4.webp"
+  },
+  "art-hs5": {
+    "bytes": 57302,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-hs5.webp"
+  },
+  "art-hs6": {
+    "bytes": 45464,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-hs6.webp"
+  },
+  "art-hs7": {
+    "bytes": 43088,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-hs7.webp"
+  },
+  "art-hs8": {
+    "bytes": 38858,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-hs8.webp"
+  },
+  "art-hs9": {
+    "bytes": 34412,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-hs9.webp"
+  },
+  "art-struct-balista": {
+    "bytes": 44048,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-struct-balista.webp"
+  },
+  "art-struct-forja": {
+    "bytes": 45824,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-struct-forja.webp"
+  },
+  "art-struct-torre": {
+    "bytes": 42240,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-struct-torre.webp"
+  },
+  "art-struct-vazia": {
+    "bytes": 28830,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-struct-vazia.webp"
+  },
+  "art-undead": {
+    "bytes": 93780,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-undead.webp"
+  },
+  "art-v1": {
+    "bytes": 63682,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v1.webp"
+  },
+  "art-v10": {
+    "bytes": 44106,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v10.webp"
+  },
+  "art-v11": {
+    "bytes": 47958,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v11.webp"
+  },
+  "art-v12": {
+    "bytes": 42662,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v12.webp"
+  },
+  "art-v13": {
+    "bytes": 37156,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v13.webp"
+  },
+  "art-v14": {
+    "bytes": 41936,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v14.webp"
+  },
+  "art-v15": {
+    "bytes": 32802,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v15.webp"
+  },
+  "art-v16": {
+    "bytes": 42786,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v16.webp"
+  },
+  "art-v17": {
+    "bytes": 40846,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v17.webp"
+  },
+  "art-v18": {
+    "bytes": 45776,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v18.webp"
+  },
+  "art-v2": {
+    "bytes": 52790,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v2.webp"
+  },
+  "art-v3": {
+    "bytes": 62566,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v3.webp"
+  },
+  "art-v4": {
+    "bytes": 61652,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v4.webp"
+  },
+  "art-v5": {
+    "bytes": 63922,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v5.webp"
+  },
+  "art-v6": {
+    "bytes": 61716,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v6.webp"
+  },
+  "art-v7": {
+    "bytes": 84456,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v7.webp"
+  },
+  "art-v8": {
+    "bytes": 68800,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v8.webp"
+  },
+  "art-v9": {
+    "bytes": 39964,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-v9.webp"
+  },
+  "art-vs1": {
+    "bytes": 59882,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-vs1.webp"
+  },
+  "art-vs2": {
+    "bytes": 67010,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-vs2.webp"
+  },
+  "art-vs3": {
+    "bytes": 61372,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-vs3.webp"
+  },
+  "art-vs4": {
+    "bytes": 70386,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-vs4.webp"
+  },
+  "art-vs5": {
+    "bytes": 37486,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-vs5.webp"
+  },
+  "art-vs6": {
+    "bytes": 27708,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-vs6.webp"
+  },
+  "art-vs7": {
+    "bytes": 27988,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-vs7.webp"
+  },
+  "art-vs8": {
+    "bytes": 41070,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-vs8.webp"
+  },
+  "art-vs9": {
+    "bytes": 25696,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-vs9.webp"
+  },
+  "art-w1": {
+    "bytes": 63678,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w1.webp"
+  },
+  "art-w10": {
+    "bytes": 50396,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w10.webp"
+  },
+  "art-w11": {
+    "bytes": 50804,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w11.webp"
+  },
+  "art-w12": {
+    "bytes": 39744,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w12.webp"
+  },
+  "art-w13": {
+    "bytes": 41494,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w13.webp"
+  },
+  "art-w14": {
+    "bytes": 45918,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w14.webp"
+  },
+  "art-w15": {
+    "bytes": 38874,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w15.webp"
+  },
+  "art-w16": {
+    "bytes": 41232,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w16.webp"
+  },
+  "art-w17": {
+    "bytes": 38228,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w17.webp"
+  },
+  "art-w18": {
+    "bytes": 39700,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w18.webp"
+  },
+  "art-w2": {
+    "bytes": 41696,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w2.webp"
+  },
+  "art-w3": {
+    "bytes": 41912,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w3.webp"
+  },
+  "art-w4": {
+    "bytes": 52182,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w4.webp"
+  },
+  "art-w5": {
+    "bytes": 68702,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w5.webp"
+  },
+  "art-w6": {
+    "bytes": 54980,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w6.webp"
+  },
+  "art-w7": {
+    "bytes": 53324,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w7.webp"
+  },
+  "art-w8": {
+    "bytes": 51748,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w8.webp"
+  },
+  "art-w9": {
+    "bytes": 42096,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-w9.webp"
+  },
+  "art-ws1": {
+    "bytes": 72278,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ws1.webp"
+  },
+  "art-ws2": {
+    "bytes": 73462,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ws2.webp"
+  },
+  "art-ws3": {
+    "bytes": 60226,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ws3.webp"
+  },
+  "art-ws4": {
+    "bytes": 72864,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ws4.webp"
+  },
+  "art-ws5": {
+    "bytes": 45728,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ws5.webp"
+  },
+  "art-ws6": {
+    "bytes": 47742,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ws6.webp"
+  },
+  "art-ws7": {
+    "bytes": 33642,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ws7.webp"
+  },
+  "art-ws8": {
+    "bytes": 35972,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ws8.webp"
+  },
+  "art-ws9": {
+    "bytes": 27340,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/art-ws9.webp"
+  },
+  "hero-brunhilda": {
+    "bytes": 48174,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/hero-brunhilda.webp"
+  },
+  "hero-elf": {
+    "bytes": 98256,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/hero-elf.webp"
+  },
+  "hero-human": {
+    "bytes": 80582,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/hero-human.webp"
+  },
+  "hero-thorgar": {
+    "bytes": 49066,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/hero-thorgar.webp"
+  },
+  "hero-vampire": {
+    "bytes": 46900,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/hero-vampire.webp"
+  },
+  "hero-werewolf": {
+    "bytes": 86188,
+    "ext": "webp",
+    "kind": "art",
+    "publicPath": "/assets/extracted/cards/hero-werewolf.webp"
+  },
+  "hero:aldric": {
+    "bytes": 80582,
+    "ext": "webp",
+    "kind": "hero",
+    "publicPath": "/assets/extracted/heroes/aldric.webp"
+  },
+  "hero:brunhilda": {
+    "bytes": 48174,
+    "ext": "webp",
+    "kind": "hero",
+    "publicPath": "/assets/extracted/heroes/brunhilda.webp"
+  },
+  "hero:dracula": {
+    "bytes": 441696,
+    "ext": "webp",
+    "kind": "hero",
+    "publicPath": "/assets/extracted/heroes/dracula.webp"
+  },
+  "hero:fenris": {
+    "bytes": 86188,
+    "ext": "webp",
+    "kind": "hero",
+    "publicPath": "/assets/extracted/heroes/fenris.webp"
+  },
+  "hero:helena": {
+    "bytes": 512140,
+    "ext": "webp",
+    "kind": "hero",
+    "publicPath": "/assets/extracted/heroes/helena.webp"
+  },
+  "hero:kaelith": {
+    "bytes": 574482,
+    "ext": "webp",
+    "kind": "hero",
+    "publicPath": "/assets/extracted/heroes/kaelith.webp"
+  },
+  "hero:luna": {
+    "bytes": 545102,
+    "ext": "webp",
+    "kind": "hero",
+    "publicPath": "/assets/extracted/heroes/luna.webp"
+  },
+  "hero:noctis": {
+    "bytes": 46900,
+    "ext": "webp",
+    "kind": "hero",
+    "publicPath": "/assets/extracted/heroes/noctis.webp"
+  },
+  "hero:sylvaris": {
+    "bytes": 98256,
+    "ext": "webp",
+    "kind": "hero",
+    "publicPath": "/assets/extracted/heroes/sylvaris.webp"
+  },
+  "hero:thorgar": {
+    "bytes": 49066,
+    "ext": "webp",
+    "kind": "hero",
+    "publicPath": "/assets/extracted/heroes/thorgar.webp"
+  },
+  "misc:enemyHeroImg": {
+    "bytes": 98256,
+    "ext": "webp",
+    "kind": "misc",
+    "publicPath": "/assets/extracted/misc/enemyHeroImg.webp"
+  },
+  "misc:paImg": {
+    "bytes": 98256,
+    "ext": "webp",
+    "kind": "misc",
+    "publicPath": "/assets/extracted/misc/paImg.webp"
+  },
+  "misc:playerHeroImg": {
+    "bytes": 80582,
+    "ext": "webp",
+    "kind": "misc",
+    "publicPath": "/assets/extracted/misc/playerHeroImg.webp"
+  }
+}

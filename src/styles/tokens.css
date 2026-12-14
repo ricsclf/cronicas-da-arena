@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Guerra das Cinco Coroas — Design Tokens (Fonte única de verdade v2)
+   Espelhado de previa/code/tokens.css
+   ========================================================================== */
+
+:root {
+  --bg-deep: #0B1422;
+  --surface-primary: #14263F;
+  --surface-secondary: #203650;
+  --gold-imperial: #C5A562;
+  --gold-highlight: #EAD296;
+  --gold-antique: #785821;
+  --ivory: #E6D7B4;
+  --ivory-bright: #F7EEDB;
+  --hp-crimson: #A83B46;
+  --hp-crimson-deep: #5E1A22;
+  --lunar-blue: #5288C7;
+  --lunar-ice: #CFE4FF;
+  --elixir-amber: #D7A448;
+  --heroic-cyan: #54e0ff;
+
+  --glass-soft: rgba(9, 17, 30, 0.58);
+  --glass-panel: rgba(11, 20, 34, 0.78);
+  --glass-modal: rgba(8, 15, 28, 0.94);
+
+  --font-display: "Cinzel", Georgia, serif;
+  --font-ui: "Alegreya Sans", system-ui, sans-serif;
+  --font-narrative: "Alegreya", Georgia, serif;
+
+  --border-gold: 1px solid rgba(197, 165, 98, 0.54);
+  --border-gold-strong: 1.5px solid var(--gold-highlight);
+  --shadow-panel: 0 12px 32px rgba(4, 8, 16, 0.72), inset 0 1px 0 rgba(230, 215, 180, 0.14);
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  --z-stage: 1;
+  --z-ui: 10;
+  --z-hud: 30;
+  --z-modal: 80;
+  --z-toast: 110;
+
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 260ms;
+  --dur-sky: 1100ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg-deep);
+  color: var(--ivory);
+  font-family: var(--font-ui);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-highlight);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(7, 13, 24, 0.35);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 165, 98, 0.38);
+  border-radius: 999px;
+}

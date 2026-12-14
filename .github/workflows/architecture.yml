@@ -1,0 +1,25 @@
+name: Validar migração
+on:
+  pull_request:
+    branches: [main, develop, arch/vite-ts-migration, release/mvp-candidate]
+  push:
+    branches: [arch/vite-ts-migration, integration/p0, release/mvp-candidate]
+permissions:
+  contents: read
+jobs:
+  arquitetura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run sync:legacy
+      - run: git diff --exit-code --stat -- src/factions public/assets/extracted
+      - run: npm run build
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
