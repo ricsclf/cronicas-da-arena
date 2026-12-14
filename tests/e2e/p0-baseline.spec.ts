@@ -127,7 +127,7 @@ test.describe("Nova Arquitetura v2 (React Nativa sem Iframe + P1.2 Audio + P1.3 
 
       // Zero iframe em v2.html
       await expect(page.locator("iframe")).toHaveCount(0);
-      await expect(page.locator("h1")).toContainText("Guerra das Cinco Coroas");
+      await expect(page.locator("h1")).toContainText("The Fall of Asterian");
       await checkNoOverflow();
       await checkVisibleImagesLoaded();
 

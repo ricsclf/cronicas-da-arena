@@ -177,7 +177,7 @@ test.describe("P2.6 UI Autoritativa End-to-End (2 Navegadores + Firebase Emulato
       await guestPage.getByRole("button", { name: "Abandonar batalha" }).click();
       await expect(guestPage.locator('[data-screen="home"]')).toBeVisible({ timeout: 10_000 });
 
-      await expect(hostPage.getByRole("dialog", { name: "Vitória das Cinco Coroas!" })).toBeVisible({
+      await expect(hostPage.getByRole("dialog", { name: "Vitória de Asterian!" })).toBeVisible({
         timeout: 10_000,
       });
 

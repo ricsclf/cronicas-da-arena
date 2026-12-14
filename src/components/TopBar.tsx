@@ -24,9 +24,9 @@ export function TopBar() {
           type="button"
           className="g5c-brand-btn"
           onClick={() => navigationService.navigate("home")}
-          title="Guerra das Cinco Coroas — Início"
+          title="The Fall of Asterian — Início"
         >
-          <img src="/previa/marca.png" alt="Guerra das Cinco Coroas" />
+          <img src="/assets/logo-the-fall-of-asterian.png" alt="The Fall of Asterian" />
         </button>
 
         {nav.screen !== "home" && (

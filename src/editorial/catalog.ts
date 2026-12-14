@@ -720,7 +720,7 @@ export const EDITORIAL_OPEN_QUESTIONS: readonly string[] = [
 ];
 
 export const EDITORIAL_WORLD_META = {
-  title: "Guerra das Cinco Coroas",
+  title: "The Fall of Asterian",
   tagline: "Sobre os vestígios de Asterian, a disputa pelo éter e pelo tempo continua.",
   era: "Ano 137 após a Queda",
   kicker: "Codex de Asterian · Ano 137 pós-Queda",

@@ -186,7 +186,7 @@ test.describe("P2.4 Firebase Emulator Suite Oficial (Auth + RTDB)", () => {
       await guestPage.getByRole("button", { name: "Abandonar batalha" }).click();
       await expect(guestPage.locator('[data-screen="home"]')).toBeVisible();
 
-      await expect(hostPage.getByRole("dialog", { name: "Vitória das Cinco Coroas!" })).toBeVisible({
+      await expect(hostPage.getByRole("dialog", { name: "Vitória de Asterian!" })).toBeVisible({
         timeout: 10_000,
       });
 
@@ -204,7 +204,7 @@ test.describe("P2.4 Firebase Emulator Suite Oficial (Auth + RTDB)", () => {
       await hostPage.locator('[data-testid="pvp-join-room"]').click();
       await expect(hostPage.locator('[data-testid="pvp-enter-battle"]')).toBeVisible({ timeout: 10_000 });
       await hostPage.locator('[data-testid="pvp-enter-battle"]').click();
-      await expect(hostPage.getByRole("dialog", { name: "Vitória das Cinco Coroas!" })).toBeVisible({
+      await expect(hostPage.getByRole("dialog", { name: "Vitória de Asterian!" })).toBeVisible({
         timeout: 10_000,
       });
 
@@ -242,7 +242,7 @@ test.describe("P2.4 Firebase Emulator Suite Oficial (Auth + RTDB)", () => {
       await guestPage.keyboard.press("Escape");
       await guestPage.locator('[data-testid="pause-abandon"]').click();
       await guestPage.getByRole("button", { name: "Abandonar batalha" }).click();
-      await expect(hostPage.getByRole("dialog", { name: "Vitória das Cinco Coroas!" })).toBeVisible({
+      await expect(hostPage.getByRole("dialog", { name: "Vitória de Asterian!" })).toBeVisible({
         timeout: 10_000,
       });
 

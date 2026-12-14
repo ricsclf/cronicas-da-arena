@@ -13,7 +13,7 @@ test.describe("Release Candidate MVP (Entrada principal / React)", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.locator("iframe")).toHaveCount(0);
-    await expect(page.locator("h1")).toContainText("Guerra das Cinco Coroas");
+    await expect(page.locator("h1")).toContainText("The Fall of Asterian");
     await expect(page.locator('[data-home-faction="vampire"]')).toHaveText("Eterianos");
     await expect(page.locator('[data-home-faction="werewolf"]')).toHaveText("Orcs");
 
@@ -87,7 +87,7 @@ test.describe("Release Candidate MVP (Entrada principal / React)", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.locator("iframe")).toHaveCount(0);
-    await expect(page.locator("h1")).toContainText("Guerra das Cinco Coroas");
+    await expect(page.locator("h1")).toContainText("The Fall of Asterian");
     await assertNoOverflow();
 
     await page.goto("/#/modes", { waitUntil: "domcontentloaded" });

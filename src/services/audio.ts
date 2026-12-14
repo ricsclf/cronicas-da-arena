@@ -74,7 +74,7 @@ export const DEFAULT_AUDIO_PREFS: Readonly<AudioPrefs> = {
 export const AUDIO_TRACKS: readonly AudioTrackDef[] = [
   {
     id: "coroas",
-    name: "Guerra das Cinco Coroas (Tema)",
+    name: "The Fall of Asterian (Tema)",
     src: "/assets/trilha-cinco-coroas.mp3",
     contexts: ["menu", "combat"],
   },

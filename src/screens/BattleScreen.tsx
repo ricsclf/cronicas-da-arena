@@ -490,7 +490,7 @@ export function BattleScreen() {
         open={battle.phase === "over"}
         title={
           battle.result === "win"
-            ? "Vitória das Cinco Coroas!"
+            ? "Vitória de Asterian!"
             : battle.result === "draw"
               ? "Empate na Arena"
               : "Derrota no Campo"

@@ -33,7 +33,7 @@ export function CollectionScreen() {
     <section className="g5c-screen" data-screen="collection">
       <div className="g5c-screen-head">
         <div>
-          <p className="g5c-kicker">Grimório das Cinco Coroas</p>
+          <p className="g5c-kicker">Grimório de Asterian</p>
           <h1 className="g5c-title">
             Coleção ({progressionService.ownedTotal()}/135 cartas)
           </h1>

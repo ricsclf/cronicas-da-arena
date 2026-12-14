@@ -47,7 +47,7 @@ export function GachaScreen() {
     <section className="g5c-screen" data-screen="gacha">
       <div className="g5c-screen-head">
         <div>
-          <p className="g5c-kicker">Relicário das Cinco Coroas</p>
+          <p className="g5c-kicker">Relicário de Asterian</p>
           <h1 className="g5c-title">Invocações &amp; Fragmentos</h1>
         </div>
         <div className="g5c-row">
