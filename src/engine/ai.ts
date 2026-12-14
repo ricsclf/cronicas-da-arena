@@ -78,23 +78,19 @@ export function aiCardPriority(state: GameState, c: CardDef, ai: PlayerState, me
     if (c.spell === "swapGain") score = 100;
     if (c.spell === "aoeMinions5") score = foeHitN >= 2 ? 60 : 5;
     if (c.spell === "aoeAll5") score = foeHitN >= 1 ? 55 : 20;
-    if (c.spell === "blessingBlast")
-      score = foeHitN
-        ? spellAffectable(me).some((t) => Math.max(0, 14 + ai.bcThisTurn - t.def) >= t.hp)
-          ? 58
-          : 42
-        : 4;
+    if (c.spell === "blessingHeal") score = ai.hp <= 14 ? 52 : ai.hp <= 20 ? 34 : 18;
     if (c.spell === "draw5") score = ai.hand.length <= 3 ? 50 : 15;
     if (c.spell === "drainNext2") score = 30;
     if (c.spell === "zeroNext") score = me.elixir >= 5 ? 65 : 25;
     if (c.spell === "bloodNova") score = foeHitN >= 2 || me.hp <= 6 ? 62 : 18;
-    if (c.spell === "crimsonWard") score = foeHitN >= 2 ? 46 : foeHitN === 1 ? 28 : 4;
+    if (c.spell === "crimsonWard") score = ai.hp <= 12 ? 52 : ai.hp <= 20 ? 36 : 20;
     if (c.spell === "finalSacrifice") {
       const allySumAI = spellAffectable(ai).reduce((s, x) => s + x.cost, 0);
       score = allySumAI >= 5 && (foeHitN >= 1 || allySumAI >= me.hp) ? 68 : 6;
     }
     if (c.spell === "moonFury") score = foeHitN >= 1 ? 58 : (inWin ? 10 : 7) >= me.hp ? 62 : 22;
-    if (c.spell === "moonDraw") score = ai.hand.length <= 3 ? 52 : 20;
+    if (c.spell === "huntHowl") score = allyHitN >= 1 && foeHitN >= 1 ? 58 : 10;
+    if (c.spell === "warHowl") score = allyHitN >= 2 ? 56 : allyHitN === 1 ? 34 : 4;
     if (c.spell === "advance6") score = (state.hour === 18 || state.hour === 21) && ai.board.length ? 64 : 12;
     if (c.spell === "buffAllAtk1") score = allyHitN >= 2 ? 44 : allyHitN === 1 ? 22 : 4;
     if (c.spell === "purgeKeepHighest") {
@@ -102,18 +98,18 @@ export function aiCardPriority(state: GameState, c: CardDef, ai: PlayerState, me
       const foeSumP = spellAffectable(me).reduce((s, x) => s + x.cost, 0);
       score = foeHitN >= 2 && foeSumP > mySumP ? 63 : 8;
     }
-    if (c.spell === "elixirNext4") score = 34;
+    if (c.spell === "elixirNext3") score = 30;
     if (c.spell === "drainNova") score = foeHitN >= 2 || me.hp <= 6 ? 61 : foeHitN === 1 ? 40 : 16;
-    if (c.spell === "moonWard") score = foeHitN >= 2 ? 56 : foeHitN === 1 ? 34 : 4;
+    if (c.spell === "moonWard") score = foeHitN >= 1 && allyHitN >= 1 ? 48 : 8;
     if (c.spell === "forcedMarch") score = foeHitN >= 2 ? 52 : foeHitN === 1 ? 30 : 4;
     if (c.spell === "peaceTreaty") score = ai.hp <= 12 ? 56 : ai.hp <= 18 ? 26 : 10;
     if (c.spell === "royalDecree") {
-      const rdN = spellAffectable(me).filter((t) => t.atk <= 6).length;
+      const rdN = spellAffectable(me).filter((t) => t.atk <= 4).length;
       score = rdN >= 2 ? 62 : rdN === 1 ? 32 : 4;
     }
     if (c.spell === "lifeSeed") score = ai.hp <= 10 ? 50 : ai.hand.length <= 3 ? 34 : 16;
     if (c.spell === "thornWeb")
-      score = spellAffectable(me).some((t) => Math.max(0, 10 - t.def) >= t.hp) ? 54 : foeHitN ? 38 : 4;
+      score = spellAffectable(me).some((t) => Math.max(0, 4 - t.def) >= t.hp) ? 50 : foeHitN ? 30 : 4;
     if (c.spell === "moonBlessing")
       score = allyHitN >= 2 ? (isDaytime(state.hour) ? 56 : 46) : allyHitN === 1 ? 22 : 4;
     if (c.spell === "vampBite") score = foeHitN ? (ai.hp <= 12 ? 50 : 40) : 8;
@@ -126,7 +122,6 @@ export function aiCardPriority(state: GameState, c: CardDef, ai: PlayerState, me
     if (c.spell === "bloodMoon") score = foeHitN ? (inWin ? 56 : 46) : 4;
 
     const aiSt = ai.structure;
-    if (c.spell === "structRepair2") score = aiSt && aiSt.durability < aiSt.maxDurability ? 44 : 6;
     if (c.spell === "blueprintDraw") score = (ai.hand.length <= 3 ? 50 : 34) + (aiSt ? 0 : 6);
     if (c.spell === "structOverload")
       score = !aiSt
@@ -256,10 +251,11 @@ export function aiCardPriorityHard(state: GameState, c: CardDef, ai: PlayerState
             : me.hp <= (isMidnightWindow(state) ? 10 : 7)
               ? 86
               : 20;
-    else if (c.spell === "blessingBlast") s = me.board.length ? 66 : 4;
+    else if (c.spell === "blessingHeal") s = ai.hp <= 12 ? 72 : ai.hp <= 20 ? 48 : 24;
     else if (c.spell === "moonWard") s = me.board.length >= 2 ? 74 : me.board.length === 1 ? 40 : 4;
     else if (c.spell === "draw5") s = ai.hand.length <= 3 ? 70 : ai.hand.length <= 5 ? 32 : 4;
-    else if (c.spell === "moonDraw") s = ai.hand.length <= 3 ? 68 : 20;
+    else if (c.spell === "huntHowl") s = ai.board.length && me.board.length ? 74 : 12;
+    else if (c.spell === "warHowl") s = ai.board.length >= 2 ? 72 : ai.board.length === 1 ? 44 : 4;
     else if (c.spell === "drainNext2") {
       s =
         state.hour === 18 && me.race === "werewolf"
@@ -348,20 +344,19 @@ export function aiEchoHasValue(state: GameState, ai: PlayerState, me: PlayerStat
 export function aiCardHasNoValue(state: GameState, c: CardDef | null | undefined, ai: PlayerState, me: PlayerState): boolean {
   if (!c) return true;
   if ((c.spell === "aoeAll5" || c.spell === "aoeMinions5") && isMidnightWindow(state) && me.race === "werewolf") {
-    const dmg = c.spell === "aoeAll5" ? 10 : 5;
+    const dmg = c.spell === "aoeAll5" ? 5 : 3;
     const killsW = me.board.filter((t) => Math.max(0, dmg - t.def) >= t.hp).length;
-    const heroLethalW = c.spell === "aoeAll5" && me.hp <= 10;
+    const heroLethalW = c.spell === "aoeAll5" && me.hp <= 5;
     if (killsW < 2 && !heroLethalW) return true;
   }
   if (c.spell === "draw5") return ai.hand.length > 6;
-  if (c.spell === "moonDraw") return ai.hand.length >= 7;
-  if (c.spell === "blessingBlast") return me.board.length === 0;
-  if (c.spell === "crimsonWard" || c.spell === "forcedMarch") return me.board.length === 0;
-  if (c.spell === "moonWard") return me.board.length === 0;
+  if (c.spell === "huntHowl" || c.spell === "warHowl") return ai.board.length === 0;
+  if (c.spell === "forcedMarch") return me.board.length === 0;
+  if (c.spell === "moonWard") return me.board.length === 0 || ai.board.length === 0;
   if (c.spell === "buffAllAtk1") return ai.board.length === 0;
   if (c.spell === "moonBlessing") return ai.board.length === 0;
   if (c.spell === "bloodMoon") return me.board.length === 0;
-  if (c.spell === "royalDecree") return !me.board.some((t) => t.atk <= 6);
+  if (c.spell === "royalDecree") return !me.board.some((t) => t.atk <= 4);
   if (c.spell === "thornWeb" || c.spell === "vampBite" || c.spell === "wildBite") return me.board.length === 0;
   if (c.spell === "bloodPact") return ai.board.length === 0 || ai.hand.length >= 7;
   if (c.spell === "peaceTreaty") return ai.hp >= ai.maxHp && ai.hand.length > 5;
@@ -401,16 +396,12 @@ export function aiCardHasNoValue(state: GameState, c: CardDef | null | undefined
   if (c.spell === "moonFury") return me.board.length === 0 && me.hp > (isMidnightWindow(state) ? 10 : 7);
 
   if (
-    (c.spell === "structRepair2" ||
-      c.spell === "structOverload" ||
+    (c.spell === "structOverload" ||
       c.spell === "solidFoundation" ||
       c.spell === "controlledDemo" ||
       c.spell === "masterpiece") &&
     !ai.structure
   ) {
-    return true;
-  }
-  if (c.spell === "structRepair2" && ai.structure && ai.structure.durability >= ai.structure.maxDurability) {
     return true;
   }
   if ((c.spell === "rockRain" || c.spell === "stoneWall" || c.spell === "earthquake") && me.board.length === 0) {
