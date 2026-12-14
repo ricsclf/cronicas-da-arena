@@ -1,13 +1,18 @@
-import { useState } from "react";
-import { HEROES_BY_ID, HERO_IDS_BY_FACTION, KEYWORDS } from "@factions/index";
-import { CLOCK_PERIODS, FACTION_NARRATIVE, HERO_NARRATIVE, orderedFactions, TIMELINE_EVENTS } from "@factions/narrative";
+import { useState, useSyncExternalStore } from "react";
+import { HERO_IDS_BY_FACTION } from "@factions/index";
+import { orderedFactions } from "@factions/narrative";
+import { editorialService } from "@editorial/service";
 import { Badge } from "@components/Badge";
 
 type RulesTab = "overview" | "factions" | "heroes" | "keywords" | "lore";
 
 export function RulesScreen() {
+  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const [tab, setTab] = useState<RulesTab>("overview");
   const factions = orderedFactions();
+  const clockPeriods = editorialService.getClockPeriods();
+  const keywords = editorialService.getKeywords();
+  const timelineEvents = editorialService.getTimelineEvents();
 
   return (
     <section className="g5c-screen" data-screen="rules">
@@ -31,6 +36,7 @@ export function RulesScreen() {
           <button
             key={id}
             type="button"
+            data-rules-tab={id}
             className={`g5c-pill-btn ${tab === id ? "is-active" : ""}`.trim()}
             onClick={() => setTab(id)}
           >
@@ -48,7 +54,7 @@ export function RulesScreen() {
               O relógio avança <strong>+3h por rodada</strong>, alternando sinergias entre Dia (06h–17:59) e Noite (18h–05:59).
             </p>
             <div className="g5c-grid-2">
-              {CLOCK_PERIODS.map((p) => (
+              {clockPeriods.map((p) => (
                 <div key={p.id} className="g5c-modal-detail" style={{ margin: 0 }}>
                   <strong style={{ color: "var(--gold-highlight)" }}>{p.label}</strong>
                   <div style={{ fontSize: "0.84rem", marginTop: 4 }}>{p.ruleNote}</div>
@@ -61,7 +67,7 @@ export function RulesScreen() {
         {tab === "factions" && (
           <div className="g5c-grid-2">
             {factions.map((fid) => {
-              const f = FACTION_NARRATIVE[fid];
+              const f = editorialService.getFactionNarrative(fid);
               return (
                 <div key={fid} className="g5c-modal-detail" style={{ margin: 0 }}>
                   <div className="g5c-row g5c-row--between">
@@ -81,20 +87,20 @@ export function RulesScreen() {
         {tab === "heroes" && (
           <div className="g5c-grid-2">
             {factions.flatMap((fid) => HERO_IDS_BY_FACTION[fid]).map((hid) => {
-              const h = HEROES_BY_ID[hid];
-              const hn = HERO_NARRATIVE[hid];
+              const h = editorialService.getHeroPresentationDef(hid);
+              const hn = editorialService.getHeroNarrative(hid);
               return (
                 <div key={hid} className="g5c-modal-detail" style={{ margin: 0 }}>
                   <div className="g5c-row g5c-row--between">
-                    <strong>{h.name}</strong>
+                    <strong>{h?.name ?? hid}</strong>
                     <Badge tone={hn?.tier === "heroic" ? "heroic" : "gold"}>
                       {hn?.tier === "heroic" ? "Heroico" : "Base"}
                     </Badge>
                   </div>
                   <div style={{ fontSize: "0.84rem", color: "var(--gold-highlight)", marginTop: 4 }}>
-                    {h.powerName}
+                    {h?.powerName}
                   </div>
-                  <p style={{ margin: "4px 0 0", fontSize: "0.85rem" }}>{h.powerText}</p>
+                  <p style={{ margin: "4px 0 0", fontSize: "0.85rem" }}>{h?.powerText}</p>
                 </div>
               );
             })}
@@ -103,7 +109,7 @@ export function RulesScreen() {
 
         {tab === "keywords" && (
           <div className="g5c-grid-2">
-            {Object.entries(KEYWORDS).map(([name, desc]) => (
+            {Object.entries(keywords).map(([name, desc]) => (
               <div key={name} className="g5c-modal-detail" style={{ margin: 0 }}>
                 <strong style={{ color: "var(--gold-highlight)" }}>{name}</strong>
                 <div style={{ fontSize: "0.86rem", marginTop: 4 }}>{desc}</div>
@@ -114,7 +120,7 @@ export function RulesScreen() {
 
         {tab === "lore" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {TIMELINE_EVENTS.map((ev) => (
+            {timelineEvents.map((ev) => (
               <div key={ev.period} className="g5c-modal-detail" style={{ margin: 0 }}>
                 <strong style={{ color: "var(--gold-highlight)" }}>{ev.period}</strong>
                 <p style={{ margin: "4px 0" }}>{ev.fact}</p>

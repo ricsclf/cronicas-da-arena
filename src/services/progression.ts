@@ -9,6 +9,7 @@ import {
 } from "@factions/index";
 import type { CardDef, DifficultyId, FactionId } from "@factions/types";
 import type { StorageLike } from "@services/audio";
+import { editorialService } from "@editorial/service";
 
 export const PROG_KEY = "cronicas-da-arena-progresso-v1";
 export const DECKS_KEY = "cronicas-da-arena-decks-v1";
@@ -29,8 +30,8 @@ export const RACE_UNLOCK_PHASE: Record<FactionId, number> = {
 export const FRAG_NAME: Record<FactionId, string> = {
   elf: "Fragmentos Élficos",
   human: "Fragmentos Humanos",
-  vampire: "Fragmentos Vampíricos",
-  werewolf: "Fragmentos Lobisomens",
+  vampire: "Fragmentos Eterianos",
+  werewolf: "Fragmentos Orcs",
   dwarf: "Fragmentos Anões",
 };
 
@@ -409,7 +410,7 @@ export function validateDeckSelection(race: FactionId, cardIds: string[], owned:
   for (const id of cardIds) {
     const def = CARDS_BY_ID[id];
     if (!def || def.race !== race) {
-      return { valid: false, minions, spells, error: `Carta inválida para ${FACTION_LABELS[race]}: ${id}.` };
+      return { valid: false, minions, spells, error: `Carta inválida para ${editorialService.getFactionLabel(race)}: ${id}.` };
     }
     if (!owned[id]) {
       return { valid: false, minions, spells, error: `Você ainda não possui ${def.name} na coleção.` };
@@ -653,7 +654,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
 
     saveDeck(race: FactionId, cardIds: string[]): { ok: boolean; error?: string } {
       if (!isRaceUnlocked(race)) {
-        return { ok: false, error: `Desbloqueie os ${FACTION_LABELS[race]} no tutorial primeiro.` };
+        return { ok: false, error: `Desbloqueie os ${editorialService.getFactionLabel(race)} no tutorial primeiro.` };
       }
       const validation = validateDeckSelection(race, cardIds, prog.owned);
       if (!validation.valid) {
@@ -698,7 +699,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
           emit();
           return {
             ok: true,
-            message: `Dia 30 do login: ${HEROES_BY_ID[picked]?.name ?? picked} desbloqueado!`,
+            message: `Dia 30 do login: ${editorialService.getHeroPresentationDef(picked)?.name ?? HEROES_BY_ID[picked]?.name ?? picked} desbloqueado!`,
           };
         }
         prog.gold += 200;
@@ -773,7 +774,10 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
       prog.pass.claimed[String(level)] = 1;
       persistProg();
       emit();
-      return { ok: true, message: `Nível ${level} resgatado: ${selected.name} entrou na coleção!` };
+      return {
+        ok: true,
+        message: `Nível ${level} resgatado: ${editorialService.getCardPresentation(selected)?.name ?? selected.name} entrou na coleção!`,
+      };
     },
 
     pullGacha(race: FactionId, count: 1 | 10): { ok: boolean; items: GachaRevealItem[]; message: string } {
@@ -781,7 +785,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
         return {
           ok: false,
           items: [],
-          message: `Conclua a Fase ${RACE_UNLOCK_PHASE[race]} do tutorial para desbloquear ${FACTION_LABELS[race]}.`,
+          message: `Conclua a Fase ${RACE_UNLOCK_PHASE[race]} do tutorial para desbloquear ${editorialService.getFactionLabel(race)}.`,
         };
       }
 
@@ -887,8 +891,8 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
         items: reveals,
         message:
           count === 1
-            ? `Invocação em ${FACTION_LABELS[race]} concluída!`
-            : `10 invocações: ${newCount} item(ns) novo(s) e +${fragGain} ${FRAG_NAME[race]}.`,
+            ? `Invocação em ${editorialService.getFactionLabel(race)} concluída!`
+            : `10 invocações: ${newCount} item(ns) novo(s) e +${fragGain} ${editorialService.getFragName(race)}.`,
       };
     },
 
@@ -897,25 +901,26 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
       target: { kind: "card"; cardId: string } | { kind: "hero"; heroId: string },
     ): { ok: boolean; message: string } {
       if (!isRaceUnlocked(race)) {
-        return { ok: false, message: `Raça ${FACTION_LABELS[race]} ainda bloqueada.` };
+        return { ok: false, message: `Raça ${editorialService.getFactionLabel(race)} ainda bloqueada.` };
       }
 
       if (target.kind === "hero") {
-        const hero = HEROES_BY_ID[target.heroId];
+        const hero = editorialService.getHeroPresentationDef(target.heroId) ?? HEROES_BY_ID[target.heroId];
         if (!hero || hero.race !== race) return { ok: false, message: "Herói inválido para esta facção." };
         if (prog.heroes[hero.id]) return { ok: false, message: `${hero.name} já está desbloqueado.` };
         const cost = 100;
+        const fragLabel = editorialService.getFragName(race);
         if (prog.frag[race] < cost) {
-          return { ok: false, message: `Faltam ${FRAG_NAME[race]}: custa ${cost} e você tem ${prog.frag[race]}.` };
+          return { ok: false, message: `Faltam ${fragLabel}: custa ${cost} e você tem ${prog.frag[race]}.` };
         }
         prog.frag[race] -= cost;
         prog.heroes[hero.id] = 1;
         persistProg();
         emit();
-        return { ok: true, message: `${hero.name} desbloqueado por ${cost} ${FRAG_NAME[race]}!` };
+        return { ok: true, message: `${hero.name} desbloqueado por ${cost} ${fragLabel}!` };
       }
 
-      const card = CARDS_BY_ID[target.cardId];
+      const card = editorialService.getCardPresentation(target.cardId) ?? CARDS_BY_ID[target.cardId];
       if (!card || card.race !== race) return { ok: false, message: "Carta inválida." };
       if (prog.owned[card.id]) return { ok: false, message: `${card.name} já está na coleção.` };
       const r = cardRarity(card.id);
@@ -923,14 +928,15 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
         return { ok: false, message: "Apenas cartas épicas e lendárias ficam na loja de fragmentos." };
       }
       const cost = r === "epica" ? 50 : 100;
+      const fragLabel = editorialService.getFragName(race);
       if (prog.frag[race] < cost) {
-        return { ok: false, message: `Faltam ${FRAG_NAME[race]}: custa ${cost} e você tem ${prog.frag[race]}.` };
+        return { ok: false, message: `Faltam ${fragLabel}: custa ${cost} e você tem ${prog.frag[race]}.` };
       }
       prog.frag[race] -= cost;
       prog.owned[card.id] = 1;
       persistProg();
       emit();
-      return { ok: true, message: `${card.name} desbloqueada por ${cost} ${FRAG_NAME[race]}!` };
+      return { ok: true, message: `${card.name} desbloqueada por ${cost} ${fragLabel}!` };
     },
 
     redeemVeteranPack(): { ok: boolean; message: string } {
@@ -1024,7 +1030,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
             });
             prog.freePulls[unlockedRace] = (prog.freePulls[unlockedRace] || 0) + 10;
             rewardsText.push(
-              `Fase ${phase} concluída: ${FACTION_LABELS[unlockedRace]} desbloqueados + 10 invocações grátis.`,
+              `Fase ${phase} concluída: ${editorialService.getFactionLabel(unlockedRace)} desbloqueados + 10 invocações grátis.`,
             );
           } else {
             prog.gold += 100;

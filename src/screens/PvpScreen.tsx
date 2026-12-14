@@ -1,6 +1,7 @@
 import { useState, useSyncExternalStore } from "react";
-import { FACTION_IDS, FACTION_LABELS, HEROES_BY_ID, HERO_IDS_BY_FACTION } from "@factions/index";
+import { FACTION_IDS, HERO_IDS_BY_FACTION } from "@factions/index";
 import type { FactionId } from "@factions/types";
+import { editorialService } from "@editorial/service";
 import { Badge } from "@components/Badge";
 import { Button } from "@components/Button";
 import {
@@ -14,6 +15,7 @@ import { progressionService } from "@services/progression";
 import { toastService } from "@services/toast";
 
 export function PvpScreen() {
+  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const nav = useSyncExternalStore(navigationService.subscribe, navigationService.getSnapshot);
   useSyncExternalStore(progressionService.subscribe, progressionService.getSnapshot);
   const pvp = useSyncExternalStore(pvpController.subscribe, pvpController.getSnapshot);
@@ -44,6 +46,7 @@ export function PvpScreen() {
           <div className="g5c-row" style={{ marginTop: 8 }}>
             {FACTION_IDS.map((r) => {
               const unlocked = progressionService.isRaceUnlocked(r);
+              const label = editorialService.getFactionLabel(r);
               return (
                 <button
                   key={r}
@@ -51,7 +54,7 @@ export function PvpScreen() {
                   className={`g5c-pill-btn ${race === r ? "is-active" : ""}`.trim()}
                   onClick={() => {
                     if (!unlocked) {
-                      toastService.show(`Desbloqueie ${FACTION_LABELS[r]} no tutorial primeiro.`, "warn");
+                      toastService.show(`Desbloqueie ${label} no tutorial primeiro.`, "warn");
                       return;
                     }
                     setRace(r);
@@ -59,7 +62,7 @@ export function PvpScreen() {
                   }}
                 >
                   {!unlocked && <span aria-hidden="true">🔒</span>}
-                  <span>{FACTION_LABELS[r]}</span>
+                  <span>{label}</span>
                 </button>
               );
             })}
@@ -67,7 +70,8 @@ export function PvpScreen() {
 
           <div className="g5c-row" style={{ marginTop: 8 }}>
             {HERO_IDS_BY_FACTION[race].map((hid) => {
-              const h = HEROES_BY_ID[hid];
+              const h = editorialService.getHeroPresentationDef(hid);
+              const hName = h?.name ?? hid;
               const hUnlocked = progressionService.isHeroUnlocked(hid);
               return (
                 <button
@@ -77,7 +81,7 @@ export function PvpScreen() {
                   disabled={!hUnlocked}
                   onClick={() => navigationService.selectHero(hid)}
                 >
-                  {hUnlocked ? h.name : `🔒 ${h.name}`}
+                  {hUnlocked ? hName : `🔒 ${hName}`}
                 </button>
               );
             })}

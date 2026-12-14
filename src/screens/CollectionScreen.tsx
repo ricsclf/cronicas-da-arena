@@ -1,6 +1,8 @@
 import { useState, useSyncExternalStore } from "react";
-import { CARDS_BY_FACTION, FACTION_IDS, FACTION_LABELS } from "@factions/index";
-import type { CardDef, FactionId } from "@factions/types";
+import { FACTION_IDS } from "@factions/index";
+import type { FactionId } from "@factions/types";
+import { editorialService } from "@editorial/service";
+import type { EditorialCardDef } from "@editorial/types";
 import { Badge } from "@components/Badge";
 import { Button } from "@components/Button";
 import { CardTile } from "@components/CardTile";
@@ -9,14 +11,15 @@ import { navigationService } from "@services/navigation";
 import { cardRarity, progressionService, RARITY_INFO } from "@services/progression";
 
 export function CollectionScreen() {
+  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const nav = useSyncExternalStore(navigationService.subscribe, navigationService.getSnapshot);
   const progSnap = useSyncExternalStore(progressionService.subscribe, progressionService.getSnapshot);
   const [race, setRace] = useState<FactionId>(nav.selectedFaction);
   const [kindFilter, setKindFilter] = useState<"all" | "minion" | "spell">("all");
   const [ownershipFilter, setOwnershipFilter] = useState<"all" | "owned" | "missing">("all");
-  const [inspected, setInspected] = useState<CardDef | null>(null);
+  const [inspected, setInspected] = useState<EditorialCardDef | null>(null);
 
-  const raceCards = CARDS_BY_FACTION[race];
+  const raceCards = editorialService.getCardsByFaction(race);
   const filtered = raceCards.filter((card) => {
     if (kindFilter !== "all" && card.kind !== kindFilter) return false;
     const isOwned = Boolean(progSnap.prog.owned[card.id]);
@@ -50,7 +53,7 @@ export function CollectionScreen() {
               aria-pressed={race === r}
               onClick={() => setRace(r)}
             >
-              {FACTION_LABELS[r]} ({progressionService.ownedInRace(r)}/27)
+              {editorialService.getFactionLabel(r)} ({progressionService.ownedInRace(r)}/27)
             </button>
           ))}
         </div>
@@ -99,9 +102,15 @@ export function CollectionScreen() {
         {inspected && (
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <div className="g5c-row">
-              <Badge tone="gold">{FACTION_LABELS[inspected.race]}</Badge>
+              <Badge tone="gold">{editorialService.getFactionLabel(inspected.race)}</Badge>
               <Badge tone="lunar">{RARITY_INFO[cardRarity(inspected.id)].name}</Badge>
               <Badge tone="gold">{inspected.cost} Elixir</Badge>
+              {inspected.editorial.role && (
+                <Badge tone="lunar">{inspected.editorial.role}</Badge>
+              )}
+              {inspected.editorial.artStatus !== "Aprovada" && (
+                <Badge tone="crimson">{inspected.editorial.artStatus}</Badge>
+              )}
             </div>
             <img
               src={inspected.artPath ?? `/previa/art/race-${inspected.race}.webp`}
@@ -116,6 +125,10 @@ export function CollectionScreen() {
             <p className="g5c-modal-copy" style={{ margin: 0 }}>
               {inspected.detail || inspected.text || "Carta tática sem texto adicional."}
             </p>
+            <div style={{ fontSize: "0.78rem", color: "rgba(230,215,180,0.72)" }}>
+              Códice: <code>{inspected.editorial.encyclopedia.canonId}</code> · Afinidade:{" "}
+              {inspected.editorial.encyclopedia.affinity}
+            </div>
           </div>
         )}
       </Modal>

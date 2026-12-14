@@ -1,6 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import gsap from "gsap";
-import { FACTION_NARRATIVE } from "@factions/narrative";
+import { editorialService } from "@editorial/service";
 import type { FactionId } from "@factions/types";
 import { HeroPortrait } from "@components/HeroPortrait";
 import { visualPrefsService } from "@services/visualPrefs";
@@ -21,12 +21,16 @@ export interface CinematicBackdropProps {
 }
 
 export function CinematicBackdrop({ faction, heroId, showHero, dimmed }: CinematicBackdropProps) {
+  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const quality = useSyncExternalStore(visualPrefsService.subscribe, visualPrefsService.getSnapshot);
   const scenarioRef = useRef<HTMLImageElement | null>(null);
   const heroStageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  const factionMeta = FACTION_NARRATIVE[faction];
+  const factionMeta = editorialService.getFactionNarrative(faction);
+  const heroMeta = editorialService.getHeroNarrative(heroId);
+  const showHeroPortraitStage =
+    showHero && heroMeta.fullBodySrc !== factionMeta.scenarioSrc;
 
   // Parallax discreto por ponteiro (desativado em qualidade "off" ou "reduced")
   useEffect(() => {
@@ -146,7 +150,7 @@ export function CinematicBackdrop({ faction, heroId, showHero, dimmed }: Cinemat
         <canvas ref={canvasRef} className="g5c-backdrop-canvas" />
       </div>
 
-      {showHero && (
+      {showHeroPortraitStage && (
         <div ref={heroStageRef} className="g5c-backdrop-hero-stage" aria-hidden="true">
           <HeroPortrait heroId={heroId} variant="full" />
         </div>

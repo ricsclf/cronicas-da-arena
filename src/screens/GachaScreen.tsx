@@ -1,19 +1,12 @@
 import { useState, useSyncExternalStore } from "react";
-import {
-  CARDS_BY_FACTION,
-  CARDS_BY_ID,
-  FACTION_LABELS,
-  HEROES_BY_ID,
-  SECOND_HERO_BY_FACTION,
-} from "@factions/index";
-import { FACTION_NARRATIVE, HERO_NARRATIVE } from "@factions/narrative";
+import { SECOND_HERO_BY_FACTION } from "@factions/index";
 import type { FactionId } from "@factions/types";
+import { editorialService } from "@editorial/service";
 import { Badge, ResourceIndicator } from "@components/Badge";
 import { Button } from "@components/Button";
 import { audioService } from "@services/audio";
 import {
   cardRarity,
-  FRAG_NAME,
   progressionService,
   RACE_ORDER,
   RARITY_INFO,
@@ -21,16 +14,20 @@ import {
 import { toastService } from "@services/toast";
 
 export function GachaScreen() {
+  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const progSnap = useSyncExternalStore(progressionService.subscribe, progressionService.getSnapshot);
   const [race, setRace] = useState<FactionId>("elf");
 
   const activeRace: FactionId = progressionService.isRaceUnlocked(race) ? race : "elf";
+  const activeFactionLabel = editorialService.getFactionLabel(activeRace);
+  const activeFragName = editorialService.getFragName(activeRace);
+  const activeFactionNarr = editorialService.getFactionNarrative(activeRace);
   const secondHeroId = SECOND_HERO_BY_FACTION[activeRace];
-  const secondHero = HEROES_BY_ID[secondHeroId];
+  const secondHero = editorialService.getHeroPresentationDef(secondHeroId);
   const free = progSnap.prog.freePulls[activeRace] || 0;
   const frags = progSnap.prog.frag[activeRace] || 0;
 
-  const shopItems = CARDS_BY_FACTION[activeRace].filter((c) => {
+  const shopItems = editorialService.getCardsByFaction(activeRace).filter((c) => {
     const r = cardRarity(c.id);
     return r === "epica" || r === "lendaria";
   });
@@ -54,7 +51,7 @@ export function GachaScreen() {
         </div>
         <div className="g5c-row">
           <ResourceIndicator icon="🪙" label="Ouro" value={progSnap.prog.gold} />
-          <ResourceIndicator icon="◆" label={FRAG_NAME[activeRace]} value={frags} />
+          <ResourceIndicator icon="◆" label={activeFragName} value={frags} />
         </div>
       </div>
 
@@ -62,6 +59,7 @@ export function GachaScreen() {
         <div className="g5c-row">
           {RACE_ORDER.map((r) => {
             const unlocked = progressionService.isRaceUnlocked(r);
+            const label = editorialService.getFactionLabel(r);
             return (
               <button
                 key={r}
@@ -70,14 +68,14 @@ export function GachaScreen() {
                 className={`g5c-pill-btn ${activeRace === r ? "is-active" : ""}`.trim()}
                 onClick={() => {
                   if (!unlocked) {
-                    toastService.show(`Conclua o tutorial para abrir o banner de ${FACTION_LABELS[r]}.`, "warn");
+                    toastService.show(`Conclua o tutorial para abrir o banner de ${label}.`, "warn");
                     return;
                   }
                   setRace(r);
                 }}
               >
                 {!unlocked && <span aria-hidden="true">🔒</span>}
-                <span>{FACTION_LABELS[r]}</span>
+                <span>{label}</span>
               </button>
             );
           })}
@@ -85,7 +83,7 @@ export function GachaScreen() {
 
         <div className="g5c-grid-2">
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <h2 className="g5c-modal-title">Banner · {FACTION_LABELS[activeRace]}</h2>
+            <h2 className="g5c-modal-title">Banner · {activeFactionLabel}</h2>
             <p className="g5c-modal-copy" style={{ margin: 0, fontSize: "0.94rem" }}>
               Chances: Comum 50% · Incomum 35% · Rara 10% · Épica 4% · Lendária/Heroico 1%.
               Pacote de 10 garante ao menos 1 Épica, Lendária ou Herói Heroico (<b>{secondHero?.name}</b>).
@@ -105,8 +103,8 @@ export function GachaScreen() {
           </div>
 
           <img
-            src={FACTION_NARRATIVE[activeRace].crownArtSrc}
-            alt={`Relicário ${FACTION_LABELS[activeRace]}`}
+            src={activeFactionNarr.crownArtSrc}
+            alt={`Relicário ${activeFactionLabel}`}
             style={{ width: "100%", maxHeight: 210, objectFit: "cover", borderRadius: 12 }}
           />
         </div>
@@ -118,8 +116,9 @@ export function GachaScreen() {
             </h3>
             <div className="g5c-grid-cards">
               {progSnap.lastReveal.map((item, idx) => {
-                const hero = item.heroId ? HEROES_BY_ID[item.heroId] : null;
-                const card = !hero ? CARDS_BY_ID[item.id] : null;
+                const hero = item.heroId ? editorialService.getHeroPresentationDef(item.heroId) : null;
+                const heroNarr = item.heroId ? editorialService.getHeroNarrative(item.heroId) : null;
+                const card = !hero ? editorialService.getCardPresentation(item.id) : null;
                 const rarityMeta = RARITY_INFO[item.rarity];
                 return (
                   <div key={`${item.id}-${idx}`} className="g5c-card-tile">
@@ -127,7 +126,7 @@ export function GachaScreen() {
                       <img
                         src={
                           hero
-                            ? HERO_NARRATIVE[hero.id]?.thumbSrc ?? hero.img
+                            ? heroNarr?.thumbSrc ?? hero.img
                             : card?.artPath ?? `/previa/art/race-${item.race}.webp`
                         }
                         alt={hero ? hero.name : card?.name ?? item.id}
@@ -149,7 +148,7 @@ export function GachaScreen() {
 
         <div>
           <h3 className="g5c-kicker" style={{ marginBottom: 8 }}>
-            Loja de Troca ({FRAG_NAME[activeRace]}: {frags})
+            Loja de Troca ({activeFragName}: {frags})
           </h3>
           <div className="g5c-grid-2">
             {secondHero && (

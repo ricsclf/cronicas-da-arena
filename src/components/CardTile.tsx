@@ -1,5 +1,6 @@
+import { useSyncExternalStore } from "react";
 import type { CardDef } from "@factions/types";
-import { FACTION_LABELS } from "@factions/index";
+import { editorialService } from "@editorial/service";
 import { cardRarity, RARITY_INFO } from "@services/progression";
 
 export interface CardTileProps {
@@ -11,6 +12,9 @@ export interface CardTileProps {
 }
 
 export function CardTile({ card, owned, inDeck = false, onClick, actionLabel }: CardTileProps) {
+  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
+  const presented = editorialService.getCardPresentation(card) ?? card;
+  const factionLabel = editorialService.getFactionLabel(card.race);
   const rarity = cardRarity(card.id);
   const rarityMeta = RARITY_INFO[rarity];
 
@@ -20,12 +24,12 @@ export function CardTile({ card, owned, inDeck = false, onClick, actionLabel }: 
       className={`g5c-card-tile ${!owned ? "is-locked" : ""} ${inDeck ? "is-in-deck" : ""}`.trim()}
       data-card-id={card.id}
       onClick={onClick}
-      title={`${card.name} — ${rarityMeta.name}`}
+      title={`${presented.name} — ${rarityMeta.name}`}
     >
       <div className="g5c-card-art-wrap">
         <img
-          src={card.artPath ?? `/previa/art/race-${card.race}.webp`}
-          alt={card.name}
+          src={presented.artPath ?? `/previa/art/race-${card.race}.webp`}
+          alt={presented.name}
           loading="lazy"
         />
         <span className="g5c-card-cost" aria-label={`Custo ${card.cost} elixir`}>
@@ -34,11 +38,11 @@ export function CardTile({ card, owned, inDeck = false, onClick, actionLabel }: 
         {inDeck && <span className="g5c-card-in-deck-pill">No deck</span>}
       </div>
 
-      <div className="g5c-card-name">{card.name}</div>
+      <div className="g5c-card-name">{presented.name}</div>
 
       <div className="g5c-card-meta">
         <span>
-          {FACTION_LABELS[card.race]} · {card.kind === "minion" ? "Capanga" : "Feitiço"}
+          {factionLabel} · {card.kind === "minion" ? "Capanga" : "Feitiço"}
         </span>
         <span style={{ color: rarityMeta.color, fontWeight: 700 }}>{rarityMeta.name}</span>
       </div>

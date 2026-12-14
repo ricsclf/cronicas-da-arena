@@ -1,6 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { CARDS_BY_FACTION, CARDS_BY_ID, FACTION_IDS, FACTION_LABELS } from "@factions/index";
+import { CARDS_BY_ID, FACTION_IDS } from "@factions/index";
 import type { FactionId } from "@factions/types";
+import { editorialService } from "@editorial/service";
 import { Badge } from "@components/Badge";
 import { Button } from "@components/Button";
 import { CardTile } from "@components/CardTile";
@@ -9,6 +10,7 @@ import { progressionService, validateDeckSelection } from "@services/progression
 import { toastService } from "@services/toast";
 
 export function DecksScreen() {
+  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const progSnap = useSyncExternalStore(progressionService.subscribe, progressionService.getSnapshot);
   const [race, setRace] = useState<FactionId>("elf");
   const [selectedIds, setSelectedIds] = useState<string[]>(() => progressionService.getDeckIds("elf"));
@@ -19,12 +21,13 @@ export function DecksScreen() {
 
   const unlocked = progressionService.isRaceUnlocked(race);
   const check = validateDeckSelection(race, selectedIds, progSnap.prog.owned);
-  const cards = CARDS_BY_FACTION[race];
+  const cards = editorialService.getCardsByFaction(race);
+  const raceLabel = editorialService.getFactionLabel(race);
   const selectedSet = new Set(selectedIds);
 
   function toggleCard(id: string) {
     if (!unlocked) {
-      toastService.show(`Conclua o tutorial para editar o deck dos ${FACTION_LABELS[race]}.`, "warn");
+      toastService.show(`Conclua o tutorial para editar o deck dos ${raceLabel}.`, "warn");
       return;
     }
     if (!progSnap.prog.owned[id]) {
@@ -75,7 +78,7 @@ export function DecksScreen() {
                 onClick={() => setRace(r)}
               >
                 {!progressionService.isRaceUnlocked(r) && <span aria-hidden="true">🔒</span>}
-                <span>{FACTION_LABELS[r]}</span>
+                <span>{editorialService.getFactionLabel(r)}</span>
               </button>
             ))}
           </div>
@@ -96,7 +99,7 @@ export function DecksScreen() {
             disabled={!unlocked || !check.valid}
             onClick={() => {
               const res = progressionService.saveDeck(race, selectedIds);
-              toastService.show(res.ok ? `Deck de ${FACTION_LABELS[race]} salvo!` : res.error || "Erro", res.ok ? "success" : "error");
+              toastService.show(res.ok ? `Deck de ${raceLabel} salvo!` : res.error || "Erro", res.ok ? "success" : "error");
             }}
           >
             Salvar Deck (12 cartas)
@@ -106,7 +109,7 @@ export function DecksScreen() {
             onClick={() => {
               const def = progressionService.resetDeckToDefault(race);
               setSelectedIds(def);
-              toastService.show(`Deck padrão de ${FACTION_LABELS[race]} restaurado.`, "info");
+              toastService.show(`Deck padrão de ${raceLabel} restaurado.`, "info");
             }}
           >
             Restaurar Padrão

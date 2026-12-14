@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { canAfford, heroOf, isMidnightWindow, padHour, phaseName, targetActionEligible, type MinionInstance } from "@engine/index";
-import { CARDS_BY_ID, FACTION_LABELS, HEROES_BY_ID } from "@factions/index";
 import type { CardDef } from "@factions/types";
+import { editorialService } from "@editorial/service";
 import { ArenaStage25D } from "@components/ArenaStage25D";
 import { Badge } from "@components/Badge";
 import { Button } from "@components/Button";
@@ -37,8 +37,8 @@ function UnitCard({
   fxItems: FloatingFxItem[];
   onClick: () => void;
 }) {
-  const def = CARDS_BY_ID[minion.defId];
-  const imgSrc = def?.artPath ?? `/previa/art/race-${minion.race}.webp`;
+  const displayName = editorialService.getUnitDisplayName(minion);
+  const imgSrc = editorialService.getUnitArtPath(minion);
 
   return (
     <button
@@ -56,11 +56,11 @@ function UnitCard({
         .filter(Boolean)
         .join(" ")}
       onClick={onClick}
-      title={`${minion.name} — ATK ${minion.atk} / DEF ${minion.def} / VIDA ${minion.hp}`}
+      title={`${displayName} — ATK ${minion.atk} / DEF ${minion.def} / VIDA ${minion.hp}`}
     >
       {renderFxBadges(fxItems)}
       <div className="g5c-unit-art">
-        <img src={imgSrc} alt={minion.name} />
+        <img src={imgSrc} alt={displayName} />
         <div className="g5c-unit-tags">
           {minion.taunt && <span className="g5c-unit-tag">🛡</span>}
           {minion.spellImmune && <span className="g5c-unit-tag">✦</span>}
@@ -68,7 +68,7 @@ function UnitCard({
         </div>
       </div>
 
-      <div className="g5c-unit-name">{minion.name}</div>
+      <div className="g5c-unit-name">{displayName}</div>
 
       <div className="g5c-unit-stats">
         <span className="g5c-stat-pill g5c-stat-pill--atk">{minion.atk}</span>
@@ -80,6 +80,7 @@ function UnitCard({
 }
 
 export function BattleScreen() {
+  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const battle = useSyncExternalStore(battleController.subscribe, battleController.getSnapshot);
   const audioSnap = useSyncExternalStore(audioService.subscribe, audioService.getSnapshot);
   const vfxQuality = useSyncExternalStore(visualPrefsService.subscribe, visualPrefsService.getSnapshot);
@@ -102,8 +103,8 @@ export function BattleScreen() {
 
   if (!state) return null;
 
-  const playerHero = HEROES_BY_ID[state.player.heroId] ?? heroOf(state.player);
-  const aiHero = HEROES_BY_ID[state.ai.heroId] ?? heroOf(state.ai);
+  const playerHero = editorialService.getHeroPresentationDef(state.player.heroId) ?? heroOf(state.player);
+  const aiHero = editorialService.getHeroPresentationDef(state.ai.heroId) ?? heroOf(state.ai);
   const pt = state.pendingTarget;
   const heroPowerUsesTarget =
     playerHero.power === "sacrifice" ||
@@ -120,7 +121,7 @@ export function BattleScreen() {
     !battle.heroPowerTargeting;
 
   const contextualPrompt = pt
-    ? `${pt.label}: ${pt.hint || "Clique em um capanga válido."}`
+    ? `${editorialService.translateCombatText(pt.label)}: ${editorialService.translateCombatText(pt.hint || "Clique em um capanga válido.")}`
     : battle.heroPowerTargeting
       ? `Alvo de ${playerHero.powerName}: clique no capanga desejado.`
       : battle.selectedAttackerUid !== null
@@ -156,7 +157,7 @@ export function BattleScreen() {
           <div className="g5c-hero-vitals">
             <div className="g5c-hero-name-row">
               <span>{aiHero.name}</span>
-              <span>({FACTION_LABELS[state.ai.race]})</span>
+              <span>({editorialService.getFactionLabel(state.ai.race)})</span>
             </div>
             <div className="g5c-hp-bar">
               <div
@@ -365,6 +366,7 @@ export function BattleScreen() {
 
         <div className="g5c-hand-strip" aria-label="Sua mão de cartas">
           {state.player.hand.map((card, idx) => {
+            const presented = editorialService.getCardPresentation(card) ?? card;
             const affordable = canAfford(state.player, card);
             const boardFull =
               card.kind === "minion" &&
@@ -388,12 +390,12 @@ export function BattleScreen() {
               >
                 <div className="g5c-hand-card-art">
                   <img
-                    src={card.artPath ?? `/previa/art/race-${card.race}.webp`}
-                    alt={card.name}
+                    src={presented.artPath ?? `/previa/art/race-${card.race}.webp`}
+                    alt={presented.name}
                   />
                   <span className="g5c-card-cost">{card.cost}</span>
                 </div>
-                <div className="g5c-hand-card-name">{card.name}</div>
+                <div className="g5c-hand-card-name">{presented.name}</div>
                 <div className="g5c-hand-card-foot">
                   <span>
                     {card.kind === "minion"
@@ -403,10 +405,10 @@ export function BattleScreen() {
                   <button
                     type="button"
                     className="g5c-inspect-btn"
-                    aria-label={`Detalhes de ${card.name}`}
+                    aria-label={`Detalhes de ${presented.name}`}
                     onClick={(e) => {
                       e.stopPropagation();
-                      setInspectedCard(card);
+                      setInspectedCard(presented);
                     }}
                   >
                     ?
@@ -464,7 +466,7 @@ export function BattleScreen() {
         {inspectedCard && (
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             <div className="g5c-row">
-              <Badge tone="gold">{FACTION_LABELS[inspectedCard.race]}</Badge>
+              <Badge tone="gold">{editorialService.getFactionLabel(inspectedCard.race)}</Badge>
               <Badge tone="gold">{inspectedCard.cost} Elixir</Badge>
               {inspectedCard.kind === "minion" && (
                 <Badge tone="lunar">

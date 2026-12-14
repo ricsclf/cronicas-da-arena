@@ -15,6 +15,7 @@
     "paths": {
       "@engine/*": ["src/engine/*"],
       "@factions/*": ["src/factions/*"],
+      "@editorial/*": ["src/editorial/*"],
       "@services/*": ["src/services/*"],
       "@components/*": ["src/components/*"],
       "@screens/*": ["src/screens/*"],
