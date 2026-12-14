@@ -1,3 +1,4 @@
+import { Astrolabe } from "@components/Astrolabe";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { canAfford, heroOf, isMidnightWindow, padHour, phaseName, targetActionEligible, type MinionInstance } from "@engine/index";
@@ -234,7 +235,7 @@ export function BattleScreen() {
           className={`g5c-clock-hud ${midnightOn ? "is-midnight" : ""}`.trim()}
           data-testid="battle-clock"
         >
-          <span>{midnightOn ? "🌕" : state.hour >= 6 && state.hour < 18 ? "☀" : "🌙"}</span>
+          <Astrolabe hour={currentHour} />
           <span>
             Dia {state.day} · {padHour(state.hour)} · {phaseName(state.hour)}
           </span>
