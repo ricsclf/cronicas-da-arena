@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { PAUSE_CONTEXT_INFO } from "@factions/narrative";
-import { KEYWORDS } from "@factions/index";
+import { editorialService } from "@editorial/service";
 import { Button } from "@components/Button";
 import { CinematicBackdrop } from "@components/CinematicBackdrop";
 import { ConfirmModal, Modal } from "@components/Modal";
@@ -263,7 +263,7 @@ export function App() {
 
           {pauseTab === "rules" && (
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {Object.entries(KEYWORDS).slice(0, 6).map(([k, desc]) => (
+              {Object.entries(editorialService.getKeywords()).slice(0, 6).map(([k, desc]) => (
                 <div key={k} className="g5c-modal-detail" style={{ margin: 0 }}>
                   <strong style={{ color: "var(--gold-highlight)" }}>{k}:</strong> {desc}
                 </div>

@@ -212,6 +212,18 @@ Conecta a UI em React diretamente ao motor puro `src/engine/` sem `<iframe>` e s
 - **Empacotamento e Runbook (`src/server/cloudEntry.ts`, `Dockerfile.pvp-server`, `docs/DEPLOY-AUTHORITATIVE-PVP.md`):**
   - Entrypoint HTTP portável (`/healthz` + CORS configurável), `Dockerfile.pvp-server` (`node:22-alpine`) e guia completo de cutover e rollback versionados sem executar deploy em produção.
 
+---
+
+## 13. Migração Narrativa e Editorial: Eterianos & Orcs (P2.7)
+
+- **Camada Editorial Centralizada (`src/editorial/`):**
+  - `src/editorial/types.ts`, `src/editorial/migracao-54.json`, `src/editorial/catalog.ts` e `src/editorial/service.ts` implementam sobreposição de nomes, descrições, detalhes, classificação tática, vínculos com a enciclopédia (`loreId`, `canonId`, `people`, `affinity`, `institution`, `era`) e rotas de arte para as **54 cartas**, **4 heróis** (`noctis` → *Arconte Noctis*, `dracula` → *Vesperion, Portador da Brecha*, `fenris` → *Korgath, Arauto da Noite*, `luna` → *Zara, Sentinela do Eclipse*) e **2 facções** (`vampire` → *Eterianos*, `werewolf` → *Orcs*).
+  - **Imunidade ao `npm run sync:legacy`:** `src/factions/*.json` e `scripts/sync-from-legacy.mjs` não foram alterados; a camada `@editorial` é aplicada em runtime mantendo 100% dos IDs internos, `src/engine/` e `src/server/` intocados.
+  - **Reversibilidade e Compatibilidade:** chave de versão `"canon-v2"` (padrão) / `"legacy-v1"` (`g5c_editorial_version` / `?editorial=legacy-v1`); saves, decks, coleções e progressão existentes com chaves legadas seguem funcionando sem migração de dados.
+  - **Tradução de Apresentação de Combate:** `translateCombatText`, `getUnitDisplayName` e `getUnitArtPath` convertem logs, toasts, alvos pendentes e fichas invocadas (`Morto-Vivo` → `Eco Astral`, `— Alma` → `— Eco`) na UI sem modificar o motor ou servidor autoritativo.
+- **Manifestos e Auditoria:** documentados em `docs/MIGRACAO-ETERIANOS-ORCS.md` e `docs/ARTE-ETERIANOS-ORCS-MANIFESTO.md`.
+
+
 
 
 

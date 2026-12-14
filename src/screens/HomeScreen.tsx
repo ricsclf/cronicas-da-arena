@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
-import { FACTION_IDS, FACTION_LABELS } from "@factions/index";
-import { FACTION_NARRATIVE, WORLD_META } from "@factions/narrative";
+import { FACTION_IDS } from "@factions/index";
+import { editorialService } from "@editorial/service";
 import { navigationService } from "@services/navigation";
 
 const HOME_MENU_ITEMS = [
@@ -15,14 +15,16 @@ const HOME_MENU_ITEMS = [
 ];
 
 export function HomeScreen() {
+  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const nav = useSyncExternalStore(navigationService.subscribe, navigationService.getSnapshot);
-  const currentFaction = FACTION_NARRATIVE[nav.selectedFaction];
+  const currentFaction = editorialService.getFactionNarrative(nav.selectedFaction);
+  const worldMeta = editorialService.getWorldMeta();
 
   return (
     <section className="g5c-home-layout" data-screen="home">
       <div>
-        <p className="g5c-home-kicker">{WORLD_META.kicker}</p>
-        <h1 className="g5c-home-title">{WORLD_META.title}</h1>
+        <p className="g5c-home-kicker">{worldMeta.kicker}</p>
+        <h1 className="g5c-home-title">{worldMeta.title}</h1>
         <p className="g5c-home-sub">{currentFaction.quote}</p>
       </div>
 
@@ -54,7 +56,7 @@ export function HomeScreen() {
               aria-pressed={nav.selectedFaction === race}
               onClick={() => navigationService.selectFaction(race)}
             >
-              {FACTION_LABELS[race]}
+              {editorialService.getFactionLabel(race)}
             </button>
           ))}
         </div>

@@ -32,8 +32,8 @@ export type {
 export const FACTION_LABELS: Record<FactionId, string> = {
   human: "Humanos",
   elf: "Elfos",
-  vampire: "Vampiros",
-  werewolf: "Lobisomens",
+  vampire: "Eterianos",
+  werewolf: "Orcs",
   dwarf: "Anões",
 };
 

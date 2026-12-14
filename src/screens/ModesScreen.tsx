@@ -1,13 +1,15 @@
 import { useSyncExternalStore } from "react";
-import { DIFFICULTIES, FACTION_LABELS } from "@factions/index";
-import { MODE_CARD_ART, TUTORIAL_PHASES } from "@factions/narrative";
+import { DIFFICULTIES } from "@factions/index";
+import { MODE_CARD_ART } from "@factions/narrative";
 import type { DifficultyId } from "@factions/types";
+import { editorialService } from "@editorial/service";
 import { Badge } from "@components/Badge";
 import { Button } from "@components/Button";
 import { navigationService } from "@services/navigation";
 import { progressionService } from "@services/progression";
 
 export function ModesScreen() {
+  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const nav = useSyncExternalStore(navigationService.subscribe, navigationService.getSnapshot);
   const progSnap = useSyncExternalStore(progressionService.subscribe, progressionService.getSnapshot);
   const diffs: DifficultyId[] = ["facil", "medio", "dificil"];
@@ -16,6 +18,7 @@ export function ModesScreen() {
     ? nav.selectedFaction
     : "elf";
   const playHero = nav.selectedHeroByFaction[playFaction];
+  const tutorialPhases = editorialService.getTutorialPhases();
 
   return (
     <section className="g5c-screen" data-screen="modes">
@@ -34,7 +37,7 @@ export function ModesScreen() {
               <h2 className="g5c-modal-title" style={{ fontSize: "1.15rem" }}>
                 Batalha vs IA
               </h2>
-              <Badge tone="gold">{FACTION_LABELS[playFaction]}</Badge>
+              <Badge tone="gold">{editorialService.getFactionLabel(playFaction)}</Badge>
             </div>
             <p className="g5c-modal-copy" style={{ fontSize: "0.95rem" }}>
               Duelo completo de 12 cartas, 30 de vida e relógio compartilhado contra a inteligência artificial.
@@ -113,7 +116,7 @@ export function ModesScreen() {
         </div>
 
         <div className="g5c-grid-2">
-          {TUTORIAL_PHASES.map((phase) => {
+          {tutorialPhases.map((phase) => {
             const done = Boolean(progSnap.prog.tut[`p${phase.n}`]);
             const defaultHero = nav.selectedHeroByFaction[phase.race];
             return (

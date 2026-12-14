@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
-import { FACTION_IDS, FACTION_LABELS, HEROES_BY_ID, HERO_IDS_BY_FACTION } from "@factions/index";
-import { FACTION_NARRATIVE, HERO_NARRATIVE } from "@factions/narrative";
+import { FACTION_IDS, HERO_IDS_BY_FACTION } from "@factions/index";
+import { editorialService } from "@editorial/service";
 import { Badge } from "@components/Badge";
 import { Button } from "@components/Button";
 import { HeroPortrait } from "@components/HeroPortrait";
@@ -9,16 +9,17 @@ import { progressionService } from "@services/progression";
 import { toastService } from "@services/toast";
 
 export function HeroSelectScreen() {
+  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const nav = useSyncExternalStore(navigationService.subscribe, navigationService.getSnapshot);
   useSyncExternalStore(progressionService.subscribe, progressionService.getSnapshot);
 
   const race = nav.selectedFaction;
-  const raceMeta = FACTION_NARRATIVE[race];
+  const raceMeta = editorialService.getFactionNarrative(race);
   const raceUnlocked = progressionService.isRaceUnlocked(race);
   const heroIds = HERO_IDS_BY_FACTION[race];
   const activeHeroId = nav.selectedHeroByFaction[race];
-  const hero = HEROES_BY_ID[activeHeroId];
-  const heroNarr = HERO_NARRATIVE[activeHeroId];
+  const hero = editorialService.getHeroPresentationDef(activeHeroId);
+  const heroNarr = editorialService.getHeroNarrative(activeHeroId);
 
   return (
     <section className="g5c-screen is-hero-split" data-screen="heroes">
@@ -42,7 +43,7 @@ export function HeroSelectScreen() {
               onClick={() => navigationService.selectFaction(r)}
             >
               {!unlocked && <span aria-hidden="true">🔒</span>}
-              <span>{FACTION_LABELS[r]}</span>
+              <span>{editorialService.getFactionLabel(r)}</span>
             </button>
           );
         })}
@@ -50,7 +51,8 @@ export function HeroSelectScreen() {
 
       <div className="g5c-row" aria-label="Heróis do povo">
         {heroIds.map((hid) => {
-          const h = HEROES_BY_ID[hid];
+          const h = editorialService.getHeroPresentationDef(hid);
+          const hName = h?.name ?? hid;
           const hUnlocked = progressionService.isHeroUnlocked(hid);
           return (
             <button
@@ -62,7 +64,7 @@ export function HeroSelectScreen() {
               onClick={() => {
                 if (!hUnlocked) {
                   toastService.show(
-                    `${h.name} está bloqueado. Desbloqueie nas Invocações ou Loja de Fragmentos.`,
+                    `${hName} está bloqueado. Desbloqueie nas Invocações ou Loja de Fragmentos.`,
                     "warn",
                   );
                   return;
@@ -71,7 +73,7 @@ export function HeroSelectScreen() {
               }}
             >
               <HeroPortrait heroId={hid} variant="thumb" className="g5c-hero-mini-thumb" />
-              <span>{!hUnlocked ? `🔒 ${h.name}` : h.name}</span>
+              <span>{!hUnlocked ? `🔒 ${hName}` : hName}</span>
             </button>
           );
         })}
@@ -82,7 +84,12 @@ export function HeroSelectScreen() {
           <Badge tone={heroNarr?.tier === "heroic" ? "heroic" : "gold"}>
             {heroNarr?.tier === "heroic" ? "Heroico" : "Herói Base"} · {heroNarr?.org}
           </Badge>
-          {!raceUnlocked && <Badge tone="crimson">🔒 Povo Bloqueado</Badge>}
+          <div className="g5c-row">
+            {heroNarr.artStatus !== "Aprovada" && (
+              <Badge tone="lunar">Arte provisória</Badge>
+            )}
+            {!raceUnlocked && <Badge tone="crimson">🔒 Povo Bloqueado</Badge>}
+          </div>
         </div>
 
         <p style={{ margin: 0, color: "var(--gold-highlight)", fontWeight: 700 }}>{hero?.powerName}</p>

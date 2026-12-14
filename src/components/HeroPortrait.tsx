@@ -1,4 +1,5 @@
-import { getHeroPresentation } from "@factions/narrative";
+import { useSyncExternalStore } from "react";
+import { editorialService } from "@editorial/service";
 
 export function HeroPortrait({
   heroId,
@@ -9,9 +10,11 @@ export function HeroPortrait({
   variant?: "full" | "thumb";
   className?: string;
 }) {
-  const { def, meta } = getHeroPresentation(heroId);
+  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
+  const def = editorialService.getHeroPresentationDef(heroId);
+  const meta = editorialService.getHeroNarrative(heroId);
   const src = variant === "full" ? meta.fullBodySrc : meta.thumbSrc;
-  const alt = def ? def.name : heroId;
+  const alt = def ? def.name : meta.name || heroId;
 
   return (
     <img

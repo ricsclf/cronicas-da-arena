@@ -9,6 +9,7 @@ export default defineConfig({
     alias: {
       "@engine": path.resolve(__dirname, "src/engine"),
       "@factions": path.resolve(__dirname, "src/factions"),
+      "@editorial": path.resolve(__dirname, "src/editorial"),
       "@services": path.resolve(__dirname, "src/services"),
       "@components": path.resolve(__dirname, "src/components"),
       "@screens": path.resolve(__dirname, "src/screens"),

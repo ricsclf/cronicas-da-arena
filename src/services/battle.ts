@@ -19,6 +19,7 @@ import {
   type Rng,
 } from "@engine/index";
 import type { CardDef, FactionId } from "@factions/types";
+import { editorialService } from "@editorial/service";
 import type { ArenaVfxBurstKind } from "@animations/arenaVfx";
 import type { MergedMatchView } from "@multiplayer/authoritativeClient";
 import {
@@ -254,10 +255,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     for (const ev of events) {
       switch (ev.type) {
         case "log":
-          appendLog(ev.text);
+          appendLog(editorialService.translateCombatText(ev.text));
           break;
         case "toast":
-          toast.show(ev.text, "info");
+          toast.show(editorialService.translateCombatText(ev.text), "info");
           break;
         case "summon":
           audio.playCue("summon");
@@ -336,7 +337,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           });
           break;
         case "midnightWarning":
-          toast.show("A meia-noite se aproxima! Às 00h os lobisomens ficam mais fortes.", "warn");
+          toast.show(
+            editorialService.translateCombatText("A meia-noite se aproxima! Às 00h os lobisomens ficam mais fortes."),
+            "warn",
+          );
           break;
         case "gameOver":
           finalizeGameOver(ev.result);
@@ -544,7 +548,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     pvpMatchId = view.matchNumber;
 
     state = buildDisplayStateFromAuthoritative(view);
-    combatLog = [...view.log];
+    combatLog = view.log.map((line) => editorialService.translateCombatText(line));
     if (!view.isMyTurn || view.over) {
       selectedAttackerUid = null;
       heroPowerTargeting = false;
@@ -690,7 +694,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
 
       const adopted = adoptPvpSnapshot(wire, pvpRole);
       state = adopted.state;
-      combatLog = adopted.combatLog;
+      combatLog = adopted.combatLog.map((line) => editorialService.translateCombatText(line));
       selectedAttackerUid = null;
       heroPowerTargeting = false;
 
@@ -730,14 +734,20 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     playHandCard(handIndex: number): boolean {
       if (!state || state.over || phase !== "player") return false;
       if (state.pendingTarget) {
-        toast.show(state.pendingTarget.hint || "Escolha primeiro o alvo da habilidade pendente.", "warn");
+        toast.show(
+          editorialService.translateCombatText(
+            state.pendingTarget.hint || "Escolha primeiro o alvo da habilidade pendente.",
+          ),
+          "warn",
+        );
         return false;
       }
 
       const card = state.player.hand[handIndex];
       if (!card) return false;
       if (!canAfford(state.player, card)) {
-        toast.show(`Elixir insuficiente: ${card.name} custa ${card.cost}.`, "warn");
+        const displayName = editorialService.getCardPresentation(card)?.name ?? card.name;
+        toast.show(`Elixir insuficiente: ${displayName} custa ${card.cost}.`, "warn");
         return false;
       }
       if (card.bc === "infiltrate" && state.ai.board.length >= 4) {
@@ -788,7 +798,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         return false;
       }
 
-      const hero = heroOf(state.player);
+      const hero = editorialService.getHeroPresentationDef(state.player.heroId) ?? heroOf(state.player);
       if (state.player.elixir < hero.powerCost) {
         toast.show(`Elixir insuficiente para ${hero.powerName}.`, "warn");
         return false;
@@ -819,7 +829,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       if (hero.power === "lunaAmbush") {
         const hasEligible = state.player.board.some((m) => lunaAmbushEligible(state!.player, m));
         if (!hasEligible) {
-          toast.show("Nenhum capanga aliado elegível para Emboscada Lunar.", "warn");
+          toast.show(
+            editorialService.translateCombatText("Nenhum capanga aliado elegível para Emboscada Lunar."),
+            "warn",
+          );
           return false;
         }
         selectedAttackerUid = null;
@@ -829,7 +842,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       }
 
       if (hero.power === "elfBlast" && !state.ai.board.length) {
-        toast.show("Não há capangas inimigos para atingir com Rajada da Reserva.", "warn");
+        toast.show(`Não há capangas inimigos para atingir com ${hero.powerName.split("—")[0]?.trim()}.`, "warn");
         return false;
       }
 
@@ -882,7 +895,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       }
 
       if (heroPowerTargeting) {
-        const hero = heroOf(state.player);
+        const hero = editorialService.getHeroPresentationDef(state.player.heroId) ?? heroOf(state.player);
         const expectedSide = hero.power === "draculaDrain" ? "enemy" : "ally";
         if (side !== expectedSide) {
           toast.show(
