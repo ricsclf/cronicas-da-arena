@@ -1,0 +1,82 @@
+.g5c-battle-shell {isolation:isolate;grid-template-rows:12dvh minmax(0,1fr) 25dvh}
+.g5c-battle-top,.g5c-battle-dock{background:none;border:none;padding:1vh 1vw;gap:1vw}
+.g5c-battle-dock{grid-template-columns:26% minmax(0,1fr) 23%;align-items:end}
+.g5c-battle-arena{min-height:0;overflow:visible;padding:0 2vw;gap:0;justify-content:space-evenly}
+.g5c-battle-banner{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);max-width:94%;width:max-content}
+.g5c-lane-wrap{padding-bottom:0;align-items:center;gap:1vw;flex:0 0 44%}
+.g5c-lane{gap:clamp(10px,5.8vw,11vh);max-width:100%}
+.g5c-lane-wrap:first-of-type .g5c-lane{transform:scale(.93)}
+.g5c-unit{flex:0 1 auto;width:min(9.6vw,17dvh);padding:2px;gap:0;border-radius:12% 12% 6% 6%;background:#121622;border:2px solid #ddb76e}
+.g5c-unit-art{height:min(7.5vw,13dvh);border-radius:12% 12% 0 0;border:none}
+.g5c-unit-stats{padding:.25em 0;font:700 clamp(12px,1.05vw,20px) Georgia,serif;border-top:1px solid #dba857}
+.g5c-stat-pill{border:none;background:none;padding:0}
+.g5c-stat-pill::before{color:#ffc860}
+.g5c-unit::before{bottom:-9%;width:116%;left:-8%;height:17%;background:linear-gradient(#9d7031,#211b19 55%,#f8cb7f 70%,#241911 82%);box-shadow:0 3px 3px #090b14,0 6px 10px #080c19}
+.g5c-unit::after{width:95%;left:8%;bottom:-27%;height:30%;transform:skewX(54deg);background:linear-gradient(#040b1dc9,transparent);border:0;border-radius:10%;filter:blur(3px);box-shadow:none;z-index:-2}
+.g5c-unit[data-board-side=ally]::before{border-bottom:2px solid #94edff;box-shadow:0 2px 5px #009eff,0 5px 10px #061022}
+.g5c-unit.is-selected{transform:none;outline:2px solid #fff2b5}
+.g5c-unit-inspect{opacity:.88}
+.g5c-arena-veil{background:linear-gradient(#03091844,transparent 22%,transparent 68%,#040b1e55)}
+@media(max-width:1024px){
+.g5c-battle-shell{height:100dvh;grid-template-rows:auto minmax(310px,1fr) auto}
+.g5c-battle-top{grid-template-columns:1fr auto;gap:4px}
+.g5c-battle-controls{grid-column:1/-1;justify-content:end}
+.g5c-battle-dock{grid-template-columns:minmax(0,1fr) auto;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.g5c-hand-strip{grid-column:1/-1;grid-row:1}
+.g5c-dock-turn{flex-direction:column}
+.g5c-lane{gap:2vw}
+.g5c-unit{width:min(21vw,15dvh)}
+.g5c-unit-art{height:min(17vw,12dvh)}
+.g5c-unit-stats{font-size:11px}
+.g5c-battle-banner{font-size:11px;padding:4px 8px}
+}
+.g5c-hand-strip{max-width:100%;padding:24px 16px 8px;scrollbar-width:thin}
+.g5c-hand-card + .g5c-hand-card{margin-left:-.6vw}
+.g5c-hand-card{height:clamp(145px,21dvh,225px);border-radius:10px;background:linear-gradient(120deg,#ffe5ad,#b98646 35%,#ffedba 80%,#cb9655)}
+.g5c-hand-card-name{color:#271706;text-shadow:none;background:#f8e7be;line-height:1.1;font-size:clamp(11px,.84vw,16px)}
+.g5c-hand-card-foot{min-height:18px;padding:0 3px;background:#f8e7be;color:#392508}
+.g5c-hand-card-foot button{width:22px;height:22px}
+.g5c-clock-hud{height:5.6dvh;border:3px double #d6ac67;background:linear-gradient(#162238,#060e18);padding:0 1vw}
+.g5c-clock-hud .imperial-dial{width:min(12dvh,8vw);flex:none}
+.g5c-hero-name-row{white-space:normal;line-height:1.1}
+.g5c-dock-player{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px}
+.g5c-dock-player .g5c-hero-avatar-ring{grid-row:1/3}
+.g5c-power-btn{grid-column:2/-1;flex-direction:row;max-width:100%;padding:4px 8px}
+.g5c-dock-player .g5c-hp-bar{width:100%}
+.g5c-battle-controls{justify-content:end}
+@media(max-width:1024px){
+.g5c-hand-card{height:clamp(129px,19dvh,180px);flex-basis:110px}
+.g5c-hand-strip{padding:12px 10px 4px}
+.g5c-clock-hud .imperial-dial{width:40px}
+.imperial-phase{display:none}
+.g5c-battle-top{padding-top:8px}
+.g5c-enemy-stats{flex-wrap:wrap;gap:3px;font-size:10px}
+.g5c-enemy-plate{max-width:100%;min-width:0}
+.g5c-dock-turn{max-width:32vw;align-items:end}
+.g5c-dock-turn>div{font-size:10px!important}
+.g5c-power-btn span{display:none}
+.g5c-elixir-pill{padding:2px}
+.g5c-turn-btn{min-width:0;white-space:normal}
+}
+@media(min-width:1025px){
+.g5c-enemy-plate{display:grid;grid-template-columns:auto minmax(0,1fr);width:29vw;gap:2px 9px;padding:4px 10px;border-radius:44px 14px 14px 44px}
+.g5c-enemy-plate .g5c-hero-avatar-ring{grid-row:1/3}
+.g5c-enemy-plate .g5c-hero-name-row{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(12px,.93vw,18px)}
+.g5c-enemy-plate .g5c-hero-vitals{overflow:hidden}
+.g5c-enemy-stats{grid-column:2}
+.g5c-unit-art img{object-position:50% 14%}
+.g5c-unit[data-board-side=ally] .g5c-unit-art img{object-position:50% 24%}
+}
+@media(max-width:1024px){
+.g5c-battle-shell{grid-template-rows:auto minmax(275px,1fr) auto}
+.g5c-battle-top{gap:2px}
+.g5c-enemy-plate{display:grid;grid-template-columns:auto 1fr;gap:2px 5px}
+.g5c-enemy-plate .g5c-hero-avatar-ring{grid-row:1/3}
+.g5c-enemy-plate .g5c-hero-name-row{display:block;max-width:34vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.g5c-enemy-plate .g5c-hp-bar{width:100%}
+.g5c-enemy-stats{grid-column:2}
+.g5c-hand-strip{overflow-y:hidden;max-height:24dvh}
+.g5c-hand-card{height:clamp(118px,18dvh,165px)}
+.g5c-dock-player .g5c-hero-name-row{max-width:100%;font-size:11px}
+.g5c-battle-dock{padding-top:0}
+}

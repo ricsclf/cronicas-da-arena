@@ -193,6 +193,13 @@ export function BattleScreen() {
 
   return (
     <div className="g5c-battle-shell" data-screen="match">
+        <ArenaStage25D
+          hour={state.hour}
+          faction={state.player.race}
+          burstNonce={battle.burstNonce}
+          burstKind={battle.burstKind}
+        />
+
       {/* 1. Área Superior / Adversário */}
       <header className="g5c-battle-top">
         <div
@@ -236,10 +243,9 @@ export function BattleScreen() {
           className={`g5c-clock-hud ${midnightOn ? "is-midnight" : ""}`.trim()}
           data-testid="battle-clock"
         >
+          <span className="imperial-time">Dia {state.day} · {padHour(state.hour)}</span>
           <Astrolabe hour={currentHour} />
-          <span>
-            Dia {state.day} · {padHour(state.hour)} · {phaseName(state.hour)}
-          </span>
+          <span className="imperial-phase">{phaseName(state.hour)}</span>
         </div>
 
         <div className="g5c-battle-controls">
@@ -272,13 +278,6 @@ export function BattleScreen() {
 
       {/* 2. Campo de Batalha Panorâmico 2.5D */}
       <main className="g5c-battle-arena">
-        <ArenaStage25D
-          hour={state.hour}
-          faction={state.player.race}
-          burstNonce={battle.burstNonce}
-          burstKind={battle.burstKind}
-        />
-
         {/* Raia do Adversário */}
         <div className="g5c-lane-wrap" aria-label="Campo do adversário">
           {state.ai.structure && (
@@ -431,6 +430,7 @@ export function BattleScreen() {
             return (
               <div
                 key={`${card.id}-${idx}`}
+                style={{ transformOrigin: "50% 160%", rotate: (state.player.hand.length <= 6 ? (idx - (state.player.hand.length-1)/2)*3 : 0) + "deg" }}
                 data-hand-card={card.id}
                 data-playable={playable ? "true" : "false"}
                 className={`g5c-hand-card ${playable ? "is-playable" : "is-cant-afford"}`.trim()}

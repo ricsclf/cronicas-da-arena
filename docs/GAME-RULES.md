@@ -18,3 +18,6 @@ Exemplo visual sem alteração de regras. Às 09h o pátio recebe luz diurna. À
 
 ## Inspeção em combate
 Toque no nome ou em ? para consultar uma carta mesmo sem elixir. A arte continua disponível para jogar ou escolher alvos válidos. O cenário mantém a proporção e recorta o excedente inferior em telas largas.
+
+## Composição imperial
+Na batalha, use o botão ? para inspecionar uma unidade. A mão exibe os nomes e permite rolagem lateral quando cheia. O astrolábio exibe a hora controlada pela partida.

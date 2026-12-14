@@ -1,0 +1,23 @@
+/* Imperial hand sized for the lower battle dock. */
+.g5c-hand-strip {
+  box-sizing:border-box; display:flex; align-items:flex-end; justify-content:safe center;
+  gap:0; width:100%; max-width:48vw; min-width:0; min-height:0;
+  padding:12px 28px 5px; overflow-x:auto; overflow-y:visible; overscroll-behavior-inline:contain;
+  scrollbar-width:thin; scrollbar-color:rgba(205,165,84,.7) rgba(20,18,15,.6); isolation:isolate;
+}
+.g5c-hand-card {
+  box-sizing:border-box; position:relative; flex:0 0 clamp(118px,9.3vw,155px); width:clamp(118px,9.3vw,155px);
+  height:clamp(168px,23.1dvh,217px); padding:5px; gap:0; border:2px solid #b58c45; border-radius:9px;
+  color:#f5e7c3; background:linear-gradient(145deg,#f1d89c,#8d642e 6%,#21180f 12%,#302216 88%,#d0a655 100%);
+  box-shadow:0 5px 12px #000a,inset 0 0 0 1px #f5d99077; transform-origin:50% 100%; transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+.g5c-hand-card:hover,.g5c-hand-card:focus-visible{z-index:10;transform:translateY(-14px) rotate(0);filter:brightness(1.12);box-shadow:0 10px 24px #000c,0 0 12px #e1b45d99;outline:2px solid #ffe5a0}
+.g5c-hand-card.is-cant-afford{opacity:.9;filter:saturate(.7)}
+.g5c-hand-card-art{flex:1 1 auto;min-height:0;height:auto;position:relative;border-radius:4px;overflow:hidden;background:#17100b;border:1px solid #d1ab61}
+.g5c-hand-card-art img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.g5c-hand-card-art::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 14px #09070599;border:1px solid #f0d39755}
+.g5c-hand-card .g5c-card-cost{z-index:2;position:absolute;left:50%;top:4px;transform:translateX(-50%);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid #ffe09a;color:#fff4cf;background:radial-gradient(circle at 35% 25%,#ffe9a5,#b47725 65%,#593814);text-shadow:0 1px 3px #301900;box-shadow:0 2px 5px #000b;font-weight:900}
+.g5c-hand-card-name{flex:0 0 auto;min-height:27px;padding:5px 2px 3px;text-align:center;font-size:clamp(.65rem,.72vw,.78rem);line-height:1.08;color:#f7e8c3;text-shadow:0 1px 3px #000}
+.g5c-hand-card-foot{flex:0 0 auto;min-height:23px;padding:2px 5px;margin:0;border-radius:3px;color:#efdbad;background:#120e0bd9;font-size:.68rem}
+.g5c-inspect-btn{min-width:23px;min-height:22px}
+@media(max-width:760px){.g5c-hand-strip{max-width:100%;justify-content:flex-start;gap:0;padding:12px 18px 5px}.g5c-hand-card{flex-basis:clamp(112px,32vw,145px);width:clamp(112px,32vw,145px);height:clamp(160px,22dvh,195px)}}

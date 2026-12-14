@@ -1,0 +1,63 @@
+/* Imperial battlefield unit presentation. */
+.g5c-lane-wrap { gap: clamp(18px, 4vw, 64px); }
+.g5c-lane { gap: clamp(8px, 1.2vw, 20px); }
+
+.g5c-unit {
+  flex: 0 1 155px;
+  width: clamp(118px, 9.3vw, 155px);
+  min-width: 0;
+  padding: 5px;
+  gap: 4px;
+  border: 1px solid #c9a64f;
+  border-radius: 3px 12px 3px 12px;
+  background: linear-gradient(145deg, rgba(53, 44, 30, .96), rgba(10, 15, 22, .97) 70%);
+  box-shadow: 0 12px 24px #000b, inset 0 0 0 1px #fff2;
+  text-align: center;
+}
+.g5c-unit::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 7%; right: 7%; bottom: -11px;
+  height: 17px;
+  border: 1px solid #d6bb70;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 25%, #77705b, #262625 68%, #080b0e);
+  box-shadow: 0 12px 10px #0009;
+}
+.g5c-unit-art {
+  height: clamp(108px, 10vw, 155px);
+  border: 1px solid rgba(221, 192, 116, .8);
+  border-radius: 2px 9px 2px 9px;
+  background: #090c0f;
+  box-shadow: 0 2px 8px #000b;
+}
+.g5c-unit-art img { object-position: 50% 24%; }
+.g5c-unit-name { display: none; }
+.g5c-unit-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  font-size: clamp(11px, .85vw, 14px);
+  line-height: 1;
+}
+.g5c-stat-pill {
+  padding: 4px 2px;
+  border: 1px solid #c2a254;
+  border-radius: 2px;
+  background: linear-gradient(#403722, #17150f);
+  color: #fff0c4;
+  white-space: nowrap;
+}
+.g5c-unit-inspect { top: 4px; right: 4px; width: 21px; height: 21px; }
+.g5c-unit.is-selected { transform: translateY(-5px); }
+.g5c-unit.can-attack { border-color: #73e6f3; }
+.g5c-lane-wrap:has(.g5c-unit:first-child) .g5c-unit-art { box-shadow: inset 0 0 18px #55d9ed20, 0 2px 8px #000b; }
+
+@media (max-width: 700px) {
+  .g5c-lane-wrap { gap: 4px; }
+  .g5c-lane { gap: clamp(3px, 1vw, 7px); }
+  .g5c-unit { flex: 0 1 22vw; width: 22vw; padding: 3px; }
+  .g5c-unit-art { height: clamp(76px, 11dvh, 108px); }
+  .g5c-unit-stats { font-size: 10px; gap: 1px; }
+  .g5c-stat-pill { padding: 3px 1px; }
+}
