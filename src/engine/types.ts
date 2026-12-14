@@ -105,6 +105,8 @@ export interface PlayerState {
   bcEvents: BattlecryRecord[];
   bcBlocked: boolean;
   attackBlockNext: boolean;
+  bypassMinionsTurn?: number;
+  noCounterTurn?: number;
   attackBlockedTurn: number;
   bcBlockNext: boolean;
   hasteAura: boolean;
