@@ -253,29 +253,29 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-vs2.webp",
-    "cost": 2,
-    "detail": "Nos capangas inimigos, o dano consome a DEF-escudo de cada um antes da Vida; no herói inimigo são 10 diretos. O dano em você é auto-infligido — um escudo no herói o bloqueia.",
+    "cost": 3,
+    "detail": "Nos capangas inimigos, o dano consome a DEF-escudo de cada um antes da Vida; no herói inimigo são 3 diretos. O dano em você é auto-infligido — um escudo no herói o bloqueia.",
     "id": "vs2",
     "kind": "spell",
     "name": "Nova de Sangue",
     "race": "vampire",
     "spell": "bloodNova",
-    "text": "Cause 5 de dano ao seu herói e 10 em todos os inimigos."
+    "text": "Cause 3 de dano ao seu herói e 3 em todos os inimigos."
   },
   {
     "artPath": "/assets/extracted/cards/art-vs3.webp",
-    "cost": 1,
-    "detail": "Remove 4 da DEF-escudo atual de cada capanga inimigo (mínimo 0).",
+    "cost": 3,
+    "detail": "O escudo bloqueia dano antes da Vida do herói e se consome ao bloquear.",
     "id": "vs3",
     "kind": "spell",
     "name": "Escudo Carmesim",
     "race": "vampire",
     "spell": "crimsonWard",
-    "text": "Todos os capangas inimigos perdem 4 de DEF (escudo)."
+    "text": "Adicione um escudo de 6 ao seu herói."
   },
   {
     "artPath": "/assets/extracted/cards/art-vs4.webp",
-    "cost": 5,
+    "cost": 9,
     "id": "vs4",
     "kind": "spell",
     "name": "Sacrifício Final",
@@ -295,14 +295,14 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-vs6.webp",
-    "cost": 3,
+    "cost": 6,
     "detail": "Conta os capangas inimigos e o herói inimigo; a cura não passa da vida máxima.",
     "id": "vs6",
     "kind": "spell",
     "name": "Colheita de Sangue",
     "race": "vampire",
     "spell": "drainNova",
-    "text": "Cause 8 de dano em todos os inimigos e cure seu herói pelo dano total causado."
+    "text": "Cause 4 de dano em todos os inimigos e cure seu herói pelo dano total causado."
   },
   {
     "artPath": "/assets/extracted/cards/art-vs7.webp",
@@ -313,7 +313,7 @@
     "name": "Mordida Vampírica",
     "race": "vampire",
     "spell": "vampBite",
-    "text": "Cause 5 de dano a um capanga inimigo e cure seu herói em 4."
+    "text": "Cause 2 de dano a um capanga inimigo e cure seu herói em 3."
   },
   {
     "artPath": "/assets/extracted/cards/art-vs8.webp",
@@ -324,17 +324,17 @@
     "name": "Pacto de Sangue",
     "race": "vampire",
     "spell": "bloodPact",
-    "text": "Sacrifique um capanga aliado: compre 5 cartas."
+    "text": "Sacrifique um capanga aliado: compre 3 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-vs9.webp",
-    "cost": 2,
+    "cost": 6,
     "detail": "Quando a rodada atual fechar, o relógio pula direto para as 18:00 em vez de avançar só 3h — a noite cai de uma vez.",
     "id": "vs9",
     "kind": "spell",
     "name": "Eclipse Total",
     "race": "vampire",
     "spell": "totalEclipse",
-    "text": "O próximo round é às 18h (noite); compre 2 cartas."
+    "text": "O próximo round é às 18h (noite)."
   }
 ]

@@ -249,18 +249,17 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-ds1.webp",
-    "cost": 1,
-    "detail": "A durabilidade nunca passa do valor original da estrutura. Sem estrutura em campo, o feitiço não faz nada.",
+    "cost": 0,
     "id": "ds1",
     "kind": "spell",
     "name": "Reparo Rápido",
     "race": "dwarf",
-    "spell": "structRepair2",
-    "text": "Restaure 5 de durabilidade da sua estrutura (até o valor original)."
+    "spell": "swapGain",
+    "text": "Ganhe +1 de elixir e compre 1 carta."
   },
   {
     "artPath": "/assets/extracted/cards/art-ds2.webp",
-    "cost": 2,
+    "cost": 4,
     "id": "ds2",
     "kind": "spell",
     "name": "Planta da Fortaleza",
@@ -270,8 +269,8 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-ds3.webp",
-    "cost": 1,
-    "detail": "A ativação extra consome 2 de durabilidade no total (a ativação normal + 1 extra) — com durabilidade 1 ou 2, a estrutura ativa e some em seguida. Como toda construção anã, ela resolve por completo antes de qualquer capanga atacar. Sem estrutura em campo, o feitiço não faz nada.",
+    "cost": 3,
+    "detail": "Sem estrutura em campo, o feitiço não faz nada.",
     "id": "ds3",
     "kind": "spell",
     "name": "Sobrecarga Rúnica",
@@ -288,7 +287,7 @@
     "name": "Chuva de Pedras",
     "race": "dwarf",
     "spell": "rockRain",
-    "text": "Cause 6 de dano a todos os capangas inimigos."
+    "text": "Cause 4 de dano a todos os capangas inimigos."
   },
   {
     "artPath": "/assets/extracted/cards/art-ds5.webp",
@@ -315,13 +314,13 @@
   {
     "artPath": "/assets/extracted/cards/art-ds7.webp",
     "cost": 2,
-    "detail": "Estrutura com durabilidade 3 cura 9; com durabilidade 1, cura 3. Sem estrutura em campo, o feitiço não faz nada.",
+    "detail": "Estrutura com durabilidade 3 cura 6; com durabilidade 1, cura 2. Sem estrutura em campo, o feitiço não faz nada.",
     "id": "ds7",
     "kind": "spell",
     "name": "Demolição Controlada",
     "race": "dwarf",
     "spell": "controlledDemo",
-    "text": "Destrua sua estrutura, cure seu herói em 9 e compre 1 carta."
+    "text": "Destrua sua estrutura, cure seu herói em 2× a durabilidade restante dela e compre 1 carta."
   },
   {
     "artPath": "/assets/extracted/cards/art-ds8.webp",
@@ -332,7 +331,7 @@
     "name": "Terremoto",
     "race": "dwarf",
     "spell": "earthquake",
-    "text": "Cause 8 de dano a todos os capangas (aliados e inimigos); sua estrutura perde 1 de durabilidade."
+    "text": "Cause 5 de dano a todos os capangas (aliados e inimigos); sua estrutura perde 1 de durabilidade."
   },
   {
     "artPath": "/assets/extracted/cards/art-ds9.webp",
@@ -343,6 +342,6 @@
     "name": "Obra-Prima",
     "race": "dwarf",
     "spell": "masterpiece",
-    "text": "Restaure toda a durabilidade da sua estrutura, ative o efeito dela 2 vezes agora e seus capangas aliados ganham +2 de DEF (escudo)."
+    "text": "Restaure toda a durabilidade da sua estrutura e ative o efeito dela 2 vezes agora."
   }
 ]

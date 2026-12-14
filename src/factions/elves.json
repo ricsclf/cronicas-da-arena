@@ -255,7 +255,7 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-es2.webp",
-    "cost": 2,
+    "cost": 5,
     "id": "es2",
     "kind": "spell",
     "name": "Dreno Futuro",
@@ -271,11 +271,11 @@
     "name": "Ira da Floresta",
     "race": "elf",
     "spell": "aoeAll5",
-    "text": "Cause 10 de dano a todos os inimigos, inclusive o herói."
+    "text": "Cause 5 de dano a todos os inimigos, inclusive o herói."
   },
   {
     "artPath": "/assets/extracted/cards/art-es4.webp",
-    "cost": 4,
+    "cost": 10,
     "id": "es4",
     "kind": "spell",
     "name": "Silêncio Arcano",
@@ -285,17 +285,17 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-es5.webp",
-    "cost": 2,
+    "cost": 3,
     "id": "es5",
     "kind": "spell",
     "name": "Dádiva da Nascente",
     "race": "elf",
-    "spell": "elixirNext4",
-    "text": "Você ganha +4 de elixir no seu próximo turno."
+    "spell": "elixirNext3",
+    "text": "Você ganha +3 de elixir no seu próximo turno."
   },
   {
     "artPath": "/assets/extracted/cards/art-es6.webp",
-    "cost": 1,
+    "cost": 2,
     "id": "es6",
     "kind": "spell",
     "name": "Cântico de Guerra",
@@ -311,7 +311,7 @@
     "name": "Semente da Vida",
     "race": "elf",
     "spell": "lifeSeed",
-    "text": "Cure seu herói em 8 e compre 2 cartas."
+    "text": "Cure seu herói em 3 e compre 1 carta."
   },
   {
     "artPath": "/assets/extracted/cards/art-es8.webp",
@@ -322,12 +322,12 @@
     "name": "Teia de Espinhos",
     "race": "elf",
     "spell": "thornWeb",
-    "text": "Cause 10 de dano a um capanga inimigo à escolha."
+    "text": "Cause 4 de dano a um capanga inimigo à escolha."
   },
   {
     "artPath": "/assets/extracted/cards/art-es9.webp",
-    "cost": 2,
-    "detail": "Dia é das 06h às 17:59 — o bônus maior é o do dia; à noite vale só o +1/+1.",
+    "cost": 7,
+    "detail": "Dia é das 06h às 17:59 — o bônus maior é o do dia; à noite vale +3/+3.",
     "id": "es9",
     "kind": "spell",
     "name": "Bênção da Lua",

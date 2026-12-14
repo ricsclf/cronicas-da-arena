@@ -259,37 +259,36 @@
   {
     "artPath": "/assets/extracted/cards/art-hs2.webp",
     "cost": 3,
-    "detail": "Ao lançar, você clica no capanga inimigo atingido. O dano consome a DEF-escudo antes da Vida.",
     "id": "hs2",
     "kind": "spell",
     "name": "Bênção Restauradora",
     "race": "human",
-    "spell": "blessingBlast",
-    "text": "Cause 14 de dano + 1 por grito de guerra ativado neste turno a um capanga inimigo à escolha."
+    "spell": "blessingHeal",
+    "text": "Cure seu herói em 5 e compre 1 carta."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs3.webp",
-    "cost": 2,
+    "cost": 3,
     "id": "hs3",
     "kind": "spell",
     "name": "Chuva de Aço",
     "race": "human",
     "spell": "aoeMinions5",
-    "text": "Cause 5 de dano em todos os capangas inimigos."
+    "text": "Cause 3 de dano em todos os capangas inimigos."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs4.webp",
-    "cost": 4,
+    "cost": 6,
     "id": "hs4",
     "kind": "spell",
     "name": "Mobilização Total",
     "race": "human",
     "spell": "draw5",
-    "text": "Compre 8 cartas."
+    "text": "Compre 4 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs5.webp",
-    "cost": 1,
+    "cost": 2,
     "id": "hs5",
     "kind": "spell",
     "name": "Incentivo de Guerra",
@@ -299,7 +298,7 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-hs6.webp",
-    "cost": 3,
+    "cost": 7,
     "detail": "O capanga inimigo mais caro sobrevive; em empate de custo, sobrevive o primeiro dele em campo. Capanga imune a feitiços sobrevive sempre.",
     "id": "hs6",
     "kind": "spell",
@@ -310,7 +309,7 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-hs7.webp",
-    "cost": 1,
+    "cost": 2,
     "detail": "A perda de ATK é permanente (mínimo 0) — vale para os capangas inimigos que já estão em campo.",
     "id": "hs7",
     "kind": "spell",
@@ -331,12 +330,12 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-hs9.webp",
-    "cost": 4,
+    "cost": 5,
     "id": "hs9",
     "kind": "spell",
     "name": "Decreto Real",
     "race": "human",
     "spell": "royalDecree",
-    "text": "Destrói todos os capangas inimigos com 6 ou menos de ATK."
+    "text": "Destrói todos os capangas inimigos com 4 ou menos de ATK."
   }
 ]

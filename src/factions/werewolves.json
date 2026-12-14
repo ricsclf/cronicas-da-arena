@@ -255,7 +255,7 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-ws2.webp",
-    "cost": 3,
+    "cost": 8,
     "id": "ws2",
     "kind": "spell",
     "name": "Fúria do Luar",
@@ -265,13 +265,14 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-ws3.webp",
-    "cost": 3,
+    "cost": 5,
+    "detail": "Vale só para os ataques desta rodada: os capangas inimigos não defendem o herói. Provocação também é ignorada nesta rodada.",
     "id": "ws3",
     "kind": "spell",
     "name": "Uivo de Caçada",
     "race": "werewolf",
-    "spell": "moonDraw",
-    "text": "Compre 4 cartas (5 à Meia-Noite)."
+    "spell": "huntHowl",
+    "text": "Nesta rodada, seus capangas ignoram os capangas inimigos e podem atacar o herói inimigo diretamente."
   },
   {
     "artPath": "/assets/extracted/cards/art-ws4.webp",
@@ -286,28 +287,29 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-ws5.webp",
-    "cost": 1,
+    "cost": 5,
+    "detail": "O bônus dura só neste turno e some no fim dele.",
     "id": "ws5",
     "kind": "spell",
     "name": "Uivo de Guerra",
     "race": "werewolf",
-    "spell": "buffAllAtk1",
-    "text": "Seus capangas aliados ganham +2 de ATK permanente."
+    "spell": "warHowl",
+    "text": "Seus capangas aliados ganham +6 de ATK neste turno."
   },
   {
     "artPath": "/assets/extracted/cards/art-ws6.webp",
     "cost": 2,
-    "detail": "No próximo turno do oponente, nenhum capanga dele ataca — nem os que entrarem em campo naquele turno.",
+    "detail": "Quando seus capangas atacarem nesta rodada, os capangas inimigos atingidos não revidam. Capanga imune a feitiços revida normalmente.",
     "id": "ws6",
     "kind": "spell",
     "name": "Escudo do Luar",
     "race": "werewolf",
     "spell": "moonWard",
-    "text": "Os capangas inimigos não podem atacar nesta rodada; compre 1 carta."
+    "text": "Os capangas inimigos não contra-atacam nesta rodada."
   },
   {
     "artPath": "/assets/extracted/cards/art-ws7.webp",
-    "cost": 2,
+    "cost": 3,
     "id": "ws7",
     "kind": "spell",
     "name": "Faro de Sangue",
@@ -318,17 +320,17 @@
   {
     "artPath": "/assets/extracted/cards/art-ws8.webp",
     "cost": 2,
-    "detail": "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 10 de dano; fora dela, 8. O dano consome a DEF-escudo antes da Vida.",
+    "detail": "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 5 de dano; fora dela, 3. O dano consome a DEF-escudo antes da Vida.",
     "id": "ws8",
     "kind": "spell",
     "name": "Mordida Selvagem",
     "race": "werewolf",
     "spell": "wildBite",
-    "text": "Cause 8 de dano a um capanga inimigo; à meia-noite, 10 de dano."
+    "text": "Cause 3 de dano a um capanga inimigo; à meia-noite, 5 de dano."
   },
   {
     "artPath": "/assets/extracted/cards/art-ws9.webp",
-    "cost": 2,
+    "cost": 6,
     "detail": "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 11 de dano; fora dela, 8. O dano consome a DEF-escudo antes da Vida.",
     "id": "ws9",
     "kind": "spell",

@@ -258,7 +258,7 @@ export function performAttack(
   if (!attacker.canAttack || attacker.hp <= 0) return false;
 
   let resolvedTarget = target;
-  if (resolvedTarget.type === "hero" && defPlayer.board.length > 0) {
+  if (resolvedTarget.type === "hero" && defPlayer.board.length > 0 && attPlayer.bypassMinionsTurn !== state.turnStamp) {
     const forced = defenseTarget(defPlayer.board)!;
     emitLog(
       state,
@@ -271,7 +271,7 @@ export function performAttack(
     const t = defPlayer.board.find((m) => m.uid === resolvedTarget.minionUid);
     if (!t) return false;
     damageMinion(state, defPlayer, t, attacker.atk, attacker.name);
-    if (t.hp > 0) {
+    if (t.hp > 0 && !(defPlayer.noCounterTurn === state.turnStamp && !isSpellImmune(defPlayer, t))) {
       damageMinion(state, attPlayer, attacker, t.atk, `${t.name} (revide do combate)`);
     }
     sweepDeaths(state, defPlayer);
