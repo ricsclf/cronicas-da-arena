@@ -143,9 +143,9 @@
       "cost": 8,
       "stats": "6/1/10",
       "text": "Grito de Guerra: elimina todos os capangas inimigos de custo 5 ou menos.",
-      "art": "V",
-      "path": "previa/scenarios/scenario-vampire.webp",
-      "status": "Cenário provisório"
+      "art": "temp-v8",
+      "path": "public/assets/editorial/card-v8.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "v9",
@@ -197,9 +197,9 @@
       "cost": 4,
       "stats": "4/1/4",
       "text": "Grito de Guerra: mata todos os outros capangas aliados e herda o ATK e a DEF deles.",
-      "art": "V",
-      "path": "previa/scenarios/scenario-vampire.webp",
-      "status": "Cenário provisório"
+      "art": "temp-v11",
+      "path": "public/assets/editorial/card-v11.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "v12",
@@ -251,9 +251,9 @@
       "cost": 4,
       "stats": "2/6/8",
       "text": "Sempre que um capanga aliado morre, ganha +1 de ATK.",
-      "art": "V",
-      "path": "previa/scenarios/scenario-vampire.webp",
-      "status": "Cenário provisório"
+      "art": "temp-v14",
+      "path": "public/assets/editorial/card-v14.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "v15",
@@ -431,9 +431,9 @@
       "cost": 3,
       "stats": "",
       "text": "Cause 8 de dano em todos os inimigos e cure seu herói pelo dano total causado.",
-      "art": "V",
-      "path": "previa/scenarios/scenario-vampire.webp",
-      "status": "Cenário provisório"
+      "art": "temp-vs6",
+      "path": "public/assets/editorial/card-vs6.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "vs7",
@@ -503,9 +503,9 @@
       "cost": 1,
       "stats": "3/2/1",
       "text": "",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w1",
+      "path": "public/assets/editorial/card-w1.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w2",
@@ -521,9 +521,9 @@
       "cost": 2,
       "stats": "5/2/3",
       "text": "",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w2",
+      "path": "public/assets/editorial/card-w2.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w3",
@@ -539,9 +539,9 @@
       "cost": 2,
       "stats": "4/2/3",
       "text": "Meia-Noite: ganha +2/+2/+2 permanente.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w3",
+      "path": "public/assets/editorial/card-w3.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w4",
@@ -557,9 +557,9 @@
       "cost": 3,
       "stats": "7/3/3",
       "text": "Meia-Noite: ganha Investida.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w4",
+      "path": "public/assets/editorial/card-w4.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w5",
@@ -575,9 +575,9 @@
       "cost": 3,
       "stats": "6/3/3",
       "text": "Grito de Guerra: sacrifica outro orc aliado, assume a liderança e soma o ATK e a DEF dele (dobra à Meia-Noite).",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w5",
+      "path": "public/assets/editorial/card-w5.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w6",
@@ -593,9 +593,9 @@
       "cost": 5,
       "stats": "6/3/3",
       "text": "Grito de Guerra: causa 4 de dano a todos os capangas inimigos; à meia-noite, 6 de dano.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w6",
+      "path": "public/assets/editorial/card-w6.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w7",
@@ -611,9 +611,9 @@
       "cost": 5,
       "stats": "8/6/5",
       "text": "Meia-Noite: aliados ganham Ataque Duplo (atacam 2× por turno).",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w7",
+      "path": "public/assets/editorial/card-w7.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w8",
@@ -629,9 +629,9 @@
       "cost": 6,
       "stats": "8/7/5",
       "text": "Meia-Noite: dobra ATK, DEF e Vida dos aliados temporariamente.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w8",
+      "path": "public/assets/editorial/card-w8.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w9",
@@ -647,9 +647,9 @@
       "cost": 3,
       "stats": "2/2/1",
       "text": "Grito de Guerra: ele se infiltra e joga 2 rodadas ao lado do oponente; ao fim das 2 rodadas, mata todos os capangas daquele lado e a si mesmo.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w9",
+      "path": "public/assets/editorial/card-w9.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w10",
@@ -665,9 +665,9 @@
       "cost": 8,
       "stats": "5/4/5",
       "text": "Grito de Guerra: elimina um capanga inimigo à escolha.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w10",
+      "path": "public/assets/editorial/card-w10.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w11",
@@ -683,9 +683,9 @@
       "cost": 6,
       "stats": "4/5/4",
       "text": "Passiva: enquanto ela estiver em campo, no começo de cada turno seu, ela invoca um Vigia da Estacada — à meia-noite, um Bruto do Clã.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w11",
+      "path": "public/assets/editorial/card-w11.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w12",
@@ -701,9 +701,9 @@
       "cost": 3,
       "stats": "4/1/3",
       "text": "Grito de Guerra: avança o relógio em +6h.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w12",
+      "path": "public/assets/editorial/card-w12.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w13",
@@ -719,9 +719,9 @@
       "cost": 1,
       "stats": "3/0/1",
       "text": "Grito de Guerra: se você tem outro orc em campo, ganha +1 de ATK e +1 de Vida permanente.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w13",
+      "path": "public/assets/editorial/card-w13.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w14",
@@ -737,9 +737,9 @@
       "cost": 2,
       "stats": "5/2/2",
       "text": "Grito de Guerra: um capanga inimigo perde 2 de DEF (escudo).",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w14",
+      "path": "public/assets/editorial/card-w14.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w15",
@@ -755,9 +755,9 @@
       "cost": 3,
       "stats": "5/2/3",
       "text": "Grito de Guerra: todos os seus orcs ganham +2 de ATK permanente.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w15",
+      "path": "public/assets/editorial/card-w15.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w16",
@@ -773,9 +773,9 @@
       "cost": 4,
       "stats": "7/3/2",
       "text": "Grito de Guerra: causa 5 de dano a um capanga inimigo; à meia-noite, 7 de dano.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w16",
+      "path": "public/assets/editorial/card-w16.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w17",
@@ -791,9 +791,9 @@
       "cost": 5,
       "stats": "8/7/4",
       "text": "Grito de Guerra: os outros orcs aliados ganham +2 de DEF (escudo); à meia-noite, +4 de DEF.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w17",
+      "path": "public/assets/editorial/card-w17.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "w18",
@@ -809,9 +809,9 @@
       "cost": 7,
       "stats": "5/4/4",
       "text": "Grito de Guerra: compre 3 cartas; à meia-noite, compre 4.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-w18",
+      "path": "public/assets/editorial/card-w18.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "ws1",
@@ -827,9 +827,9 @@
       "cost": 0,
       "stats": "",
       "text": "Ganhe +1 de elixir e compre 1 carta.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-ws1",
+      "path": "public/assets/editorial/card-ws1.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "ws2",
@@ -935,9 +935,9 @@
       "cost": 2,
       "stats": "",
       "text": "Compre 2 cartas; à meia-noite, compre 3.",
-      "art": "O",
-      "path": "previa/scenarios/scenario-werewolf.webp",
-      "status": "Cenário provisório"
+      "art": "temp-ws7",
+      "path": "public/assets/editorial/card-ws7.webp",
+      "status": "Temporária (teste)"
     },
     {
       "id": "ws8",

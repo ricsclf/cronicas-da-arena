@@ -4,6 +4,7 @@ export type EditorialVersion = "canon-v2" | "legacy-v1";
 
 export type ArtStatus =
   | "Aprovada"
+  | "Temporária (teste)"
   | "Revisar original"
   | "Arte emprestada"
   | "Cenário provisório";
