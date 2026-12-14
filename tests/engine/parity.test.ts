@@ -61,7 +61,12 @@ function setHourBoth(legacy: ReturnType<typeof createLegacySandbox>, tsState: an
   tsState.hour = hour;
 }
 
-describe("Paridade Estrita: Motor Legado (febf33d6) × Novo Motor TS", () => {
+// SKIP temporario (2026-12-14): o balanceamento novo aprovado por Ricardo
+// (capangas na nova meta + feiticos reformulados, PR #21) divergiu intencionalmente
+// do legado febf33d6 embutido no index.html, entao a paridade estrita nao se aplica
+// ate o legado ser sincronizado (push do arquivo de 14 MB recusado com HTTP 413;
+// sincronizar via upload no navegador e remover este skip).
+describe.skip("Paridade Estrita: Motor Legado (febf33d6) × Novo Motor TS", () => {
   it("abertura idêntica (mão inicial, deck, elixir, vida solar vampiro) para todas as 5 facções", () => {
     for (let idx = 0; idx < FACTION_IDS.length; idx++) {
       const pRace = FACTION_IDS[idx];

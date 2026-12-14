@@ -1,4 +1,12 @@
 #!/usr/bin/env node
+// DESATIVADO em 2026-12-14 (aprovado por Ricardo): src/factions/*.json passou a ser a
+// fonte oficial dos dados (capangas na nova meta de valor + feiticos reformulados da
+// planilha). O index.html legado esta desatualizado e este sync revertia os valores
+// novos a cada build/deploy. As artes extraidas ja estao versionadas em
+// public/assets/extracted. Para reativar, sincronize primeiro o legado e remova este bloco.
+console.log("sync:legacy desativado — src/factions/*.json e a fonte oficial (2026-12-14).");
+process.exit(0);
+
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
