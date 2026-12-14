@@ -221,7 +221,7 @@ export function BattleScreen() {
           </div>
           <div className="g5c-hero-vitals">
             <div className="g5c-hero-name-row">
-              <span>{aiHero.name.split(",")[0]}</span><small>{[aiHero.name.split(",").slice(1).join(",").trim(), editorialService.getFactionLabel(state.ai.race)].filter(Boolean).join(" · ")}</small>
+              <span>{aiHero.name.split(",")[0]}</span><small>{aiHero.name.includes(",") && <span className="hud-separator">, </span>}{[aiHero.name.split(",").slice(1).join(",").trim(), editorialService.getFactionLabel(state.ai.race)].filter(Boolean).join(" · ")}</small>
               
             </div>
             <div className="g5c-hp-bar">
@@ -247,7 +247,7 @@ export function BattleScreen() {
           className={`g5c-clock-hud ${midnightOn ? "is-midnight" : ""}`.trim()}
           data-testid="battle-clock"
         >
-          <span className="imperial-time">Dia {state.day}</span>
+          <span className="imperial-time">Dia {state.day}<span className="hud-separator"> · </span></span>
           <Astrolabe hour={currentHour} />
           <span className="imperial-phase"><strong>{padHour(state.hour)}</strong>{phaseName(state.hour)}</span>
           <span className="next-watch">✧ Próximo · {padHour(state.hour + 3)} — {phaseName(state.hour + 3)}</span>
@@ -379,7 +379,7 @@ export function BattleScreen() {
           </div>
           <div className="g5c-hero-vitals">
             <div className="g5c-hero-name-row">
-              <span>{playerHero.name.split(",")[0]}</span><small>{[playerHero.name.split(",").slice(1).join(",").trim(), editorialService.getFactionLabel(state.player.race)].filter(Boolean).join(" · ")}</small>
+              <span>{playerHero.name.split(",")[0]}</span><small>{playerHero.name.includes(",") && <span className="hud-separator">, </span>}{[playerHero.name.split(",").slice(1).join(",").trim(), editorialService.getFactionLabel(state.player.race)].filter(Boolean).join(" · ")}</small>
             </div>
             <div className="g5c-hp-bar">
               <div

@@ -195,3 +195,4 @@
 .g5c-battle-shell .g5c-dock-turn .g5c-turn-btn{width:100%;min-height:49px;font-size:12px;line-height:1.05;gap:3px}
 .g5c-turn-btn img{width:14px}
 }
+.hud-separator{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre}
