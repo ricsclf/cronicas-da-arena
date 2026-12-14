@@ -153,11 +153,30 @@ export function ArcaneCard({
               strokeOpacity="0.72"
               strokeWidth="0.95"
             />
+            {/* Geometria sacra nos 4 cantos (arcos + estrelas de 4 pontas) */}
+            <g stroke={`url(#g-${uid})`} strokeWidth="0.8" fill="none" opacity="0.72">
+              <path d="M 7 24 Q 24 24 24 7" />
+              <path d="M 233 24 Q 216 24 216 7" />
+              <path d="M 7 336 Q 24 336 24 353" />
+              <path d="M 233 336 Q 216 336 216 353" />
+            </g>
+            <g fill="#B48F4B" opacity="0.78">
+              <path d="M16 12 L17 15 L20 16 L17 17 L16 20 L15 17 L12 16 L15 15 Z" />
+              <path d="M224 12 L225 15 L228 16 L225 17 L224 20 L223 17 L220 16 L223 15 Z" />
+              <path d="M16 340 L17 343 L20 344 L17 345 L16 348 L15 345 L12 344 L15 343 Z" />
+              <path d="M224 340 L225 343 L228 344 L225 345 L224 348 L223 345 L220 344 L223 343 Z" />
+            </g>
+            {/* Estrela cardinal no divisor central (acima do nome) */}
+            <path
+              d="M120 247 L121.6 250.4 L125 252 L121.6 253.6 L120 257 L118.4 253.6 L115 252 L118.4 250.4 Z"
+              fill="#B48F4B"
+              opacity="0.9"
+            />
             {/* Estrela cardinal discreta no ápice inferior */}
             <path
               d="M120 347 L122 351 L126 353 L122 355 L120 359 L118 355 L114 353 L118 351 Z"
-              fill="#DFC082"
-              opacity="0.78"
+              fill="#B48F4B"
+              opacity="0.85"
             />
           </svg>
         </div>

@@ -50,6 +50,21 @@
   --ac-accent-soft: rgba(201, 106, 66, 0.3);
 }
 
+/* Variações sutis de raridade na textura/borda */
+.arcane-card[data-rarity="uncommon"] {
+  --ac-accent: #4F8E65;
+  --ac-line: rgba(79, 142, 101, 0.56);
+}
+.arcane-card[data-rarity="rare"] {
+  --ac-accent: #4E7BB8;
+  --ac-line: rgba(78, 123, 184, 0.58);
+}
+.arcane-card[data-rarity="epic"],
+.arcane-card[data-rarity="legendary"] {
+  --ac-accent: #8B5EC4;
+  --ac-line: rgba(139, 94, 196, 0.6);
+}
+
 .arcane-card--tile {
   aspect-ratio: 2 / 3.15;
   padding: 8px;
