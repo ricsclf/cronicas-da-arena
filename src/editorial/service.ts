@@ -16,19 +16,27 @@ import {
   CARD_EDITORIAL_BY_ID,
   EDITORIAL_CLOCK_PERIODS,
   EDITORIAL_KEYWORDS_PATCH,
+  EDITORIAL_OPEN_QUESTIONS,
   EDITORIAL_TIMELINE_EVENTS,
+  EDITORIAL_TRADITIONS,
   EDITORIAL_TUTORIAL_PHASES,
   EDITORIAL_WORLD_META,
   FACTION_EDITORIAL,
   HERO_EDITORIAL,
+  INVENTORY_135_BY_ID,
+  INVENTORY_135_CARDS,
   MIGRACAO_54_RECORDS,
   type EditorialClockPeriod,
   type EditorialTutorialPhase,
 } from "./catalog";
+import { getCodexVerbeteUrl } from "./codex";
 import type {
+  CardAuditEntry,
   CardEditorialMeta,
   EditorialCardDef,
   EditorialHeroDef,
+  EditorialTimelineEvent,
+  EditorialTraditionEntry,
   EditorialVersion,
   FactionEditorialMeta,
   HeroEditorialMeta,
@@ -157,17 +165,25 @@ function buildDefaultCardEditorial(card: CardDef): CardEditorialMeta {
   const override = CARD_EDITORIAL_BY_ID[card.id];
   if (override) return override;
   const baseEnc = BASE_FACTION_ENCYCLOPEDIA[card.race];
+  const inv = INVENTORY_135_BY_ID[card.id];
   return {
     id: card.id,
     legacyName: card.name,
     name: card.name,
-    role: card.kind === "spell" ? "Feitiço" : "Capanga",
+    role: inv?.taxonomy.institution ?? (card.kind === "spell" ? "Feitiço" : "Capanga"),
     text: card.text,
     detail: card.detail,
     artCode: card.id,
     artPath: card.artPath ?? `/previa/art/race-${card.race}.webp`,
-    artStatus: "Aprovada",
-    encyclopedia: { ...baseEnc },
+    artStatus: inv?.artStatus ?? "Aprovada",
+    encyclopedia: {
+      ...baseEnc,
+      canonId: inv?.codexId ?? baseEnc.canonId,
+      people: inv?.taxonomy.speciesOrigin ?? baseEnc.people,
+      affinity: inv?.taxonomy.cosmicAffinity ?? baseEnc.affinity,
+      institution: inv?.taxonomy.institution ?? baseEnc.institution,
+      era: inv?.taxonomy.era ?? baseEnc.era,
+    },
   };
 }
 
@@ -215,8 +231,13 @@ export interface EditorialService {
   getKeywords(): Record<string, string>;
   getClockPeriods(): readonly EditorialClockPeriod[];
   getTutorialPhases(): readonly EditorialTutorialPhase[];
-  getTimelineEvents(): typeof EDITORIAL_TIMELINE_EVENTS;
+  getTimelineEvents(): readonly EditorialTimelineEvent[];
+  getTraditions(): readonly EditorialTraditionEntry[];
+  getOpenQuestions(): readonly string[];
   getWorldMeta(): typeof EDITORIAL_WORLD_META;
+  getCodexUrl(canonId: string): string;
+  getCardAuditEntry(cardId: string): CardAuditEntry | null;
+  getAllCardAuditEntries(): readonly CardAuditEntry[];
   getUnitDisplayName(minion: Pick<MinionInstance, "defId" | "name" | "isSoul">): string;
   getUnitArtPath(minion: Pick<MinionInstance, "defId" | "race">): string;
   translateCombatText(raw: string): string;
@@ -242,9 +263,11 @@ export function createEditorialService(opts: {
 
   function applyCard(raw: CardDef): EditorialCardDef {
     const canonMeta = buildDefaultCardEditorial(raw);
+    const audit = INVENTORY_135_BY_ID[raw.id];
     if (version === "legacy-v1") {
       return {
         ...raw,
+        audit,
         editorial: {
           ...canonMeta,
           name: raw.name,
@@ -263,6 +286,7 @@ export function createEditorialService(opts: {
       detail: canonMeta.detail ?? raw.detail,
       artPath: canonMeta.artPath,
       editorial: canonMeta,
+      audit,
     };
   }
 
@@ -390,8 +414,28 @@ export function createEditorialService(opts: {
       return EDITORIAL_TIMELINE_EVENTS;
     },
 
+    getTraditions() {
+      return EDITORIAL_TRADITIONS;
+    },
+
+    getOpenQuestions() {
+      return EDITORIAL_OPEN_QUESTIONS;
+    },
+
     getWorldMeta() {
       return EDITORIAL_WORLD_META;
+    },
+
+    getCodexUrl(canonId) {
+      return getCodexVerbeteUrl(canonId);
+    },
+
+    getCardAuditEntry(cardId) {
+      return INVENTORY_135_BY_ID[cardId] ?? null;
+    },
+
+    getAllCardAuditEntries() {
+      return INVENTORY_135_CARDS;
     },
 
     getUnitDisplayName(minion) {

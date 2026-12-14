@@ -46,7 +46,7 @@ test.describe("P2.7 Migração Narrativa — Eterianos & Orcs na Interface v2", 
     await expect(page.locator('[data-home-faction="werewolf"]')).toHaveText("Orcs");
 
     await page.locator('[data-home-faction="vampire"]').click({ force: true });
-    await expect(page.locator(".g5c-home-showcase-label")).toContainText("Eterianos · Cidadelas do Culto Lunar");
+    await expect(page.locator(".g5c-home-showcase-label")).toContainText("Eterianos · Santuários do Culto Lunar");
     await assertNoObsoleteAndImagesOk(page, "home-eterianos");
     await capture(page, "01-home-eterianos-1440x900.png");
 
@@ -126,7 +126,7 @@ test.describe("P2.7 Migração Narrativa — Eterianos & Orcs na Interface v2", 
     // Inspecionar vs4 no modal
     await page.locator('[data-card-id="vs4"]').click();
     await expect(page.getByRole("dialog")).toContainText("Oferenda da Convergência");
-    await expect(page.getByRole("dialog")).toContainText("civ-eterianos");
+    await expect(page.getByRole("dialog").locator('a[href*="/verbete/civ-eterianos/"]')).toBeVisible();
     await capture(page, "07-card-modal-vs4-1440x900.png");
     await page.keyboard.press("Escape");
 

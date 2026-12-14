@@ -1,26 +1,57 @@
 import { useState, useSyncExternalStore } from "react";
 import { HERO_IDS_BY_FACTION } from "@factions/index";
 import { orderedFactions } from "@factions/narrative";
-import { editorialService } from "@editorial/service";
+import {
+  ArcaneCard,
+  DEFAULT_ARCANE_LAYERS,
+  type ArcaneCardLayers,
+} from "@components/ArcaneCard";
 import { Badge } from "@components/Badge";
+import { editorialService } from "@editorial/service";
 
-type RulesTab = "overview" | "factions" | "heroes" | "keywords" | "lore";
+type RulesTab = "overview" | "factions" | "heroes" | "keywords" | "lore" | "prototypes";
+
+const PROTOTYPE_CARD_IDS = ["h14", "e7", "d6", "v8", "w2"] as const;
+
+const LAYER_LABELS: ReadonlyArray<readonly [keyof ArcaneCardLayers, string]> = [
+  ["illustration", "1. Ilustração Pura"],
+  ["frame", "2. Moldura Imperial"],
+  ["cost", "3. Medalhão Elixir"],
+  ["metadata", "4. Metadados"],
+  ["attributes", "5. Atributos & Efeitos"],
+];
 
 export function RulesScreen() {
   useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const [tab, setTab] = useState<RulesTab>("overview");
+  const [protoLayers, setProtoLayers] = useState<ArcaneCardLayers>({ ...DEFAULT_ARCANE_LAYERS });
+
   const factions = orderedFactions();
   const clockPeriods = editorialService.getClockPeriods();
   const keywords = editorialService.getKeywords();
   const timelineEvents = editorialService.getTimelineEvents();
+  const traditions = editorialService.getTraditions();
+  const openQuestions = editorialService.getOpenQuestions();
+
+  function toggleLayer(layerKey: keyof ArcaneCardLayers) {
+    setProtoLayers((prev) => ({ ...prev, [layerKey]: !prev[layerKey] }));
+  }
 
   return (
     <section className="g5c-screen" data-screen="rules">
       <div className="g5c-screen-head">
         <div>
-          <p className="g5c-kicker">Códice da Arena · Ano 137</p>
+          <p className="g5c-kicker">Códice da Arena · Ano 137 pós-Queda</p>
           <h1 className="g5c-title">Regras, Povos e Heróis</h1>
         </div>
+        <a
+          className="g5c-codex-link"
+          href={editorialService.getCodexUrl("evt-imperio-asterion")}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Explorar Codex de Asterian ↗
+        </a>
       </div>
 
       <div className="g5c-row" role="tablist" aria-label="Abas de regras">
@@ -30,7 +61,8 @@ export function RulesScreen() {
             ["factions", "5 Povos"],
             ["heroes", "10 Heróis"],
             ["keywords", "Palavras-Chave"],
-            ["lore", "Cronologia"],
+            ["lore", "Cronologia & Tradições"],
+            ["prototypes", "Protótipos · 5 Povos"],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -51,7 +83,16 @@ export function RulesScreen() {
             <p className="g5c-modal-copy" style={{ margin: 0 }}>
               Cada jogador inicia com <strong>30 de vida</strong> e baralho de <strong>12 cartas</strong> (8 capangas + 4 feitiços),
               com limite de 4 capangas em campo e até 30 cartas resgatadas antes da fadiga.
-              O relógio avança <strong>+3h por rodada</strong>, alternando sinergias entre Dia (06h–17:59) e Noite (18h–05:59).
+              O relógio avança <strong>+3h por rodada</strong> segundo a{" "}
+              <a
+                href={editorialService.getCodexUrl("mag-ressonancia-cosmica")}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "var(--gold-highlight)" }}
+              >
+                Ressonância Cósmica
+              </a>
+              , alternando Dia (06h–17:59) e Noite (18h–05:59).
             </p>
             <div className="g5c-grid-2">
               {clockPeriods.map((p) => (
@@ -69,14 +110,25 @@ export function RulesScreen() {
             {factions.map((fid) => {
               const f = editorialService.getFactionNarrative(fid);
               return (
-                <div key={fid} className="g5c-modal-detail" style={{ margin: 0 }}>
+                <div key={fid} className="g5c-modal-detail" style={{ margin: 0, display: "flex", flexDirection: "column", gap: 6 }}>
                   <div className="g5c-row g5c-row--between">
                     <strong style={{ color: f.accent }}>{f.name}</strong>
                     <Badge tone="gold">{f.realm}</Badge>
                   </div>
-                  <p style={{ margin: "6px 0", fontSize: "0.88rem" }}>{f.quote}</p>
+                  <p style={{ margin: 0, fontSize: "0.88rem" }}>{f.quote}</p>
                   <div style={{ fontSize: "0.83rem" }}>
                     <strong>{f.passiveTitle}:</strong> {f.passiveText}
+                  </div>
+                  <div className="g5c-row g5c-row--between" style={{ marginTop: 4 }}>
+                    <span style={{ fontSize: "0.75rem", opacity: 0.78 }}>{f.civilOrg}</span>
+                    <a
+                      className="g5c-codex-link"
+                      href={editorialService.getCodexUrl(f.encyclopedia.canonId)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Ler no Codex ↗
+                    </a>
                   </div>
                 </div>
               );
@@ -89,18 +141,30 @@ export function RulesScreen() {
             {factions.flatMap((fid) => HERO_IDS_BY_FACTION[fid]).map((hid) => {
               const h = editorialService.getHeroPresentationDef(hid);
               const hn = editorialService.getHeroNarrative(hid);
+              const canonId = hn?.encyclopedia.canonId ?? "evt-imperio-asterion";
               return (
-                <div key={hid} className="g5c-modal-detail" style={{ margin: 0 }}>
+                <div key={hid} className="g5c-modal-detail" style={{ margin: 0, display: "flex", flexDirection: "column", gap: 6 }}>
                   <div className="g5c-row g5c-row--between">
                     <strong>{h?.name ?? hid}</strong>
                     <Badge tone={hn?.tier === "heroic" ? "heroic" : "gold"}>
                       {hn?.tier === "heroic" ? "Heroico" : "Base"}
                     </Badge>
                   </div>
-                  <div style={{ fontSize: "0.84rem", color: "var(--gold-highlight)", marginTop: 4 }}>
+                  <div style={{ fontSize: "0.84rem", color: "var(--gold-highlight)" }}>
                     {h?.powerName}
                   </div>
-                  <p style={{ margin: "4px 0 0", fontSize: "0.85rem" }}>{h?.powerText}</p>
+                  <p style={{ margin: 0, fontSize: "0.85rem" }}>{h?.powerText}</p>
+                  <div className="g5c-row g5c-row--between" style={{ marginTop: 4 }}>
+                    <span style={{ fontSize: "0.74rem", opacity: 0.76 }}>{hn?.org}</span>
+                    <a
+                      className="g5c-codex-link"
+                      href={editorialService.getCodexUrl(canonId)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Ler no Codex ↗
+                    </a>
+                  </div>
                 </div>
               );
             })}
@@ -119,14 +183,128 @@ export function RulesScreen() {
         )}
 
         {tab === "lore" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {timelineEvents.map((ev) => (
-              <div key={ev.period} className="g5c-modal-detail" style={{ margin: 0 }}>
-                <strong style={{ color: "var(--gold-highlight)" }}>{ev.period}</strong>
-                <p style={{ margin: "4px 0" }}>{ev.fact}</p>
-                <span style={{ fontSize: "0.83rem", opacity: 0.82 }}>{ev.tension}</span>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              {timelineEvents.map((ev) => (
+                <div key={ev.period} className="g5c-modal-detail" style={{ margin: 0 }}>
+                  <div className="g5c-row g5c-row--between">
+                    <strong style={{ color: "var(--gold-highlight)" }}>{ev.period}</strong>
+                    <a
+                      className="g5c-codex-link"
+                      href={editorialService.getCodexUrl(ev.canonId)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Ler no Codex ↗
+                    </a>
+                  </div>
+                  <p style={{ margin: "6px 0 4px" }}>{ev.fact}</p>
+                  <span style={{ fontSize: "0.83rem", opacity: 0.82 }}>{ev.tension}</span>
+                </div>
+              ))}
+            </div>
+
+            <div>
+              <h2 className="g5c-kicker" style={{ marginBottom: 8 }}>
+                Tradições, Religiões e Cosmologia
+              </h2>
+              <div className="g5c-grid-2">
+                {traditions.map((tr) => (
+                  <div key={tr.id} className="g5c-modal-detail" style={{ margin: 0, display: "flex", flexDirection: "column", gap: 6 }}>
+                    <div className="g5c-row g5c-row--between">
+                      <strong style={{ color: "var(--gold-highlight)" }}>{tr.title}</strong>
+                      <Badge tone="lunar">{tr.category}</Badge>
+                    </div>
+                    <p style={{ margin: 0, fontSize: "0.84rem" }}>{tr.summary}</p>
+                    <div>
+                      <a
+                        className="g5c-codex-link"
+                        href={editorialService.getCodexUrl(tr.canonId)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Verbete no Codex ↗
+                      </a>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            <div className="g5c-modal-detail" style={{ margin: 0 }}>
+              <strong style={{ color: "var(--gold-highlight)" }}>Questões Canônicas em Aberto</strong>
+              <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: "0.84rem", display: "flex", flexDirection: "column", gap: 4 }}>
+                {openQuestions.map((q) => (
+                  <li key={q}>{q}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
+
+        {tab === "prototypes" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <div className="g5c-row g5c-row--between">
+              <div>
+                <strong style={{ color: "var(--gold-highlight)" }}>
+                  Protótipos em Iconografia Arcana Imperial (5 Povos)
+                </strong>
+                <p className="g5c-modal-copy" style={{ margin: "4px 0 0", fontSize: "0.86rem" }}>
+                  Renderização centralizada em 5 camadas independentes (<code>ArcaneCard</code>), sem alterar atributos nem efeitos.
+                </p>
+              </div>
+            </div>
+
+            <div className="g5c-row" role="group" aria-label="Camadas visíveis dos protótipos">
+              {LAYER_LABELS.map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  data-layer-toggle={key}
+                  aria-pressed={protoLayers[key]}
+                  className={`g5c-pill-btn ${protoLayers[key] ? "is-active" : ""}`.trim()}
+                  onClick={() => toggleLayer(key)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="g5c-prototype-grid">
+              {PROTOTYPE_CARD_IDS.map((cid) => {
+                const card = editorialService.getCardPresentation(cid);
+                if (!card) return null;
+                const audit = editorialService.getCardAuditEntry(cid);
+                return (
+                  <div key={cid} className="g5c-prototype-item" data-prototype-card={cid}>
+                    <ArcaneCard card={card} variant="showcase" layers={protoLayers} showEffect />
+                    <div className="g5c-prototype-notes">
+                      <div>
+                        <strong>Espécie/Origem:</strong> {audit?.taxonomy.speciesOrigin}
+                      </div>
+                      <div>
+                        <strong>Instituição:</strong> {audit?.taxonomy.institution}
+                      </div>
+                      <div>
+                        <strong>Auditoria (N/V/C):</strong>{" "}
+                        {audit?.compatibility.narrative} / {audit?.compatibility.visual} /{" "}
+                        {audit?.compatibility.conceptual}
+                      </div>
+                      <div>
+                        <a
+                          className="g5c-codex-link"
+                          href={editorialService.getCodexUrl(card.editorial.encyclopedia.canonId)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Ler no Codex ↗
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
       </div>

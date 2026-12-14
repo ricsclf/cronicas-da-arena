@@ -129,6 +129,16 @@ export function HeroSelectScreen() {
           <Button variant="ghost" onClick={() => navigationService.navigate("decks")}>
             Editar Deck ({raceMeta.name})
           </Button>
+          <a
+            className="g5c-codex-link"
+            href={editorialService.getCodexUrl(
+              heroNarr?.encyclopedia.canonId ?? raceMeta.encyclopedia.canonId,
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ler no Codex ↗
+          </a>
         </div>
       </div>
     </section>

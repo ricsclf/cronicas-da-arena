@@ -2,6 +2,7 @@ import { useState, useSyncExternalStore } from "react";
 import { SECOND_HERO_BY_FACTION } from "@factions/index";
 import type { FactionId } from "@factions/types";
 import { editorialService } from "@editorial/service";
+import { ArcaneCard } from "@components/ArcaneCard";
 import { Badge, ResourceIndicator } from "@components/Badge";
 import { Button } from "@components/Button";
 import { audioService } from "@services/audio";
@@ -120,19 +121,26 @@ export function GachaScreen() {
                 const heroNarr = item.heroId ? editorialService.getHeroNarrative(item.heroId) : null;
                 const card = !hero ? editorialService.getCardPresentation(item.id) : null;
                 const rarityMeta = RARITY_INFO[item.rarity];
+                if (card) {
+                  return (
+                    <div key={`${item.id}-${idx}`} className="g5c-card-tile is-arcane-wrapper">
+                      <ArcaneCard
+                        card={card}
+                        variant="tile"
+                        extraFooter={item.isNew ? "✨ Nova!" : `+${item.frag} frags`}
+                      />
+                    </div>
+                  );
+                }
                 return (
                   <div key={`${item.id}-${idx}`} className="g5c-card-tile">
                     <div className="g5c-card-art-wrap">
                       <img
-                        src={
-                          hero
-                            ? heroNarr?.thumbSrc ?? hero.img
-                            : card?.artPath ?? `/previa/art/race-${item.race}.webp`
-                        }
-                        alt={hero ? hero.name : card?.name ?? item.id}
+                        src={heroNarr?.thumbSrc ?? hero?.img ?? `/previa/art/race-${item.race}.webp`}
+                        alt={hero ? hero.name : item.id}
                       />
                     </div>
-                    <div className="g5c-card-name">{hero ? hero.name : card?.name}</div>
+                    <div className="g5c-card-name">{hero ? hero.name : item.id}</div>
                     <span style={{ color: rarityMeta.color, fontSize: "0.78rem", fontWeight: 700 }}>
                       ◆ {rarityMeta.name}
                     </span>
