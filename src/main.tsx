@@ -5,6 +5,10 @@ import "./styles/ui.css";
 import "./styles/arcane-card.css";
 import "./styles/lobby.css";
 import "./styles/battle.css";
+import "./styles/imperial-units.css";
+import "./styles/imperial-hand.css";
+import "./styles/imperial-hud.css";
+import "./styles/imperial-arena.css";
 import { App } from "./App";
 
 createRoot(document.getElementById("root")!).render(

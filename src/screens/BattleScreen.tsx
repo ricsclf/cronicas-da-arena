@@ -65,6 +65,7 @@ function UnitCard({
         onInspect();
       }}
       onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           onClick();
@@ -85,6 +86,7 @@ function UnitCard({
       >
         ?
       </button>
+      <div aria-hidden="true" className="imperial-jewel" />
       <div className="g5c-unit-art">
         <img src={imgSrc} alt={displayName} />
         <div className="g5c-unit-tags">
@@ -94,12 +96,12 @@ function UnitCard({
         </div>
       </div>
 
-      <div className="g5c-unit-name">{displayName}</div>
+      <div className="g5c-unit-name" title="Ver detalhes" onClick={(e) => { e.stopPropagation(); onInspect(); }}>{displayName}</div>
 
       <div className="g5c-unit-stats">
-        <span className="g5c-stat-pill g5c-stat-pill--atk">{minion.atk}</span>
-        <span className="g5c-stat-pill g5c-stat-pill--def">{minion.def}</span>
-        <span className="g5c-stat-pill g5c-stat-pill--hp">{minion.hp}</span>
+        <span title="Ataque" className="g5c-stat-pill g5c-stat-pill--atk">{minion.atk}</span>
+        <span title="Defesa" className="g5c-stat-pill g5c-stat-pill--def">{minion.def}</span>
+        <span title="Vida" className="g5c-stat-pill g5c-stat-pill--hp">{minion.hp}</span>
       </div>
     </div>
   );
@@ -192,6 +194,13 @@ export function BattleScreen() {
 
   return (
     <div className="g5c-battle-shell" data-screen="match">
+        <ArenaStage25D
+          hour={state.hour}
+          faction={state.player.race}
+          burstNonce={battle.burstNonce}
+          burstKind={battle.burstKind}
+        />
+
       {/* 1. Área Superior / Adversário */}
       <header className="g5c-battle-top">
         <div
@@ -205,12 +214,15 @@ export function BattleScreen() {
         >
           <div className="g5c-hero-avatar-ring">
             {renderFxBadges(enemyHeroFx)}
-            <img className="g5c-hero-avatar-img" src={aiHero.img} alt={aiHero.name} />
+            <span className="crest-banner" aria-hidden="true" data-faction={state.ai.race}>
+              {{human:"✧",elf:"❧",vampire:"☾",werewolf:"ᛏ",dwarf:"ᛟ"}[state.ai.race]}
+            </span>
+            <span className="crest-portrait" data-hero={state.ai.heroId}><img className="g5c-hero-avatar-img" src={aiHero.img} alt={aiHero.name} /></span>
           </div>
           <div className="g5c-hero-vitals">
             <div className="g5c-hero-name-row">
-              <span>{aiHero.name}</span>
-              <span>({editorialService.getFactionLabel(state.ai.race)})</span>
+              <span>{aiHero.name.split(",")[0]}</span><small>{aiHero.name.includes(",") && <span className="hud-separator">, </span>}{[aiHero.name.split(",").slice(1).join(",").trim(), editorialService.getFactionLabel(state.ai.race)].filter(Boolean).join(" · ")}</small>
+              
             </div>
             <div className="g5c-hp-bar">
               <div
@@ -224,9 +236,9 @@ export function BattleScreen() {
             </div>
           </div>
           <div className="g5c-enemy-stats">
-            <span title="Elixir do adversário">💧 {state.ai.elixir}</span>
-            <span title="Cartas na mão do adversário">🃏 {state.ai.hand.length}</span>
-            <span title="Cartas no deck do adversário">📚 {state.ai.deck.length}</span>
+            <span title="Elixir do adversário">◆ {state.ai.elixir}</span>
+            <span title="Cartas na mão do adversário">▥ {state.ai.hand.length}</span>
+            <span title="Cartas no deck do adversário">▤ {state.ai.deck.length}</span>
           </div>
         </div>
 
@@ -235,10 +247,10 @@ export function BattleScreen() {
           className={`g5c-clock-hud ${midnightOn ? "is-midnight" : ""}`.trim()}
           data-testid="battle-clock"
         >
+          <span className="imperial-time">Dia {state.day}<span className="hud-separator"> · </span></span>
           <Astrolabe hour={currentHour} />
-          <span>
-            Dia {state.day} · {padHour(state.hour)} · {phaseName(state.hour)}
-          </span>
+          <span className="imperial-phase"><strong>{padHour(state.hour)}</strong>{phaseName(state.hour)}</span>
+          <span className="next-watch">✧ Próximo · {padHour(state.hour + 3)} — {phaseName(state.hour + 3)}</span>
         </div>
 
         <div className="g5c-battle-controls">
@@ -271,13 +283,6 @@ export function BattleScreen() {
 
       {/* 2. Campo de Batalha Panorâmico 2.5D */}
       <main className="g5c-battle-arena">
-        <ArenaStage25D
-          hour={state.hour}
-          faction={state.player.race}
-          burstNonce={battle.burstNonce}
-          burstKind={battle.burstKind}
-        />
-
         {/* Raia do Adversário */}
         <div className="g5c-lane-wrap" aria-label="Campo do adversário">
           {state.ai.structure && (
@@ -305,7 +310,7 @@ export function BattleScreen() {
                     isSelected={false}
                     isTargetable={targetable}
                     fxItems={battle.floatingFx.filter((f) => f.target === "minion" && f.uid === m.uid)}
-                    onClick={() => battleController.selectTargetMinion("enemy", m.uid)}
+                    onClick={() => targetable ? battleController.selectTargetMinion("enemy", m.uid) : inspectMinion(m)}
                     onInspect={() => inspectMinion(m)}
                   />
                 );
@@ -352,7 +357,7 @@ export function BattleScreen() {
                     isSelected={battle.selectedAttackerUid === m.uid}
                     isTargetable={targetable}
                     fxItems={battle.floatingFx.filter((f) => f.target === "minion" && f.uid === m.uid)}
-                    onClick={() => battleController.selectTargetMinion("ally", m.uid)}
+                    onClick={() => targetable || (isPlayerTurn && m.canAttack && !pt && !battle.heroPowerTargeting) || battle.selectedAttackerUid === m.uid ? battleController.selectTargetMinion("ally", m.uid) : inspectMinion(m)}
                     onInspect={() => inspectMinion(m)}
                   />
                 );
@@ -367,11 +372,14 @@ export function BattleScreen() {
         <div className="g5c-dock-player">
           <div className="g5c-hero-avatar-ring">
             {renderFxBadges(playerHeroFx)}
-            <img className="g5c-hero-avatar-img" src={playerHero.img} alt={playerHero.name} />
+            <span className="crest-banner" aria-hidden="true" data-faction={state.player.race}>
+              {{human:"✧",elf:"❧",vampire:"☾",werewolf:"ᛏ",dwarf:"ᛟ"}[state.player.race]}
+            </span>
+            <span className="crest-portrait" data-hero={state.player.heroId}><img className="g5c-hero-avatar-img" src={playerHero.img} alt={playerHero.name} /></span>
           </div>
           <div className="g5c-hero-vitals">
             <div className="g5c-hero-name-row">
-              <span>{playerHero.name}</span>
+              <span>{playerHero.name.split(",")[0]}</span><small>{playerHero.name.includes(",") && <span className="hud-separator">, </span>}{[playerHero.name.split(",").slice(1).join(",").trim(), editorialService.getFactionLabel(state.player.race)].filter(Boolean).join(" · ")}</small>
             </div>
             <div className="g5c-hp-bar">
               <div
@@ -430,20 +438,23 @@ export function BattleScreen() {
             return (
               <div
                 key={`${card.id}-${idx}`}
+                style={{ transformOrigin: "50% 160%", rotate: (state.player.hand.length <= 6 ? (idx - (state.player.hand.length-1)/2)*3 : 0) + "deg" }}
                 data-hand-card={card.id}
                 data-playable={playable ? "true" : "false"}
                 className={`g5c-hand-card ${playable ? "is-playable" : "is-cant-afford"}`.trim()}
                 role="button"
                 tabIndex={0}
-                onClick={() => battleController.playHandCard(idx)}
+                onClick={() => playable ? battleController.playHandCard(idx) : setInspectedCard(presented)}
                 onContextMenu={(e) => {
                   e.preventDefault();
                   setInspectedCard(presented);
                 }}
                 onKeyDown={(e) => {
+                  if (e.target !== e.currentTarget) return;
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    battleController.playHandCard(idx);
+                    if (playable) battleController.playHandCard(idx);
+                    else setInspectedCard(presented);
                   }
                 }}
                 title={`${presented.name} — Botão direito ou ? para detalhes`}
@@ -455,7 +466,7 @@ export function BattleScreen() {
                   />
                   <span className="g5c-card-cost">{card.cost}</span>
                 </div>
-                <div className="g5c-hand-card-name">{presented.name}</div>
+                <div className="g5c-hand-card-name" title="Ver detalhes" onClick={(e) => { e.stopPropagation(); setInspectedCard(presented); }}>{presented.name}</div>
                 <div className="g5c-hand-card-foot">
                   <span>
                     {card.kind === "minion"

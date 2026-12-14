@@ -19,7 +19,7 @@ export function CardInspectModal({ card, onClose }: CardInspectModalProps) {
   const presented: EditorialCardDef | CardDef | null = card
     ? isEditorialCard(card)
       ? card
-      : editorialService.getCardPresentation(card)
+      : editorialService.getCardPresentation(card) ?? card
     : null;
   const editorial: CardEditorialMeta | null =
     presented && isEditorialCard(presented) ? presented.editorial : null;

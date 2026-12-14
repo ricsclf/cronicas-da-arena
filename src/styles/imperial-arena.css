@@ -1,0 +1,198 @@
+.g5c-battle-shell {isolation:isolate;grid-template-rows:12dvh minmax(0,1fr) 25dvh}
+.g5c-battle-top,.g5c-battle-dock{background:none;border:none;padding:1vh 1vw;gap:1vw}
+.g5c-battle-dock{grid-template-columns:26% minmax(0,1fr) 23%;align-items:end}
+.g5c-battle-arena{min-height:0;overflow:visible;padding:0 2vw;gap:0;justify-content:space-evenly}
+.g5c-battle-banner{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);max-width:94%;width:max-content}
+.g5c-lane-wrap{padding-bottom:0;align-items:center;gap:1vw;flex:0 0 44%}
+.g5c-lane{gap:clamp(10px,5.8vw,11vh);max-width:100%}
+.g5c-lane-wrap:first-of-type .g5c-lane{transform:scale(.93)}
+.g5c-unit{flex:0 1 auto;width:min(9.6vw,17dvh);padding:2px;gap:0;border-radius:12% 12% 6% 6%;background:#121622;border:2px solid #ddb76e}
+.g5c-unit-art{height:min(7.5vw,13dvh);border-radius:12% 12% 0 0;border:none}
+.g5c-unit-stats{padding:.25em 0;font:700 clamp(12px,1.05vw,20px) Georgia,serif;border-top:1px solid #dba857}
+.g5c-stat-pill{border:none;background:none;padding:0}
+.g5c-stat-pill::before{color:#ffc860}
+.g5c-unit::before{bottom:-9%;width:116%;left:-8%;height:17%;background:linear-gradient(#9d7031,#211b19 55%,#f8cb7f 70%,#241911 82%);box-shadow:0 3px 3px #090b14,0 6px 10px #080c19}
+.g5c-unit::after{width:95%;left:8%;bottom:-27%;height:30%;transform:skewX(54deg);background:linear-gradient(#040b1dc9,transparent);border:0;border-radius:10%;filter:blur(3px);box-shadow:none;z-index:-2}
+.g5c-unit[data-board-side=ally]::before{border-bottom:2px solid #94edff;box-shadow:0 2px 5px #009eff,0 5px 10px #061022}
+.g5c-unit.is-selected{transform:none;outline:2px solid #fff2b5}
+.g5c-unit-inspect{opacity:.88}
+.g5c-arena-veil{background:linear-gradient(#03091844,transparent 22%,transparent 68%,#040b1e55)}
+@media(max-width:1024px){
+.g5c-battle-shell{height:100dvh;grid-template-rows:auto minmax(310px,1fr) auto}
+.g5c-battle-top{grid-template-columns:1fr auto;gap:4px}
+.g5c-battle-controls{grid-column:1/-1;justify-content:end}
+.g5c-battle-dock{grid-template-columns:minmax(0,1fr) auto;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.g5c-hand-strip{grid-column:1/-1;grid-row:1}
+.g5c-dock-turn{flex-direction:column}
+.g5c-lane{gap:2vw}
+.g5c-unit{width:min(21vw,15dvh)}
+.g5c-unit-art{height:min(17vw,12dvh)}
+.g5c-unit-stats{font-size:11px}
+.g5c-battle-banner{font-size:11px;padding:4px 8px}
+}
+.g5c-hand-strip{max-width:100%;padding:24px 16px 8px;scrollbar-width:thin}
+.g5c-hand-card + .g5c-hand-card{margin-left:-.6vw}
+.g5c-hand-card{height:clamp(145px,21dvh,225px);border-radius:10px;background:linear-gradient(120deg,#ffe5ad,#b98646 35%,#ffedba 80%,#cb9655)}
+.g5c-hand-card-name{color:#271706;text-shadow:none;background:#f8e7be;line-height:1.1;font-size:clamp(11px,.84vw,16px)}
+.g5c-hand-card-foot{min-height:18px;padding:0 3px;background:#f8e7be;color:#392508}
+.g5c-hand-card-foot button{width:22px;height:22px}
+.g5c-clock-hud{height:5.6dvh;border:3px double #d6ac67;background:linear-gradient(#162238,#060e18);padding:0 1vw}
+.g5c-clock-hud .imperial-dial{width:min(12dvh,8vw);flex:none}
+.g5c-hero-name-row{white-space:normal;line-height:1.1}
+.g5c-dock-player{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px}
+.g5c-dock-player .g5c-hero-avatar-ring{grid-row:1/3}
+.g5c-power-btn{grid-column:2/-1;flex-direction:row;max-width:100%;padding:4px 8px}
+.g5c-dock-player .g5c-hp-bar{width:100%}
+.g5c-battle-controls{justify-content:end}
+@media(max-width:1024px){
+.g5c-hand-card{height:clamp(129px,19dvh,180px);flex-basis:110px}
+.g5c-hand-strip{padding:12px 10px 4px}
+.g5c-clock-hud .imperial-dial{width:40px}
+.imperial-phase{display:none}
+.g5c-battle-top{padding-top:8px}
+.g5c-enemy-stats{flex-wrap:wrap;gap:3px;font-size:10px}
+.g5c-enemy-plate{max-width:100%;min-width:0}
+.g5c-dock-turn{max-width:32vw;align-items:end}
+.g5c-dock-turn>div{font-size:10px!important}
+.g5c-power-btn span{display:none}
+.g5c-elixir-pill{padding:2px}
+.g5c-turn-btn{min-width:0;white-space:normal}
+}
+@media(min-width:1025px){
+.g5c-enemy-plate{display:grid;grid-template-columns:auto minmax(0,1fr);width:29vw;gap:2px 9px;padding:4px 10px;border-radius:44px 14px 14px 44px}
+.g5c-enemy-plate .g5c-hero-avatar-ring{grid-row:1/3}
+.g5c-enemy-plate .g5c-hero-name-row{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(12px,.93vw,18px)}
+.g5c-enemy-plate .g5c-hero-vitals{overflow:hidden}
+.g5c-enemy-stats{grid-column:2}
+.g5c-unit-art img{object-position:50% 14%}
+.g5c-unit[data-board-side=ally] .g5c-unit-art img{object-position:50% 24%}
+}
+@media(max-width:1024px){
+.g5c-battle-shell{grid-template-rows:auto minmax(275px,1fr) auto}
+.g5c-battle-top{gap:2px}
+.g5c-enemy-plate{display:grid;grid-template-columns:auto 1fr;gap:2px 5px}
+.g5c-enemy-plate .g5c-hero-avatar-ring{grid-row:1/3}
+.g5c-enemy-plate .g5c-hero-name-row{display:block;max-width:34vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.g5c-enemy-plate .g5c-hp-bar{width:100%}
+.g5c-enemy-stats{grid-column:2}
+.g5c-hand-strip{overflow-y:hidden;max-height:24dvh}
+.g5c-hand-card{height:clamp(118px,18dvh,165px)}
+.g5c-dock-player .g5c-hero-name-row{max-width:100%;font-size:11px}
+.g5c-battle-dock{padding-top:0}
+}
+
+/* Galeria imperial */
+.g5c-arena-veil{background:radial-gradient(ellipse at 50% 43%,transparent 36%,#02081944 75%,#020611ba),linear-gradient(transparent 65%,#07102269)}
+.g5c-battle-shell .g5c-unit{border-radius:50% 50% 8% 8% / 31% 31% 7% 7%;padding:3px;background:linear-gradient(135deg,#805020,#ffeb9e 22%,#844309 43%,#fdd780 71%,#71380b);border:1px solid #30190a;box-shadow:0 3px 7px #000d,inset 0 0 0 1px #ffda84}
+.g5c-unit .g5c-unit-art{border-radius:50% 50% 0 0 / 38% 38% 0 0;border:1px solid #311a09;background:#091222}
+.g5c-unit-art:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 12px #0807148a;pointer-events:none;border-radius:inherit}
+.imperial-jewel,.g5c-hero-avatar-ring:after,.g5c-unit-stats:after{content:"";position:absolute;z-index:4;pointer-events:none;left:50%;top:0;width:10%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(135deg,#fff3bf,#804012 45%,#ffba36);border:1px solid #542906;box-shadow:0 0 0 1px #fbd382,inset 0 0 0 2px #6c3914}
+.g5c-unit[data-board-side=enemy] .imperial-jewel{background:linear-gradient(135deg,#ebc4ff,#720bcb 60%,#352775)}
+.g5c-unit .g5c-unit-stats{background:linear-gradient(#211708,#060914);border-radius:0 0 7px 7px;color:#ffefca;padding:4px 1px}
+.g5c-unit-stats:after{top:105%;width:6%;background:#ffd56e;box-shadow:0 0 5px #ffb42b}
+.g5c-unit .g5c-unit-inspect{top:auto;bottom:22%;left:5%;right:auto;min-width:0;min-height:0;width:clamp(18px,1.45vw,25px);height:auto;aspect-ratio:1;color:#ffd57a;border:1px solid #eeb955;background:radial-gradient(#684316,#0b101d 65%);font:italic bold 14px Georgia}
+.g5c-unit .g5c-unit-inspect:hover{filter:brightness(1.6)}
+.g5c-battle-shell .g5c-unit::before{bottom:-9%;height:18%;border:1px solid #cba461;background:linear-gradient(#785429,#100e12 52%,#d59032 60%,#ffdc8b 66%,#74401f 70%,#16141c 85%);box-shadow:0 2px 1px #070811,0 6px 9px #000b}
+.g5c-battle-shell .g5c-unit[data-board-side=ally]::before{border-bottom-color:#76cfff;box-shadow:0 2px 3px #287acb,0 6px 9px #000b}
+.g5c-clock-hud .imperial-phase{display:flex;flex-direction:column;font-size:clamp(9px,.8vw,15px);gap:1px}
+.imperial-phase strong,.imperial-time{font:700 clamp(14px,1.4vw,24px) Georgia,serif}
+.g5c-clock-hud{border-color:#efc16b;box-shadow:0 4px 8px #0009,inset 0 0 9px #000;background:linear-gradient(#111d31,#030610);border-radius:2em}
+.g5c-clock-hud .imperial-dial{overflow:visible}
+.g5c-battle-shell .g5c-hero-name-row{display:flex;flex-direction:column;align-items:start;gap:2px;max-width:100%;text-transform:uppercase;color:#ffdfa0;font:700 clamp(15px,1.4vw,24px) Georgia;letter-spacing:.04em}
+.g5c-hero-name-row small{font:normal clamp(11px,.96vw,17px) Georgia;color:#f8e4c1;letter-spacing:0;text-transform:none;white-space:normal}
+.g5c-battle-shell .g5c-hero-avatar-ring{position:relative;border:3px double #ffcf70;background:#130e16;box-shadow:0 0 0 2px #422106,0 5px 9px #0009}
+.g5c-battle-shell .g5c-hp-bar{background:#1b1210;border:1px solid #db9c43;height:clamp(17px,2.5vh,26px);border-radius:3px 13px 3px 13px}
+.g5c-battle-shell .g5c-hp-fill{background:linear-gradient(#fb7154,#b32723 42%,#65131d)}
+.g5c-battle-shell .g5c-hp-label{font:700 clamp(12px,1vw,18px) Georgia}
+.g5c-battle-shell .g5c-turn-btn{border:4px double #f1c476;border-radius:5px 24px;background:linear-gradient(#754819,#2b1909 46%,#150e09 65%,#814816);color:#ffe5a4;text-shadow:0 2px 2px #000;box-shadow:inset 0 0 0 2px #301603,0 3px 9px #000b;font:700 clamp(15px,1.5vw,26px) Georgia}
+.g5c-hand-card .g5c-card-cost{top:-1px;background:radial-gradient(ellipse at 35% 20%,#e9bf70,#764312 58%,#21130a);border:2px solid #ffdd93}
+.g5c-hand-card .g5c-hand-card-name{font:700 clamp(12px,1.05vw,18px)/1.02 Georgia;text-transform:none;background:linear-gradient(105deg,#dfbe87,#fff2cf 46%,#e4c599)}
+.g5c-hand-card .g5c-hand-card-foot{background:linear-gradient(105deg,#dfbe87,#fff2cf 46%,#e4c599)}
+.g5c-hand-card.is-playable{box-shadow:0 0 11px #ffbc50b0,0 6px 9px #0009}
+@media(min-width:1025px){
+.g5c-battle-shell .g5c-unit-art{height:min(8.7vw,15dvh)}
+.g5c-lane{gap:min(5vw,9vh)}
+.g5c-battle-shell .g5c-unit-stats{font-size:min(1.3vw,2.4dvh)}
+.g5c-battle-shell .g5c-hero-avatar-ring{width:min(7.2vw,11dvh);height:min(7.2vw,11dvh)}
+.g5c-battle-shell :is(.g5c-enemy-plate,.g5c-dock-player){background:linear-gradient(100deg,#070a11f5 45%,#060a15d9 75%,transparent);border:none;border-radius:60px 0 0 60px;box-shadow:none;padding:2px 8px}
+.g5c-battle-shell :is(.g5c-enemy-plate,.g5c-dock-player)::before,.g5c-battle-shell :is(.g5c-enemy-plate,.g5c-dock-player)::after{display:none}
+.g5c-battle-shell .g5c-enemy-plate{display:grid;width:29vw;grid-template-columns:auto 1fr;gap:0 12px}
+.g5c-enemy-plate .g5c-hero-vitals{align-self:end}
+.g5c-enemy-plate .g5c-enemy-stats{align-self:start}
+.g5c-battle-shell .g5c-clock-hud{height:6dvh;padding-inline:2vw}
+.g5c-clock-hud .imperial-dial{width:min(8.5vw,13vh)}
+.g5c-battle-shell .g5c-hand-card{height:23dvh;flex-basis:min(9vw,16.5dvh)}
+.g5c-battle-dock{padding-bottom:1.7vh}
+.g5c-dock-turn,.g5c-dock-player{margin-bottom:2vh}
+.g5c-turn-btn{width:100%;min-height:7.5vh}
+}
+@media(max-width:1024px){
+.g5c-battle-shell .g5c-hero-name-row{font-size:12px}
+.g5c-hero-name-row small{display:none}
+.g5c-clock-hud .imperial-phase{font-size:0}
+.imperial-phase strong,.imperial-time{font-size:12px}
+.g5c-clock-hud{gap:3px;padding:0 6px}
+.g5c-battle-shell .g5c-turn-btn{font-size:13px}
+.g5c-unit .g5c-unit-inspect{bottom:25%}
+}
+
+/* Brasões e mostrador de vigília */
+.crest-portrait{display:block;overflow:hidden;border-radius:50%;width:100%;height:100%}
+.crest-portrait:is([data-hero=dracula],[data-hero=fenris]) img{transform:scale(1.67);transform-origin:50% 22%}
+.crest-banner{position:absolute;left:-33%;top:3%;width:38%;height:98%;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);background:linear-gradient(100deg,#ac762c,#ffe698,#ac762c);color:#ffce68;font:normal min(2.2vw,4vh) Georgia;text-shadow:0 2px 3px #000}
+.crest-banner:before{content:"";position:absolute;inset:2px 3px 4px;background:linear-gradient(95deg,#321337,#813460,#40113f);clip-path:inherit;z-index:-1}
+.crest-banner[data-faction=elf]:before{background:#17433b}
+.crest-banner[data-faction=human]:before{background:#153266}
+.crest-banner[data-faction=dwarf]:before{background:#693216}
+.next-watch{position:absolute;top:calc(100% + 2.4dvh);left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(#192338,#050b13);border:1px solid #ce984b;border-radius:20px;color:#ffe7b1;padding:4px 14px;font:600 clamp(10px,.78vw,15px) Georgia;letter-spacing:.055em;text-transform:uppercase}
+.g5c-battle-shell .g5c-clock-hud{position:relative;justify-self:center}
+.g5c-battle-shell .imperial-dial{filter:drop-shadow(0 2px 4px #000)}
+.g5c-battle-shell .g5c-unit .g5c-unit-stats{background:linear-gradient(103deg,#c99b61,#f9dfb4 20%,#fff0d4 52%,#e5bf87);border-top:2px solid #80511b;text-shadow:none}
+.g5c-battle-shell .g5c-unit-stats .g5c-stat-pill{color:#20150b;text-shadow:none;font-weight:bold}
+.g5c-battle-shell .g5c-stat-pill:before{color:#69421d}
+.g5c-battle-shell .g5c-stat-pill--def:before{content:"⛉ "}
+.g5c-battle-shell .g5c-turn-btn{background:linear-gradient(#283143,#0a1422 54%,#17151b);border:3px double #ffc86d;border-radius:28px 6px;box-shadow:inset 0 0 0 3px #33230f,0 3px 9px #02060e}
+.g5c-battle-controls .g5c-pill-btn{border:1px solid #d4a356;background:linear-gradient(#202a3c,#080e18);border-radius:24px;color:#ffe2ab}
+@media(min-width:1025px){
+.g5c-battle-shell :is(.g5c-enemy-plate,.g5c-dock-player){display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:.65vw;row-gap:3px;width:100%;padding:0 .6vw 0 2.1vw;border-radius:0 50px 50px 0;background:linear-gradient(95deg,#060b12f2 48%,#0b1019d9 80%,transparent);box-shadow:inset 0 1px #c09650,inset 0 -1px #c09650}
+.g5c-battle-shell .g5c-enemy-plate{width:29.6vw}
+.g5c-battle-shell .g5c-hero-avatar-ring{grid-area:1/1/3/2;width:min(7.7vw,12dvh);height:min(7.7vw,12dvh);padding:2px;box-shadow:0 0 0 2px #211508,0 0 0 3px #bc9047,0 4px 12px #000}
+.g5c-battle-shell .g5c-hero-vitals{display:contents}
+.g5c-battle-shell .g5c-hero-name-row{grid-area:1/2/2/4;align-self:end;display:flex;overflow:visible;line-height:1.05;gap:3px}
+.g5c-battle-shell .g5c-hero-name-row small{font-size:clamp(10px,.85vw,16px);text-transform:uppercase;white-space:nowrap;letter-spacing:.015em}
+.g5c-battle-shell .g5c-hp-bar{grid-area:2/2/3/3;width:100%;align-self:start;margin-top:2px;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%);border-radius:0}
+.g5c-battle-shell :is(.g5c-enemy-stats,.g5c-elixir-pill){grid-area:2/3/3/4;align-self:start;font:600 clamp(12px,1vw,19px) Georgia;color:#ffe0a7;gap:.45vw;white-space:nowrap}
+.g5c-enemy-stats span:first-child{color:#79deff}
+.g5c-dock-player .g5c-power-btn{position:absolute;bottom:calc(100% + 8px);right:0;min-height:30px;border:1px solid #be965a;border-radius:30px;background:#071323e8;color:#f4d49b}
+.g5c-dock-player .g5c-power-btn span{display:none}
+.g5c-battle-shell .g5c-elixir-pill{padding:2px 8px}
+.g5c-clock-hud .imperial-dial{width:min(9vw,13dvh)}
+.g5c-battle-shell .g5c-clock-hud{gap:1.6vw;min-width:30vw;justify-content:space-around}
+}
+@media(max-width:1024px){
+.crest-banner{display:none}
+.next-watch{top:calc(100% + 12px);left:auto;right:0;transform:none;font-size:9px;padding:3px 6px}
+.g5c-battle-controls{justify-content:start}
+.g5c-battle-shell .g5c-clock-hud{justify-self:end}
+}
+.g5c-battle-shell .g5c-clock-hud{border:1px solid #d6ae69;box-shadow:inset 0 0 0 3px #060c16,0 3px 10px #0008;background:linear-gradient(#15243a,#050e1c)}
+.g5c-clock-hud .imperial-dial{filter:drop-shadow(0 3px 5px #000a)}
+@media(min-width:1025px){.g5c-clock-hud .imperial-dial{width:min(8vw,11.5dvh)}}
+
+/* Peças imperiais transparentes */
+.crest-banner[data-faction=human]{--flag:url('/assets/imperial/humanos.webp')}
+.crest-banner[data-faction=elf]{--flag:url('/assets/imperial/elfos.webp')}
+.crest-banner[data-faction=vampire]{--flag:url('/assets/imperial/eterianos.webp')}
+.crest-banner[data-faction=werewolf]{--flag:url('/assets/imperial/orcs.webp')}
+.crest-banner[data-faction=dwarf]{--flag:url('/assets/imperial/anoes.webp')}
+.crest-banner[data-faction]{color:transparent;text-shadow:none;clip-path:none;background:var(--flag) center/100% 100% no-repeat;left:-39%;width:46%;height:103%;filter:drop-shadow(0 2px 2px #0009)}
+.crest-banner:before,.g5c-battle-shell .g5c-unit-stats:after{display:none}
+.g5c-battle-shell .g5c-unit[data-board-side]::before{width:124%;height:21%;bottom:-12%;left:-12%;background:transparent url('/assets/imperial/pedestal.webp') center/100% 100% no-repeat;box-shadow:none;border:0;border-radius:0;filter:drop-shadow(0 3px 3px #000c)}
+.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn{background:transparent url('/assets/imperial/turno.webp') center/100% 100% no-repeat;box-shadow:none;border:0;border-radius:0;filter:drop-shadow(0 3px 5px #000b);padding:0 11%;min-height:clamp(54px,7.6dvh,91px);font-size:clamp(14px,1.35vw,25px)}
+.g5c-battle-shell .g5c-turn-btn:disabled{opacity:.66}
+.g5c-battle-shell .g5c-turn-btn:enabled:hover{filter:brightness(1.2) drop-shadow(0 0 6px #feb44b88)}
+@media(max-width:1024px){
+.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn{width:100%;min-height:49px;font-size:12px;line-height:1.05;gap:3px}
+.g5c-turn-btn img{width:14px}
+}
+.hud-separator{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre}

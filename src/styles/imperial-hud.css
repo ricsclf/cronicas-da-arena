@@ -1,0 +1,157 @@
+/* Imperial fantasy battle HUD — scoped to the new battle markup. */
+.imperial-time,
+.imperial-phase {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f2d891;
+  font: 700 0.78rem/1.2 var(--font-display, Georgia, serif);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 5px #000;
+  white-space: nowrap;
+}
+.imperial-time { min-width: 5.2em; }
+.imperial-phase { min-width: 5.4em; color: #d9c9a0; }
+.imperial-dial {
+  display: block;
+  width: clamp(90px, 8.3vw, 125px);
+  height: auto;
+  filter: drop-shadow(0 4px 8px #000b) drop-shadow(0 0 10px #d1a44b55);
+}
+
+:is(.g5c-enemy-plate,.g5c-dock-player) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 9px 16px 9px 9px;
+  color: #f5ebd0;
+  background: linear-gradient(110deg, #101d32 0%, #1a2b45 56%, #0c1729 100%);
+  border: 1px solid #bd9650;
+  border-radius: 5px 18px 5px 18px;
+  box-shadow: inset 0 0 0 2px #d4b76b22, inset 0 0 18px #050b16aa, 0 5px 14px #0009;
+}
+:is(.g5c-enemy-plate,.g5c-dock-player)::before,
+:is(.g5c-enemy-plate,.g5c-dock-player)::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #e4c77a;
+  transform: rotate(45deg);
+  background: #283651;
+}
+:is(.g5c-enemy-plate,.g5c-dock-player)::before { left: 5px; top: 5px; }
+:is(.g5c-enemy-plate,.g5c-dock-player)::after { right: 5px; bottom: 5px; }
+.g5c-hero-avatar-ring {
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  padding: 3px;
+  border: 2px solid #dbb45f;
+  border-radius: 50%;
+  background: radial-gradient(circle, #8c6a35 0%, #26334a 64%, #0a1322 100%);
+  box-shadow: 0 0 0 2px #47391f, inset 0 0 8px #000b, 0 0 12px #dfbd6b44;
+}
+.g5c-hero-avatar-ring img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.g5c-hero-vitals { min-width: 0; flex: 1; }
+.g5c-hero-name-row {
+  overflow: hidden;
+  color: #fff2d1;
+  font: 700 .9rem/1.25 var(--font-display, Georgia, serif);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.g5c-hp-bar {
+  position: relative;
+  height: 13px;
+  min-width: 92px;
+  margin-top: 5px;
+  overflow: hidden;
+  border: 1px solid #d9c08899;
+  border-radius: 2px;
+  background: #090d16;
+  box-shadow: inset 0 1px 4px #000;
+}
+.g5c-hp-fill {
+  height: 100%;
+  background: linear-gradient(180deg, #f05b55, #a41e2b 55%, #68121d);
+  box-shadow: inset 0 1px 2px #ffb0a066, 0 0 8px #df303066;
+  transition: width .25s ease;
+}
+.g5c-hp-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff3e4;
+  font: 700 10px/1 Arial, sans-serif;
+  text-shadow: 0 1px 2px #000;
+}
+
+.g5c-battle-controls { display: flex; align-items: center; gap: 7px; }
+.g5c-battle-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  color: #e9d49e;
+  font: 700 .72rem var(--font-display, Georgia, serif);
+  border: 1px solid #9f804b;
+  border-radius: 5px;
+  background: linear-gradient(#263650, #111e32);
+  box-shadow: inset 0 1px #ffffff22, 0 2px 5px #0008;
+  cursor: pointer;
+}
+.g5c-battle-controls button:hover { color: #fff2bd; border-color: #e2c16c; }
+.g5c-turn-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  min-height: 54px;
+  padding: 0 24px;
+  color: #251807;
+  font: 800 1rem/1 var(--font-display, Georgia, serif);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border: 2px solid #f1d789;
+  border-radius: 6px 16px 6px 16px;
+  background: linear-gradient(180deg, #ffe8a0 0%, #d3a64e 43%, #936124 100%);
+  box-shadow: inset 0 2px 2px #fff8, inset 0 -3px 4px #64411688, 0 5px 12px #000a, 0 0 14px #ddb45233;
+  text-shadow: 0 1px #fff5;
+  cursor: pointer;
+  transition: filter .15s ease, transform .15s ease;
+}
+.g5c-turn-btn:hover { filter: brightness(1.13); transform: translateY(-1px); }
+.g5c-turn-btn:active { transform: translateY(1px); }
+.g5c-turn-btn:disabled { filter: grayscale(.6) brightness(.7); cursor: default; }
+
+@media (max-width: 700px) {
+  .imperial-time, .imperial-phase { font-size: .6rem; letter-spacing: .06em; min-width: 0; }
+  .imperial-dial { width: clamp(58px, 15vw, 82px); }
+  :is(.g5c-enemy-plate,.g5c-dock-player) { gap: 7px; padding: 5px 9px 5px 5px; border-radius: 4px 12px 4px 12px; }
+  .g5c-hero-avatar-ring { flex-basis: 42px; width: 42px; height: 42px; }
+  .g5c-hero-name-row { font-size: .72rem; }
+  .g5c-hp-bar { min-width: 55px; height: 10px; margin-top: 3px; }
+  .g5c-hp-label { font-size: 8px; }
+  .g5c-battle-controls { gap: 4px; }
+  .g5c-battle-controls button { min-width: 29px; height: 29px; padding: 0 6px; font-size: .62rem; }
+  .g5c-turn-btn { min-width: 112px; min-height: 43px; padding: 0 14px; font-size: .8rem; }
+}
+@media (max-width: 420px) {
+  :is(.g5c-enemy-plate,.g5c-dock-player) { gap: 5px; padding: 4px 6px 4px 4px; }
+  .g5c-hero-avatar-ring { flex-basis: 34px; width: 34px; height: 34px; padding: 2px; }
+  .g5c-hero-name-row { max-width: 74px; font-size: .64rem; }
+  .g5c-hp-bar { min-width: 42px; }
+  .g5c-turn-btn { min-width: 94px; min-height: 38px; font-size: .7rem; }
+}
