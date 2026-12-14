@@ -242,8 +242,8 @@ describe("Paridade Estrita: Motor Legado (febf33d6) × Novo Motor TS", () => {
     expect(extractComparableState(tsState)).toEqual(legacy.snapshot());
   });
 
-  it("Poderes dos 10 Heróis + Vampiro (sol, sacrifício, Drácula custo 6) + Helena (vetoBC)", () => {
-    // 1. Drácula (6 elixir) + Helena (vetoBC custo 2)
+  it("Poderes dos 10 Heróis + Vampiro (sol, sacrifício, Drácula custo 9) + Helena (vetoBC)", () => {
+    // 1. Drácula (9 elixir) + Helena (vetoBC custo 2)
     const m = setupDualMatch({
       seed: 505,
       playerRace: "vampire",
@@ -557,5 +557,125 @@ describe("Paridade Estrita: Motor Legado (febf33d6) × Novo Motor TS", () => {
     endTurn(m2.tsState, "ai");
 
     expect(extractComparableState(m2.tsState)).toEqual(m2.legacy.snapshot());
+  });
+
+  it("Paridade das 7 Decisões Oficiais + Escala de Atributos (PR #13 · de1ece0)", async () => {
+    const { HEROES_BY_ID } = await import("@factions/index");
+    expect(CARDS_BY_ID.h9).toMatchObject({ name: "Cronista da Batalha", cost: 8, atk: 5, hp: 4, def: 0 });
+    expect(CARDS_BY_ID.d18).toMatchObject({ name: "Rei da Montanha", cost: 8, atk: 5, hp: 8, def: 8 });
+    expect(CARDS_BY_ID.e9).toMatchObject({ name: "Sentinela do Juízo", cost: 6, atk: 10, hp: 4, def: 1 });
+    expect(CARDS_BY_ID.e5).toMatchObject({ name: "Mártir Arcano", cost: 5 });
+    expect(HEROES_BY_ID.dracula.powerCost).toBe(9);
+
+    // Mártir Arcano (custo 5 -> +3 pendingBonusElixir ao morrer)
+    const mMartir = setupDualMatch({ seed: 1301, playerRace: "elf", aiRace: "human" });
+    mMartir.legacy.run(`
+      G.player.hand = [cloneCard(cardDefById("e5"))];
+      G.player.elixir = 4;
+      var blockedMartir = playCard(G.player, 0);
+      G.player.elixir = 5;
+      playCard(G.player, 0);
+      killMinion(G.player, G.player.board[0], "teste");
+      if (blockedMartir) throw new Error("Martir deveria exigir 5 elixir");
+    `);
+    mMartir.tsState.player.hand = [{ ...CARDS_BY_ID.e5 }];
+    mMartir.tsState.player.elixir = 4;
+    expect(playCard(mMartir.tsState, "player", 0, undefined, { rng: mMartir.tsRng })).toBe(false);
+    mMartir.tsState.player.elixir = 5;
+    expect(playCard(mMartir.tsState, "player", 0, undefined, { rng: mMartir.tsRng })).toBe(true);
+    const { killMinion: killTsMinion } = await import("@engine/damage");
+    killTsMinion(mMartir.tsState, mMartir.tsState.player, mMartir.tsState.player.board[0], "teste");
+    expect(mMartir.tsState.player.pendingBonusElixir).toBe(3);
+    expect(extractComparableState(mMartir.tsState)).toEqual(mMartir.legacy.snapshot());
+
+    // Forja Ancestral (+2/-1), Ferreiro (+2) e Fundação Sólida (+2)
+    const mDwarf = setupDualMatch({
+      seed: 1302,
+      playerRace: "dwarf",
+      aiRace: "human",
+      playerHeroId: "brunhilda",
+      aiHeroId: "aldric",
+    });
+    mDwarf.legacy.run(`
+      G.ai.hand = [cloneCard(cardDefById("h4"))];
+      G.ai.elixir = 10;
+      playCard(G.ai, 0);
+      G.player.hand = [cloneCard(cardDefById("d6")), cloneCard(cardDefById("ds6"))];
+      G.player.elixir = 20;
+      useHeroPower(G.player);
+      playCard(G.player, 0);
+      playCard(G.player, 0);
+    `);
+    mDwarf.tsState.ai.hand = [{ ...CARDS_BY_ID.h4 }];
+    mDwarf.tsState.ai.elixir = 10;
+    playCard(mDwarf.tsState, "ai", 0, undefined, { rng: mDwarf.tsRng });
+    mDwarf.tsState.player.hand = [{ ...CARDS_BY_ID.d6 }, { ...CARDS_BY_ID.ds6 }];
+    mDwarf.tsState.player.elixir = 20;
+    useHeroPower(mDwarf.tsState, mDwarf.tsState.player, undefined, { rng: mDwarf.tsRng });
+    playCard(mDwarf.tsState, "player", 0, undefined, { rng: mDwarf.tsRng });
+    playCard(mDwarf.tsState, "player", 0, undefined, { rng: mDwarf.tsRng });
+    expect(mDwarf.tsState.player.structure?.bonusDmg).toBe(2);
+    expect(mDwarf.tsState.player.structure?.freeActivations).toBe(2);
+    await mDwarf.legacy.run(`startAttacks(G.player);`);
+    startAttackPhase(mDwarf.tsState, "player", { rng: mDwarf.tsRng });
+    expect(mDwarf.tsState.player.shield).toBe(2);
+    expect(mDwarf.tsState.player.structure?.durability).toBe(3);
+    expect(extractComparableState(mDwarf.tsState)).toEqual(mDwarf.legacy.snapshot());
+
+    // Drácula custo 9 (8 falha, 9 executa)
+    const mDrac = setupDualMatch({
+      seed: 1303,
+      playerRace: "vampire",
+      aiRace: "human",
+      playerHeroId: "dracula",
+    });
+    mDrac.legacy.run(`
+      G.ai.hand = [cloneCard(cardDefById("h4"))];
+      G.ai.elixir = 10;
+      playCard(G.ai, 0);
+      G.player.elixir = 8;
+      if (useHeroPower(G.player)) throw new Error("Dracula nao deve ativar com 8");
+      G.player.elixir = 9;
+      useHeroPower(G.player);
+    `);
+    mDrac.tsState.ai.hand = [{ ...CARDS_BY_ID.h4 }];
+    mDrac.tsState.ai.elixir = 10;
+    playCard(mDrac.tsState, "ai", 0, undefined, { rng: mDrac.tsRng });
+    mDrac.tsState.player.elixir = 8;
+    expect(useHeroPower(mDrac.tsState, mDrac.tsState.player, undefined, { rng: mDrac.tsRng })).toBe(false);
+    mDrac.tsState.player.elixir = 9;
+    expect(useHeroPower(mDrac.tsState, mDrac.tsState.player, undefined, { rng: mDrac.tsRng })).toBe(true);
+    expect(mDrac.tsState.player.elixir).toBe(0);
+    expect(extractComparableState(mDrac.tsState)).toEqual(mDrac.legacy.snapshot());
+
+    // Sentinela do Juízo na IA (Vida+DEF <= 6 sem shieldNext)
+    const mSnipe = setupDualMatch({ seed: 1304, playerRace: "human", aiRace: "elf" });
+    mSnipe.legacy.run(`
+      G.player.hand = [cloneCard(cardDefById("h1")), cloneCard(cardDefById("h4"))];
+      G.player.elixir = 20;
+      playCard(G.player, 0);
+      playCard(G.player, 0);
+      G.player.board[0].hp = 2; G.player.board[0].def = 0; G.player.board[0].shieldNext = true;
+      G.player.board[1].hp = 4; G.player.board[1].def = 2; G.player.board[1].shieldNext = false;
+      G.ai.hand = [cloneCard(cardDefById("e9"))];
+      G.ai.elixir = 10;
+      playCard(G.ai, 0);
+    `);
+    mSnipe.tsState.player.hand = [{ ...CARDS_BY_ID.h1 }, { ...CARDS_BY_ID.h4 }];
+    mSnipe.tsState.player.elixir = 20;
+    playCard(mSnipe.tsState, "player", 0, undefined, { rng: mSnipe.tsRng });
+    playCard(mSnipe.tsState, "player", 0, undefined, { rng: mSnipe.tsRng });
+    mSnipe.tsState.player.board[0].hp = 2;
+    mSnipe.tsState.player.board[0].def = 0;
+    mSnipe.tsState.player.board[0].shieldNext = true;
+    mSnipe.tsState.player.board[1].hp = 4;
+    mSnipe.tsState.player.board[1].def = 2;
+    mSnipe.tsState.player.board[1].shieldNext = false;
+    mSnipe.tsState.ai.hand = [{ ...CARDS_BY_ID.e9 }];
+    mSnipe.tsState.ai.elixir = 10;
+    playCard(mSnipe.tsState, "ai", 0, undefined, { rng: mSnipe.tsRng, autoPickTargets: true });
+    expect(mSnipe.tsState.player.board).toHaveLength(1);
+    expect(mSnipe.tsState.player.board[0].shieldNext).toBe(true);
+    expect(extractComparableState(mSnipe.tsState)).toEqual(mSnipe.legacy.snapshot());
   });
 });

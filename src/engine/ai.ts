@@ -152,7 +152,9 @@ export function aiCardPriority(state: GameState, c: CardDef, ai: PlayerState, me
     if (c.spell === "masterpiece") score = aiSt ? 58 : 5;
   }
 
-  if (c.bc === "snipe4") score = me.board.some((t) => t.hp <= 4) ? 58 : 30;
+  if (c.bc === "snipe4") {
+    score = me.board.some((t) => !t.shieldNext && t.hp + (t.def || 0) <= 6) ? 58 : 30;
+  }
   if (c.bc === "charm") score = me.board.some((t) => t.cost >= 4) ? 60 : 26;
   if (c.bc === "devourAllAllies") score = ai.board.length >= 2 ? 46 : 12;
   if (c.bc === "chronicleBlast") score = me.board.length >= 2 ? 68 : me.board.length === 1 ? 52 : 24;

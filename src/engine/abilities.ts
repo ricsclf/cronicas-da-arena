@@ -68,10 +68,10 @@ export function confessorPickAI(foe: PlayerState): MinionInstance | null {
 export function snipePickAI(foe: PlayerState): MinionInstance | null {
   const cands = foe.board.filter((x) => x.hp > 0);
   if (!cands.length) return null;
-  // Fidelidade ao legado (febf33d6 L6471)
+  // PR #13 (14288ef): abate conta se Vida + DEF <= 6 e sem shieldNext
   cands.sort((a, b) => {
-    const ka = a.hp <= 4 ? 1 : 0;
-    const kb = b.hp <= 4 ? 1 : 0;
+    const ka = !a.shieldNext && a.hp + (a.def || 0) <= 6 ? 1 : 0;
+    const kb = !b.shieldNext && b.hp + (b.def || 0) <= 6 ? 1 : 0;
     return kb - ka || b.atk - a.atk || b.cost - a.cost;
   });
   return cands[0];
@@ -289,15 +289,15 @@ export function executeDracula(state: GameState, p: PlayerState, target: MinionI
   if (state.over || p.heroPowerUsed) return false;
   const foe = foeOf(state, p.side);
   if (foe.board.indexOf(target) === -1) return false;
-  if (p.elixir < 6) return false;
-  p.elixir -= 6;
+  if (p.elixir < 9) return false;
+  p.elixir -= 9;
   p.heroPowerUsed = true;
   if (state.pendingTarget?.action === "draculaDrain") state.pendingTarget = null;
   const tName = target.name;
   const tCost = target.cost;
   emitLog(
     state,
-    `${capitalize(sideName(state, p))} ativou Dominação (6 de elixir): Drácula elimina ${tName} e recupera ${tCost} de vida.`
+    `${capitalize(sideName(state, p))} ativou Dominação (9 de elixir): Drácula elimina ${tName} e recupera ${tCost} de vida.`
   );
   killMinion(state, foe, target, "eliminado pela Dominação do Drácula");
   healHero(state, p, tCost);
@@ -634,7 +634,7 @@ export function resolveBattlecry(
       break;
     case "deathGain":
       m.deathGain = true;
-      emitLog(state, "Grito de Guerra do Mártir Arcano: ao morrer, devolverá 5 de elixir no próximo turno.");
+      emitLog(state, "Grito de Guerra do Mártir Arcano: ao morrer, devolverá 3 de elixir no próximo turno.");
       break;
     case "elixirWeave":
       foe.pendingDrain = (foe.pendingDrain || 0) + 6;
@@ -1288,9 +1288,9 @@ export function resolveBattlecry(
         emitLog(state, "Ferreiro de Runas: nenhuma estrutura em campo.");
         break;
       }
-      // Fidelidade febf33d6 L7476: bonusDmg += 3
-      p.structure.bonusDmg = (p.structure.bonusDmg || 0) + 3;
-      emitLog(state, `Ferreiro de Runas: +3 de bônus na próxima ativação da ${p.structure.name}.`);
+      // PR #13 (14288ef): bonusDmg += 2
+      p.structure.bonusDmg = (p.structure.bonusDmg || 0) + 2;
+      emitLog(state, `Ferreiro de Runas: +2 de dano na próxima ativação da ${p.structure.name}.`);
       break;
     case "artilleryShot": {
       if (!foe.board.length) {
@@ -1760,8 +1760,8 @@ export function resolveSpell(
     }
     case "solidFoundation":
       if (!p.structure) break;
-      // Fidelidade febf33d6 L7814: freeActivations += 4
-      p.structure.freeActivations = (p.structure.freeActivations || 0) + 4;
+      // PR #13 (14288ef): freeActivations += 2
+      p.structure.freeActivations = (p.structure.freeActivations || 0) + 2;
       state.events.push({
         type: "structAct",
         side: uiSide(p.side),
@@ -1893,7 +1893,7 @@ export function useHeroPower(
   }
 
   if (HPW === "draculaDrain") {
-    if (p.elixir < 6 || !foe.board.length) return false;
+    if (p.elixir < 9 || !foe.board.length) return false;
     const explicit = powerTargetUid != null ? foe.board.find((m) => m.uid === powerTargetUid) : null;
     if (powerTargetUid != null && !explicit) return false;
     const tgtD = explicit || foe.board.slice().sort((a, b) => b.cost - a.cost || b.atk - a.atk)[0];

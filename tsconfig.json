@@ -19,7 +19,8 @@
       "@components/*": ["src/components/*"],
       "@screens/*": ["src/screens/*"],
       "@animations/*": ["src/animations/*"],
-      "@multiplayer/*": ["src/multiplayer/*"]
+      "@multiplayer/*": ["src/multiplayer/*"],
+      "@server/*": ["src/server/*"]
     }
   },
   "include": ["src", "tests", "vite.config.ts", "vitest.config.ts", "playwright.config.ts"]

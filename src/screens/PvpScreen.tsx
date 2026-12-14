@@ -3,7 +3,12 @@ import { FACTION_IDS, FACTION_LABELS, HEROES_BY_ID, HERO_IDS_BY_FACTION } from "
 import type { FactionId } from "@factions/types";
 import { Badge } from "@components/Badge";
 import { Button } from "@components/Button";
-import { isValidRoomCode, normalizeRoomCode, pvpController } from "@multiplayer/pvp";
+import {
+  isAuthoritativeMode,
+  isValidCodeForMode,
+  normalizeCodeForMode,
+  pvpController,
+} from "@multiplayer/pvp";
 import { navigationService } from "@services/navigation";
 import { progressionService } from "@services/progression";
 import { toastService } from "@services/toast";
@@ -20,6 +25,9 @@ export function PvpScreen() {
   const [roomCodeInput, setRoomCodeInput] = useState("");
   const heroId = nav.selectedHeroByFaction[race];
 
+  const isAuthMode = pvp.mode === "authoritative" || isAuthoritativeMode();
+  const codeLen = isAuthMode ? 6 : 4;
+
   return (
     <section className="g5c-screen" data-screen="pvp">
       <div className="g5c-screen-head">
@@ -27,7 +35,7 @@ export function PvpScreen() {
           <p className="g5c-kicker">Duelo em Tempo Real · Firebase RTDB</p>
           <h1 className="g5c-title">PvP Online</h1>
         </div>
-        <Badge tone="lunar">Sala de 4 Caracteres</Badge>
+        <Badge tone="lunar">{`Sala de ${codeLen} Caracteres`}</Badge>
       </div>
 
       <article className="g5c-panel" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -104,17 +112,18 @@ export function PvpScreen() {
             </h2>
             <input
               className="g5c-input"
+              data-testid="pvp-room-input"
               type="text"
-              maxLength={4}
-              placeholder="Ex.: K7M9"
+              maxLength={codeLen}
+              placeholder={isAuthMode ? "Ex.: K7M9P2" : "Ex.: K7M9"}
               aria-label="Código da sala PvP"
               value={roomCodeInput}
-              onChange={(e) => setRoomCodeInput(normalizeRoomCode(e.target.value))}
+              onChange={(e) => setRoomCodeInput(normalizeCodeForMode(e.target.value, isAuthMode))}
             />
             <Button
               variant="primary"
               data-testid="pvp-join-room"
-              disabled={!isValidRoomCode(roomCodeInput) || pvp.status === "joining"}
+              disabled={!isValidCodeForMode(roomCodeInput, isAuthMode) || pvp.status === "joining"}
               onClick={async () => {
                 const deckIds = progressionService.getDeckIds(race);
                 const res = await pvpController.joinRoom(roomCodeInput, { race, heroId, deckIds });
@@ -130,7 +139,7 @@ export function PvpScreen() {
           <div className="g5c-modal-detail" style={{ margin: 0, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
             <div>
               {pvp.roomCode && (
-                <div style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--gold-highlight)" }}>
+                <div data-testid="pvp-room-code" style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--gold-highlight)" }}>
                   Sala {pvp.roomCode}
                 </div>
               )}
@@ -143,7 +152,11 @@ export function PvpScreen() {
                   size="sm"
                   data-testid="pvp-enter-battle"
                   onClick={() => {
-                    if (pvp.role === "guest" && !pvp.initialRemoteState) {
+                    if (isAuthMode && !pvp.authoritativeView) {
+                      toastService.show("Aguardando sincronização inicial do servidor...", "info");
+                      return;
+                    }
+                    if (!isAuthMode && pvp.role === "guest" && !pvp.initialRemoteState) {
                       toastService.show("Aguardando o anfitrião iniciar a partida...", "info");
                       return;
                     }

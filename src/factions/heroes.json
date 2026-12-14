@@ -28,8 +28,8 @@
       "name": "Drácula",
       "passive": "Aliado morto cura você pelo custo dele; de dia (06h–17:59), perde 5 de vida no início do turno; à noite, o sol não queima, mas não há cura.",
       "power": "draculaDrain",
-      "powerCost": 6,
-      "powerName": "Dominação — 6 de elixir",
+      "powerCost": 9,
+      "powerName": "Dominação — 9 de elixir",
       "powerText": "Elimina um capanga inimigo e recupera vida igual ao custo dele.",
       "race": "vampire"
     },

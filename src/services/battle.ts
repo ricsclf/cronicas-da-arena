@@ -18,8 +18,9 @@ import {
   type GameState,
   type Rng,
 } from "@engine/index";
-import type { FactionId } from "@factions/types";
+import type { CardDef, FactionId } from "@factions/types";
 import type { ArenaVfxBurstKind } from "@animations/arenaVfx";
+import type { MergedMatchView } from "@multiplayer/authoritativeClient";
 import {
   adoptPvpSnapshot,
   buildPvpSnapshot,
@@ -28,6 +29,7 @@ import {
   type PvpWireAction,
   type PvpWireState,
 } from "@multiplayer/pvp";
+import type { MatchIntent } from "@server/types";
 import type { AmbiencePeriod, AudioService } from "@services/audio";
 import { audioService } from "@services/audio";
 import type { ActiveMatchInfo } from "@services/navigation";
@@ -76,8 +78,12 @@ export interface StartBattleOptions {
   opponentRace?: FactionId;
   opponentHeroId?: string;
   opponentDeckIds?: string[];
+  matchId?: number;
+  initialVersion?: number;
   initialWireState?: PvpWireState | null;
   onPublishPvpState?: (wire: PvpWireState) => void;
+  authoritativeView?: MergedMatchView | null;
+  onSendIntent?: (intent: MatchIntent) => Promise<{ ok: boolean; error?: string }>;
 }
 
 export function hourToAmbiencePeriod(hour: number): AmbiencePeriod {
@@ -117,6 +123,13 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   let pvpVersion = 0;
   let pvpMatchId = 1;
   let publishPvpCb: ((wire: PvpWireState) => void) | null = null;
+  let sendIntentCb: ((intent: MatchIntent) => Promise<{ ok: boolean; error?: string }>) | null = null;
+  let lastAuthAudioHour: number | null = null;
+  let lastOpponentOpts: {
+    race?: FactionId;
+    heroId?: string;
+    deckIds?: string[];
+  } | null = null;
 
   let selectedAttackerUid: number | null = null;
   let heroPowerTargeting = false;
@@ -216,6 +229,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         won: res === "win",
         difficulty: matchInfo.difficulty,
         tutorialPhase: matchInfo.tutorialPhase,
+        pvpMatchKey:
+          matchInfo.mode === "pvp" && matchInfo.roomCode
+            ? `${matchInfo.roomCode}:${pvpMatchId}`
+            : undefined,
         minionsPlayed: stats.minionsPlayed,
         spellsPlayed: stats.spellsPlayed,
         powersUsed: stats.powersUsed,
@@ -372,6 +389,207 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     emit();
   }
 
+  function makeHiddenCard(race: FactionId, index: number): CardDef {
+    return {
+      id: `__hidden_${index}`,
+      name: "Carta Oculta",
+      race,
+      kind: "minion",
+      cost: 0,
+      atk: 0,
+      hp: 1,
+      text: "",
+      artPath: null,
+    };
+  }
+
+  function buildDisplayStateFromAuthoritative(view: MergedMatchView): GameState {
+    const localPlayer = {
+      side: "player" as const,
+      race: view.me.race,
+      isAI: false,
+      hp: view.me.hp,
+      maxHp: view.me.maxHp,
+      elixir: view.me.elixir,
+      shield: view.me.shield,
+      heroId: view.me.heroId,
+      deckList: [],
+      deck: Array.from({ length: view.me.deckCount }, (_, i) => makeHiddenCard(view.me.race, i)),
+      hand: JSON.parse(JSON.stringify(view.myHand)) as CardDef[],
+      board: JSON.parse(JSON.stringify(view.me.board)) as GameState["player"]["board"],
+      bcThisTurn: 0,
+      heroPowerUsed: view.me.heroPowerUsed,
+      bcEvents: [],
+      bcBlocked: false,
+      attackBlockNext: false,
+      attackBlockedTurn: 0,
+      bcBlockNext: false,
+      hasteAura: false,
+      hasteAuraUid: null,
+      pendingDrain: 0,
+      pendingZero: false,
+      pendingHalve: false,
+      pendingBonusElixir: 0,
+      pendingWeaveCut: 0,
+      turnsTaken: 0,
+      skipNextElixirGrant: false,
+      sunPaidOpening: false,
+      eclipseNext: false,
+      isSecond: view.myRole === "guest",
+      pvpRole: view.myRole,
+      endsRound: view.myRole === "guest",
+      isRemote: false,
+      cardsRescued: view.me.cardsRescued,
+      fatigue: 0,
+      structure: view.me.structure
+        ? (JSON.parse(JSON.stringify(view.me.structure)) as GameState["player"]["structure"])
+        : null,
+      graveyard: [],
+    };
+
+    const oppRole = otherPvpRole(view.myRole);
+    const remotePlayer = {
+      side: "ai" as const,
+      race: view.opponent.race,
+      isAI: false,
+      hp: view.opponent.hp,
+      maxHp: view.opponent.maxHp,
+      elixir: view.opponent.elixir,
+      shield: view.opponent.shield,
+      heroId: view.opponent.heroId,
+      deckList: [],
+      deck: Array.from({ length: view.opponent.deckCount }, (_, i) => makeHiddenCard(view.opponent.race, i)),
+      hand: Array.from({ length: view.opponent.handCount }, (_, i) => makeHiddenCard(view.opponent.race, i)),
+      board: JSON.parse(JSON.stringify(view.opponent.board)) as GameState["ai"]["board"],
+      bcThisTurn: 0,
+      heroPowerUsed: view.opponent.heroPowerUsed,
+      bcEvents: [],
+      bcBlocked: false,
+      attackBlockNext: false,
+      attackBlockedTurn: 0,
+      bcBlockNext: false,
+      hasteAura: false,
+      hasteAuraUid: null,
+      pendingDrain: 0,
+      pendingZero: false,
+      pendingHalve: false,
+      pendingBonusElixir: 0,
+      pendingWeaveCut: 0,
+      turnsTaken: 0,
+      skipNextElixirGrant: false,
+      sunPaidOpening: false,
+      eclipseNext: false,
+      isSecond: oppRole === "guest",
+      pvpRole: oppRole,
+      endsRound: oppRole === "guest",
+      isRemote: true,
+      cardsRescued: view.opponent.cardsRescued,
+      fatigue: 0,
+      structure: view.opponent.structure
+        ? (JSON.parse(JSON.stringify(view.opponent.structure)) as GameState["ai"]["structure"])
+        : null,
+      graveyard: [],
+    };
+
+    return {
+      uidCounter: 1,
+      player: localPlayer,
+      ai: remotePlayer,
+      day: view.day,
+      hour: view.hour,
+      turnCount: view.turnCount,
+      over: view.over,
+      started: true,
+      turnStamp: view.turnCount,
+      activeSide: view.isMyTurn ? "player" : "ai",
+      difficulty: "medio",
+      tutorial: false,
+      pvp: true,
+      midnightWarnedDay: -1,
+      pendingTarget: view.myPendingTarget
+        ? (JSON.parse(JSON.stringify(view.myPendingTarget)) as GameState["pendingTarget"])
+        : null,
+      lastSummonedUid: null,
+      aiTurnLosses: [],
+      events: [],
+      _spellDmg: false,
+      _mirroring: false,
+      _replayingBC: false,
+    };
+  }
+
+  function dispatchAuthoritativeIntent(intent: MatchIntent): boolean {
+    if (!sendIntentCb) return false;
+    void sendIntentCb(intent).then((res) => {
+      if (!res.ok) {
+        toast.show(res.error || "Ação rejeitada pelo servidor.", "warn");
+      }
+    });
+    return true;
+  }
+
+  function adoptAuthoritativeView(view: MergedMatchView): boolean {
+    if (!matchInfo || matchInfo.mode !== "pvp" || !sendIntentCb) return false;
+    if (view.matchNumber < pvpMatchId) return false;
+    if (view.matchNumber === pvpMatchId && view.v <= pvpVersion && state !== null) return false;
+
+    if (view.matchNumber > pvpMatchId) {
+      recordedResult = false;
+      result = null;
+      rewardsSummary = [];
+    }
+
+    pvpRole = view.myRole;
+    pvpVersion = view.v;
+    pvpMatchId = view.matchNumber;
+
+    state = buildDisplayStateFromAuthoritative(view);
+    combatLog = [...view.log];
+    if (!view.isMyTurn || view.over) {
+      selectedAttackerUid = null;
+      heroPowerTargeting = false;
+    }
+
+    if (lastAuthAudioHour !== view.hour) {
+      lastAuthAudioHour = view.hour;
+      audio.setContext("combat");
+      audio.setAmbience(hourToAmbiencePeriod(view.hour), view.me.race);
+    }
+
+    if (view.over) {
+      phase = "over";
+      const nextRes: GameResult =
+        view.winnerUid === null && view.me.hp <= 0 && view.opponent.hp <= 0
+          ? "draw"
+          : view.me.hp > 0 && view.opponent.hp <= 0
+            ? "win"
+            : view.winnerUid !== null && view.me.hp <= 0
+              ? "lose"
+              : view.winnerUid === null
+                ? "draw"
+                : "win";
+      result = nextRes;
+      selectedAttackerUid = null;
+      heroPowerTargeting = false;
+      if (!recordedResult) {
+        recordedResult = true;
+        rewardsSummary = [
+          nextRes === "win"
+            ? "Vitória validada pelo servidor (+50 Ouro · +100 XP em users/$uid/economy)."
+            : "Partida validada pelo servidor (+15 Ouro · +40 XP em users/$uid/economy).",
+        ];
+        audio.playCue(nextRes === "win" ? "victory" : "defeat");
+      }
+    } else {
+      result = null;
+      rewardsSummary = [];
+      phase = view.isMyTurn ? "player" : "remote-waiting";
+    }
+
+    emit();
+    return true;
+  }
+
   return {
     subscribe(listener: () => void): () => void {
       listeners.add(listener);
@@ -384,15 +602,24 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       return cachedSnapshot;
     },
 
+    adoptAuthoritativeView,
+
     startMatch(info: ActiveMatchInfo, opts: StartBattleOptions = {}): void {
       clearTimers();
       matchInfo = { ...info };
       rng = opts.rng ?? Math.random;
       aiDelayMs = typeof opts.aiDelayMs === "number" ? opts.aiDelayMs : 520;
       pvpRole = info.mode === "pvp" ? opts.pvpRole ?? "host" : null;
-      pvpVersion = 0;
-      pvpMatchId = 1;
+      pvpVersion = typeof opts.initialVersion === "number" ? opts.initialVersion : 0;
+      pvpMatchId = typeof opts.matchId === "number" ? opts.matchId : 1;
       publishPvpCb = opts.onPublishPvpState ?? null;
+      sendIntentCb = opts.onSendIntent ?? null;
+      lastAuthAudioHour = null;
+      lastOpponentOpts = {
+        race: opts.opponentRace,
+        heroId: opts.opponentHeroId,
+        deckIds: opts.opponentDeckIds ? [...opts.opponentDeckIds] : undefined,
+      };
 
       paused = false;
       aiPendingWhilePaused = false;
@@ -404,6 +631,13 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       rewardsSummary = [];
       recordedResult = false;
       stats = { minionsPlayed: 0, spellsPlayed: 0, powersUsed: 0, heroDamageDealt: 0 };
+
+      if (info.mode === "pvp" && opts.authoritativeView && sendIntentCb) {
+        pvpVersion = -1;
+        pvpMatchId = opts.authoritativeView.matchNumber;
+        adoptAuthoritativeView(opts.authoritativeView);
+        return;
+      }
 
       if (info.mode === "pvp" && opts.initialWireState && pvpRole) {
         this.adoptRemoteSnapshot(opts.initialWireState);
@@ -443,6 +677,13 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     adoptRemoteSnapshot(wire: PvpWireState): boolean {
       if (!matchInfo || matchInfo.mode !== "pvp" || !pvpRole) return false;
       if (wire.v <= pvpVersion && state !== null) return false;
+
+      if (wire.matchId > pvpMatchId) {
+        recordedResult = false;
+        result = null;
+        rewardsSummary = [];
+        stats = { minionsPlayed: 0, spellsPlayed: 0, powersUsed: 0, heroDamageDealt: 0 };
+      }
 
       pvpVersion = wire.v;
       pvpMatchId = wire.matchId;
@@ -506,6 +747,12 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       if (card.kind === "minion" && card.bc !== "infiltrate" && state.player.board.length >= 4) {
         toast.show("Seu campo está cheio (máximo 4 capangas).", "warn");
         return false;
+      }
+
+      if (sendIntentCb) {
+        selectedAttackerUid = null;
+        heroPowerTargeting = false;
+        return dispatchAuthoritativeIntent({ type: "playCard", handIndex });
       }
 
       selectedAttackerUid = null;
@@ -586,6 +833,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         return false;
       }
 
+      if (sendIntentCb) {
+        return dispatchAuthoritativeIntent({ type: "useHeroPower" });
+      }
+
       const ok = useHeroPower(state, state.player, undefined, { rng, autoPickTargets: false });
       if (!ok) return false;
       stats.powersUsed += 1;
@@ -615,6 +866,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           toast.show("Este capanga não é um alvo válido para o efeito.", "warn");
           return false;
         }
+        if (sendIntentCb) {
+          return dispatchAuthoritativeIntent({ type: "selectTarget", side, uid });
+        }
         const ok = executePendingTarget(state, uid, { rng, autoPickTargets: false });
         if (ok) {
           const events = drainEvents(state);
@@ -637,6 +891,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           );
           return false;
         }
+        if (sendIntentCb) {
+          heroPowerTargeting = false;
+          return dispatchAuthoritativeIntent({ type: "useHeroPower", targetUid: uid });
+        }
         const ok = useHeroPower(state, state.player, uid, { rng, autoPickTargets: false });
         if (!ok) {
           toast.show("Alvo inválido para o poder de herói.", "warn");
@@ -656,6 +914,15 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       }
 
       if (selectedAttackerUid !== null && side === "enemy") {
+        if (sendIntentCb) {
+          const attackerUid = selectedAttackerUid;
+          selectedAttackerUid = null;
+          return dispatchAuthoritativeIntent({
+            type: "attack",
+            attackerUid,
+            target: { type: "minion", minionUid: uid },
+          });
+        }
         if (state.player.attackStartedStamp !== state.turnStamp) {
           startAttackPhase(state, "player", { rng });
         }
@@ -698,6 +965,16 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       if (!state || state.over || phase !== "player" || selectedAttackerUid === null) return false;
       if (state.pendingTarget || heroPowerTargeting) return false;
 
+      if (sendIntentCb) {
+        const attackerUid = selectedAttackerUid;
+        selectedAttackerUid = null;
+        return dispatchAuthoritativeIntent({
+          type: "attack",
+          attackerUid,
+          target: { type: "hero" },
+        });
+      }
+
       if (state.player.attackStartedStamp !== state.turnStamp) {
         startAttackPhase(state, "player", { rng });
       }
@@ -727,6 +1004,12 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       if (state.pendingTarget) {
         toast.show("Escolha o alvo do efeito antes de passar o turno.", "warn");
         return false;
+      }
+
+      if (sendIntentCb) {
+        selectedAttackerUid = null;
+        heroPowerTargeting = false;
+        return dispatchAuthoritativeIntent({ type: "passTurn" });
       }
 
       selectedAttackerUid = null;
@@ -770,6 +1053,60 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       return true;
     },
 
+    forfeitPvpMatch(): boolean {
+      if (sendIntentCb) {
+        return dispatchAuthoritativeIntent({ type: "abandon" });
+      }
+      if (!state || !state.pvp || state.over || !pvpRole) return false;
+      state.player.hp = 0;
+      state.over = true;
+      appendLog(`${heroOf(state.player).name} abandonou a arena.`);
+      finalizeGameOver("lose");
+      publishPvpSnapshot(null, { kind: "abandon", detail: pvpRole });
+      emit();
+      return true;
+    },
+
+    startPvpRematch(): boolean {
+      if (!matchInfo || matchInfo.mode !== "pvp" || pvpRole !== "host" || !state || !state.over) {
+        return false;
+      }
+      clearTimers();
+      pvpMatchId += 1;
+      paused = false;
+      aiPendingWhilePaused = false;
+      selectedAttackerUid = null;
+      heroPowerTargeting = false;
+      combatLog = [];
+      floatingFx = [];
+      result = null;
+      rewardsSummary = [];
+      recordedResult = false;
+      stats = { minionsPlayed: 0, spellsPlayed: 0, powersUsed: 0, heroDamageDealt: 0 };
+
+      const deckIds = progression.getDeckIds(matchInfo.faction);
+      state = createGame({
+        playerRace: matchInfo.faction,
+        playerHeroId: matchInfo.heroId,
+        playerDeckIds: deckIds,
+        aiRace: lastOpponentOpts?.race,
+        aiHeroId: lastOpponentOpts?.heroId,
+        aiDeckIds: lastOpponentOpts?.deckIds,
+        difficulty: matchInfo.difficulty,
+        tutorialPhase: undefined,
+        pvp: true,
+        rng,
+      });
+
+      phase = state.over ? "over" : "player";
+      audio.setContext("combat");
+      audio.setAmbience(hourToAmbiencePeriod(state.hour), state.player.race);
+      processEvents(drainEvents(state));
+      publishPvpSnapshot(null, { kind: "rematch", detail: String(pvpMatchId) });
+      emit();
+      return true;
+    },
+
     setPaused(nextPaused: boolean): void {
       if (paused === nextPaused) return;
       paused = nextPaused;
@@ -790,6 +1127,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       pvpRole = null;
       pvpVersion = 0;
       publishPvpCb = null;
+      sendIntentCb = null;
+      lastAuthAudioHour = null;
       selectedAttackerUid = null;
       heroPowerTargeting = false;
       combatLog = [];
