@@ -3,6 +3,7 @@ import { DIFFICULTIES } from "@factions/index";
 import { MODE_CARD_ART } from "@factions/narrative";
 import type { DifficultyId } from "@factions/types";
 import { editorialService } from "@editorial/service";
+import { isPvpEnabledForEnvironment } from "@multiplayer/pvp";
 import { Badge } from "@components/Badge";
 import { Button } from "@components/Button";
 import { navigationService } from "@services/navigation";
@@ -19,6 +20,7 @@ export function ModesScreen() {
     : "elf";
   const playHero = nav.selectedHeroByFaction[playFaction];
   const tutorialPhases = editorialService.getTutorialPhases();
+  const pvpEnabled = isPvpEnabledForEnvironment();
 
   return (
     <section className="g5c-screen" data-screen="modes">
@@ -85,10 +87,12 @@ export function ModesScreen() {
               <h2 className="g5c-modal-title" style={{ fontSize: "1.15rem" }}>
                 PvP Online
               </h2>
-              <Badge tone="lunar">Sala de 4 dígitos</Badge>
+              <Badge tone="lunar">{pvpEnabled ? "Sala de 4 dígitos" : "Restrito a testes"}</Badge>
             </div>
             <p className="g5c-modal-copy" style={{ fontSize: "0.95rem" }}>
-              Crie ou entre em uma sala por código usando seu deck personalizado e enfrente outro jogador.
+              {pvpEnabled
+                ? "Crie ou entre em uma sala por código usando seu deck personalizado e enfrente outro jogador."
+                : "Modo multijogador online restrito ao ambiente de testes enquanto a infraestrutura autoritativa de produção permanece desativada."}
             </p>
           </div>
 

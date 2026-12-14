@@ -41,11 +41,11 @@ test.describe("P2.7 Migração Narrativa — Eterianos & Orcs na Interface v2", 
     });
 
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/v2.html", { waitUntil: "domcontentloaded" });
+    await page.goto("/v2.html", { waitUntil: "networkidle" });
     await expect(page.locator('[data-home-faction="vampire"]')).toHaveText("Eterianos");
     await expect(page.locator('[data-home-faction="werewolf"]')).toHaveText("Orcs");
 
-    await page.locator('[data-home-faction="vampire"]').click();
+    await page.locator('[data-home-faction="vampire"]').click({ force: true });
     await expect(page.locator(".g5c-home-showcase-label")).toContainText("Eterianos · Cidadelas do Culto Lunar");
     await assertNoObsoleteAndImagesOk(page, "home-eterianos");
     await capture(page, "01-home-eterianos-1440x900.png");

@@ -89,10 +89,22 @@ function copyFilteredDir(srcDir: string, dstDir: string, exts: Set<string>) {
   }
 }
 
+function attachRootRewrite(middlewares: ViteDevServer["middlewares"]) {
+  middlewares.use((req, _res, next) => {
+    const raw = req.url || "/";
+    const [pathname, query] = raw.split("?");
+    if (pathname === "/" || pathname === "") {
+      req.url = query ? `/v2.html?${query}` : "/v2.html";
+    }
+    next();
+  });
+}
+
 function legacyMediaBridge(): Plugin {
   return {
     name: "c5c-legacy-media-bridge",
     configureServer(server) {
+      attachRootRewrite(server.middlewares);
       attachMediaMiddleware(server.middlewares);
     },
     configurePreviewServer(server) {
@@ -101,6 +113,12 @@ function legacyMediaBridge(): Plugin {
     closeBundle() {
       const distDir = path.resolve(__dirname, "dist");
       if (!fs.existsSync(distDir)) return;
+
+      const v2Html = path.join(distDir, "v2.html");
+      const rootHtml = path.join(distDir, "index.html");
+      if (fs.existsSync(v2Html)) {
+        fs.copyFileSync(v2Html, rootHtml);
+      }
 
       const assetsSrc = path.resolve(__dirname, "assets");
       const assetsDst = path.join(distDir, "assets");

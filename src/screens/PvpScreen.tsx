@@ -6,6 +6,7 @@ import { Badge } from "@components/Badge";
 import { Button } from "@components/Button";
 import {
   isAuthoritativeMode,
+  isPvpEnabledForEnvironment,
   isValidCodeForMode,
   normalizeCodeForMode,
   pvpController,
@@ -28,6 +29,7 @@ export function PvpScreen() {
   const heroId = nav.selectedHeroByFaction[race];
 
   const isAuthMode = pvp.mode === "authoritative" || isAuthoritativeMode();
+  const pvpEnabled = isPvpEnabledForEnvironment();
   const codeLen = isAuthMode ? 6 : 4;
 
   return (
@@ -37,8 +39,16 @@ export function PvpScreen() {
           <p className="g5c-kicker">Duelo em Tempo Real · Firebase RTDB</p>
           <h1 className="g5c-title">PvP Online</h1>
         </div>
-        <Badge tone="lunar">{`Sala de ${codeLen} Caracteres`}</Badge>
+        <Badge tone="lunar">{pvpEnabled ? `Sala de ${codeLen} Caracteres` : "Restrito a Testes"}</Badge>
       </div>
+
+      {!pvpEnabled && (
+        <div className="g5c-modal-detail" role="status" data-testid="pvp-restricted-notice">
+          <strong>PvP Online restrito ao ambiente de testes:</strong> a criação e entrada em salas públicas permanecem
+          desativadas nesta versão até a publicação da infraestrutura autoritativa dedicada. Para testar localmente com
+          emulador, utilize os parâmetros de desenvolvimento ou a suíte automatizada.
+        </div>
+      )}
 
       <article className="g5c-panel" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         <div>
@@ -99,7 +109,7 @@ export function PvpScreen() {
             <Button
               variant="gold"
               data-testid="pvp-create-room"
-              disabled={pvp.status === "creating"}
+              disabled={!pvpEnabled || pvp.status === "creating"}
               onClick={async () => {
                 const deckIds = progressionService.getDeckIds(race);
                 const res = await pvpController.createRoom({ race, heroId, deckIds });
@@ -127,7 +137,7 @@ export function PvpScreen() {
             <Button
               variant="primary"
               data-testid="pvp-join-room"
-              disabled={!isValidCodeForMode(roomCodeInput, isAuthMode) || pvp.status === "joining"}
+              disabled={!pvpEnabled || !isValidCodeForMode(roomCodeInput, isAuthMode) || pvp.status === "joining"}
               onClick={async () => {
                 const deckIds = progressionService.getDeckIds(race);
                 const res = await pvpController.joinRoom(roomCodeInput, { race, heroId, deckIds });

@@ -1,9 +1,9 @@
 name: Validar migração
 on:
   pull_request:
-    branches: [main, develop, arch/vite-ts-migration]
+    branches: [main, develop, arch/vite-ts-migration, release/mvp-candidate]
   push:
-    branches: [arch/vite-ts-migration, integration/p0]
+    branches: [arch/vite-ts-migration, integration/p0, release/mvp-candidate]
 permissions:
   contents: read
 jobs:

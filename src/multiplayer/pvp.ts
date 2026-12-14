@@ -62,6 +62,22 @@ export function isAuthoritativeMode(): boolean {
   return Boolean(resolveAuthoritativeServerUrl());
 }
 
+export function isPvpEnabledForEnvironment(): boolean {
+  if (isAuthoritativeMode()) return true;
+  if (resolveHttpEmulatorUrl()) return true;
+  if (typeof window !== "undefined" && isLocalEmulatorAllowed()) {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("rtdbEmulator") || params.get("pvpTest") === "1") {
+        return true;
+      }
+    } catch {
+      // ignore
+    }
+  }
+  return false;
+}
+
 export function generateRoomCode(rng: () => number = Math.random): string {
   let out = "";
   for (let i = 0; i < 4; i++) {
@@ -621,6 +637,13 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
     },
 
     async createRoom(opts: { race: FactionId; heroId: string; deckIds: string[] }): Promise<{ ok: boolean; code?: string }> {
+      if (!customTransport && !isPvpEnabledForEnvironment()) {
+        emit({
+          status: "error",
+          message: "PvP Online restrito ao ambiente de testes até a ativação do servidor autoritativo.",
+        });
+        return { ok: false };
+      }
       cleanupRoomListener();
       lastSeenVersion = 0;
 
@@ -743,6 +766,13 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
     },
 
     async joinRoom(rawCode: string, opts: { race: FactionId; heroId: string; deckIds?: string[] }): Promise<{ ok: boolean }> {
+      if (!customTransport && !isPvpEnabledForEnvironment()) {
+        emit({
+          status: "error",
+          message: "PvP Online restrito ao ambiente de testes até a ativação do servidor autoritativo.",
+        });
+        return { ok: false };
+      }
       const serverUrl = resolveAuthoritativeServerUrl();
       if (serverUrl && !customTransport) {
         const code = normalizeCodeForMode(rawCode, true);
