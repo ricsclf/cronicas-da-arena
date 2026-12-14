@@ -7,10 +7,11 @@ import { CinematicBackdrop } from "@components/CinematicBackdrop";
 import { ConfirmModal, Modal } from "@components/Modal";
 import { ToastHost } from "@components/ToastHost";
 import { TopBar } from "@components/TopBar";
-import { pvpController } from "@multiplayer/pvp";
+import { isAuthoritativeMode, pvpController } from "@multiplayer/pvp";
 import { HomeScreen } from "@screens/HomeScreen";
 import { audioService } from "@services/audio";
 import { battleController } from "@services/battle";
+import { firebaseService } from "@services/firebase";
 import { navigationService, type ScreenId } from "@services/navigation";
 import { visualPrefsService } from "@services/visualPrefs";
 
@@ -80,20 +81,36 @@ export function App() {
   const pauseCtx = nav.activeMatch ? PAUSE_CONTEXT_INFO[nav.activeMatch.mode] : PAUSE_CONTEXT_INFO.ai;
 
   useEffect(() => {
+    if (isAuthoritativeMode() || nav.screen === "account" || nav.screen === "pvp") {
+      void firebaseService.connectSession();
+    }
+  }, [nav.screen]);
+
+  useEffect(() => {
     if (nav.activeMatch && nav.activeMatch !== activeMatchRef.current) {
       activeMatchRef.current = nav.activeMatch;
       if (nav.activeMatch.mode === "pvp") {
         const pvpSnap = pvpController.getSnapshot();
-        battleController.startMatch(nav.activeMatch, {
-          pvpRole: pvpSnap.role ?? "host",
-          opponentRace: pvpSnap.opponentRace ?? undefined,
-          opponentHeroId: pvpSnap.opponentHeroId ?? undefined,
-          opponentDeckIds: pvpSnap.opponentDeckIds ?? undefined,
-          initialWireState: pvpSnap.initialRemoteState,
-          onPublishPvpState: (wire) => {
-            void pvpController.publishState(wire);
-          },
-        });
+        if (pvpSnap.mode === "authoritative" && pvpSnap.authoritativeView) {
+          battleController.startMatch(nav.activeMatch, {
+            pvpRole: pvpSnap.role ?? "host",
+            opponentRace: pvpSnap.opponentRace ?? undefined,
+            opponentHeroId: pvpSnap.opponentHeroId ?? undefined,
+            authoritativeView: pvpSnap.authoritativeView,
+            onSendIntent: (intent) => pvpController.sendAuthoritativeIntent(intent),
+          });
+        } else {
+          battleController.startMatch(nav.activeMatch, {
+            pvpRole: pvpSnap.role ?? "host",
+            opponentRace: pvpSnap.opponentRace ?? undefined,
+            opponentHeroId: pvpSnap.opponentHeroId ?? undefined,
+            opponentDeckIds: pvpSnap.opponentDeckIds ?? undefined,
+            initialWireState: pvpSnap.initialRemoteState,
+            onPublishPvpState: (wire) => {
+              void pvpController.publishState(wire);
+            },
+          });
+        }
       } else {
         battleController.startMatch(nav.activeMatch);
       }
@@ -108,16 +125,26 @@ export function App() {
     const unsubWire = pvpController.subscribeRemoteState((wire) => {
       battleController.adoptRemoteSnapshot(wire);
     });
+    const unsubAuth = pvpController.subscribeAuthoritativeView((view) => {
+      battleController.adoptAuthoritativeView(view);
+    });
     const unsubRoom = pvpController.subscribe(() => {
       const pvp = pvpController.getSnapshot();
       const b = battleController.getSnapshot();
-      if (pvp.role === "host" && pvp.rematch.host && pvp.rematch.guest && b.phase === "over") {
+      if (
+        pvp.mode === "legacy-rtdb" &&
+        pvp.role === "host" &&
+        pvp.rematch.host &&
+        pvp.rematch.guest &&
+        b.phase === "over"
+      ) {
         void pvpController.clearRematch();
         battleController.startPvpRematch();
       }
     });
     return () => {
       unsubWire();
+      unsubAuth();
       unsubRoom();
     };
   }, [nav.activeMatch?.mode]);
@@ -261,8 +288,15 @@ export function App() {
         onCancel={() => navigationService.cancelAbandon()}
         onConfirm={() => {
           if (nav.activeMatch?.mode === "pvp") {
-            battleController.forfeitPvpMatch();
-            void pvpController.leaveRoom();
+            const snap = pvpController.getSnapshot();
+            if (snap.mode === "authoritative") {
+              void pvpController.sendAuthoritativeIntent({ type: "abandon" }).finally(() => {
+                void pvpController.leaveRoom();
+              });
+            } else {
+              battleController.forfeitPvpMatch();
+              void pvpController.leaveRoom();
+            }
           }
           navigationService.confirmAbandon();
         }}

@@ -1,5 +1,14 @@
 import type { GameState, PlayerState } from "@engine/types";
 import type { FactionId } from "@factions/types";
+import {
+  createAuthoritativePvpClient,
+  mergePublicAndPrivateView,
+  normalizePrivateHand,
+  normalizePublicView,
+  resolveAuthoritativeServerUrl,
+  type MergedMatchView,
+} from "@multiplayer/authoritativeClient";
+import type { AuthoritativePrivateHandView, AuthoritativePublicView, MatchIntent } from "@server/types";
 import { firebaseService } from "@services/firebase";
 import { isLocalEmulatorAllowed, parseLocalOrigin } from "@services/localEmulator";
 
@@ -7,6 +16,7 @@ const ROOM_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
 export type PvpRole = "host" | "guest";
 export type PvpStatus = "idle" | "creating" | "waiting" | "joining" | "connected" | "error";
+export type PvpMode = "legacy-rtdb" | "authoritative";
 
 export interface PvpWireAction {
   kind: string;
@@ -32,6 +42,7 @@ export interface PvpWireState {
 }
 
 export interface PvpSnapshot {
+  mode: PvpMode;
   status: PvpStatus;
   roomCode: string | null;
   role: PvpRole | null;
@@ -43,7 +54,12 @@ export interface PvpSnapshot {
   opponentConnected: boolean;
   rematch: { host: boolean; guest: boolean };
   initialRemoteState: PvpWireState | null;
+  authoritativeView: MergedMatchView | null;
   message: string | null;
+}
+
+export function isAuthoritativeMode(): boolean {
+  return Boolean(resolveAuthoritativeServerUrl());
 }
 
 export function generateRoomCode(rng: () => number = Math.random): string {
@@ -54,12 +70,21 @@ export function generateRoomCode(rng: () => number = Math.random): string {
   return out;
 }
 
+export function normalizeCodeForMode(input: string, authoritative = isAuthoritativeMode()): string {
+  const maxLen = authoritative ? 6 : 4;
+  return input.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, maxLen);
+}
+
+export function isValidCodeForMode(code: string, authoritative = isAuthoritativeMode()): boolean {
+  return authoritative ? /^[A-HJ-NP-Z2-9]{6}$/.test(code) : /^[A-HJ-NP-Z2-9]{4}$/.test(code);
+}
+
 export function normalizeRoomCode(input: string): string {
-  return input.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4);
+  return normalizeCodeForMode(input, false);
 }
 
 export function isValidRoomCode(code: string): boolean {
-  return /^[A-HJ-NP-Z2-9]{4}$/.test(code);
+  return isValidCodeForMode(code, false);
 }
 
 function deepClone<T>(val: T): T {
@@ -337,6 +362,7 @@ async function resolveRoomTransport(): Promise<PvpRoomTransport | null> {
 
 export function createPvpController(customTransport?: PvpRoomTransport) {
   let state: PvpSnapshot = {
+    mode: isAuthoritativeMode() ? "authoritative" : "legacy-rtdb",
     status: "idle",
     roomCode: null,
     role: null,
@@ -348,14 +374,23 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
     opponentConnected: false,
     rematch: { host: false, guest: false },
     initialRemoteState: null,
+    authoritativeView: null,
     message: null,
   };
 
   let activeTransport: PvpRoomTransport | null = customTransport ?? null;
   let lastSeenVersion = 0;
+  let lastAuthAppliedVersion = -1;
   let unsubscribeRoom: (() => void) | null = null;
+  let unsubAuthPublic: (() => void) | null = null;
+  let unsubAuthHand: (() => void) | null = null;
+  let authPublic: AuthoritativePublicView | null = null;
+  let authHand: AuthoritativePrivateHandView | null = null;
+  let activeAuthUid: string | null = null;
+
   const listeners = new Set<() => void>();
   const remoteStateListeners = new Set<(wire: PvpWireState) => void>();
+  const authoritativeViewListeners = new Set<(view: MergedMatchView) => void>();
 
   async function ensureTransport(): Promise<PvpRoomTransport | null> {
     if (customTransport) return customTransport;
@@ -384,6 +419,90 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
       }
       unsubscribeRoom = null;
     }
+    if (unsubAuthPublic) {
+      try {
+        unsubAuthPublic();
+      } catch {
+        // ignore
+      }
+      unsubAuthPublic = null;
+    }
+    if (unsubAuthHand) {
+      try {
+        unsubAuthHand();
+      } catch {
+        // ignore
+      }
+      unsubAuthHand = null;
+    }
+    authPublic = null;
+    authHand = null;
+    activeAuthUid = null;
+    lastAuthAppliedVersion = -1;
+  }
+
+  function syncAuthoritativeState() {
+    if (!authPublic || !activeAuthUid) return;
+    const role: PvpRole = authPublic.hostUid === activeAuthUid ? "host" : "guest";
+    const oppView = role === "host" ? authPublic.guest : authPublic.host;
+    const opponentPresent = Boolean(authPublic.guestUid);
+
+    let merged: MergedMatchView | null = state.authoritativeView;
+    if (authHand && authHand.v === authPublic.v && authPublic.v > lastAuthAppliedVersion) {
+      const nextMerged = mergePublicAndPrivateView(authPublic, authHand, activeAuthUid);
+      if (nextMerged) {
+        lastAuthAppliedVersion = authPublic.v;
+        merged = nextMerged;
+        authoritativeViewListeners.forEach((cb) => {
+          try {
+            cb(nextMerged);
+          } catch {
+            // isolate subscriber errors
+          }
+        });
+      }
+    }
+
+    emit({
+      mode: "authoritative",
+      role,
+      status: opponentPresent ? "connected" : "waiting",
+      opponentConnected: opponentPresent,
+      opponentRace: oppView?.race ?? state.opponentRace,
+      opponentHeroId: oppView?.heroId ?? state.opponentHeroId,
+      rematch: {
+        host: Boolean(authPublic.rematch.host),
+        guest: Boolean(authPublic.rematch.guest),
+      },
+      authoritativeView: merged,
+      message: opponentPresent
+        ? `Sala ${authPublic.matchId} pronta (modo autoritativo).`
+        : `Sala autoritativa ${authPublic.matchId} criada. Aguardando adversário...`,
+    });
+  }
+
+  async function watchAuthoritativeRoom(matchId: string, uid: string): Promise<boolean> {
+    const rtdb = await firebaseService.getDatabase();
+    if (!rtdb) return false;
+    activeAuthUid = uid;
+
+    unsubAuthPublic = rtdb.api.onValue(rtdb.api.ref(rtdb.db, `matches_public/${matchId}`), (snap) => {
+      const parsed = normalizePublicView(snap.val());
+      if (parsed) {
+        authPublic = parsed;
+        syncAuthoritativeState();
+      }
+    });
+
+    unsubAuthHand = rtdb.api.onValue(rtdb.api.ref(rtdb.db, `matches_hands/${matchId}/${uid}`), (snap) => {
+      const parsed = normalizePrivateHand(snap.val());
+      if (parsed) {
+        authHand = parsed;
+        syncAuthoritativeState();
+      }
+    });
+
+    return true;
   }
 
   function handleRoomSnapshot(raw: Record<string, unknown> | null) {
@@ -452,6 +571,13 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
       };
     },
 
+    subscribeAuthoritativeView(listener: (view: MergedMatchView) => void): () => void {
+      authoritativeViewListeners.add(listener);
+      return () => {
+        authoritativeViewListeners.delete(listener);
+      };
+    },
+
     getSnapshot(): PvpSnapshot {
       return state;
     },
@@ -464,11 +590,102 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
       if (version > lastSeenVersion) lastSeenVersion = version;
     },
 
+    async sendAuthoritativeIntent(intent: MatchIntent): Promise<{ ok: boolean; error?: string }> {
+      const serverUrl = resolveAuthoritativeServerUrl();
+      const code = state.roomCode;
+      if (!serverUrl || !code) {
+        return { ok: false, error: "Servidor autoritativo não configurado." };
+      }
+      const token = await firebaseService.getIdToken();
+      const uid = firebaseService.getCurrentUid();
+      if (!token || !uid) {
+        return { ok: false, error: "Faça login antes de enviar jogadas autoritativas." };
+      }
+      try {
+        const client = createAuthoritativePvpClient({
+          baseUrl: serverUrl,
+          getIdToken: () => firebaseService.getIdToken(),
+          requireLocalDev: isLocalEmulatorAllowed(),
+        });
+        const res = await client.sendIntent(code, intent);
+        authPublic = res.publicView;
+        if (res.privateHand) {
+          authHand = res.privateHand;
+        }
+        activeAuthUid = uid;
+        syncAuthoritativeState();
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, error: err instanceof Error ? err.message : "Ação rejeitada pelo servidor." };
+      }
+    },
+
     async createRoom(opts: { race: FactionId; heroId: string; deckIds: string[] }): Promise<{ ok: boolean; code?: string }> {
       cleanupRoomListener();
       lastSeenVersion = 0;
+
+      const serverUrl = resolveAuthoritativeServerUrl();
+      if (serverUrl && !customTransport) {
+        emit({
+          mode: "authoritative",
+          status: "creating",
+          roomCode: null,
+          role: "host",
+          race: opts.race,
+          heroId: opts.heroId,
+          opponentRace: null,
+          opponentHeroId: null,
+          opponentDeckIds: null,
+          opponentConnected: false,
+          rematch: { host: false, guest: false },
+          initialRemoteState: null,
+          authoritativeView: null,
+          message: "Criando sala no servidor autoritativo...",
+        });
+
+        const token = await firebaseService.getIdToken();
+        const uid = firebaseService.getCurrentUid();
+        if (!token || !uid) {
+          emit({
+            status: "error",
+            message: "Entre ou crie uma conta na tela Conta para jogar no modo autoritativo.",
+          });
+          return { ok: false };
+        }
+
+        try {
+          const client = createAuthoritativePvpClient({
+            baseUrl: serverUrl,
+            getIdToken: () => firebaseService.getIdToken(),
+            requireLocalDev: isLocalEmulatorAllowed(),
+          });
+          const created = await client.createMatch({
+            race: opts.race,
+            heroId: opts.heroId,
+            deckIds: opts.deckIds,
+          });
+          savePvpSession(created.matchId, "host");
+          emit({
+            mode: "authoritative",
+            status: "waiting",
+            roomCode: created.matchId,
+            role: "host",
+            message: `Sala autoritativa ${created.matchId} criada. Aguardando adversário...`,
+          });
+          await watchAuthoritativeRoom(created.matchId, uid);
+          return { ok: true, code: created.matchId };
+        } catch (err) {
+          emit({
+            status: "error",
+            message: err instanceof Error ? err.message : "Erro ao criar sala autoritativa.",
+          });
+          return { ok: false };
+        }
+      }
+
       const code = generateRoomCode();
       emit({
+        mode: "legacy-rtdb",
         status: "creating",
         roomCode: code,
         role: "host",
@@ -480,6 +697,7 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
         opponentConnected: false,
         rematch: { host: false, guest: false },
         initialRemoteState: null,
+        authoritativeView: null,
         message: "Preparando sala PvP...",
       });
 
@@ -525,6 +743,87 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
     },
 
     async joinRoom(rawCode: string, opts: { race: FactionId; heroId: string; deckIds?: string[] }): Promise<{ ok: boolean }> {
+      const serverUrl = resolveAuthoritativeServerUrl();
+      if (serverUrl && !customTransport) {
+        const code = normalizeCodeForMode(rawCode, true);
+        if (!isValidCodeForMode(code, true)) {
+          emit({ status: "error", message: "Informe um código válido de 6 caracteres." });
+          return { ok: false };
+        }
+        cleanupRoomListener();
+        lastSeenVersion = 0;
+
+        emit({
+          mode: "authoritative",
+          status: "joining",
+          roomCode: code,
+          role: "guest",
+          race: opts.race,
+          heroId: opts.heroId,
+          opponentRace: null,
+          opponentHeroId: null,
+          opponentDeckIds: null,
+          opponentConnected: false,
+          rematch: { host: false, guest: false },
+          initialRemoteState: null,
+          authoritativeView: null,
+          message: `Conectando à sala autoritativa ${code}...`,
+        });
+
+        const token = await firebaseService.getIdToken();
+        const uid = firebaseService.getCurrentUid();
+        if (!token || !uid) {
+          emit({
+            status: "error",
+            message: "Entre ou crie uma conta na tela Conta para entrar em sala autoritativa.",
+          });
+          return { ok: false };
+        }
+
+        const savedSession = readPvpSession();
+        if (savedSession && savedSession.code === code) {
+          emit({
+            mode: "authoritative",
+            roomCode: code,
+            role: savedSession.role,
+            message: `Reconectando à sala autoritativa ${code}...`,
+          });
+          const okWatch = await watchAuthoritativeRoom(code, uid);
+          if (!okWatch) {
+            emit({ status: "error", message: "Firebase RTDB indisponível na reconexão." });
+            return { ok: false };
+          }
+          return { ok: true };
+        }
+
+        try {
+          const client = createAuthoritativePvpClient({
+            baseUrl: serverUrl,
+            getIdToken: () => firebaseService.getIdToken(),
+            requireLocalDev: isLocalEmulatorAllowed(),
+          });
+          const joined = await client.joinMatch(code, {
+            race: opts.race,
+            heroId: opts.heroId,
+            deckIds: opts.deckIds ?? [],
+          });
+          savePvpSession(code, "guest");
+          emit({ roomCode: code, role: "guest" });
+          authPublic = joined.publicView;
+          authHand = joined.privateHand;
+          activeAuthUid = uid;
+          syncAuthoritativeState();
+          await watchAuthoritativeRoom(code, uid);
+          return { ok: true };
+        } catch (err) {
+          emit({
+            status: "error",
+            message: err instanceof Error ? err.message : "Erro ao entrar na sala autoritativa.",
+          });
+          return { ok: false };
+        }
+      }
+
       const code = normalizeRoomCode(rawCode);
       if (!isValidRoomCode(code)) {
         emit({ status: "error", message: "Informe um código válido de 4 caracteres." });
@@ -671,6 +970,10 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
     },
 
     async requestRematch(): Promise<void> {
+      if (state.mode === "authoritative" && resolveAuthoritativeServerUrl()) {
+        await this.sendAuthoritativeIntent({ type: "requestRematch" });
+        return;
+      }
       const code = state.roomCode;
       const role = state.role;
       if (!code || !role) return;
@@ -706,16 +1009,18 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
     async leaveRoom(): Promise<void> {
       const code = state.roomCode;
       const role = state.role;
+      const prevMode = state.mode;
       cleanupRoomListener();
       clearPvpSession();
       lastSeenVersion = 0;
-      if (code && role) {
+      if (prevMode === "legacy-rtdb" && code && role) {
         const transport = await ensureTransport().catch(() => null);
         if (transport) {
           await transport.setPresence(code, role, false).catch(() => {});
         }
       }
       emit({
+        mode: isAuthoritativeMode() ? "authoritative" : "legacy-rtdb",
         status: "idle",
         roomCode: null,
         role: null,
@@ -725,6 +1030,7 @@ export function createPvpController(customTransport?: PvpRoomTransport) {
         opponentConnected: false,
         rematch: { host: false, guest: false },
         initialRemoteState: null,
+        authoritativeView: null,
         message: null,
       });
     },

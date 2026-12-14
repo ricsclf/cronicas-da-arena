@@ -35,6 +35,95 @@ export interface MergedMatchView {
   myPendingTarget: AuthoritativePrivateHandView["pendingTarget"];
 }
 
+export function resolveAuthoritativeServerUrl(): string | null {
+  const metaEnv = (import.meta as { env?: Record<string, string | undefined>; dev?: boolean }).env;
+  const envUrl = metaEnv?.VITE_PVP_AUTHORITATIVE_URL?.trim();
+  if (envUrl) {
+    try {
+      const parsed = new URL(envUrl);
+      if (parsed.protocol === "https:") return parsed.origin;
+      if (isLocalEmulatorAllowed({ isDev: Boolean(metaEnv?.DEV) })) {
+        return parseLocalOrigin(envUrl);
+      }
+    } catch {
+      return null;
+    }
+  }
+  if (typeof window !== "undefined" && isLocalEmulatorAllowed({ isDev: Boolean(metaEnv?.DEV) })) {
+    try {
+      const param = new URLSearchParams(window.location.search).get("authServer");
+      if (param) return parseLocalOrigin(param);
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+function normalizePublicPlayer(raw: unknown): PublicPlayerView | null {
+  if (!raw || typeof raw !== "object") return null;
+  const p = raw as Partial<PublicPlayerView>;
+  if (!p.race || !p.heroId) return null;
+  return {
+    race: p.race,
+    heroId: p.heroId,
+    hp: typeof p.hp === "number" ? p.hp : 30,
+    maxHp: typeof p.maxHp === "number" ? p.maxHp : 30,
+    shield: typeof p.shield === "number" ? p.shield : 0,
+    elixir: typeof p.elixir === "number" ? p.elixir : 0,
+    board: Array.isArray(p.board) ? p.board : [],
+    structure: p.structure ?? null,
+    handCount: typeof p.handCount === "number" ? p.handCount : 0,
+    deckCount: typeof p.deckCount === "number" ? p.deckCount : 0,
+    graveyardCount: typeof p.graveyardCount === "number" ? p.graveyardCount : 0,
+    heroPowerUsed: Boolean(p.heroPowerUsed),
+    cardsRescued: typeof p.cardsRescued === "number" ? p.cardsRescued : 0,
+  };
+}
+
+export function normalizePublicView(raw: unknown): AuthoritativePublicView | null {
+  if (!raw || typeof raw !== "object") return null;
+  const pub = raw as Partial<AuthoritativePublicView>;
+  if (!pub.matchId || !pub.hostUid) return null;
+  return {
+    matchId: pub.matchId,
+    matchNumber: typeof pub.matchNumber === "number" ? pub.matchNumber : 1,
+    v: typeof pub.v === "number" ? pub.v : 0,
+    status: pub.status ?? "waiting",
+    hostUid: pub.hostUid,
+    guestUid: pub.guestUid ?? null,
+    activeRole: pub.activeRole ?? "host",
+    activeUid: pub.activeUid ?? null,
+    day: typeof pub.day === "number" ? pub.day : 1,
+    hour: typeof pub.hour === "number" ? pub.hour : 6,
+    turnCount: typeof pub.turnCount === "number" ? pub.turnCount : 1,
+    over: Boolean(pub.over),
+    winnerUid: pub.winnerUid ?? null,
+    rematch: {
+      host: Boolean(pub.rematch?.host),
+      guest: Boolean(pub.rematch?.guest),
+    },
+    log: Array.isArray(pub.log) ? pub.log : [],
+    lastAction: pub.lastAction ?? null,
+    host: normalizePublicPlayer(pub.host),
+    guest: normalizePublicPlayer(pub.guest),
+  };
+}
+
+export function normalizePrivateHand(raw: unknown): AuthoritativePrivateHandView | null {
+  if (!raw || typeof raw !== "object") return null;
+  const h = raw as Partial<AuthoritativePrivateHandView>;
+  if (!h.matchId || (h.role !== "host" && h.role !== "guest")) return null;
+  return {
+    matchId: h.matchId,
+    matchNumber: typeof h.matchNumber === "number" ? h.matchNumber : 1,
+    v: typeof h.v === "number" ? h.v : 0,
+    role: h.role,
+    hand: Array.isArray(h.hand) ? h.hand : [],
+    pendingTarget: h.pendingTarget ?? null,
+  };
+}
+
 export function resolveAuthoritativeBridgeUrl(
   rawUrl: string,
   requireLocalDev = true,

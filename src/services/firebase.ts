@@ -385,6 +385,24 @@ export function createFirebaseService() {
       return this.syncSelectedHeroesAndDecks(navigationService.getSnapshot().selectedHeroByFaction);
     },
 
+    getCurrentUid(): string | null {
+      return authInstance?.currentUser?.uid ?? snapshot.user?.uid ?? null;
+    },
+
+    async getIdToken(): Promise<string | null> {
+      const ctx = await ensureInitialized();
+      if (!ctx) return null;
+      if (typeof (ctx.auth as { authStateReady?: () => Promise<void> }).authStateReady === "function") {
+        await (ctx.auth as { authStateReady: () => Promise<void> }).authStateReady().catch(() => {});
+      }
+      if (!ctx.auth.currentUser) return null;
+      try {
+        return await ctx.auth.currentUser.getIdToken();
+      } catch {
+        return null;
+      }
+    },
+
     clearError(): void {
       if (snapshot.error) emit({ error: null });
     },

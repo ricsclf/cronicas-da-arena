@@ -132,5 +132,10 @@ Testado integralmente em `tests/server/authoritative-emulator.test.ts` via `npm 
 - Leituras anônimas e de terceiro autenticado (`attacker`) em `matches_public/$id`, `matches_private/$id` e `matches_hands/$id/$uid` retornaram **HTTP `401`**.
 - `host` leu `matches_public/$id` (sem cartas ocultas) e `matches_hands/$id/$hostUid` (**HTTP `200`**), mas foi bloqueado (**HTTP `401`**) ao tentar ler `matches_hands/$id/$guestUid`, `matches_private/$id` ou forjar `matches_public/$id/over = true`.
 - Turnos `Host -> Guest -> Host` sincronizaram mãos isoladas (Guest recebeu 6ª carta sem exposição ao Host), avanço de relógio (`06h → 09h`), abandono com liquidação idempotente (`processedMatches["$id:1"] = true`, `+50` ouro e `pvpWins = 1`), revanche (`matchNumber: 2`, `processedMatches["$id:2"] = true`) e `409` na tentativa de duplo resgate do Pacote Veterano.
-- **Pendente para produção (requer plano Blaze + deploy explícito):** empacotar `rtdbBridgeServer` em Cloud Functions v2 / Cloud Run, conectar a tela `BattleScreen` em modo autoritativo opt-in/padrão e somente então aplicar `database.rules.v2.candidate.json` sobre `database.rules.json`.
+- **Pendente para produção (requer plano Blaze + deploy explícito):** empacotar `rtdbBridgeServer` com `firebase-admin` usando [`Dockerfile.pvp-server`](../Dockerfile.pvp-server) em Cloud Functions v2 / Cloud Run (ver [`docs/DEPLOY-AUTHORITATIVE-PVP.md`](DEPLOY-AUTHORITATIVE-PVP.md)), configurar `VITE_PVP_AUTHORITATIVE_URL` no frontend e somente então promover `database.rules.v2.candidate.json` sobre `database.rules.json`.
+
+### 5.3. Integração da UI & Prova E2E em 2 Navegadores (P2.6)
+- `src/multiplayer/pvp.ts` + `src/services/battle.ts` integram a interface ao fluxo autoritativo de forma opt-in (`?authServer=` local ou `VITE_PVP_AUTHORITATIVE_URL` HTTPS), preenchendo cartas adversárias apenas com contadores/placeholders opacos e enviando `MatchIntent` via HTTP autenticado.
+- Validado com dois navegadores Chromium reais (`npm run test:e2e:authoritative` / `tests/e2e/pvp-authoritative-ui.spec.ts`) contra **Firebase Auth (`9099`)** + **RTDB v2 (`9001`)**: bloqueio HTTP `401` entre mãos no contexto real do navegador, turnos sincronizados via `onValue`, reload sem duplicação, liquidação atômica em `users/$uid/economy` (`gold = 10050`, `pvpWins = 1`) e revanche pela UI.
+
 

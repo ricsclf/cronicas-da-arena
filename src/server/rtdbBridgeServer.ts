@@ -189,8 +189,12 @@ export function createRtdbBridgeServer(config: RtdbBridgeConfig) {
     return fresh;
   }
 
-  async function persistMatchAndProjections(priv: AuthoritativePrivateMatch): Promise<void> {
+  async function persistMatchAndProjections(
+    priv: AuthoritativePrivateMatch,
+    extraPatch: Record<string, unknown> = {},
+  ): Promise<void> {
     const patch: Record<string, unknown> = {
+      ...extraPatch,
       [`matches_private/${priv.matchId}`]: priv,
       [`matches_public/${priv.matchId}`]: projectPublicView(priv),
     };
@@ -290,6 +294,17 @@ export function createRtdbBridgeServer(config: RtdbBridgeConfig) {
               throw new ServerActionError(404, `Partida ${matchId} não encontrada.`);
             }
             const hydratedPriv = normalizePrivateMatch(rawPriv);
+            if (
+              hydratedPriv.status !== "waiting" &&
+              (hydratedPriv.hostUid === uid || hydratedPriv.guestUid === uid)
+            ) {
+              sendJson(200, {
+                matchId: hydratedPriv.matchId,
+                publicView: projectPublicView(hydratedPriv),
+                privateHand: projectPlayerHand(hydratedPriv, uid),
+              });
+              return;
+            }
             const eco = await loadOrBootstrapEconomy(uid);
             const race = body.race as FactionId;
             const heroId = String(body.heroId || "");
@@ -325,19 +340,19 @@ export function createRtdbBridgeServer(config: RtdbBridgeConfig) {
             }
 
             const nextPriv = applyMatchIntent(hydratedPriv, uid, intent);
-            await persistMatchAndProjections(nextPriv);
+            const economyPatch: Record<string, unknown> = {};
 
             if (nextPriv.status === "finished" && nextPriv.guestUid) {
               const hostEco = await loadOrBootstrapEconomy(nextPriv.hostUid);
               const guestEco = await loadOrBootstrapEconomy(nextPriv.guestUid);
               const settled = settleMatchEconomy(nextPriv, hostEco, guestEco);
               if (settled.changed) {
-                await adminPatch("", {
-                  [`users/${nextPriv.hostUid}/economy`]: settled.hostEconomy,
-                  [`users/${nextPriv.guestUid}/economy`]: settled.guestEconomy,
-                });
+                economyPatch[`users/${nextPriv.hostUid}/economy`] = settled.hostEconomy;
+                economyPatch[`users/${nextPriv.guestUid}/economy`] = settled.guestEconomy;
               }
             }
+
+            await persistMatchAndProjections(nextPriv, economyPatch);
 
             sendJson(200, {
               matchId: nextPriv.matchId,

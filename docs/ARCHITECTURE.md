@@ -199,5 +199,19 @@ Conecta a UI em React diretamente ao motor puro `src/engine/` sem `<iframe>` e s
   - Mantém `database.rules.json` intacto e valida em emulador oficial separado (`127.0.0.1:9099` Auth + `127.0.0.1:9001` RTDB via `npm run test:authoritative:emulator`) privacidade estrita por jogador (`matches_hands/$matchId/$uid`), bloqueio de `matches_private`, bloqueio de escrita em `users/$uid/economy` e liquidação idempotente no servidor (`processedMatches`).
 - **O que permanece pendente antes de produção:** implantação em Cloud Functions v2 / Cloud Run (plano Blaze), ligação da UI `BattleScreen` ao fluxo autoritativo e promoção aprovada de `database.rules.v2.candidate.json`.
 
+---
+
+## 12. Integração UI Autoritativa, E2E 2 Navegadores e Runbook Cloud Run (P2.6)
+
+- **Integração Opt-in Cliente × Servidor (`src/services/firebase.ts`, `src/multiplayer/authoritativeClient.ts`, `src/multiplayer/pvp.ts`, `src/services/battle.ts`, `src/App.tsx`, `src/screens/PvpScreen.tsx`):**
+  - Modo selecionado automaticamente por `resolveAuthoritativeServerUrl()` via `VITE_PVP_AUTHORITATIVE_URL` (produção HTTPS) ou `?authServer=http://127.0.0.1:<port>` (somente localhost); sem a URL, todo o fluxo `legacy-rtdb` permanece intacto.
+  - Em modo autoritativo: `PvpScreen` usa códigos de 6 caracteres; `pvp.ts` assina dois listeners `onValue` sincronizados por versão (`matches_public/$matchId` + `matches_hands/$matchId/$uid`); `battle.ts` monta `buildDisplayStateFromAuthoritative()` com placeholders opacos (`__hidden_*`) para cartas ocultas do adversário e despacha intenções (`MatchIntent`) via `POST /api/matches/:id/intent` sem calcular dano/RNG localmente.
+  - Liquidação econômica e projeções ocorrem atomicamente em uma única gravação `adminPatch` no `rtdbBridgeServer.ts`, garantindo que `users/$uid/economy` já esteja atualizado no instante em que a vitória aparece na tela.
+- **Validação End-to-End com 2 Navegadores no Emulador v2 (`npm run test:e2e:authoritative` / `tests/e2e/pvp-authoritative-ui.spec.ts`):**
+  - `scripts/run-authoritative-ui-e2e.mjs` sobe `cloudEntry.ts` via `vite.ssrLoadModule` sobre Auth (`127.0.0.1:9099`) + RTDB v2 (`127.0.0.1:9001`, `database.rules.v2.candidate.json`) e testa dois `BrowserContext` Chromium reais sem erros de console/página: cadastro/economia no servidor, lobby de 6 caracteres, bloqueio `401` cross-hand no navegador, passagem de turno com compra isolada, `reload()` do convidado sem duplicação, avanço de relógio (`06:00 → 09:00`), abandono com `gold = 10050` e `pvpWins = 1`, e revanche pela UI (`Dia 1 · 06:00`, 5 cartas).
+- **Empacotamento e Runbook (`src/server/cloudEntry.ts`, `Dockerfile.pvp-server`, `docs/DEPLOY-AUTHORITATIVE-PVP.md`):**
+  - Entrypoint HTTP portável (`/healthz` + CORS configurável), `Dockerfile.pvp-server` (`node:22-alpine`) e guia completo de cutover e rollback versionados sem executar deploy em produção.
+
+
 
 
