@@ -3,13 +3,11 @@ import { FACTION_IDS } from "@factions/index";
 import type { FactionId } from "@factions/types";
 import { editorialService } from "@editorial/service";
 import type { EditorialCardDef } from "@editorial/types";
-import { ArcaneCard } from "@components/ArcaneCard";
-import { Badge } from "@components/Badge";
+import { CardInspectModal } from "@components/CardInspectModal";
 import { Button } from "@components/Button";
 import { CardTile } from "@components/CardTile";
-import { Modal } from "@components/Modal";
 import { navigationService } from "@services/navigation";
-import { cardRarity, progressionService, RARITY_INFO } from "@services/progression";
+import { progressionService } from "@services/progression";
 
 export function CollectionScreen() {
   useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
@@ -99,45 +97,7 @@ export function CollectionScreen() {
         </div>
       </div>
 
-      <Modal open={Boolean(inspected)} title={inspected?.name ?? ""} onClose={() => setInspected(null)}>
-        {inspected && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <div className="g5c-row">
-              <Badge tone="gold">{editorialService.getFactionLabel(inspected.race)}</Badge>
-              <Badge tone="lunar">{RARITY_INFO[cardRarity(inspected.id)].name}</Badge>
-              <Badge tone="gold">{inspected.cost} Elixir</Badge>
-              {inspected.editorial.role && (
-                <Badge tone="lunar">{inspected.editorial.role}</Badge>
-              )}
-              {inspected.editorial.artStatus !== "Aprovada" && (
-                <Badge tone="crimson">{inspected.editorial.artStatus}</Badge>
-              )}
-            </div>
-            <ArcaneCard card={inspected} variant="inspect" showEffect={false} />
-            <p className="g5c-modal-copy" style={{ margin: 0 }}>
-              {inspected.detail || inspected.text || "Carta tática sem texto adicional."}
-            </p>
-            {inspected.audit && (
-              <div className="g5c-modal-detail" style={{ margin: 0, fontSize: "0.8rem" }}>
-                <strong>Taxonomia:</strong> {inspected.audit.taxonomy.speciesOrigin} ·{" "}
-                {inspected.audit.taxonomy.politicalFaction} ·{" "}
-                {inspected.audit.taxonomy.institution} ({inspected.audit.taxonomy.era})
-              </div>
-            )}
-            <div className="g5c-row g5c-row--between" style={{ fontSize: "0.78rem", color: "rgba(230,215,180,0.78)" }}>
-              <span>Afinidade: {inspected.editorial.encyclopedia.affinity}</span>
-              <a
-                className="g5c-codex-link"
-                href={editorialService.getCodexUrl(inspected.editorial.encyclopedia.canonId)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ler no Codex ↗
-              </a>
-            </div>
-          </div>
-        )}
-      </Modal>
+      <CardInspectModal card={inspected} onClose={() => setInspected(null)} />
     </section>
   );
 }

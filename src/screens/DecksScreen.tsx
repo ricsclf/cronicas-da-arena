@@ -2,8 +2,10 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { CARDS_BY_ID, FACTION_IDS } from "@factions/index";
 import type { FactionId } from "@factions/types";
 import { editorialService } from "@editorial/service";
+import type { EditorialCardDef } from "@editorial/types";
 import { Badge } from "@components/Badge";
 import { Button } from "@components/Button";
+import { CardInspectModal } from "@components/CardInspectModal";
 import { CardTile } from "@components/CardTile";
 import { navigationService } from "@services/navigation";
 import { progressionService, validateDeckSelection } from "@services/progression";
@@ -14,6 +16,7 @@ export function DecksScreen() {
   const progSnap = useSyncExternalStore(progressionService.subscribe, progressionService.getSnapshot);
   const [race, setRace] = useState<FactionId>("elf");
   const [selectedIds, setSelectedIds] = useState<string[]>(() => progressionService.getDeckIds("elf"));
+  const [inspected, setInspected] = useState<EditorialCardDef | null>(null);
 
   useEffect(() => {
     setSelectedIds(progressionService.getDeckIds(race));
@@ -127,10 +130,12 @@ export function DecksScreen() {
               owned={Boolean(progSnap.prog.owned[card.id])}
               inDeck={selectedSet.has(card.id)}
               onClick={() => toggleCard(card.id)}
+              onInspect={() => setInspected(card)}
             />
           ))}
         </div>
       </div>
+      <CardInspectModal card={inspected} onClose={() => setInspected(null)} />
     </section>
   );
 }

@@ -17,9 +17,9 @@
       "cost": 1,
       "stats": "2/0/3",
       "text": "",
-      "art": "v1",
-      "path": "public/assets/extracted/cards/art-v1.webp",
-      "status": "Revisar original"
+      "art": "eteriano-v1",
+      "path": "public/assets/editorial/card-v1.webp",
+      "status": "Aprovada"
     },
     {
       "id": "v2",
@@ -35,9 +35,9 @@
       "cost": 3,
       "stats": "2/1/2",
       "text": "Grito de Guerra: invoca um Eco Astral 3/1/1.",
-      "art": "v2",
-      "path": "public/assets/extracted/cards/art-v2.webp",
-      "status": "Revisar original"
+      "art": "eteriano-v2",
+      "path": "public/assets/editorial/card-v2.webp",
+      "status": "Aprovada"
     },
     {
       "id": "v3",
@@ -53,9 +53,9 @@
       "cost": 2,
       "stats": "2/0/5",
       "text": "Grito de Guerra: cura seu herói em 3 de vida.",
-      "art": "v3",
-      "path": "public/assets/extracted/cards/art-v3.webp",
-      "status": "Revisar original"
+      "art": "eteriano-v3",
+      "path": "public/assets/editorial/card-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "v4",
@@ -71,9 +71,9 @@
       "cost": 3,
       "stats": "3/1/6",
       "text": "Grito de Guerra: sacrifica o aliado mais fraco e reparte o ATK e a DEF dele entre os aliados em campo — inclusive ele.",
-      "art": "es2",
-      "path": "public/assets/extracted/cards/art-es2.webp",
-      "status": "Arte emprestada"
+      "art": "eteriano-v4",
+      "path": "public/assets/editorial/card-v4.webp",
+      "status": "Aprovada"
     },
     {
       "id": "v5",
@@ -89,9 +89,9 @@
       "cost": 5,
       "stats": "3/0/3",
       "text": "Grito de Guerra: elimina um inimigo de custo 3 ou menos e cura seu herói pelo custo dele.",
-      "art": "v5",
-      "path": "public/assets/extracted/cards/art-v5.webp",
-      "status": "Revisar original"
+      "art": "eteriano-v5",
+      "path": "public/assets/editorial/card-v5.webp",
+      "status": "Aprovada"
     },
     {
       "id": "v6",
@@ -107,9 +107,9 @@
       "cost": 4,
       "stats": "6/1/1",
       "text": "Grito de Guerra: Investida.",
-      "art": "e3",
-      "path": "public/assets/extracted/cards/art-e3.webp",
-      "status": "Arte emprestada"
+      "art": "eteriano-v6",
+      "path": "public/assets/editorial/card-v6.webp",
+      "status": "Aprovada"
     },
     {
       "id": "v7",
@@ -125,9 +125,9 @@
       "cost": 5,
       "stats": "3/3/4",
       "text": "Grito de Guerra: sacrifica os outros aliados e os traz de volta como Ecos com os stats atuais.",
-      "art": "es4",
-      "path": "public/assets/extracted/cards/art-es4.webp",
-      "status": "Arte emprestada"
+      "art": "eteriano-v7",
+      "path": "public/assets/editorial/card-v7.webp",
+      "status": "Aprovada"
     },
     {
       "id": "v8",
@@ -341,9 +341,9 @@
       "cost": 0,
       "stats": "",
       "text": "Ganhe +1 de elixir e compre 1 carta.",
-      "art": "vs1",
-      "path": "public/assets/extracted/cards/art-vs1.webp",
-      "status": "Revisar original"
+      "art": "eteriano-vs1",
+      "path": "public/assets/editorial/card-vs1.webp",
+      "status": "Aprovada"
     },
     {
       "id": "vs2",
@@ -359,9 +359,9 @@
       "cost": 2,
       "stats": "",
       "text": "Cause 5 de dano ao seu herói e 10 em todos os inimigos.",
-      "art": "vs2",
-      "path": "public/assets/extracted/cards/art-vs2.webp",
-      "status": "Revisar original"
+      "art": "eteriano-vs2",
+      "path": "public/assets/editorial/card-vs2.webp",
+      "status": "Aprovada"
     },
     {
       "id": "vs3",
@@ -377,9 +377,9 @@
       "cost": 1,
       "stats": "",
       "text": "Todos os capangas inimigos perdem 4 de DEF (escudo).",
-      "art": "vs3",
-      "path": "public/assets/extracted/cards/art-vs3.webp",
-      "status": "Revisar original"
+      "art": "eteriano-vs3",
+      "path": "public/assets/editorial/card-vs3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "vs4",

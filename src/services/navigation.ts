@@ -188,6 +188,9 @@ export function createNavigationService(deps: NavigationDeps = {}) {
     const onKeyDown = (ev: KeyboardEvent) => {
       if (ev.key !== "Escape" || ev.defaultPrevented) return;
       if (!state.activeMatch) return;
+      if (!state.pauseOpen && !state.abandonModalOpen && typeof document !== "undefined") {
+        if (document.querySelector('[role="dialog"]')) return;
+      }
       ev.preventDefault();
       if (state.abandonModalOpen) {
         emit({ abandonModalOpen: false, pendingTargetScreen: null });

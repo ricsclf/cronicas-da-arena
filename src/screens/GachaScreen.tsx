@@ -2,9 +2,11 @@ import { useState, useSyncExternalStore } from "react";
 import { SECOND_HERO_BY_FACTION } from "@factions/index";
 import type { FactionId } from "@factions/types";
 import { editorialService } from "@editorial/service";
+import type { EditorialCardDef } from "@editorial/types";
 import { ArcaneCard } from "@components/ArcaneCard";
 import { Badge, ResourceIndicator } from "@components/Badge";
 import { Button } from "@components/Button";
+import { CardInspectModal } from "@components/CardInspectModal";
 import { audioService } from "@services/audio";
 import {
   cardRarity,
@@ -18,6 +20,7 @@ export function GachaScreen() {
   useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const progSnap = useSyncExternalStore(progressionService.subscribe, progressionService.getSnapshot);
   const [race, setRace] = useState<FactionId>("elf");
+  const [inspected, setInspected] = useState<EditorialCardDef | null>(null);
 
   const activeRace: FactionId = progressionService.isRaceUnlocked(race) ? race : "elf";
   const activeFactionLabel = editorialService.getFactionLabel(activeRace);
@@ -123,7 +126,19 @@ export function GachaScreen() {
                 const rarityMeta = RARITY_INFO[item.rarity];
                 if (card) {
                   return (
-                    <div key={`${item.id}-${idx}`} className="g5c-card-tile is-arcane-wrapper">
+                    <div
+                      key={`${item.id}-${idx}`}
+                      role="button"
+                      tabIndex={0}
+                      className="g5c-card-tile is-arcane-wrapper"
+                      onClick={() => setInspected(card)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setInspected(card);
+                        }
+                      }}
+                    >
                       <ArcaneCard
                         card={card}
                         variant="tile"
@@ -193,7 +208,22 @@ export function GachaScreen() {
                   style={{ margin: 0, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}
                 >
                   <div>
-                    <strong style={{ color: RARITY_INFO[r].color }}>{card.name}</strong>
+                    <button
+                      type="button"
+                      style={{
+                        background: "transparent",
+                        border: "none",
+                        padding: 0,
+                        textAlign: "left",
+                        cursor: "pointer",
+                      }}
+                      onClick={() => setInspected(card)}
+                      title={`Ver detalhes de ${card.name}`}
+                    >
+                      <strong style={{ color: RARITY_INFO[r].color, textDecoration: "underline dotted" }}>
+                        {card.name}
+                      </strong>
+                    </button>
                     <div style={{ fontSize: "0.8rem" }}>
                       {RARITY_INFO[r].name} · {cost} fragmentos
                     </div>
@@ -218,6 +248,7 @@ export function GachaScreen() {
           </div>
         </div>
       </div>
+      <CardInspectModal card={inspected} onClose={() => setInspected(null)} />
     </section>
   );
 }

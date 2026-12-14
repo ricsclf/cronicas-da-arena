@@ -9,25 +9,53 @@ export interface CardTileProps {
   owned: boolean;
   inDeck?: boolean;
   onClick?: () => void;
+  onInspect?: () => void;
   actionLabel?: string;
 }
 
-export function CardTile({ card, owned, inDeck = false, onClick, actionLabel }: CardTileProps) {
+export function CardTile({ card, owned, inDeck = false, onClick, onInspect, actionLabel }: CardTileProps) {
   useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const presented = editorialService.getCardPresentation(card) ?? card;
   const rarity = cardRarity(card.id);
   const rarityMeta = RARITY_INFO[rarity];
 
   return (
-    <button
-      type="button"
+    <div
+      role="button"
+      tabIndex={0}
       className={`g5c-card-tile is-arcane-wrapper ${!owned ? "is-locked" : ""} ${inDeck ? "is-in-deck" : ""}`.trim()}
       data-card-id={card.id}
       onClick={onClick}
+      onContextMenu={(e) => {
+        const inspectTarget = onInspect ?? onClick;
+        if (!inspectTarget) return;
+        e.preventDefault();
+        inspectTarget();
+      }}
+      onKeyDown={(e) => {
+        if ((e.key === "Enter" || e.key === " ") && onClick) {
+          e.preventDefault();
+          onClick();
+        }
+      }}
       title={`${presented.name} — ${rarityMeta.name}`}
     >
       {inDeck && <span className="g5c-card-in-deck-pill">No deck</span>}
+      {onInspect && (
+        <button
+          type="button"
+          className="g5c-card-tile-inspect"
+          aria-label={`Ver detalhes de ${presented.name}`}
+          title={`Ver detalhes de ${presented.name}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            onInspect();
+          }}
+        >
+          ?
+        </button>
+      )}
       <ArcaneCard card={card} variant="tile" actionLabel={actionLabel} />
-    </button>
+    </div>
   );
 }

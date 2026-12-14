@@ -7,7 +7,9 @@ import {
   type ArcaneCardLayers,
 } from "@components/ArcaneCard";
 import { Badge } from "@components/Badge";
+import { CardInspectModal } from "@components/CardInspectModal";
 import { editorialService } from "@editorial/service";
+import type { EditorialCardDef } from "@editorial/types";
 
 type RulesTab = "overview" | "factions" | "heroes" | "keywords" | "lore" | "prototypes";
 
@@ -25,6 +27,7 @@ export function RulesScreen() {
   useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const [tab, setTab] = useState<RulesTab>("overview");
   const [protoLayers, setProtoLayers] = useState<ArcaneCardLayers>({ ...DEFAULT_ARCANE_LAYERS });
+  const [inspected, setInspected] = useState<EditorialCardDef | null>(null);
 
   const factions = orderedFactions();
   const clockPeriods = editorialService.getClockPeriods();
@@ -277,7 +280,20 @@ export function RulesScreen() {
                 const audit = editorialService.getCardAuditEntry(cid);
                 return (
                   <div key={cid} className="g5c-prototype-item" data-prototype-card={cid}>
-                    <ArcaneCard card={card} variant="showcase" layers={protoLayers} showEffect />
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      style={{ cursor: "pointer" }}
+                      onClick={() => setInspected(card)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setInspected(card);
+                        }
+                      }}
+                    >
+                      <ArcaneCard card={card} variant="showcase" layers={protoLayers} showEffect />
+                    </div>
                     <div className="g5c-prototype-notes">
                       <div>
                         <strong>Espécie/Origem:</strong> {audit?.taxonomy.speciesOrigin}
@@ -308,6 +324,7 @@ export function RulesScreen() {
           </div>
         )}
       </div>
+      <CardInspectModal card={inspected} onClose={() => setInspected(null)} />
     </section>
   );
 }

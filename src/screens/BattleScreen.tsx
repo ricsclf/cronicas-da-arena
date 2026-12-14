@@ -4,8 +4,8 @@ import { canAfford, heroOf, isMidnightWindow, padHour, phaseName, targetActionEl
 import type { CardDef } from "@factions/types";
 import { editorialService } from "@editorial/service";
 import { ArenaStage25D } from "@components/ArenaStage25D";
-import { Badge } from "@components/Badge";
 import { Button } from "@components/Button";
+import { CardInspectModal } from "@components/CardInspectModal";
 import { Modal } from "@components/Modal";
 import { pvpController } from "@multiplayer/pvp";
 import { audioService } from "@services/audio";
@@ -29,6 +29,7 @@ function UnitCard({
   isTargetable,
   fxItems,
   onClick,
+  onInspect,
 }: {
   minion: MinionInstance;
   side: "ally" | "enemy";
@@ -36,13 +37,15 @@ function UnitCard({
   isTargetable: boolean;
   fxItems: FloatingFxItem[];
   onClick: () => void;
+  onInspect: () => void;
 }) {
   const displayName = editorialService.getUnitDisplayName(minion);
   const imgSrc = editorialService.getUnitArtPath(minion);
 
   return (
-    <button
-      type="button"
+    <div
+      role="button"
+      tabIndex={0}
       data-board-side={side}
       data-unit-uid={minion.uid}
       data-can-attack={minion.canAttack ? "true" : "false"}
@@ -56,9 +59,31 @@ function UnitCard({
         .filter(Boolean)
         .join(" ")}
       onClick={onClick}
-      title={`${displayName} — ATK ${minion.atk} / DEF ${minion.def} / VIDA ${minion.hp}`}
+      onContextMenu={(e) => {
+        e.preventDefault();
+        onInspect();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      title={`${displayName} — ATK ${minion.atk} / DEF ${minion.def} / VIDA ${minion.hp} · Clique direito ou ? para detalhes`}
     >
       {renderFxBadges(fxItems)}
+      <button
+        type="button"
+        className="g5c-inspect-btn g5c-unit-inspect"
+        aria-label={`Detalhes de ${displayName}`}
+        title={`Detalhes de ${displayName}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          onInspect();
+        }}
+      >
+        ?
+      </button>
       <div className="g5c-unit-art">
         <img src={imgSrc} alt={displayName} />
         <div className="g5c-unit-tags">
@@ -75,7 +100,7 @@ function UnitCard({
         <span className="g5c-stat-pill g5c-stat-pill--def">{minion.def}</span>
         <span className="g5c-stat-pill g5c-stat-pill--hp">{minion.hp}</span>
       </div>
-    </button>
+    </div>
   );
 }
 
@@ -87,6 +112,33 @@ export function BattleScreen() {
   const [logOpen, setLogOpen] = useState(false);
   const [inspectedCard, setInspectedCard] = useState<CardDef | null>(null);
   const clockRef = useRef<HTMLDivElement | null>(null);
+
+  function inspectMinion(m: MinionInstance) {
+    const base = editorialService.getCardPresentation(m.defId);
+    if (base) {
+      setInspectedCard(base);
+      return;
+    }
+    const notes = [
+      m.taunt ? "Provocação." : "",
+      m.spellImmune ? "Imune a feitiços." : "",
+      m.moonBuffed ? "Fortalecido pelo ciclo noturno." : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    setInspectedCard({
+      id: m.defId,
+      race: m.race,
+      kind: "minion",
+      name: editorialService.getUnitDisplayName(m),
+      cost: m.cost,
+      atk: m.atk,
+      def: m.def,
+      hp: m.maxHp,
+      text: notes || "Unidade invocada em combate.",
+      artPath: editorialService.getUnitArtPath(m),
+    });
+  }
 
   const state = battle.state;
   const currentHour = state?.hour ?? 6;
@@ -253,6 +305,7 @@ export function BattleScreen() {
                     isTargetable={targetable}
                     fxItems={battle.floatingFx.filter((f) => f.target === "minion" && f.uid === m.uid)}
                     onClick={() => battleController.selectTargetMinion("enemy", m.uid)}
+                    onInspect={() => inspectMinion(m)}
                   />
                 );
               })
@@ -299,6 +352,7 @@ export function BattleScreen() {
                     isTargetable={targetable}
                     fxItems={battle.floatingFx.filter((f) => f.target === "minion" && f.uid === m.uid)}
                     onClick={() => battleController.selectTargetMinion("ally", m.uid)}
+                    onInspect={() => inspectMinion(m)}
                   />
                 );
               })
@@ -381,12 +435,17 @@ export function BattleScreen() {
                 role="button"
                 tabIndex={0}
                 onClick={() => battleController.playHandCard(idx)}
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  setInspectedCard(presented);
+                }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     battleController.playHandCard(idx);
                   }
                 }}
+                title={`${presented.name} — Botão direito ou ? para detalhes`}
               >
                 <div className="g5c-hand-card-art">
                   <img
@@ -462,29 +521,7 @@ export function BattleScreen() {
         </aside>
       )}
 
-      <Modal open={Boolean(inspectedCard)} title={inspectedCard?.name ?? ""} onClose={() => setInspectedCard(null)}>
-        {inspectedCard && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <div className="g5c-row">
-              <Badge tone="gold">{editorialService.getFactionLabel(inspectedCard.race)}</Badge>
-              <Badge tone="gold">{inspectedCard.cost} Elixir</Badge>
-              {inspectedCard.kind === "minion" && (
-                <Badge tone="lunar">
-                  ATK {inspectedCard.atk ?? 0} · DEF {inspectedCard.def ?? 0} · VIDA {inspectedCard.hp ?? 0}
-                </Badge>
-              )}
-            </div>
-            <img
-              src={inspectedCard.artPath ?? `/previa/art/race-${inspectedCard.race}.webp`}
-              alt={inspectedCard.name}
-              style={{ width: "100%", maxHeight: 220, objectFit: "cover", borderRadius: 10 }}
-            />
-            <p className="g5c-modal-copy" style={{ margin: 0 }}>
-              {inspectedCard.detail || inspectedCard.text || "Sem descrição adicional."}
-            </p>
-          </div>
-        )}
-      </Modal>
+      <CardInspectModal card={inspectedCard} onClose={() => setInspectedCard(null)} />
 
       <Modal
         open={battle.phase === "over"}

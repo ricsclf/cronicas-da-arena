@@ -325,17 +325,43 @@
   font-size: 0.78rem;
   line-height: 1.28;
   color: var(--ac-ink-primary);
-}
-  color: rgba(247, 238, 219, 0.88);
   text-align: center;
 }
 
 /* Compatibilidade com CardTile button wrapper existente */
 .g5c-card-tile.is-arcane-wrapper {
+  position: relative;
   padding: 0;
   border: none;
   background: transparent;
   box-shadow: none;
+  cursor: pointer;
+}
+
+.g5c-card-tile-inspect {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 8;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 210, 150, 0.78);
+  background: rgba(11, 20, 34, 0.9);
+  color: var(--gold-highlight);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.g5c-card-tile-inspect:hover {
+  border-color: #fff;
+  background: #1a3050;
 }
 
 .g5c-card-tile.is-arcane-wrapper:hover {

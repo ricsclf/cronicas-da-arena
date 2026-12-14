@@ -1,0 +1,80 @@
+import type { CardDef } from "@factions/types";
+import { editorialService } from "@editorial/service";
+import type { CardAuditEntry, CardEditorialMeta, EditorialCardDef } from "@editorial/types";
+import { ArcaneCard } from "@components/ArcaneCard";
+import { Badge } from "@components/Badge";
+import { Modal } from "@components/Modal";
+import { cardRarity, RARITY_INFO } from "@services/progression";
+
+export interface CardInspectModalProps {
+  card: CardDef | EditorialCardDef | null;
+  onClose: () => void;
+}
+
+function isEditorialCard(card: CardDef | EditorialCardDef): card is EditorialCardDef {
+  return "editorial" in card && Boolean((card as EditorialCardDef).editorial);
+}
+
+export function CardInspectModal({ card, onClose }: CardInspectModalProps) {
+  const presented: EditorialCardDef | CardDef | null = card
+    ? isEditorialCard(card)
+      ? card
+      : editorialService.getCardPresentation(card)
+    : null;
+  const editorial: CardEditorialMeta | null =
+    presented && isEditorialCard(presented) ? presented.editorial : null;
+  const audit: CardAuditEntry | null = presented
+    ? (isEditorialCard(presented) && presented.audit
+        ? presented.audit
+        : editorialService.getCardAuditEntry(presented.id)) ?? null
+    : null;
+
+  return (
+    <Modal open={Boolean(presented)} title={presented?.name ?? ""} onClose={onClose}>
+      {presented && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <div className="g5c-row">
+            <Badge tone="gold">{editorialService.getFactionLabel(presented.race)}</Badge>
+            <Badge tone="lunar">{RARITY_INFO[cardRarity(presented.id)].name}</Badge>
+            <Badge tone="gold">{presented.cost} Elixir</Badge>
+            {editorial?.role && <Badge tone="lunar">{editorial.role}</Badge>}
+            {editorial && editorial.artStatus !== "Aprovada" && (
+              <Badge tone="crimson">{editorial.artStatus}</Badge>
+            )}
+          </div>
+
+          <ArcaneCard card={presented} variant="inspect" showEffect={false} />
+
+          <p className="g5c-modal-copy" style={{ margin: 0 }}>
+            {presented.detail || presented.text || "Carta tática sem texto adicional."}
+          </p>
+
+          {audit && (
+            <div className="g5c-modal-detail" style={{ margin: 0, fontSize: "0.8rem" }}>
+              <strong>Taxonomia:</strong> {audit.taxonomy.speciesOrigin} ·{" "}
+              {audit.taxonomy.politicalFaction} ·{" "}
+              {audit.taxonomy.institution} ({audit.taxonomy.era})
+            </div>
+          )}
+
+          {editorial && (
+            <div
+              className="g5c-row g5c-row--between"
+              style={{ fontSize: "0.78rem", color: "rgba(230,215,180,0.78)" }}
+            >
+              <span>Afinidade: {editorial.encyclopedia.affinity}</span>
+              <a
+                className="g5c-codex-link"
+                href={editorialService.getCodexUrl(editorial.encyclopedia.canonId)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ler no Codex ↗
+              </a>
+            </div>
+          )}
+        </div>
+      )}
+    </Modal>
+  );
+}

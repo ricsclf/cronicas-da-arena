@@ -238,6 +238,7 @@
 .g5c-unit {
   position: relative;
   width: clamp(106px, 11vw, 138px);
+  cursor: pointer;
   padding: 6px 7px 7px;
   border-radius: var(--r-md);
   border: 1.5px solid rgba(197, 165, 98, 0.55);
@@ -496,6 +497,7 @@
 .g5c-hand-card {
   position: relative;
   flex: 0 0 clamp(104px, 9.6vw, 132px);
+  cursor: pointer;
   padding: 6px;
   border-radius: var(--r-md);
   border: 1.5px solid rgba(197, 165, 98, 0.42);
@@ -555,17 +557,36 @@
 }
 
 .g5c-inspect-btn {
-  border: 1px solid rgba(197, 165, 98, 0.45);
-  background: rgba(8, 15, 28, 0.85);
+  border: 1px solid rgba(234, 210, 150, 0.72);
+  background: rgba(8, 15, 28, 0.94);
   color: var(--gold-highlight);
   border-radius: 50%;
-  width: 19px;
-  height: 19px;
-  font-size: 0.66rem;
+  width: 24px;
+  height: 24px;
+  font-size: 0.74rem;
+  font-weight: 800;
   line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: border-color var(--dur-fast) var(--ease-ui), background var(--dur-fast) var(--ease-ui);
+}
+
+.g5c-inspect-btn:hover {
+  border-color: #fff;
+  background: #1a3050;
+}
+
+.g5c-unit-inspect {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 5;
+  width: 22px;
+  height: 22px;
+  font-size: 0.7rem;
 }
 
 /* Turno + Deck */
