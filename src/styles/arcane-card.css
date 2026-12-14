@@ -6,19 +6,26 @@
    ========================================================================== */
 
 .arcane-card {
-  --ac-accent: #C6A361;
-  --ac-accent-soft: rgba(198, 163, 97, 0.24);
-  --ac-surface-bottom: #0B1422;
+  --ac-accent: #B48F4B;
+  --ac-accent-soft: rgba(180, 143, 75, 0.22);
+  --ac-parchment-top: #F4EFE3;
+  --ac-parchment-mid: #ECE3D0;
+  --ac-parchment-bottom: #E3D7BF;
+  --ac-ink-primary: #2B2114;
+  --ac-ink-muted: #5C4B33;
+  --ac-line: rgba(168, 132, 68, 0.58);
 
   position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: visible;
-  background: radial-gradient(circle at 50% 24%, rgba(239, 231, 212, 0.08), var(--ac-surface-bottom) 74%);
-  color: var(--ivory-bright);
-  box-shadow: 0 10px 24px rgba(4, 8, 16, 0.62);
+  background:
+    radial-gradient(circle at 50% 22%, rgba(255, 252, 245, 0.72), transparent 64%),
+    linear-gradient(180deg, var(--ac-parchment-top) 0%, var(--ac-parchment-mid) 58%, var(--ac-parchment-bottom) 100%);
+  color: var(--ac-ink-primary);
+  box-shadow: 0 10px 24px rgba(4, 8, 16, 0.45), inset 0 0 0 1px rgba(180, 143, 75, 0.45);
   isolation: isolate;
 }
 
@@ -66,9 +73,10 @@
   position: relative;
   flex: 1 1 auto;
   min-height: 150px;
-  border-radius: 100px 100px 6px 6px / 48px 48px 6px 6px;
+  border-radius: 140px 140px 2px 2px / 76px 76px 2px 2px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 34%, var(--ac-accent-soft), rgba(11, 20, 34, 0.94) 72%);
+  border: 1px solid var(--ac-line);
+  background: radial-gradient(circle at 50% 34%, var(--ac-accent-soft), rgba(226, 214, 190, 0.92) 74%);
   z-index: 1;
 }
 
@@ -107,9 +115,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(11, 20, 34, 0.14) 0%,
-    rgba(11, 20, 34, 0) 36%,
-    rgba(11, 20, 34, 0.88) 100%
+    rgba(244, 239, 227, 0.08) 0%,
+    rgba(244, 239, 227, 0) 45%,
+    rgba(43, 33, 20, 0.08) 100%
   );
   pointer-events: none;
 }
@@ -152,17 +160,17 @@
   height: 28px;
   padding: 0 6px;
   border-radius: 999px;
-  border: 1px solid #DFC082;
-  background: radial-gradient(circle at 35% 30%, #213452 0%, #0E1726 82%);
-  color: #F7EEDB;
+  border: 1.5px solid #B48F4B;
+  background: radial-gradient(circle at 35% 30%, #FAF6EC 0%, #E7DCC4 88%);
+  color: var(--ac-ink-primary);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.72), 0 0 0 2px rgba(11, 20, 34, 0.94);
+  box-shadow: 0 2px 6px rgba(43, 33, 20, 0.25), 0 0 0 2px rgba(244, 239, 227, 0.92);
 }
 
 .arcane-card--showcase .arcane-cost-medallion,
@@ -176,18 +184,14 @@
 .arcane-layer--metadata {
   position: relative;
   z-index: 4;
-  margin-top: -22px;
-  padding: 10px 8px 4px;
-  background: linear-gradient(
-    180deg,
-    rgba(11, 20, 34, 0) 0%,
-    rgba(11, 20, 34, 0.88) 28%,
-    rgba(11, 20, 34, 0.96) 100%
-  );
+  margin-top: 6px;
+  padding: 6px 8px 4px;
+  border-top: 1px solid var(--ac-line);
+  background: transparent;
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .arcane-title-row {
@@ -210,7 +214,7 @@
   font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: var(--ivory-bright);
+  color: var(--ac-ink-primary);
   line-height: 1.15;
   word-break: break-word;
 }
@@ -233,7 +237,7 @@
   font-size: 0.62rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: rgba(230, 215, 180, 0.8);
+  color: var(--ac-ink-muted);
   line-height: 1.15;
 }
 
@@ -257,18 +261,19 @@
   align-items: center;
   justify-content: space-around;
   gap: 6px;
-  padding: 3px 2px;
+  padding: 4px 2px 2px;
+  border-top: 1px solid var(--ac-line);
   font-family: var(--font-display);
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  color: var(--ivory-bright);
+  color: var(--ac-ink-primary);
 }
 
 .arcane-attr-item {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--ivory-bright);
+  color: var(--ac-ink-primary);
 }
 
 .arcane-attr-icon {
@@ -295,15 +300,17 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gold-highlight);
+  color: var(--ac-ink-muted);
 }
 
 .arcane-effect-box {
   padding: 5px 7px;
-  border-top: 1px solid rgba(223, 192, 130, 0.24);
+  border-top: 1px solid var(--ac-line);
   font-family: var(--font-narrative);
   font-size: 0.78rem;
   line-height: 1.28;
+  color: var(--ac-ink-primary);
+}
   color: rgba(247, 238, 219, 0.88);
   text-align: center;
 }
