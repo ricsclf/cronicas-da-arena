@@ -1,9 +1,23 @@
 export function Astrolabe({ hour }: { hour: number }) {
-  return <svg className="imperial-dial" aria-hidden="true" viewBox="-50 -50 100 100" fill="none" stroke="#d4a557">
-    <circle r="49" fill="#09172e" strokeWidth="2"/>
-    <circle r="32"/><circle r="21"/>
-    {Array.from({length:48},(_,j)=><path key={j} transform={`rotate(${j*7.5})`} d={`M0 -46V-${j%6?j%2?43:40:34}`} strokeWidth={j%6?1:3}/>)}
-    <path transform={`rotate(${hour*15})`} d="M0 -47L8 -22L0 -26L-8 -22Z" fill="#fff1ad"/>
-    {hour<6||hour>=18?<path d="M6 -15A16 16 0 1 0 16 6A15 15 0 0 1 6 -15" fill="#d6efff"/>:<circle r="14" fill="#ffcf60" stroke="#fff5b2" strokeWidth="3"/>}
-  </svg>
+  const night = hour < 6 || hour >= 18;
+  return (
+    <svg className="imperial-dial" aria-hidden="true" viewBox="-50 -50 100 100">
+      <defs>
+        <radialGradient id="dial-sky">
+          <stop stopColor={night ? "#294976" : "#80512a"} />
+          <stop offset="1" stopColor="#060e1e" />
+        </radialGradient>
+        <linearGradient id="dial-light" x2="1" y2="1">
+          <stop stopColor="#fffefa" />
+          <stop offset="1" stopColor={night ? "#adcfff" : "#ffbe43"} />
+        </linearGradient>
+      </defs>
+      <circle r="46" fill="url(#dial-sky)" />
+      <image href="/assets/imperial/bezel.webp" x="-50" y="-50" width="100" height="100" />
+      <circle r="26" stroke="#c6a162" strokeWidth=".55" fill="none" />
+      <path transform={`rotate(${hour * 15})`} d="M0 -37L3 -28L0 -24L-3 -28Z" fill="#ffdf90" />
+      {night ? <path d="M5 -18A19 19 0 1 0 18 6A17 17 0 0 1 5 -18" fill="url(#dial-light)" /> :
+        <g>{Array.from({length:12}, (_,i)=><path key={i} transform={`rotate(${30*i})`} d="M0 -23L1.7 -17H-1.7Z" fill="#ffda82" />)}<circle r="14" fill="url(#dial-light)" /></g>}
+    </svg>
+  );
 }

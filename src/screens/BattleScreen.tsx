@@ -214,7 +214,10 @@ export function BattleScreen() {
         >
           <div className="g5c-hero-avatar-ring">
             {renderFxBadges(enemyHeroFx)}
-            <img className="g5c-hero-avatar-img" src={aiHero.img} alt={aiHero.name} />
+            <span className="crest-banner" aria-hidden="true" data-faction={state.ai.race}>
+              {{human:"✧",elf:"❧",vampire:"☾",werewolf:"ᛏ",dwarf:"ᛟ"}[state.ai.race]}
+            </span>
+            <span className="crest-portrait" data-hero={state.ai.heroId}><img className="g5c-hero-avatar-img" src={aiHero.img} alt={aiHero.name} /></span>
           </div>
           <div className="g5c-hero-vitals">
             <div className="g5c-hero-name-row">
@@ -233,9 +236,9 @@ export function BattleScreen() {
             </div>
           </div>
           <div className="g5c-enemy-stats">
-            <span title="Elixir do adversário">💧 {state.ai.elixir}</span>
-            <span title="Cartas na mão do adversário">🃏 {state.ai.hand.length}</span>
-            <span title="Cartas no deck do adversário">📚 {state.ai.deck.length}</span>
+            <span title="Elixir do adversário">◆ {state.ai.elixir}</span>
+            <span title="Cartas na mão do adversário">▥ {state.ai.hand.length}</span>
+            <span title="Cartas no deck do adversário">▤ {state.ai.deck.length}</span>
           </div>
         </div>
 
@@ -247,6 +250,7 @@ export function BattleScreen() {
           <span className="imperial-time">Dia {state.day}</span>
           <Astrolabe hour={currentHour} />
           <span className="imperial-phase"><strong>{padHour(state.hour)}</strong>{phaseName(state.hour)}</span>
+          <span className="next-watch">✧ Próximo · {padHour(state.hour + 3)} — {phaseName(state.hour + 3)}</span>
         </div>
 
         <div className="g5c-battle-controls">
@@ -368,7 +372,10 @@ export function BattleScreen() {
         <div className="g5c-dock-player">
           <div className="g5c-hero-avatar-ring">
             {renderFxBadges(playerHeroFx)}
-            <img className="g5c-hero-avatar-img" src={playerHero.img} alt={playerHero.name} />
+            <span className="crest-banner" aria-hidden="true" data-faction={state.player.race}>
+              {{human:"✧",elf:"❧",vampire:"☾",werewolf:"ᛏ",dwarf:"ᛟ"}[state.player.race]}
+            </span>
+            <span className="crest-portrait" data-hero={state.player.heroId}><img className="g5c-hero-avatar-img" src={playerHero.img} alt={playerHero.name} /></span>
           </div>
           <div className="g5c-hero-vitals">
             <div className="g5c-hero-name-row">
