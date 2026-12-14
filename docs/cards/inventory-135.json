@@ -1,0 +1,4585 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-14",
+  "canonSource": "cinco-coroas-universe (chore/canon-consolidation-asterian)",
+  "artDirection": "Renascimento Arcano Pós-Apocalíptico · Iconografia Arcana Imperial",
+  "openQuestionsPreserved": [
+    "Mecanismos exatos da exploração do éter em Asterian",
+    "Como ocorre a reprodução dos Eterianos",
+    "Funcionamento público/oculto das barreiras de contenção"
+  ],
+  "totalCards": 135,
+  "cards": [
+    {
+      "id": "h1",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 1,
+      "atk": 2,
+      "def": 2,
+      "hp": 1,
+      "legacyName": "Recruta da Milícia",
+      "currentName": "Recruta da Milícia",
+      "artPath": "/assets/extracted/cards/art-h1.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Recruta com aço de campanha de Solária e posto em Estrada Real sobre ruína de Asterian."
+      },
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h2",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 2,
+      "atk": 3,
+      "def": 4,
+      "hp": 3,
+      "legacyName": "Soldado Veterano",
+      "currentName": "Soldado Veterano",
+      "artPath": "/assets/extracted/cards/art-h2.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Veterano em armadura de campanha, bronze solar e bastião pós-imperial."
+      },
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h3",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 2,
+      "atk": 3,
+      "def": 2,
+      "hp": 2,
+      "legacyName": "Arauto de Guerra",
+      "currentName": "Arauto de Guerra",
+      "artPath": "/assets/extracted/cards/art-h3.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Arauto com estandarte solar geométrico e instrumento de latão."
+      },
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h4",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 3,
+      "atk": 2,
+      "def": 4,
+      "hp": 5,
+      "legacyName": "Guardião Provocador",
+      "currentName": "Guardião Provocador",
+      "artPath": "/assets/extracted/cards/art-h4.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Defensor em muralha calcária de Velária reparada sobre arco imperial."
+      },
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h5",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 3,
+      "atk": 3,
+      "def": 1,
+      "hp": 4,
+      "legacyName": "Capitão da Guarda",
+      "currentName": "Capitão da Guarda",
+      "artPath": "/assets/extracted/cards/art-h5.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Oficial da Legião com insígnias solares sem caricatura medieval."
+      },
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h6",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 2,
+      "def": 2,
+      "hp": 4,
+      "legacyName": "Campeão Justiceiro",
+      "currentName": "Campeão Justiceiro",
+      "artPath": "/assets/extracted/cards/art-h6.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Conselho Solar",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Campeão em arena solene com halo astronômico ao fundo."
+      },
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h7",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 5,
+      "def": 3,
+      "hp": 5,
+      "legacyName": "Lâmina Relâmpago",
+      "currentName": "Lâmina Relâmpago",
+      "artPath": "/assets/extracted/cards/art-h7.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "ajuste-menor",
+        "conceptual": "ajuste-menor"
+      },
+      "issues": [
+        "Epíteto 'Relâmpago' soa como fantasia genérica sem vínculo claro com engenharia/armamento de Solária ou éter."
+      ],
+      "proposedCorrection": {
+        "role": "Vanguardista de Solária (lâmina temperada por ressonância)",
+        "flavorNote": "Contextualizar como dualista veloz com lâmina tratada em oficinas de Velária."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h8",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 7,
+      "atk": 5,
+      "def": 6,
+      "hp": 7,
+      "legacyName": "Colosso da Fronteira",
+      "currentName": "Colosso da Fronteira",
+      "artPath": "/assets/extracted/cards/art-h8.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Construto / Titã de Fronteira",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Era Imperial / Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Colosso de cantaria de Asterian com selos solares restaurados sobre pedestal de fronteira."
+      },
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h9",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 8,
+      "atk": 5,
+      "def": 0,
+      "hp": 4,
+      "legacyName": "Cronista da Batalha",
+      "currentName": "Cronista da Batalha",
+      "artPath": "/assets/extracted/cards/art-h9.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Conselho Solar",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Cronista em biblioteca/mesa de campanha com astrolábio e registros de batalha."
+      },
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h10",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 7,
+      "atk": 4,
+      "def": 9,
+      "hp": 6,
+      "legacyName": "Guardião da Muralha",
+      "currentName": "Guardião da Muralha",
+      "artPath": "/assets/extracted/cards/art-h10.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h11",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 3,
+      "def": 2,
+      "hp": 5,
+      "legacyName": "Capitão de Assalto",
+      "currentName": "Capitão de Assalto",
+      "artPath": "/assets/extracted/cards/art-h11.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h12",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 3,
+      "def": 2,
+      "hp": 4,
+      "legacyName": "Escudeiro Jurado",
+      "currentName": "Escudeiro Jurado",
+      "artPath": "/assets/extracted/cards/art-h12.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h13",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 1,
+      "atk": 1,
+      "def": 1,
+      "hp": 1,
+      "legacyName": "Batedor de Fronteira",
+      "currentName": "Batedor de Fronteira",
+      "artPath": "/assets/extracted/cards/art-h13.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h14",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 3,
+      "def": 2,
+      "hp": 6,
+      "legacyName": "Cavaleiro do Julgamento",
+      "currentName": "Cavaleiro do Julgamento",
+      "artPath": "/assets/extracted/cards/art-h14.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Conselho Solar · Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte atual segue castelo/cota medieval convencional; adaptar para Renascimento Arcano (marfim, ouro de latão e cúpula de Asterian)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Cavaleiro de Solária em manto marfim e aço escovado diante de arco imperial com esfera armilar sutil ao fundo."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h15",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 2,
+      "atk": 3,
+      "def": 2,
+      "hp": 1,
+      "legacyName": "Clériga da Aurora",
+      "currentName": "Clériga da Aurora",
+      "artPath": "/assets/extracted/cards/art-h15.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Culto Solar",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Falta menção explícita ao Culto Solar / Culto aos Astros para diferenciar de clero medieval genérico."
+      ],
+      "proposedCorrection": {
+        "role": "Sacerdotisa do Culto Solar (Solária)",
+        "flavorNote": "Associar sua cura aos ritos solares de preservação da vida em Velária e Aurelis."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h16",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 3,
+      "atk": 4,
+      "def": 3,
+      "hp": 3,
+      "legacyName": "Arqueiro de Elite",
+      "currentName": "Arqueiro de Elite",
+      "artPath": "/assets/extracted/cards/art-h16.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h17",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 3,
+      "def": 2,
+      "hp": 3,
+      "legacyName": "Ferreiro de Guerra",
+      "currentName": "Ferreiro de Guerra",
+      "artPath": "/assets/extracted/cards/art-h17.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "ajuste-menor"
+      },
+      "issues": [
+        "Ferreiro que causa dano mágico em área aproxima-se do léxico anão de Ferrolume; clarificar como artífice bélico da Legião."
+      ],
+      "proposedCorrection": {
+        "role": "Artífice de campanha de Solária (forjas de Estrada Real)"
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "h18",
+      "factionId": "human",
+      "kind": "minion",
+      "cost": 7,
+      "atk": 5,
+      "def": 7,
+      "hp": 7,
+      "legacyName": "Anjo da Guarda",
+      "currentName": "Anjo da Guarda",
+      "artPath": "/assets/extracted/cards/art-h18.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "A confirmar (figura alada/solar)",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Culto Solar",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "inconsistente",
+        "visual": "ajuste-menor",
+        "conceptual": "inconsistente"
+      },
+      "issues": [
+        "Tropo angelical cristão-medieval ('Anjo da Guarda') sem lastro no cânone de Asterian, Culto aos Astros ou Culto Solar.",
+        "Precisa decisão conjunta se permanece como alegoria litúrgica ou recebe novo título."
+      ],
+      "proposedCorrection": {
+        "name": "Vigia Consagrado de Solária (ou Protetor da Aurora)",
+        "role": "Guardião cerimonial do Culto Solar",
+        "flavorNote": "Evitar cosmologia angelical; representar defensor em vestes marfim e ouro com disco solar.",
+        "artDirection": "Figura solene em manto marfim, máscara/elmo dourado e halo solar geométrico (Painéis 2 e 8 do moodboard)."
+      },
+      "reviewStatus": "requer-decisao-conjunta",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "hs1",
+      "factionId": "human",
+      "kind": "spell",
+      "cost": 0,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Suprimento Rápido",
+      "currentName": "Suprimento Rápido",
+      "artPath": "/assets/extracted/cards/art-hs1.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "hs2",
+      "factionId": "human",
+      "kind": "spell",
+      "cost": 3,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Bênção Restauradora",
+      "currentName": "Bênção Restauradora",
+      "artPath": "/assets/extracted/cards/art-hs2.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Culto Solar",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "ajuste-menor",
+        "conceptual": "inconsistente"
+      },
+      "issues": [
+        "Desalinhamento conceitual direto: o nome é 'Bênção Restauradora' (conotação de cura), mas o efeito mecânico causa 14+ de dano em um capanga inimigo."
+      ],
+      "proposedCorrection": {
+        "name": "Sentença Solar (ou Veredicto da Aurora)",
+        "flavorNote": "Alinhar o título ao impacto punitivo da carta sem mexer nos números (14 + Gritos de Guerra)."
+      },
+      "reviewStatus": "requer-decisao-conjunta",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "hs3",
+      "factionId": "human",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Chuva de Aço",
+      "currentName": "Chuva de Aço",
+      "artPath": "/assets/extracted/cards/art-hs3.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "hs4",
+      "factionId": "human",
+      "kind": "spell",
+      "cost": 4,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Mobilização Total",
+      "currentName": "Mobilização Total",
+      "artPath": "/assets/extracted/cards/art-hs4.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "hs5",
+      "factionId": "human",
+      "kind": "spell",
+      "cost": 1,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Incentivo de Guerra",
+      "currentName": "Incentivo de Guerra",
+      "artPath": "/assets/extracted/cards/art-hs5.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "hs6",
+      "factionId": "human",
+      "kind": "spell",
+      "cost": 3,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Julgamento da Arena",
+      "currentName": "Julgamento da Arena",
+      "artPath": "/assets/extracted/cards/art-hs6.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Conselho Solar",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Boa aderência à Arena pós-imperial; integrar visualmente o tribunal/arena ao estilo do Conselho Solar."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "hs7",
+      "factionId": "human",
+      "kind": "spell",
+      "cost": 1,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Marcha Forçada",
+      "currentName": "Marcha Forçada",
+      "artPath": "/assets/extracted/cards/art-hs7.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Legião da Coroa",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "hs8",
+      "factionId": "human",
+      "kind": "spell",
+      "cost": 3,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Tratado de Paz",
+      "currentName": "Tratado de Paz",
+      "artPath": "/assets/extracted/cards/art-hs8.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Conselho Solar",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Referencia tratados frágeis pós-Queda; vincular visualmente a manuscritos e selos de Velária."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "hs9",
+      "factionId": "human",
+      "kind": "spell",
+      "cost": 4,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Decreto Real",
+      "currentName": "Decreto Real",
+      "artPath": "/assets/extracted/cards/art-hs9.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-velaria-coroa-humana",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Humano",
+        "politicalFaction": "Reino de Solária",
+        "institution": "Conselho Solar",
+        "cosmicAffinity": "Solar · Estradas Reais",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Evitar confusão temporal com a antiga Coroa de Asterian; deixar claro no flavor que emana do Conselho/Coroa de Solária."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e1",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 1,
+      "atk": 3,
+      "def": 0,
+      "hp": 2,
+      "legacyName": "Batedor da Floresta",
+      "currentName": "Batedor da Floresta",
+      "artPath": "/assets/extracted/cards/art-e1.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Sentinelas de Verdemora",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e2",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 2,
+      "atk": 6,
+      "def": 2,
+      "hp": 3,
+      "legacyName": "Sentinela Élfica",
+      "currentName": "Sentinela Élfica",
+      "artPath": "/assets/extracted/cards/art-e2.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Sentinelas de Verdemora",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e3",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 2,
+      "atk": 6,
+      "def": 1,
+      "hp": 2,
+      "legacyName": "Ladino do Crepúsculo",
+      "currentName": "Ladino do Crepúsculo",
+      "artPath": "/assets/extracted/cards/art-e3.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Ordem da Raiz Partida",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "ajuste-menor",
+        "conceptual": "ajuste-menor"
+      },
+      "issues": [
+        "'Crepúsculo' destoa de Verdemora (facção mecânica diurna) e aproxima-se do vocabulário noturno dos Eterianos/Orcs."
+      ],
+      "proposedCorrection": {
+        "name": "Saqueador de Seiva (ou Desertor da Raiz Partida)",
+        "role": "Dissidente da Ordem da Raiz Partida",
+        "flavorNote": "Vincular o roubo de elixir à dissidência interna que contesta o monopólio do Círculo Alquímico."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e4",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 3,
+      "atk": 6,
+      "def": 3,
+      "hp": 2,
+      "legacyName": "Oráculo do Luto",
+      "currentName": "Oráculo do Luto",
+      "artPath": "/assets/extracted/cards/art-e4.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Círculo Alquímico",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "'Luto' puxa para estética fúnebre; contextualizar como luto ecológico pelos bosques atingidos pela Grande Calamidade."
+      ],
+      "proposedCorrection": {
+        "role": "Observador do Círculo Alquímico diante da Calamidade",
+        "flavorNote": "Associar à perda de equilíbrio quando um aliado cai, drenando elixir em compensação."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e5",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 7,
+      "def": 2,
+      "hp": 3,
+      "legacyName": "Mártir Arcano",
+      "currentName": "Mártir Arcano",
+      "artPath": "/assets/extracted/cards/art-e5.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Círculo Alquímico",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Evitar qualquer alusão a hipóteses privadas de contenção; manter como sacrifício voluntário de reserva alquímica em combate."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e6",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 6,
+      "atk": 7,
+      "def": 0,
+      "hp": 4,
+      "legacyName": "Tecelão de Elixir",
+      "currentName": "Tecelão de Elixir",
+      "artPath": "/assets/extracted/cards/art-e6.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Círculo Alquímico",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Mestre alquimista manipulando frascos de vidro soprado e condensadores de Elixir mineral."
+      },
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e7",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 6,
+      "atk": 10,
+      "def": 4,
+      "hp": 5,
+      "legacyName": "Druida da Nascente",
+      "currentName": "Druida da Nascente",
+      "artPath": "/assets/extracted/cards/art-e7.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Círculo Alquímico",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte atual precisa evidenciar frascos botânicos, água luminosa e ruína imperial purificada (Renascimento Arcano)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Druida de Verdemora junto a fonte luminosa esmeralda entre colunatas élficas de vidro e pedra."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e8",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 10,
+      "atk": 5,
+      "def": 0,
+      "hp": 8,
+      "legacyName": "Avatar da Devastação",
+      "currentName": "Avatar da Devastação",
+      "artPath": "/assets/extracted/cards/art-e8.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Manifestação Alquímica / Elemental",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Círculo Alquímico",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "ajuste-menor",
+        "conceptual": "ajuste-menor"
+      },
+      "issues": [
+        "'Avatar da Devastação' soa abstrato e contradiz a doutrina élfica de compensação ecológica (Regente Sylvaris)."
+      ],
+      "proposedCorrection": {
+        "name": "Colosso da Seiva Desperta (ou Expurgo de Verdemora)",
+        "flavorNote": "Enquadrar como medida extrema do Círculo para limpar incursões sobre bosques sagrados."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e9",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 6,
+      "atk": 10,
+      "def": 1,
+      "hp": 4,
+      "legacyName": "Sentinela do Juízo",
+      "currentName": "Sentinela do Juízo",
+      "artPath": "/assets/extracted/cards/art-e9.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Sentinelas de Verdemora",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e10",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 6,
+      "def": 8,
+      "hp": 3,
+      "legacyName": "Sentinela de Carvalho",
+      "currentName": "Sentinela de Carvalho",
+      "artPath": "/assets/extracted/cards/art-e10.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Sentinelas de Verdemora",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e11",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 7,
+      "atk": 10,
+      "def": 4,
+      "hp": 6,
+      "legacyName": "Guardião Antimagia",
+      "currentName": "Guardião Antimagia",
+      "artPath": "/assets/extracted/cards/art-e11.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Sentinelas de Verdemora",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Guardião com prismas e selos botânicos refratando descarga etérica."
+      },
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e12",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 7,
+      "def": 4,
+      "hp": 5,
+      "legacyName": "Titã da Floresta",
+      "currentName": "Titã da Floresta",
+      "artPath": "/assets/extracted/cards/art-e12.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Guardião Arbóreo / Elemental",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Sentinelas de Verdemora",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e13",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 1,
+      "atk": 2,
+      "def": 0,
+      "hp": 2,
+      "legacyName": "Broto Espinhoso",
+      "currentName": "Broto Espinhoso",
+      "artPath": "/assets/extracted/cards/art-e13.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Círculo Alquímico",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e14",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 3,
+      "atk": 5,
+      "def": 2,
+      "hp": 2,
+      "legacyName": "Dançarina das Folhas",
+      "currentName": "Dançarina das Folhas",
+      "artPath": "/assets/extracted/cards/art-e14.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Sentinelas de Verdemora",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e15",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 2,
+      "atk": 5,
+      "def": 1,
+      "hp": 2,
+      "legacyName": "Espião da Floresta",
+      "currentName": "Espião da Floresta",
+      "artPath": "/assets/extracted/cards/art-e15.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Sentinelas de Verdemora",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e16",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 9,
+      "def": 4,
+      "hp": 2,
+      "legacyName": "Caçador do Alvorecer",
+      "currentName": "Caçador do Alvorecer",
+      "artPath": "/assets/extracted/cards/art-e16.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Sentinelas de Verdemora",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Forte aderência ao ciclo diurno da Ressonância Cósmica (06h–17:59)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e17",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 8,
+      "def": 6,
+      "hp": 4,
+      "legacyName": "Ancião da Nascente",
+      "currentName": "Ancião da Nascente",
+      "artPath": "/assets/extracted/cards/art-e17.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Círculo Alquímico",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "e18",
+      "factionId": "elf",
+      "kind": "minion",
+      "cost": 7,
+      "atk": 11,
+      "def": 3,
+      "hp": 5,
+      "legacyName": "Senhor da Tempestade Verde",
+      "currentName": "Senhor da Tempestade Verde",
+      "artPath": "/assets/extracted/cards/art-e18.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Círculo Alquímico",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "es1",
+      "factionId": "elf",
+      "kind": "spell",
+      "cost": 0,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Dádiva da Natureza",
+      "currentName": "Dádiva da Natureza",
+      "artPath": "/assets/extracted/cards/art-es1.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Círculo Alquímico",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "es2",
+      "factionId": "elf",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Dreno Futuro",
+      "currentName": "Dreno Futuro",
+      "artPath": "/assets/extracted/cards/art-es2.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Ordem da Raiz Partida",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "es3",
+      "factionId": "elf",
+      "kind": "spell",
+      "cost": 5,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Ira da Floresta",
+      "currentName": "Ira da Floresta",
+      "artPath": "/assets/extracted/cards/art-es3.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Sentinelas de Verdemora",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "es4",
+      "factionId": "elf",
+      "kind": "spell",
+      "cost": 4,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Silêncio Arcano",
+      "currentName": "Silêncio Arcano",
+      "artPath": "/assets/extracted/cards/art-es4.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Círculo Alquímico",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "es5",
+      "factionId": "elf",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Dádiva da Nascente",
+      "currentName": "Dádiva da Nascente",
+      "artPath": "/assets/extracted/cards/art-es5.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Círculo Alquímico",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "es6",
+      "factionId": "elf",
+      "kind": "spell",
+      "cost": 1,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Cântico de Guerra",
+      "currentName": "Cântico de Guerra",
+      "artPath": "/assets/extracted/cards/art-es6.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Sentinelas de Verdemora",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "es7",
+      "factionId": "elf",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Semente da Vida",
+      "currentName": "Semente da Vida",
+      "artPath": "/assets/extracted/cards/art-es7.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Círculo Alquímico",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "es8",
+      "factionId": "elf",
+      "kind": "spell",
+      "cost": 3,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Teia de Espinhos",
+      "currentName": "Teia de Espinhos",
+      "artPath": "/assets/extracted/cards/art-es8.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Sentinelas de Verdemora",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "es9",
+      "factionId": "elf",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Bênção da Lua",
+      "currentName": "Bênção da Lua",
+      "artPath": "/assets/extracted/cards/art-es9.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-verdemora-elfos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Elfo",
+        "politicalFaction": "Domínios de Verdemora",
+        "institution": "Círculo Alquímico",
+        "cosmicAffinity": "Alquímica · Diurna",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "inconsistente",
+        "visual": "ajuste-menor",
+        "conceptual": "inconsistente"
+      },
+      "issues": [
+        "Conflito canônico e mecânico grave: chama-se 'Bênção da Lua', mas pertence a Verdemora (diurna) e concede bônus MAIOR de dia (+4/+4 das 06h–17:59) do que à noite (+3/+3).",
+        "A iconografia da Lua no cânone está associada ao Culto Lunar (Eterianos) e à janela noturna dos Orcs."
+      ],
+      "proposedCorrection": {
+        "name": "Bênção do Zênite (ou Dádiva da Alvorada Verde)",
+        "flavorNote": "Alinhar o nome à luz solar que nutre o dossel de Verdemora e ao bônus diurno da carta."
+      },
+      "reviewStatus": "requer-decisao-conjunta",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v1",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 1,
+      "atk": 2,
+      "def": 0,
+      "hp": 3,
+      "legacyName": "Servo da Cripta",
+      "currentName": "Neófito do Véu",
+      "artPath": "/assets/extracted/cards/art-v1.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original de Vampiro ('Revisar original') incompatível com origem humana transformada pelo éter e estética Renascimento Arcano."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Iniciado Eteriano sereno com marcas etéricas contidas e vestes em azul-noite/prata."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v2",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 3,
+      "atk": 2,
+      "def": 1,
+      "hp": 2,
+      "legacyName": "Necromante Menor",
+      "currentName": "Tecelão de Ecos",
+      "artPath": "/assets/extracted/cards/art-v2.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original de Necromante ('Revisar original') incompatível com o conceito não-morto-vivo de Ecos Astrais."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Estudioso lunar projetando silhueta geométrica de Eco Astral com astrolábio."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v3",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 2,
+      "atk": 2,
+      "def": 0,
+      "hp": 5,
+      "legacyName": "Arauto Carmesim",
+      "currentName": "Canalizador Lunar",
+      "artPath": "/assets/extracted/cards/art-v3.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original carmesim/vampírica ('Revisar original') precisa substituição por iconografia do Culto Lunar."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v4",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 3,
+      "atk": 3,
+      "def": 1,
+      "hp": 6,
+      "legacyName": "Devorador de Almas",
+      "currentName": "Absorvedor de Essência",
+      "artPath": "/assets/extracted/cards/art-es2.webp",
+      "artStatus": "Arte emprestada",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "ajuste-menor"
+      },
+      "issues": [
+        "Usa arte emprestada élfica (`art-es2.webp`).",
+        "Termo 'Absorvedor de Essência' requer cuidado redacional para não sugerir predação vampírica nem o segredo privado das barreiras."
+      ],
+      "proposedCorrection": {
+        "name": "Convergente de Essência (ou Canalizador de Legado)",
+        "flavorNote": "Descrever como transferência tática de ressonância entre combatentes caídos.",
+        "artDirection": "Figura eteriana captando filamentos luminosos entre recipientes de cristal."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v5",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 3,
+      "def": 0,
+      "hp": 3,
+      "legacyName": "Confessor Carmesim",
+      "currentName": "Juiz do Eclipse",
+      "artPath": "/assets/extracted/cards/art-v5.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original ('Revisar original') ainda traz iconografia vampírica antiga."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v6",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 6,
+      "def": 1,
+      "hp": 1,
+      "legacyName": "Assassino Carmesim",
+      "currentName": "Lâmina do Crepúsculo",
+      "artPath": "/assets/extracted/cards/art-e3.webp",
+      "artStatus": "Arte emprestada",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Usa arte emprestada élfica (`art-e3.webp`).",
+        "Nome 'Lâmina do Crepúsculo' é próximo de 'Ladino do Crepúsculo' (`e3`), gerando repetição lexical."
+      ],
+      "proposedCorrection": {
+        "name": "Duelista do Véu Astral",
+        "artDirection": "Combatente eteriano ágil com lâmina de bronze pálido e aura estelar contida."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v7",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 3,
+      "def": 3,
+      "hp": 4,
+      "legacyName": "Senhor das Múmias",
+      "currentName": "Moldador de Cinzas",
+      "artPath": "/assets/extracted/cards/art-es4.webp",
+      "artStatus": "Arte emprestada",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "inconsistente",
+        "conceptual": "ajuste-menor"
+      },
+      "issues": [
+        "Usa arte emprestada élfica (`art-es4.webp`).",
+        "Título 'Moldador de Cinzas' ainda ecoa necromancia/múmias; 'detail' cru em JSON legado ainda cita 'passiva vampírica' (já corrigido em `CARD_DETAIL_OVERRIDES`)."
+      ],
+      "proposedCorrection": {
+        "name": "Tecelão de Ressonância (ou Artífice de Ecos)",
+        "flavorNote": "Explicitar transmutação em Ecos Astrais via ressonância do éter, sem léxico funerário."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v8",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 8,
+      "atk": 6,
+      "def": 1,
+      "hp": 10,
+      "legacyName": "Patriarca da Noite",
+      "currentName": "Primaz Lunar",
+      "artPath": "/assets/editorial/card-v8.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Possui arte temporária de teste (`card-v8.webp`); substituir na produção final garantindo estética solene (sem presas/castelo draculiano)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Alto sacerdote do Culto Lunar em santuário astronômico com anéis orbitais atrás da silhueta."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v9",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 8,
+      "atk": 4,
+      "def": 0,
+      "hp": 4,
+      "legacyName": "Dominadora da Noite",
+      "currentName": "Soberana da Ressonância",
+      "artPath": "/assets/extracted/cards/art-v9.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original ('Revisar original') possui estética gótica incompatível com soberana eteriana."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v10",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 6,
+      "def": 6,
+      "hp": 9,
+      "legacyName": "Cavaleiro da Cripta",
+      "currentName": "Guardião Eteriano",
+      "artPath": "/assets/extracted/cards/art-v10.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original de Cavaleiro da Cripta ('Revisar original') incompatível com guarda eteriana."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v11",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 4,
+      "def": 1,
+      "hp": 4,
+      "legacyName": "Glutão da Cripta",
+      "currentName": "Convergente da Fenda",
+      "artPath": "/assets/editorial/card-v11.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Possui arte temporária de teste (`card-v11.webp`); revisar nome 'Convergente da Fenda' na arte final para evitar conotação monstruosa."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v12",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 6,
+      "atk": 4,
+      "def": 4,
+      "hp": 6,
+      "legacyName": "Senhor do Espelho",
+      "currentName": "Oráculo do Reflexo",
+      "artPath": "/assets/extracted/cards/art-v12.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original ('Revisar original') incompatível; conceito de espelho de ressonância combina fortemente com Cosmognosia."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Oráculo diante de espelho astronômico de bronze e lápis-lazúli refletindo órbitas."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v13",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 2,
+      "atk": 3,
+      "def": 0,
+      "hp": 3,
+      "legacyName": "Morcego Sangrento",
+      "currentName": "Sonda da Fenda",
+      "artPath": "/assets/extracted/cards/art-vs6.webp",
+      "artStatus": "Arte emprestada",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Usa arte emprestada (`art-vs6.webp`).",
+        "Substituiu 'Morcego Sangrento'; na arte final deve aparecer claramente como instrumento/autômato astral ou ave etérica observadora (não morcego)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Pequena esfera/ave mensageira etérica de latão e luz lunar sobrevoando ruínas."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v14",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 2,
+      "def": 6,
+      "hp": 8,
+      "legacyName": "Carniçal Faminto",
+      "currentName": "Assimilador Eteriano",
+      "artPath": "/assets/editorial/card-v14.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Possui arte temporária de teste (`card-v14.webp`); validar na arte final que a estética enfatize evolução e disciplina etérica, não voracidade bestial."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v15",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 2,
+      "def": 2,
+      "hp": 4,
+      "legacyName": "Ceifador da Noite",
+      "currentName": "Silenciador Lunar",
+      "artPath": "/assets/extracted/cards/art-v15.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original ('Revisar original') precisa troca para iconografia lunar não-vampírica."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v16",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 2,
+      "def": 3,
+      "hp": 4,
+      "legacyName": "Barão da Peste",
+      "currentName": "Arauto da Propagação",
+      "artPath": "/assets/extracted/cards/art-v16.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Ordem da Brecha (ala expansionista)",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "inconsistente",
+        "visual": "inconsistente",
+        "conceptual": "ajuste-menor"
+      },
+      "issues": [
+        "Nome 'Arauto da Propagação' associa todo o povo Eteriano à pauta de disseminar a Calamidade sem distinguir a organização expansionista da população diversa (Decisão de 14/12: moralidade individual).",
+        "Arte original ('Revisar original') incompatível."
+      ],
+      "proposedCorrection": {
+        "name": "Emissário da Brecha (ou Cronista Expansionista)",
+        "flavorNote": "Deixar explícito no texto que pertence à ala política da Ordem da Brecha, não a todo povo eteriano."
+      },
+      "reviewStatus": "requer-decisao-conjunta",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v17",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 3,
+      "def": 4,
+      "hp": 5,
+      "legacyName": "Vampira Anciã",
+      "currentName": "Anciã da Transcendência",
+      "artPath": "/assets/extracted/cards/art-v17.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "inconsistente",
+        "conceptual": "ajuste-menor"
+      },
+      "issues": [
+        "Discrepância histórica no JSON legado `vampires.json`: texto diz 'rouba 5 de vida', detail cru dizia 'perde 3' (já normalizado para 5 em `CARD_DETAIL_OVERRIDES`).",
+        "Verbo 'rouba' remete a vampirismo; enquadrar como dreno/transferência etérica e substituir arte original (`art-v17.webp`)."
+      ],
+      "proposedCorrection": {
+        "flavorNote": "Descrever como transferência de vitalidade em duelo (sem perder o número mecânico 5)."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "v18",
+      "factionId": "vampire",
+      "kind": "minion",
+      "cost": 6,
+      "atk": 5,
+      "def": 5,
+      "hp": 7,
+      "legacyName": "Cavaleiro do Caos",
+      "currentName": "Templário da Brecha",
+      "artPath": "/assets/extracted/cards/art-v18.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original de Cavaleiro do Caos ('Revisar original') incompatível; alinhar a Ordem da Brecha ao traço geométrico astral."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "vs1",
+      "factionId": "vampire",
+      "kind": "spell",
+      "cost": 0,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Pacto Rápido",
+      "currentName": "Pulso Ancestral",
+      "artPath": "/assets/extracted/cards/art-vs1.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original de Pacto Rápido ('Revisar original') contém simbolismo de sangue/cálice vampírico."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "vs2",
+      "factionId": "vampire",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Nova de Sangue",
+      "currentName": "Ruptura de Contenção",
+      "artPath": "/assets/extracted/cards/art-vs2.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original ('Revisar original') refere-se a 'Nova de Sangue'; substituir.",
+        "Termo 'Ruptura de Contenção' não deve insinuar o segredo privado das barreiras do RPG (`visibility: private`)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "vs3",
+      "factionId": "vampire",
+      "kind": "spell",
+      "cost": 1,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Escudo Carmesim",
+      "currentName": "Dissipação Astral",
+      "artPath": "/assets/extracted/cards/art-vs3.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original carmesim ('Revisar original') incompatível com Dissipação Astral."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "vs4",
+      "factionId": "vampire",
+      "kind": "spell",
+      "cost": 5,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Sacrifício Final",
+      "currentName": "Oferenda da Convergência",
+      "artPath": "/assets/extracted/cards/art-vs4.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original de Sacrifício Final ('Revisar original') deve migrar para convergência luminosa sem sangue."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "vs5",
+      "factionId": "vampire",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Sede de Guerra",
+      "currentName": "Fervor da Ascensão",
+      "artPath": "/assets/extracted/cards/art-vs5.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original ('Revisar original') precisa atualização para estética do Culto Lunar."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "vs6",
+      "factionId": "vampire",
+      "kind": "spell",
+      "cost": 3,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Colheita de Sangue",
+      "currentName": "Dreno de Ressonância",
+      "artPath": "/assets/editorial/card-vs6.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Possui arte temporária de teste (`card-vs6.webp`); substituir na etapa de identidade visual."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "vs7",
+      "factionId": "vampire",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Mordida Vampírica",
+      "currentName": "Toque da Fissura",
+      "artPath": "/assets/extracted/cards/art-es5.webp",
+      "artStatus": "Arte emprestada",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Usa arte emprestada élfica (`art-es5.webp`).",
+        "Detail legado em JSON cru citava 'mordida' (já corrigido em `CARD_DETAIL_OVERRIDES`)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "vs8",
+      "factionId": "vampire",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Pacto de Sangue",
+      "currentName": "Tributo do Culto Lunar",
+      "artPath": "/assets/extracted/cards/art-vs8.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original ('Revisar original') refere-se a Pacto de Sangue.",
+        "Tributo do Culto Lunar precisa evitar reduzir todo o Culto Lunar a sacrifícios cruéis (manter tom ritual filosófico sem maniqueísmo)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "vs9",
+      "factionId": "vampire",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Eclipse Total",
+      "currentName": "Eclipse do Véu",
+      "artPath": "/assets/extracted/cards/art-vs9.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-eterianos",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Eteriano (origem humana)",
+        "politicalFaction": "Sociedade Eteriana",
+        "institution": "Culto Lunar",
+        "cosmicAffinity": "Lunar",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original ('Revisar original') precisa mostrar fenômeno celeste/eclipse sobre observatório."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w1",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 1,
+      "atk": 3,
+      "def": 2,
+      "hp": 1,
+      "legacyName": "Filhote da Alcateia",
+      "currentName": "Batedor Jovem do Clã",
+      "artPath": "/assets/editorial/card-w1.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w1.webp`); na versão final, evidenciar parentesco élfico transformado (traços finos endurecidos pelo éter, sem demonização)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w2",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 2,
+      "atk": 5,
+      "def": 2,
+      "hp": 3,
+      "legacyName": "Vigia da Clareira",
+      "currentName": "Vigia da Estacada",
+      "artPath": "/assets/editorial/card-w2.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w2.webp`); usar como protótipo para consolidar estética de vigia de fronteira orc pós-imperial."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Vigia orc com orelhas discretamente pontiagudas, armadura de couro/bronze reaproveitado e estacada sobre ruína de Asterian ao anoitecer."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w3",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 2,
+      "atk": 4,
+      "def": 2,
+      "hp": 3,
+      "legacyName": "Filhote da Meia-Noite",
+      "currentName": "Aprendiz do Ocaso",
+      "artPath": "/assets/editorial/card-w3.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w3.webp`); garantir na arte final que o jovem orc preserve dignidade e traços élficos transformados."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w4",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 3,
+      "atk": 7,
+      "def": 3,
+      "hp": 3,
+      "legacyName": "Predador do Luar",
+      "currentName": "Assaltante do Luar",
+      "artPath": "/assets/editorial/card-w4.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w4.webp`); evitar enquadramento de fera/lobisomem sob o luar e enfatizar combate ágil em turno de Meia-Noite."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w5",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 3,
+      "atk": 6,
+      "def": 3,
+      "hp": 3,
+      "legacyName": "Guardião do Retorno",
+      "currentName": "Campeão do Rito",
+      "artPath": "/assets/editorial/card-w5.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w5.webp`).",
+        "JSON legado `detail` citava 'lobo aliado' (já normalizado em `CARD_DETAIL_OVERRIDES`)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w6",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 6,
+      "def": 3,
+      "hp": 3,
+      "legacyName": "Bruto da Alcateia",
+      "currentName": "Bruto do Clã",
+      "artPath": "/assets/editorial/card-w6.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w6.webp`).",
+        "Nome 'Bruto do Clã' reforça clichê de selvageria monocromática; considerar alternativa marcial disciplinada na revisão final."
+      ],
+      "proposedCorrection": {
+        "name": "Quebra-Escudos do Clã (sugestão opcional para evitar estereótipo 'bruto')"
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w7",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 8,
+      "def": 6,
+      "hp": 5,
+      "legacyName": "Matriarca do Uivo",
+      "currentName": "Matriarca do Clã",
+      "artPath": "/assets/editorial/card-w7.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w7.webp`); liderança matriarcal alinha bem à diversidade social dos clãs."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w8",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 6,
+      "atk": 8,
+      "def": 7,
+      "hp": 5,
+      "legacyName": "Alfa da Meia-Noite",
+      "currentName": "Chefe da Meia-Noite",
+      "artPath": "/assets/editorial/card-w8.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w8.webp`); substituir na etapa de identidade por liderança orc monumental e serena/firme."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w9",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 3,
+      "atk": 2,
+      "def": 2,
+      "hp": 1,
+      "legacyName": "Lobo em Pele de Cordeiro",
+      "currentName": "Falso Desertor",
+      "artPath": "/assets/editorial/card-w9.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w9.webp`); boa narrativa de espionagem entre clãs e fronteiras."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w10",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 8,
+      "atk": 5,
+      "def": 4,
+      "hp": 5,
+      "legacyName": "Anciã do Luar",
+      "currentName": "Anciã do Clã",
+      "artPath": "/assets/editorial/card-w10.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w10.webp`); ressaltar saber ancestral e herança pós-élfica na arte definitiva."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w11",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 6,
+      "atk": 4,
+      "def": 5,
+      "hp": 4,
+      "legacyName": "Convocadora da Alcateia",
+      "currentName": "Convocadora do Clã",
+      "artPath": "/assets/editorial/card-w11.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w11.webp`)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w12",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 3,
+      "atk": 4,
+      "def": 1,
+      "hp": 3,
+      "legacyName": "Arauto do Luar",
+      "currentName": "Arauto do Ocaso",
+      "artPath": "/assets/editorial/card-w12.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w12.webp`); vincular visualmente à leitura horária/celeste na fronteira."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w13",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 1,
+      "atk": 3,
+      "def": 0,
+      "hp": 1,
+      "legacyName": "Filhote Faminto",
+      "currentName": "Escaramuçador Orc",
+      "artPath": "/assets/editorial/card-w13.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w13.webp`)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w14",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 2,
+      "atk": 5,
+      "def": 2,
+      "hp": 2,
+      "legacyName": "Rastreador da Alcateia",
+      "currentName": "Rastreador das Trilhas",
+      "artPath": "/assets/editorial/card-w14.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w14.webp`)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w15",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 3,
+      "atk": 5,
+      "def": 2,
+      "hp": 3,
+      "legacyName": "Uivador da Caça",
+      "currentName": "Chamador de Guerra",
+      "artPath": "/assets/editorial/card-w15.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "ajuste-menor"
+      },
+      "issues": [
+        "Arte temporária (`card-w15.webp`).",
+        "Nota técnica já existente: texto da carta diz 'permanente', enquanto `detail` cru dizia 'temporário' (resolvido em `CARD_DETAIL_OVERRIDES` conforme motor)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w16",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 7,
+      "def": 3,
+      "hp": 2,
+      "legacyName": "Caçadora da Lua Cheia",
+      "currentName": "Arqueira Orc da Lua",
+      "artPath": "/assets/editorial/card-w16.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w16.webp`).",
+        "Menciona 'da Lua': distinguir no flavor entre ciclo físico noturno da Ressonância Cósmica (Orcs) e teologia do Culto Lunar (Eterianos)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w17",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 8,
+      "def": 7,
+      "hp": 4,
+      "legacyName": "Lobo Alfa Jovem",
+      "currentName": "Protetor do Clã",
+      "artPath": "/assets/editorial/card-w17.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w17.webp`)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "w18",
+      "factionId": "werewolf",
+      "kind": "minion",
+      "cost": 7,
+      "atk": 5,
+      "def": 4,
+      "hp": 4,
+      "legacyName": "Lobo Ancestral",
+      "currentName": "Veterano Ancestral",
+      "artPath": "/assets/editorial/card-w18.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-w18.webp`); forte potencial para conectar à memória histórica pré-transformação."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ws1",
+      "factionId": "werewolf",
+      "kind": "spell",
+      "cost": 0,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Instinto Selvagem",
+      "currentName": "Impulso do Clã",
+      "artPath": "/assets/editorial/card-ws1.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-ws1.webp`); substituir por cena de tambor/impulso tático dos clãs."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ws2",
+      "factionId": "werewolf",
+      "kind": "spell",
+      "cost": 3,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Fúria do Luar",
+      "currentName": "Fúria da Noite Profunda",
+      "artPath": "/assets/extracted/cards/art-ws2.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original de lobisomem (`art-ws2.webp`, 'Revisar original') incompatível com Orcs."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ws3",
+      "factionId": "werewolf",
+      "kind": "spell",
+      "cost": 3,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Uivo de Caçada",
+      "currentName": "Sinal dos Tambores",
+      "artPath": "/assets/extracted/cards/art-ws3.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original de lobisomem (`art-ws3.webp`, 'Revisar original') incompatível com Orcs."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ws4",
+      "factionId": "werewolf",
+      "kind": "spell",
+      "cost": 1,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Corrida da Lua",
+      "currentName": "Marcha sob a Lua",
+      "artPath": "/assets/extracted/cards/art-ws4.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original de lobisomem (`art-ws4.webp`, 'Revisar original') incompatível.",
+        "Explicitar no flavor que a marcha responde à janela da Meia-Noite (Ressonância Cósmica), sem sugerir culto religioso unificado."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ws5",
+      "factionId": "werewolf",
+      "kind": "spell",
+      "cost": 1,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Uivo de Guerra",
+      "currentName": "Canto de Guerra",
+      "artPath": "/assets/extracted/cards/art-hs5.webp",
+      "artStatus": "Arte emprestada",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Usa arte emprestada humana (`art-hs5.webp`); precisa de arte própria de estandarte/canto orc."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ws6",
+      "factionId": "werewolf",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Escudo do Luar",
+      "currentName": "Névoa da Fronteira",
+      "artPath": "/assets/extracted/cards/art-ws6.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original (`art-ws6.webp`, 'Revisar original') precisa atualização de paisagem de fronteira etérica."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ws7",
+      "factionId": "werewolf",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Faro de Sangue",
+      "currentName": "Rastro da Noite",
+      "artPath": "/assets/editorial/card-ws7.webp",
+      "artStatus": "Temporária (teste)",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "provisoria",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte temporária (`card-ws7.webp`)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ws8",
+      "factionId": "werewolf",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Mordida Selvagem",
+      "currentName": "Golpe Brutal",
+      "artPath": "/assets/extracted/cards/art-ds8.webp",
+      "artStatus": "Arte emprestada",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "inconsistente",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Usa arte emprestada anã (`art-ds8.webp`).",
+        "Nome 'Golpe Brutal' é genérico e puxa para clichê bárbaro; considerar nome técnico de duelo de fronteira."
+      ],
+      "proposedCorrection": {
+        "name": "Investida Sísmica (ou Golpe de Quebra)"
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ws9",
+      "factionId": "werewolf",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Lua de Sangue",
+      "currentName": "Lua Rubra",
+      "artPath": "/assets/extracted/cards/art-ws9.webp",
+      "artStatus": "Revisar original",
+      "codexId": "civ-orcs",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Orc (origem élfica)",
+        "politicalFaction": "Clãs Livres Orcs",
+        "institution": "Clãs da Noite Profunda",
+        "cosmicAffinity": "Noite profunda",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "inconsistente",
+        "conceptual": "ajuste-menor"
+      },
+      "issues": [
+        "Arte original de 'Lua de Sangue' (`art-ws9.webp`, 'Revisar original') inadequada.",
+        "Título 'Lua Rubra' mantém eco direto de 'Lua de Sangue' (lobisomem) e mistura léxico lunar com os Eterianos."
+      ],
+      "proposedCorrection": {
+        "name": "Zênite da Noite Profunda (ou Brasa do Eclipse)"
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d1",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 1,
+      "atk": 1,
+      "def": 0,
+      "hp": 1,
+      "legacyName": "Aprendiz de Forja",
+      "currentName": "Aprendiz de Forja",
+      "artPath": "/assets/extracted/cards/art-d1.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d2",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 1,
+      "atk": 1,
+      "def": 2,
+      "hp": 1,
+      "legacyName": "Sentinela da Mina",
+      "currentName": "Sentinela da Mina",
+      "artPath": "/assets/extracted/cards/art-d2.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guarda de Ferrolume",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d3",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 2,
+      "atk": 2,
+      "def": 2,
+      "hp": 2,
+      "legacyName": "Mineiro Veterano",
+      "currentName": "Mineiro Veterano",
+      "artPath": "/assets/extracted/cards/art-d3.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d4",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 2,
+      "atk": 4,
+      "def": 3,
+      "hp": 2,
+      "legacyName": "Guerreiro do Clã",
+      "currentName": "Guerreiro do Clã",
+      "artPath": "/assets/extracted/cards/art-d4.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guarda de Ferrolume",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d5",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 3,
+      "atk": 2,
+      "def": 5,
+      "hp": 5,
+      "legacyName": "Guarda do Portão",
+      "currentName": "Guarda do Portão",
+      "artPath": "/assets/extracted/cards/art-d5.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guarda de Ferrolume",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d6",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 3,
+      "atk": 3,
+      "def": 4,
+      "hp": 3,
+      "legacyName": "Ferreiro de Runas",
+      "currentName": "Ferreiro de Runas",
+      "artPath": "/assets/extracted/cards/art-d6.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Arte original precisa ressaltar gravuras geométricas e calibração astronômica de Asterian (latão, pedra lavrada, esferas de medida)."
+      ],
+      "proposedCorrection": {
+        "artDirection": "Mestre rúnico anão gravando selo geométrico em placa de bronze ao lado de um astrolábio de oficina."
+      },
+      "reviewStatus": "proposta-pendente",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d7",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 3,
+      "def": 3,
+      "hp": 2,
+      "legacyName": "Artilheiro Anão",
+      "currentName": "Artilheiro Anão",
+      "artPath": "/assets/extracted/cards/art-d7.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guarda de Ferrolume",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d8",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 5,
+      "def": 5,
+      "hp": 5,
+      "legacyName": "Martelador",
+      "currentName": "Martelador",
+      "artPath": "/assets/extracted/cards/art-d8.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guarda de Ferrolume",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d9",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 2,
+      "def": 3,
+      "hp": 3,
+      "legacyName": "Demolidor",
+      "currentName": "Demolidor",
+      "artPath": "/assets/extracted/cards/art-d9.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d10",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 4,
+      "def": 4,
+      "hp": 5,
+      "legacyName": "Engenheiro de Campo",
+      "currentName": "Engenheiro de Campo",
+      "artPath": "/assets/extracted/cards/art-d10.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d11",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 4,
+      "atk": 3,
+      "def": 5,
+      "hp": 6,
+      "legacyName": "Clérigo da Pedra",
+      "currentName": "Clérigo da Pedra",
+      "artPath": "/assets/extracted/cards/art-d11.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "inconsistente",
+        "visual": "ajuste-menor",
+        "conceptual": "ajuste-menor"
+      },
+      "issues": [
+        "Não existe 'clero da Pedra' catalogado em Ferrolume; a cultura anã baseia-se em ofício rúnico e Cosmognosia matemática.",
+        "Divergência numérica herdada no JSON cru: `text` diz '3 por ponto de durabilidade', mas `detail` exemplifica 'durabilidade 3 cura 6' (2× em vez de 3×) — preservado sem alterar código por restrição de escopo."
+      ],
+      "proposedCorrection": {
+        "name": "Conservador das Forjas (ou Erudito Rúnico)",
+        "flavorNote": "Alinhar papel à manutenção arquitetônica e médica de campanha das Cidadelas de Ferrolume."
+      },
+      "reviewStatus": "requer-decisao-conjunta",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d12",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 3,
+      "def": 6,
+      "hp": 7,
+      "legacyName": "Mestre de Obras",
+      "currentName": "Mestre de Obras",
+      "artPath": "/assets/extracted/cards/art-d12.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d13",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 4,
+      "def": 6,
+      "hp": 7,
+      "legacyName": "Capitão da Guarda Real",
+      "currentName": "Capitão da Guarda Real",
+      "artPath": "/assets/extracted/cards/art-d13.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guarda de Ferrolume",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "inconsistente",
+        "visual": "ajuste-menor",
+        "conceptual": "inconsistente"
+      },
+      "issues": [
+        "Ambiguidade canônica (D2): usa 'Guarda Real' em Ferrolume, título que pertence ao Reino Humano/Solária ou à antiga Coroa Imperial — a força de Ferrolume chama-se 'Guarda de Ferrolume'."
+      ],
+      "proposedCorrection": {
+        "name": "Capitão de Ferrolume (ou Capitão da Cidadela)",
+        "role": "Comandante da Guarda de Ferrolume"
+      },
+      "reviewStatus": "requer-decisao-conjunta",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d14",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 4,
+      "def": 6,
+      "hp": 7,
+      "legacyName": "Construtor de Balistas",
+      "currentName": "Construtor de Balistas",
+      "artPath": "/assets/extracted/cards/art-d14.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d15",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 5,
+      "atk": 3,
+      "def": 7,
+      "hp": 7,
+      "legacyName": "Guardião do Cofre",
+      "currentName": "Guardião do Cofre",
+      "artPath": "/assets/extracted/cards/art-d15.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guarda de Ferrolume",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d16",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 6,
+      "atk": 4,
+      "def": 7,
+      "hp": 7,
+      "legacyName": "Runeiro Ancião",
+      "currentName": "Runeiro Ancião",
+      "artPath": "/assets/extracted/cards/art-d16.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Era Imperial / Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d17",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 7,
+      "atk": 5,
+      "def": 8,
+      "hp": 8,
+      "legacyName": "Colosso de Granito",
+      "currentName": "Colosso de Granito",
+      "artPath": "/assets/extracted/cards/art-d17.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Construto / Colosso Mineral",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Era Imperial / Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Conectar no Codex como relíquia monumental ligada à tradição que inspira pesquisas sobre Forjados (horizonte de expansão)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "d18",
+      "factionId": "dwarf",
+      "kind": "minion",
+      "cost": 8,
+      "atk": 5,
+      "def": 8,
+      "hp": 8,
+      "legacyName": "Rei da Montanha",
+      "currentName": "Rei da Montanha",
+      "artPath": "/assets/extracted/cards/art-d18.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Capanga",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Cidadelas de Ferrolume",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "ajuste-menor",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "'Rei da Montanha' é título genérico tolkieniano ainda não confirmado pela estrutura política das Cidadelas de Ferrolume."
+      ],
+      "proposedCorrection": {
+        "name": "Grão-Mestre de Ferrolume (ou Soberano das Nove Forjas)",
+        "flavorNote": "Confirmar em canon se Ferrolume possui monarquia ou conselho de guildas/cidadelas."
+      },
+      "reviewStatus": "requer-decisao-conjunta",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ds1",
+      "factionId": "dwarf",
+      "kind": "spell",
+      "cost": 1,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Reparo Rápido",
+      "currentName": "Reparo Rápido",
+      "artPath": "/assets/extracted/cards/art-ds1.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ds2",
+      "factionId": "dwarf",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Planta da Fortaleza",
+      "currentName": "Planta da Fortaleza",
+      "artPath": "/assets/extracted/cards/art-ds2.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ds3",
+      "factionId": "dwarf",
+      "kind": "spell",
+      "cost": 1,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Sobrecarga Rúnica",
+      "currentName": "Sobrecarga Rúnica",
+      "artPath": "/assets/extracted/cards/art-ds3.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ds4",
+      "factionId": "dwarf",
+      "kind": "spell",
+      "cost": 3,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Chuva de Pedras",
+      "currentName": "Chuva de Pedras",
+      "artPath": "/assets/extracted/cards/art-ds4.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guarda de Ferrolume",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ds5",
+      "factionId": "dwarf",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Muralha de Pedra",
+      "currentName": "Muralha de Pedra",
+      "artPath": "/assets/extracted/cards/art-ds5.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guarda de Ferrolume",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ds6",
+      "factionId": "dwarf",
+      "kind": "spell",
+      "cost": 1,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Fundação Sólida",
+      "currentName": "Fundação Sólida",
+      "artPath": "/assets/extracted/cards/art-ds6.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ds7",
+      "factionId": "dwarf",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Demolição Controlada",
+      "currentName": "Demolição Controlada",
+      "artPath": "/assets/extracted/cards/art-ds7.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ds8",
+      "factionId": "dwarf",
+      "kind": "spell",
+      "cost": 3,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Terremoto",
+      "currentName": "Terremoto",
+      "artPath": "/assets/extracted/cards/art-ds8.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    },
+    {
+      "id": "ds9",
+      "factionId": "dwarf",
+      "kind": "spell",
+      "cost": 2,
+      "atk": null,
+      "def": null,
+      "hp": null,
+      "legacyName": "Obra-Prima",
+      "currentName": "Obra-Prima",
+      "artPath": "/assets/extracted/cards/art-ds9.webp",
+      "artStatus": "Aprovada",
+      "codexId": "civ-cidadelas-de-ferrolume",
+      "taxonomy": {
+        "functionalType": "Feitiço",
+        "speciesOrigin": "Anão",
+        "politicalFaction": "Cidadelas de Ferrolume",
+        "institution": "Guilda das Nove Forjas",
+        "cosmicAffinity": "Rúnica · Cosmognosia",
+        "era": "Pós-Queda (Ano 137)"
+      },
+      "compatibility": {
+        "narrative": "compativel",
+        "visual": "ajuste-menor",
+        "conceptual": "compativel"
+      },
+      "issues": [
+        "Ilustração legada funcional no MVP; enriquecer com referências arquitetônicas/astronômicas de Asterian na Fase 4 (Renascimento Arcano)."
+      ],
+      "proposedCorrection": null,
+      "reviewStatus": "aprovado",
+      "mechanicsPreserved": true
+    }
+  ]
+}

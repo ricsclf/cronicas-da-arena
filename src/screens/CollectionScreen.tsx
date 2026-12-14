@@ -3,6 +3,7 @@ import { FACTION_IDS } from "@factions/index";
 import type { FactionId } from "@factions/types";
 import { editorialService } from "@editorial/service";
 import type { EditorialCardDef } from "@editorial/types";
+import { ArcaneCard } from "@components/ArcaneCard";
 import { Badge } from "@components/Badge";
 import { Button } from "@components/Button";
 import { CardTile } from "@components/CardTile";
@@ -112,22 +113,27 @@ export function CollectionScreen() {
                 <Badge tone="crimson">{inspected.editorial.artStatus}</Badge>
               )}
             </div>
-            <img
-              src={inspected.artPath ?? `/previa/art/race-${inspected.race}.webp`}
-              alt={inspected.name}
-              style={{ width: "100%", maxHeight: 240, objectFit: "cover", borderRadius: 12 }}
-            />
-            {inspected.kind === "minion" && (
-              <p className="g5c-card-stats" style={{ margin: 0, fontSize: "0.96rem" }}>
-                ATK {inspected.atk ?? 0} · DEF {inspected.def ?? 0} · VIDA {inspected.hp ?? 0}
-              </p>
-            )}
+            <ArcaneCard card={inspected} variant="inspect" showEffect={false} />
             <p className="g5c-modal-copy" style={{ margin: 0 }}>
               {inspected.detail || inspected.text || "Carta tática sem texto adicional."}
             </p>
-            <div style={{ fontSize: "0.78rem", color: "rgba(230,215,180,0.72)" }}>
-              Códice: <code>{inspected.editorial.encyclopedia.canonId}</code> · Afinidade:{" "}
-              {inspected.editorial.encyclopedia.affinity}
+            {inspected.audit && (
+              <div className="g5c-modal-detail" style={{ margin: 0, fontSize: "0.8rem" }}>
+                <strong>Taxonomia:</strong> {inspected.audit.taxonomy.speciesOrigin} ·{" "}
+                {inspected.audit.taxonomy.politicalFaction} ·{" "}
+                {inspected.audit.taxonomy.institution} ({inspected.audit.taxonomy.era})
+              </div>
+            )}
+            <div className="g5c-row g5c-row--between" style={{ fontSize: "0.78rem", color: "rgba(230,215,180,0.78)" }}>
+              <span>Afinidade: {inspected.editorial.encyclopedia.affinity}</span>
+              <a
+                className="g5c-codex-link"
+                href={editorialService.getCodexUrl(inspected.editorial.encyclopedia.canonId)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ler no Codex ↗
+              </a>
             </div>
           </div>
         )}

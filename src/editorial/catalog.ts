@@ -2,13 +2,17 @@ import type { FactionId } from "@factions/types";
 import type { AmbiencePeriod } from "@services/audio";
 import migracao54Raw from "./migracao-54.json";
 import type {
+  CardAuditEntry,
   CardEditorialMeta,
+  EditorialTimelineEvent,
+  EditorialTraditionEntry,
   EncyclopediaRef,
   FactionEditorialMeta,
   HeroEditorialMeta,
   Migracao54File,
   Migracao54Record,
 } from "./types";
+import inventory135Raw from "./inventory-135.json";
 
 const migData = migracao54Raw as Migracao54File;
 
@@ -132,18 +136,25 @@ export const CARD_EDITORIAL_BY_ID: Record<string, CardEditorialMeta> = Object.fr
   }),
 );
 
+const inv135Data = inventory135Raw as { cards: CardAuditEntry[] };
+
+export const INVENTORY_135_CARDS: readonly CardAuditEntry[] = inv135Data.cards;
+export const INVENTORY_135_BY_ID: Readonly<Record<string, CardAuditEntry>> = Object.fromEntries(
+  inv135Data.cards.map((c) => [c.id, c]),
+);
+
 export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
   human: {
     id: "human",
     legacyName: "Humanos",
     name: "Humanos",
-    realm: "Velária e Estradas Reais",
+    realm: "Reino de Solária (capital Velária)",
     militaryOrg: "Legião da Coroa",
-    civilOrg: "Conselho Solar",
-    dissidentOrg: "Irmandade dos Sem-Coroa",
-    visualFamily: "Aço uniforme, bronze e heráldica imperial",
-    conflict: "A paz prometida exige mobilização permanente.",
-    quote: "Sob o Conselho Solar, a Legião sustenta as estradas que restaram da Coroa Primordial.",
+    civilOrg: "Conselho Solar · Culto Solar",
+    dissidentOrg: "Os Esquecidos · Irmandade dos Sem-Coroa",
+    visualFamily: "Linho marfim, aço escovado, bronze de latão e arcos de Asterian",
+    conflict: "A estabilidade prometida sobre a Calamidade exige mobilização contínua e controle das barreiras.",
+    quote: "Do Reino de Solária, sediado em Velária, o Conselho Solar e a Legião sustentam as antigas Estradas Reais de Asterian.",
     accent: "#D4B25A",
     scenarioSrc: "/previa/scenarios/scenario-human.webp",
     crownArtSrc: "/previa/art/race-human.webp",
@@ -153,7 +164,7 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
     fragName: "Fragmentos Humanos",
     unlockPhase: 1,
     artStatus: "Aprovada",
-    artNote: "Identidade visual alinhada ao Reino Humano e Legião da Coroa.",
+    artNote: "Identidade visual em transição para o Renascimento Arcano do Reino de Solária.",
     encyclopedia: BASE_FACTION_ENCYCLOPEDIA.human,
   },
   elf: {
@@ -164,9 +175,9 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
     militaryOrg: "Sentinelas de Verdemora",
     civilOrg: "Círculo Alquímico",
     dissidentOrg: "Ordem da Raiz Partida",
-    visualFamily: "Vidro soprado, fibras vegetais e selos botânicos",
-    conflict: "Quem protege os recursos naturais decide a quem eles chegam.",
-    quote: "O Elixir de Verdemora sustenta pactos e cercos em toda a fronteira conhecida.",
+    visualFamily: "Vidro soprado, fibras vegetais, pedra purificada e água luminosa",
+    conflict: "Quem protege o Elixir e os ecossistemas contra os excessos do éter decide a quem eles chegam.",
+    quote: "Sob o Círculo Alquímico, Verdemora refina o Elixir e lê os ciclos da Ressonância Cósmica para conter o desgaste do mundo.",
     accent: "#3D8A58",
     scenarioSrc: "/previa/scenarios/scenario-elf.webp",
     crownArtSrc: "/previa/art/coroa-elf.webp",
@@ -183,13 +194,13 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
     id: "vampire",
     legacyName: "Vampiros",
     name: "Eterianos",
-    realm: "Cidadelas do Culto Lunar",
-    militaryOrg: "Ordem da Brecha",
+    realm: "Santuários do Culto Lunar",
+    militaryOrg: "Ordem da Brecha (ala expansionista)",
     civilOrg: "Culto Lunar",
-    dissidentOrg: "Dissidentes do Véu",
-    visualFamily: "Pedra lunar, signos astrais e marcas de energia ancestral",
-    conflict: "Quem busca disseminar a Grande Calamidade confronta quem teme a ruptura definitiva.",
-    quote: "Transformados pela energia ancestral, os Eterianos convertem quedas em ressonância sob o Culto Lunar.",
+    dissidentOrg: "Observadores Éticos · Dissidentes do Véu",
+    visualFamily: "Lápis-lazúli, observatórios astrais, prata fosca e marcas do éter",
+    conflict: "A moralidade é individual: apenas uma organização expansionista defende propagar a Calamidade, em tensão com correntes eterianas distintas.",
+    quote: "Originados de humanos transformados pelo éter desestabilizado, os Eterianos vivem o Culto Lunar com escolhas morais individuais.",
     accent: "#8A2E3F",
     scenarioSrc: "/previa/scenarios/scenario-vampire.webp",
     crownArtSrc: "/previa/scenarios/scenario-vampire.webp",
@@ -201,7 +212,7 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
     unlockPhase: 2,
     artStatus: "Cenário provisório",
     artNote:
-      "Cenário lunar reaproveitado provisoriamente; brasão (race-vampire.webp) e relicário (coroa-vampire.webp) antigos possuem iconografia de morcego e precisam de arte eteriana dedicada.",
+      "Cenário lunar reaproveitado provisoriamente; brasão (race-vampire.webp) e relicário (coroa-vampire.webp) antigos possuem iconografia de morcego e aguardam substituição definitiva.",
     encyclopedia: BASE_FACTION_ENCYCLOPEDIA.vampire,
   },
   werewolf: {
@@ -212,9 +223,9 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
     militaryOrg: "Clãs da Noite Profunda",
     civilOrg: "Conselho dos Clãs Orcs",
     dissidentOrg: "Sentinelas Independentes",
-    visualFamily: "Estacadas de fronteira, tambores de guerra, couro batido e brasões tribais",
-    conflict: "Os clãs preservam autonomia nas fronteiras enquanto despertam seu vigor nas horas profundas da noite.",
-    quote: "Nas terras livres fora das capitais imperiais, os clãs orcs guardam o fôlego até a meia-noite virar a batalha.",
+    visualFamily: "Cantaria reaproveitada, estacadas de fronteira, couro tratado e bronze tribal",
+    conflict: "Comunidades diversas mantêm autonomia fora das capitais e valores próprios sem qualquer determinismo moral.",
+    quote: "Descendentes de populações élficas transformadas pelo éter na Era Imperial, os clãs Orcs preservam autonomia e despertam vigor sob a Meia-Noite.",
     accent: "#4A7AA6",
     scenarioSrc: "/previa/scenarios/scenario-werewolf.webp",
     crownArtSrc: "/previa/scenarios/scenario-werewolf.webp",
@@ -225,7 +236,7 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
     unlockPhase: 3,
     artStatus: "Cenário provisório",
     artNote:
-      "Fortaleza orc (scenario-werewolf.webp) reaproveitada provisoriamente como emblema/relicário; race-werewolf.webp e coroa-werewolf.webp antigos exibem lobo e foram substituídos na UI.",
+      "Fortaleza orc (scenario-werewolf.webp) reaproveitada provisoriamente; artes antigas de lobo foram isoladas e aguardam produção final pós-élfica.",
     encyclopedia: BASE_FACTION_ENCYCLOPEDIA.werewolf,
   },
   dwarf: {
@@ -236,9 +247,9 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
     militaryOrg: "Guarda de Ferrolume",
     civilOrg: "Guilda das Nove Forjas",
     dissidentOrg: "Irmandade das Correntes Quebradas",
-    visualFamily: "Bronze, pedra e mecanismos rúnicos",
-    conflict: "A reconstrução das cidades financia oficinas que vivem da guerra.",
-    quote: "A Guilda das Nove Forjas ergue bastiões rúnicos que disparam ao passar o turno antes dos ataques.",
+    visualFamily: "Bronze polido, pedra rúnica, astrolábios matemáticos e arquivos de Asterian",
+    conflict: "O zelo pela reconstrução técnica e astronomia aplicada convive com uma economia sustentada por ofícios de guerra.",
+    quote: "Nos arquivos e forjas sob Ferrolume, a Guilda das Nove Forjas preserva a Cosmognosia matemática e engenhos rúnicos herdados de Asterian.",
     accent: "#B66B2E",
     scenarioSrc: "/previa/scenarios/scenario-dwarf.webp",
     crownArtSrc: "/previa/art/coroa-dwarf.webp",
@@ -249,7 +260,7 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
     fragName: "Fragmentos Anões",
     unlockPhase: 4,
     artStatus: "Aprovada",
-    artNote: "Identidade visual alinhada às Cidadelas de Ferrolume.",
+    artNote: "Identidade visual alinhada às Cidadelas de Ferrolume e à herança astronômica de Asterian.",
     encyclopedia: BASE_FACTION_ENCYCLOPEDIA.dwarf,
   },
 };
@@ -318,7 +329,15 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     portraitSrc: "/assets/extracted/heroes/sylvaris.webp",
     artStatus: "Aprovada",
     artNote: "Arte canônica aprovada.",
-    encyclopedia: BASE_FACTION_ENCYCLOPEDIA.elf,
+    encyclopedia: {
+      canonId: "char-sylvaris",
+      repoPath: "lore/personagens/char-sylvaris.md",
+      status: "provisorio",
+      people: "Elfos",
+      affinity: "Alquímica · Diurna",
+      institution: "Sentinelas de Verdemora · Círculo Alquímico",
+      era: "Pós-Queda (Ano 137)",
+    },
   },
   kaelith: {
     id: "kaelith",
@@ -448,8 +467,8 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     race: "dwarf",
     tier: "base",
     legacyName: "Thorgar, o Engenheiro Real",
-    name: "Thorgar, o Engenheiro Real",
-    org: "Guarda de Ferrolume",
+    name: "Thorgar, Guardião das Runas",
+    org: "Guilda das Nove Forjas · Cidadelas de Ferrolume",
     passive:
       "Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Ela ativa ao apertar Passar turno consumindo 1 de durabilidade — sempre antes de qualquer capanga atacar.",
     powerName: "Torre Rúnica — 3 de elixir",
@@ -459,8 +478,16 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     thumbSrc: "/previa/art/race-dwarf.webp",
     portraitSrc: "/assets/extracted/heroes/thorgar.webp",
     artStatus: "Aprovada",
-    artNote: "Arte canônica aprovada.",
-    encyclopedia: BASE_FACTION_ENCYCLOPEDIA.dwarf,
+    artNote: "Título padronizado provisoriamente com o Codex de Asterian ('Thorgar, Guardião das Runas'); ID 'thorgar' preservado.",
+    encyclopedia: {
+      canonId: "char-thorgar",
+      repoPath: "lore/personagens/char-thorgar.md",
+      status: "provisorio",
+      people: "Anões",
+      affinity: "Rúnica · Cosmognosia",
+      institution: "Guilda das Nove Forjas",
+      era: "Pós-Queda (Ano 137)",
+    },
   },
   brunhilda: {
     id: "brunhilda",
@@ -502,7 +529,7 @@ export const EDITORIAL_CLOCK_PERIODS: readonly EditorialClockPeriod[] = [
     phase: "Dia (06h–17:59)",
     isDay: true,
     ruleNote:
-      "Alvorada inicia o dia: bônus diurnos dos Elfos (+1 elixir/rodada) e da Legião (+2 em Gritos numéricos) despertam; Eterianos sofrem 5 de dano pelo desgaste solar no início do turno.",
+      "A Ressonância Cósmica diurna desperta na alvorada: bônus de Verdemora (+1 elixir/rodada) e da Legião de Solária (+2 em Gritos numéricos) entram em vigor; Eterianos sofrem 5 de desgaste solar no início do turno.",
   },
   {
     id: "day",
@@ -512,7 +539,7 @@ export const EDITORIAL_CLOCK_PERIODS: readonly EditorialClockPeriod[] = [
     phase: "Dia (06h–17:59)",
     isDay: true,
     ruleNote:
-      "Pleno sol na arena: Elfos mantêm +1 de elixir por rodada e a Legião da Coroa conserva força máxima em Gritos de Guerra.",
+      "Pleno sol sobre as ruínas: Elfos refinam o Elixir (+1/rodada) e Solária sustenta disciplina máxima em Gritos de Guerra, sob o olhar do Culto Solar.",
   },
   {
     id: "dusk",
@@ -522,7 +549,7 @@ export const EDITORIAL_CLOCK_PERIODS: readonly EditorialClockPeriod[] = [
     phase: "Noite (18h–05:59)",
     isDay: false,
     ruleNote:
-      "A noite cai às 18h: o desgaste solar cessa nos Eterianos do Culto Lunar, enquanto Gritos numéricos Humanos recuam para +1.",
+      "A virada noturna das 18h encerra o desgaste solar nos Eterianos do Culto Lunar, enquanto Gritos numéricos de Solária recuam para +1.",
   },
   {
     id: "night",
@@ -532,7 +559,7 @@ export const EDITORIAL_CLOCK_PERIODS: readonly EditorialClockPeriod[] = [
     phase: "Noite (18h–05:59)",
     isDay: false,
     ruleNote:
-      "Vigília noturna: às 21h os tambores da fronteira anunciam a proximidade da meia-noite. Um único Apressar a Noite traz as 00h.",
+      "Vigília astronômica: às 21h os sinais da fronteira anunciam a proximidade da meia-noite na Ressonância Cósmica. Um único Apressar a Noite traz as 00h.",
   },
   {
     id: "midnight",
@@ -542,7 +569,7 @@ export const EDITORIAL_CLOCK_PERIODS: readonly EditorialClockPeriod[] = [
     phase: "Janela da Meia-Noite (00h–05:59)",
     isDay: false,
     ruleNote:
-      "Noite Profunda (00h–05:59): orcs aliados em campo recebem +3/+3/+3 temporário nas rodadas das 00h e das 03h até às 06h.",
+      "Noite Profunda (00h–05:59): a resposta física etérica dos clãs Orcs em campo desperta (+3/+3/+3 temporário às 00h e às 03h até às 06h).",
   },
 ];
 
@@ -562,16 +589,16 @@ export const EDITORIAL_TUTORIAL_PHASES: readonly EditorialTutorialPhase[] = [
     race: "elf",
     org: "Sentinelas de Verdemora · Círculo Alquímico",
     title: "Elfos — Elixir e cartas",
-    focus: "Gestão de elixir, invocação de capangas, feitiços imediatos e fase de ataques.",
+    focus: "Gestão de Elixir, invocação de capangas, feitiços imediatos e fase de ataques.",
     statusLabel: "Fase 1 · Fundamentos",
-    rewardSummary: "Desbloqueia Humanos + 10 invocações grátis humanas",
+    rewardSummary: "Desbloqueia Solária (Humanos) + 10 invocações grátis humanas",
   },
   {
     n: 2,
     race: "human",
-    org: "Legião da Coroa · Conselho Solar",
+    org: "Reino de Solária · Legião da Coroa",
     title: "Humanos — Grito de Guerra",
-    focus: "Efeitos de entrada ao jogar capangas e sinergias da Legião da Coroa.",
+    focus: "Efeitos de entrada ao jogar capangas e disciplina tática de Solária.",
     statusLabel: "Fase 2 · Sinergia",
     rewardSummary: "Desbloqueia Eterianos + 10 invocações grátis eterianas",
   },
@@ -591,7 +618,7 @@ export const EDITORIAL_TUTORIAL_PHASES: readonly EditorialTutorialPhase[] = [
     title: "Orcs — A meia-noite",
     focus: "Às 21h na fronteira: uso de Apressar a Noite e preparação para a janela da meia-noite (00h–05:59).",
     statusLabel: "Fase 4 · Noite Profunda",
-    rewardSummary: "Desbloqueia Anões + 10 invocações grátis anãs + 100 ouro",
+    rewardSummary: "Desbloqueia Ferrolume (Anões) + 10 invocações grátis anãs + 100 ouro",
   },
 ];
 
@@ -602,29 +629,101 @@ export const EDITORIAL_KEYWORDS_PATCH: Record<string, string> = {
   Sacrifício: "Elimina um aliado em campo; em Eterianos, cura seu herói pelo custo dele.",
 };
 
-export const EDITORIAL_TIMELINE_EVENTS = [
+export const EDITORIAL_TIMELINE_EVENTS: readonly EditorialTimelineEvent[] = [
   {
-    period: "Antes da Queda",
-    fact: "A Coroa Primordial unificou boa parte do mundo conhecido; os povos compartilhavam cidades, observatórios e instituições.",
-    tension: "Cada corte ensina uma versão da unificação, mas tratados preservados na fronteira contradizem todas.",
+    period: "Era Imperial · Império de Asterian",
+    canonId: "evt-imperio-asterion",
+    fact: "Monarquia institucional cosmopolita nascida de um reino humano; unia soberania comum, circulação por mérito, bibliotecas, observatórios e o Culto aos Astros.",
+    tension: "Liberdade administrativa local coexistia com veto estrito à oposição política contra a unidade imperial.",
   },
   {
-    period: "Ano 0 após a Queda",
-    fact: "O último soberano morreu sem sucessão reconhecida; Humanos, Elfos e Anões consolidaram-se como as três potências enquanto a Grande Calamidade prosseguia.",
-    tension: "A causa da morte, o uso da energia ancestral e o avanço eteriano dividem todo o continente.",
+    period: "Revolução Etérica",
+    canonId: "evt-revolucao-eterica",
+    fact: "A exploração em larga escala do Éter primordial multiplicou a prosperidade, mas gerou quatro crises interdependentes: ambiental, biológica (originando Eterianos e Orcs), econômica e política.",
+    tension: "Os métodos e escalas exatos da exploração imperial do éter permanecem em aberto no cânone.",
+  },
+  {
+    period: "A Grande Calamidade",
+    canonId: "evt-grande-calamidade",
+    fact: "Processo contínuo de desgaste ecológico, biológico e arcano ligado ao éter desestabilizado, parcialmente contido por barreiras e ainda ativo no Ano 137.",
+    tension: "Cada potência interpreta o fenômeno conforme seus interesses políticos e religiosos.",
+  },
+  {
+    period: "A Queda · Ano 0",
+    canonId: "evt-queda-da-coroa",
+    fact: "Desintegração multicausal do Império de Asterian após o agravamento das quatro crises, movimentos separatistas e pressões nas fronteiras.",
+    tension: "O acontecimento específico do Ano 0 e os tratados contraditórios de fronteira seguem em disputa.",
+  },
+  {
+    period: "Regressão Tecnológica",
+    canonId: "evt-regressao-tecnologica",
+    fact: "Queda desigual do domínio técnico e astronômico após o Ano 0: poucas instituições (como Ferrolume e Verdemora) preservaram instrumentos e tratados de Asterian.",
+    tension: "Muitos povos operam ruínas e engenhos imperiais que já não sabem fabricar do zero.",
   },
   {
     period: "Ano 137 · Presente",
-    fact: "Cinco povos — Humanos, Elfos, Anões, Eterianos e Orcs — disputam estradas, fronteiras e o pulso do relógio compartilhado na Arena.",
-    tension: "Quem perderia poder se a paz durasse uma geração?",
+    canonId: "loc-vale-disputado",
+    fact: "Três potências herdeiras (Reino de Solária, Verdemora e Ferrolume) e dois povos transformados pelo éter (Eterianos e Orcs) disputam rotas, recursos e a Ressonância Cósmica.",
+    tension: "Nenhuma espécie é moralmente uniforme: a moralidade é sempre individual.",
   },
-] as const;
+];
+
+export const EDITORIAL_TRADITIONS: readonly EditorialTraditionEntry[] = [
+  {
+    id: "culto-aos-astros",
+    canonId: "rel-culto-aos-astros",
+    title: "Culto aos Astros",
+    category: "Tradição Imperial",
+    summary: "Contemplação astronômica e filosófica de Asterian que via os astros como expressão da unidade primordial e inteligível do cosmos.",
+  },
+  {
+    id: "culto-solar",
+    canonId: "rel-culto-solar",
+    title: "Culto Solar",
+    category: "Reino de Solária",
+    summary: "Associado ao Sol, à vitalidade e à preservação da vida em Velária e nas cidades de Solária — sem determinismo nem dualismo simplista.",
+  },
+  {
+    id: "culto-lunar",
+    canonId: "rel-culto-lunar",
+    title: "Culto Lunar",
+    category: "Sociedade Eteriana",
+    summary: "Interpreta a mutação etérica como transcendência além dos limites biológicos originais; convive com diversidade moral entre Eterianos.",
+  },
+  {
+    id: "eter-primordial",
+    canonId: "mag-eter-primordial",
+    title: "Éter Primordial",
+    category: "Cosmologia",
+    summary: "Fundamento da realidade do qual matéria, energia e consciência derivam — também referido como energia ancestral.",
+  },
+  {
+    id: "ressonancia-cosmica",
+    canonId: "mag-ressonancia-cosmica",
+    title: "Ressonância Cósmica",
+    category: "Ciclo & Relógio 24h",
+    summary: "Base editorial para a alternância entre Dia (06h–17:59), Noite (18h–05:59) e Meia-Noite (00h–05:59) compartilhada na Arena.",
+  },
+  {
+    id: "cosmognosia",
+    canonId: "fil-cosmognosia",
+    title: "Cosmognosia",
+    category: "Saber Unificado",
+    summary: "Tradição de Asterian que integrava filosofia, matemática celeste, alquimia e engenharia rúnica em bibliotecas e observatórios.",
+  },
+];
+
+export const EDITORIAL_OPEN_QUESTIONS: readonly string[] = [
+  "Os métodos técnicos e dispositivos exatos pelos quais o Império de Asterian explorava o éter permanecem em aberto.",
+  "A forma como ocorre a reprodução dos Eterianos e a eventual transmissão de traços etéricos segue sem definição fechada.",
+  "O funcionamento completo das barreiras de contenção pós-imperiais permanece em aberto na esfera pública.",
+];
 
 export const EDITORIAL_WORLD_META = {
   title: "Guerra das Cinco Coroas",
-  tagline: "A coroa caiu. A guerra permaneceu.",
+  tagline: "Sobre os vestígios de Asterian, a disputa pelo éter e pelo tempo continua.",
   era: "Ano 137 após a Queda",
-  kicker: "A coroa caiu. A guerra permaneceu. · Ano 137",
+  kicker: "Codex de Asterian · Ano 137 pós-Queda",
   summary:
-    "A Coroa Primordial ruiu sem sucessor em meio à Grande Calamidade. Hoje, cinco povos — Humanos, Elfos, Anões, Eterianos e Orcs — disputam suas estradas, fronteiras e o pulso do relógio compartilhado.",
+    "Após a Revolução Etérica e a desintegração multicausal do Império de Asterian em meio à Grande Calamidade, três grandes potências (Reino de Solária, Verdemora e Ferrolume) e dois povos transformados pelo éter (Eterianos e Orcs) disputam estradas, saber e o pulso da Ressonância Cósmica.",
 } as const;
