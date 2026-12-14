@@ -14,10 +14,11 @@ export default defineConfig({
       "@screens": path.resolve(__dirname, "src/screens"),
       "@animations": path.resolve(__dirname, "src/animations"),
       "@multiplayer": path.resolve(__dirname, "src/multiplayer"),
+      "@server": path.resolve(__dirname, "src/server"),
     },
   },
   test: {
     environment: "node",
-    include: ["tests/engine/**/*.test.ts"],
+    include: ["tests/engine/**/*.test.ts", "tests/server/**/*.test.ts"],
   },
 });

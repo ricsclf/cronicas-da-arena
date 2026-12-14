@@ -109,3 +109,28 @@ users/{uid}/
 1. **Fase A (Contas & Regras de Sala):** exigir `auth != null` para `rooms/$code`, gravar `hostUid`/`guestUid` e mover `economy` para caminho protegido contra escrita direta, mantendo funções `claimLogin`, `pullGacha`, `redeemVeteranPack`.
 2. **Fase B (Motor PvP no Servidor):** extrair workspace/pacote compartilhado `@cronicas/engine` importado por Vite (offline/IA) e Cloud Functions/Cloud Run (PvP), com fila `match_intents` ou HTTPS callables com App Check.
 3. **Fase C (Projeção Privada de Mão/Deck):** remover `hostDeck`, `guestDeck` e mão adversária de `matches_public`, alimentando `BattleScreen` por `matches_public` + `matches_hands/{uid}`.
+
+---
+
+## 5. Implementação P2.5 do Servidor Autoritativo & Provas no Emulador Oficial v2
+
+Após a aprovação do desenho autoritativo, a base executável da **P2.5** foi implementada e validada localmente sem alterar produção (`firebase.json` e `database.rules.json` permanecem intactos):
+
+### 5.1. Núcleo Puro e Projeção (`src/server/`)
+- **`src/server/types.ts`:** contratos de `MatchIntent`, `ServerEconomyRecord`, `AuthoritativePrivateMatch`, `AuthoritativePublicView` (`handCount`/`deckCount` sem listas ocultas) e `AuthoritativePrivateHandView`.
+- **`src/server/projection.ts`:** `projectPublicView` (remove integralmente `hand` e `deck` de `host` e `guest`) e `projectPlayerHand` (retorna `null` para qualquer `uid` fora da partida e filtra `pendingTarget` exclusivamente para o dono).
+- **`src/server/authoritativeEngine.ts`:**
+  - PRNG no servidor semeado por `crypto.randomInt`, códigos de partida de 6 caracteres (`generateMatchId`), validação de posse de cartas/heróis/facções em `validatePlayerLoadout`, bloqueio de 3º jogador (`409`) e de turno fora de hora (`403`).
+  - Wrapper `withActivePerspective(state, role, fn)` para executar ações e `startTurn`/`endTurn` de `src/engine/` com a perspectiva do convidado quando necessário sem modificar o motor puro nem o balanceamento.
+  - Passagem de turno já executa `startTurn` do próximo jogador no servidor, eliminando compra dupla em reconexões.
+  - `settleMatchEconomy` liquida recompensas e conquistas somente no servidor usando chave idempotente `matchId:matchNumber` em `processedMatches`.
+- **`src/server/rtdbBridgeServer.ts` & `src/multiplayer/authoritativeClient.ts`:** bridge HTTP autenticada via token Firebase Auth Emulator (`Authorization: Bearer <idToken>`) gravando via privilégio Admin no RTDB Emulator v2 e adapter tipado restrito a `127.0.0.1` / `localhost` no modo local.
+
+### 5.2. Regras Candidatas v2 (`database.rules.v2.candidate.json`) & Provas Empíricas
+Testado integralmente em `tests/server/authoritative-emulator.test.ts` via `npm run test:authoritative:emulator` contra **Firebase Auth Emulator (`127.0.0.1:9099`)** e **Firebase RTDB Emulator v2 (`127.0.0.1:9001`)**:
+- Escrita direta de cliente em `users/$uid/economy/gold` retornou **HTTP `401`**, enquanto `users/$uid/config` permaneceu gravável (**HTTP `200`**).
+- Leituras anônimas e de terceiro autenticado (`attacker`) em `matches_public/$id`, `matches_private/$id` e `matches_hands/$id/$uid` retornaram **HTTP `401`**.
+- `host` leu `matches_public/$id` (sem cartas ocultas) e `matches_hands/$id/$hostUid` (**HTTP `200`**), mas foi bloqueado (**HTTP `401`**) ao tentar ler `matches_hands/$id/$guestUid`, `matches_private/$id` ou forjar `matches_public/$id/over = true`.
+- Turnos `Host -> Guest -> Host` sincronizaram mãos isoladas (Guest recebeu 6ª carta sem exposição ao Host), avanço de relógio (`06h → 09h`), abandono com liquidação idempotente (`processedMatches["$id:1"] = true`, `+50` ouro e `pvpWins = 1`), revanche (`matchNumber: 2`, `processedMatches["$id:2"] = true`) e `409` na tentativa de duplo resgate do Pacote Veterano.
+- **Pendente para produção (requer plano Blaze + deploy explícito):** empacotar `rtdbBridgeServer` em Cloud Functions v2 / Cloud Run, conectar a tela `BattleScreen` em modo autoritativo opt-in/padrão e somente então aplicar `database.rules.v2.candidate.json` sobre `database.rules.json`.
+

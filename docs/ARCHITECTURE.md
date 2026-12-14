@@ -186,4 +186,18 @@ Conecta a UI em React diretamente ao motor puro `src/engine/` sem `<iframe>` e s
 3. **Pendente (Proposta para Aprovação Prévia — `docs/MULTIPLAYER-SECURITY.md`):**
    - Migração para servidor autoritativo (Cloud Functions v2 / Cloud Run reutilizando `src/engine/`), separação RTDB `matches_private` / `matches_public` / `matches_hands/{uid}`, autenticação obrigatória em salas e bloqueio de escrita direta em `users/$uid/economy`.
 
+---
+
+## 11. Motor PvP Autoritativo & Regras v2 em Emulador (P2.5)
+
+- **Camada de Servidor Pura (`src/server/`):**
+  - `src/server/types.ts`, `src/server/projection.ts`, `src/server/authoritativeEngine.ts` e `src/server/rtdbBridgeServer.ts` executam `src/engine/` integralmente no backend sem DOM, sem alterar nenhuma regra, carta ou equilíbrio em `src/engine/`.
+  - `withActivePerspective` permite rodar `playCard`, `executePendingTarget`, `performAttack`, `useHeroPower`, `endTurn` e `startTurn` sob a perspectiva canônica de `host` e `guest` mantendo `endsRound` intacto (`06:00 → 09:00` ao fim da rodada).
+  - Hidratação segura em `normalizePrivateMatch()` restaura `[]` e `null` suprimidos pelo Firebase RTDB real antes de cada intenção.
+- **Isolamento de Build Cliente (`dist/`):** `src/server/*` não entra no bundle de produção do Vite; o cliente comunica via contratos tipados em `src/multiplayer/authoritativeClient.ts` (restrito a localhost no ambiente local via `localEmulator.ts`).
+- **Regras Candidatas v2 (`database.rules.v2.candidate.json` + `firebase.emulators.v2.local.json`):**
+  - Mantém `database.rules.json` intacto e valida em emulador oficial separado (`127.0.0.1:9099` Auth + `127.0.0.1:9001` RTDB via `npm run test:authoritative:emulator`) privacidade estrita por jogador (`matches_hands/$matchId/$uid`), bloqueio de `matches_private`, bloqueio de escrita em `users/$uid/economy` e liquidação idempotente no servidor (`processedMatches`).
+- **O que permanece pendente antes de produção:** implantação em Cloud Functions v2 / Cloud Run (plano Blaze), ligação da UI `BattleScreen` ao fluxo autoritativo e promoção aprovada de `database.rules.v2.candidate.json`.
+
+
 
