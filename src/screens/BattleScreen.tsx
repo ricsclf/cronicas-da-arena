@@ -535,7 +535,7 @@ export function BattleScreen() {
             <img src="/assets/ui/ui-hourglass-icon.png" alt="" />
             <span>
               {isPlayerTurn
-                ? "Passar Turno"
+                ? "Encerrar turno · ⚔️ Atacar"
                 : battle.phase === "remote-waiting"
                   ? "Vez do Oponente"
                   : "Vez da IA..."}

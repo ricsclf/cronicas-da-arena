@@ -8,6 +8,7 @@ import {
   heroOf,
   lunaAmbushEligible,
   performAttack,
+  resolveAttackPhase,
   playCard,
   startAttackPhase,
   startTurn,
@@ -504,9 +505,7 @@ export function applyMatchIntent(
     }
 
     withActivePerspective(state, role, (oriented) => {
-      if (oriented.player.structure && oriented.player.attackStartedStamp !== oriented.turnStamp) {
-        startAttackPhase(oriented, "player", { rng });
-      }
+      resolveAttackPhase(oriented, "player", { rng });
       endTurn(oriented, "player");
     });
 
