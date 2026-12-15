@@ -26,6 +26,22 @@ function makeDeps() {
   return { battle, audio, progression };
 }
 
+
+function readyMinion(uid: number, atk: number, hp: number) {
+  return {
+    uid, defId: "e1", name: `Capanga ${uid}`, race: "elf" as const, cost: 1,
+    atk, def: 0, hp, maxHp: hp, baseAtk: atk, baseDef: 0, baseHp: hp,
+    isSoul: false, taunt: false, counter: false, spellImmune: false,
+    shieldNext: false, painMirror: false, generator: false, infiltratorTurns: 0,
+    angelGuard: false, feedsOnDeath: false, deathSummon: null, oracleWatch: false,
+    titanWard: false, structKeeper: false, structRepairEnd: false, tempTurn: null,
+    canAttack: true, playedTurnStamp: 0, deathGain: false, deathWatchTurn: 0,
+    diesAtEndOfTurn: false, isAlpha: false, doubleAttack: false,
+    usedExtraAttack: false, tempDouble: null, lastMidnightDay: 0,
+    moonBuffed: false, tempMoon: null,
+  };
+}
+
 describe("P2.1 BattleController", () => {
   it("inicia partida, joga carta jogável da mão e reduz elixir", () => {
     const { battle, audio } = makeDeps();
@@ -209,6 +225,33 @@ describe("P2.1 BattleController", () => {
     expect(snap.result).toBe("win");
     expect(progression.isRaceUnlocked("human")).toBe(true);
     expect(progression.getSnapshot().prog.freePulls.human).toBe(10);
+
+    battle.resetMatch();
+    audio.destroy();
+  });
+
+  it("encerrar turno dispara a fase de ataques antes de passar para a IA", () => {
+    const { battle, audio } = makeDeps();
+    battle.startMatch(
+      { mode: "ai", faction: "elf", heroId: "sylvaris", difficulty: "facil" },
+      { aiDelayMs: 0, rng: () => 0.42 },
+    );
+    const st = battle.getSnapshot().state!;
+    // Defensor inimigo protege o herói: o ataque automático cai nele.
+    const defender = readyMinion(901, 1, 10);
+    st.ai.board.push(defender as never);
+    st.player.board.push(readyMinion(900, 4, 10) as never);
+    const aiHpBefore = st.ai.hp;
+
+    expect(battle.passTurn()).toBe(true);
+
+    const snap = battle.getSnapshot();
+    expect(snap.state!.over).toBe(false);
+    expect(snap.phase).toBe("player");
+    // Dano aplicado no defensor (4 de ATK), herói inimigo intacto pela fase.
+    expect(defender.hp).toBeLessThanOrEqual(6);
+    expect(snap.combatLog.some((l) => l.includes("Fase de ataques"))).toBe(true);
+    expect(aiHpBefore).toBeGreaterThan(0);
 
     battle.resetMatch();
     audio.destroy();

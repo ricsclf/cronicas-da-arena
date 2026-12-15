@@ -7,6 +7,7 @@ import {
   heroOf,
   lunaAmbushEligible,
   performAttack,
+  resolveAttackPhase,
   playCard,
   runAiTurn,
   startAttackPhase,
@@ -1040,9 +1041,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       selectedAttackerUid = null;
       heroPowerTargeting = false;
 
-      if (state.player.structure && state.player.attackStartedStamp !== state.turnStamp) {
-        startAttackPhase(state, "player", { rng });
-      }
+      // Fase de ataques antes de passar: capangas prontos não usados
+      // atacam alvo válido; só depois o turno vai para a IA/PvP.
+      resolveAttackPhase(state, "player", { rng });
 
       endTurn(state, "player");
       audio.playCue("turnPass");

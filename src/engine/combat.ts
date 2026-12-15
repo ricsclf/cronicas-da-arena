@@ -368,6 +368,47 @@ export function startAttackPhase(state: GameState, side: Side, opts: EngineOptio
   return activateStructure(state, p, "início da fase de ataques", 1, opts.rng ?? Math.random);
 }
 
+/**
+ * Fase de ataques (desenho original): ao encerrar o turno, a estrutura
+ * resolve primeiro e cada capanga pronto que o jogador não usou ataca um
+ * alvo válido aleatório — Provocação primeiro, defensores protegem o herói,
+ * ataque direto ao herói só sem defensores (ou com bypass ativo).
+ * Retorna quantos ataques automáticos aconteceram.
+ */
+export function resolveAttackPhase(state: GameState, side: Side, opts: EngineOptions = {}): number {
+  const p = playerOf(state, side);
+  const foe = foeOf(state, side);
+  const rng = opts.rng ?? Math.random;
+  if (state.over) return 0;
+  if (p.attackStartedStamp !== state.turnStamp) {
+    startAttackPhase(state, side, opts);
+    if (state.over) return 0;
+  }
+  let attacks = 0;
+  const queue = p.board.slice();
+  for (let i = 0; i < queue.length; i++) {
+    if (state.over) break;
+    const m = queue[i];
+    if (!m.canAttack || m.hp <= 0 || !p.board.includes(m)) continue;
+    let target: AttackTarget;
+    const bypass = p.bypassMinionsTurn === state.turnStamp;
+    if (foe.board.length === 0 || bypass) {
+      target = { type: "hero" };
+    } else {
+      const taunts = foe.board.filter((t) => t.taunt);
+      const pool = taunts.length ? taunts : foe.board;
+      target = { type: "minion", minionUid: pool[Math.floor(rng() * pool.length)].uid };
+    }
+    if (performAttack(state, side, m.uid, target)) {
+      attacks += 1;
+      emitLog(state, `⚔️ Fase de ataques: ${m.name} atacou.`);
+    }
+    // Ataque duplo da meia-noite: entra de novo na fila se ainda pode atacar.
+    if (m.canAttack && m.hp > 0 && p.board.includes(m)) queue.push(m);
+  }
+  return attacks;
+}
+
 export function endTurn(state: GameState, side: Side): void {
   const p = playerOf(state, side);
   if (p.structure && p.board.some((m) => m.structRepairEnd && m.hp > 0)) {
