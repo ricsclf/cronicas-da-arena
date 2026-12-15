@@ -1,3 +1,4 @@
+import type { TurnPhase } from "@engine/types";
 import type { FactionId } from "@factions/types";
 import type { PvpRole } from "@multiplayer/pvp";
 import type {
@@ -25,6 +26,7 @@ export interface MergedMatchView {
   day: number;
   hour: number;
   turnCount: number;
+  turnPhase: TurnPhase;
   over: boolean;
   winnerUid: string | null;
   rematch: { host: boolean; guest: boolean };
@@ -97,6 +99,7 @@ export function normalizePublicView(raw: unknown): AuthoritativePublicView | nul
     day: typeof pub.day === "number" ? pub.day : 1,
     hour: typeof pub.hour === "number" ? pub.hour : 6,
     turnCount: typeof pub.turnCount === "number" ? pub.turnCount : 1,
+    turnPhase: pub.turnPhase === "attacks" ? "attacks" : "main",
     over: Boolean(pub.over),
     winnerUid: pub.winnerUid ?? null,
     rematch: {
@@ -161,6 +164,7 @@ export function mergePublicAndPrivateView(
     day: pub.day,
     hour: pub.hour,
     turnCount: pub.turnCount,
+    turnPhase: pub.turnPhase,
     over: pub.over,
     winnerUid: pub.winnerUid,
     rematch: pub.rematch,

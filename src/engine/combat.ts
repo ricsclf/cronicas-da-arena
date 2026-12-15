@@ -142,6 +142,7 @@ export function createGame(options: CreateGameOptions): GameState {
     started: false,
     turnStamp: 1,
     activeSide: "player",
+    turnPhase: "main",
     difficulty,
     tutorial: !!tutPhase,
     tutorialPhase: tutPhase,
@@ -194,6 +195,8 @@ export function playCard(
   opts: EngineOptions = {}
 ): boolean {
   if (state.over) return false;
+  // Fase de ataques: cartas travadas (só ataques acontecem).
+  if (state.turnPhase === "attacks") return false;
   const p = playerOf(state, side);
   const foe = foeOf(state, side);
   const card = p.hand[handIndex];
@@ -250,6 +253,9 @@ export function performAttack(
   const defPlayer = foeOf(state, attSide);
   const attacker = attPlayer.board.find((m) => m.uid === attackerUid);
   if (!attacker || state.over) return false;
+  // Nenhum ataque na fase principal: atacar só depois de encerrar o turno
+  // e entrar na fase de ataques (impede atacar e depois sacrificar).
+  if (state.turnPhase !== "attacks") return false;
 
   state._spellDmg = false;
   if (attPlayer.attackBlockedTurn === state.turnStamp && !isSpellImmune(attPlayer, attacker)) {
@@ -257,14 +263,24 @@ export function performAttack(
   }
   if (!attacker.canAttack || attacker.hp <= 0) return false;
 
-  let resolvedTarget = target;
-  if (resolvedTarget.type === "hero" && defPlayer.board.length > 0 && attPlayer.bypassMinionsTurn !== state.turnStamp) {
+  const resolvedTarget = target;
+  const bypass = attPlayer.bypassMinionsTurn === state.turnStamp;
+  // Defensores protegem o herói: ataque direto só sem defensores ou com bypass.
+  if (resolvedTarget.type === "hero" && defPlayer.board.length > 0 && !bypass) {
     const forced = defenseTarget(defPlayer.board)!;
     emitLog(
       state,
-      `${attacker.name} não pode bater no herói: ${forced.name} está defendendo e recebe o ataque primeiro.`
+      `${attacker.name} não pode bater no herói: ${forced.name} está defendendo.`
     );
-    resolvedTarget = { type: "minion", minionUid: forced.uid };
+    return false;
+  }
+  // Provocação: com capanga de Provocação em campo, ele é o alvo obrigatório.
+  if (resolvedTarget.type === "minion" && !bypass) {
+    const taunts = defPlayer.board.filter((t) => t.taunt);
+    if (taunts.length && !taunts.some((t) => t.uid === resolvedTarget.minionUid)) {
+      emitLog(state, `${attacker.name} precisa atacar ${taunts[0].name} (Provocação) primeiro.`);
+      return false;
+    }
   }
 
   if (resolvedTarget.type === "minion") {
@@ -302,6 +318,7 @@ export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}
   const rng = opts.rng ?? Math.random;
   state.turnStamp += 1;
   state.activeSide = side;
+  state.turnPhase = "main";
 
   const sunPaidOpening = !!p.sunPaidOpening;
   p.sunPaidOpening = false;
@@ -360,20 +377,27 @@ export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}
   grantTurnElixir(state, p, false);
 }
 
+/**
+ * Entra na fase de ataques do turno ativo: cartas e poder travam e a
+ * estrutura anã resolve uma vez, antes de qualquer ataque. Retorna se a
+ * estrutura ativou. Idempotente dentro do mesmo turno.
+ */
 export function startAttackPhase(state: GameState, side: Side, opts: EngineOptions = {}): boolean {
   const p = playerOf(state, side);
-  if (state.over || p.attackStartedStamp === state.turnStamp) return false;
+  if (state.over) return false;
+  state.turnPhase = "attacks";
+  if (p.attackStartedStamp === state.turnStamp) return false;
   p.attackStartedStamp = state.turnStamp;
+  emitLog(state, `⚔️ Fase de ataques de ${sideName(state, p)}: escolha os alvos dos capangas prontos.`);
   if (!p.structure) return false;
   return activateStructure(state, p, "início da fase de ataques", 1, opts.rng ?? Math.random);
 }
 
 /**
- * Fase de ataques (desenho original): ao encerrar o turno, a estrutura
- * resolve primeiro e cada capanga pronto que o jogador não usou ataca um
- * alvo válido aleatório — Provocação primeiro, defensores protegem o herói,
- * ataque direto ao herói só sem defensores (ou com bypass ativo).
- * Retorna quantos ataques automáticos aconteceram.
+ * Conclui a fase de ataques: cada capanga pronto que o jogador não usou
+ * manualmente ataca um alvo válido aleatório — Provocação primeiro,
+ * defensores protegem o herói, ataque direto ao herói só sem defensores
+ * (ou com bypass ativo). Retorna quantos ataques automáticos aconteceram.
  */
 export function resolveAttackPhase(state: GameState, side: Side, opts: EngineOptions = {}): number {
   const p = playerOf(state, side);
@@ -411,6 +435,7 @@ export function resolveAttackPhase(state: GameState, side: Side, opts: EngineOpt
 
 export function endTurn(state: GameState, side: Side): void {
   const p = playerOf(state, side);
+  state.turnPhase = "main";
   if (p.structure && p.board.some((m) => m.structRepairEnd && m.hp > 0)) {
     restoreStructure(state, p, 1, "Guardião do Cofre (fim do turno)");
   }

@@ -95,7 +95,9 @@ describe("P2.1 BattleController", () => {
       battle.playHandCard(idx);
     }
 
-    // Passar turno roda IA e avança o relógio de volta para o jogador
+    // Encerrar abre a fase de ataques (turno não passa); concluir roda a IA
+    expect(battle.passTurn()).toBe(true);
+    expect(battle.getSnapshot().turnPhase).toBe("attacks");
     expect(battle.passTurn()).toBe(true);
     snap = battle.getSnapshot();
     expect(snap.phase).toBe("player");
@@ -117,7 +119,8 @@ describe("P2.1 BattleController", () => {
     for (let round = 0; round < 6; round++) {
       const snap = battle.getSnapshot();
       if (snap.phase !== "player" || snap.state!.over) break;
-      expect(battle.passTurn()).toBe(true);
+      expect(battle.passTurn()).toBe(true); // encerrar -> fase de ataques
+      expect(battle.passTurn()).toBe(true); // concluir -> IA joga
     }
 
     const snap = battle.getSnapshot();
@@ -140,7 +143,8 @@ describe("P2.1 BattleController", () => {
         { aiDelayMs: 400, rng: () => 0.5 },
       );
 
-      battle.passTurn();
+      battle.passTurn(); // encerrar -> fase de ataques
+      battle.passTurn(); // concluir -> IA pensando
       expect(battle.getSnapshot().phase).toBe("ai-thinking");
 
       // Abre pausa antes do timer da IA disparar
@@ -217,6 +221,10 @@ describe("P2.1 BattleController", () => {
       tempMoon: null,
     });
 
+    // Ataque só na fase de ataques: encerrar primeiro, depois escolher alvo.
+    expect(battle.selectTargetMinion("ally", 999)).toBe(false);
+    expect(battle.passTurn()).toBe(true);
+    expect(battle.getSnapshot().turnPhase).toBe("attacks");
     expect(battle.selectTargetMinion("ally", 999)).toBe(true);
     expect(battle.attackEnemyHero()).toBe(true);
 
@@ -230,7 +238,7 @@ describe("P2.1 BattleController", () => {
     audio.destroy();
   });
 
-  it("encerrar turno dispara a fase de ataques antes de passar para a IA", () => {
+  it("encerrar abre a fase de ataques e concluir faz os não usados atacarem antes da IA", () => {
     const { battle, audio } = makeDeps();
     battle.startMatch(
       { mode: "ai", faction: "elf", heroId: "sylvaris", difficulty: "facil" },
@@ -243,6 +251,12 @@ describe("P2.1 BattleController", () => {
     st.player.board.push(readyMinion(900, 4, 10) as never);
     const aiHpBefore = st.ai.hp;
 
+    // Encerrar: entra na fase de ataques, turno ainda é do jogador, sem dano ainda.
+    expect(battle.passTurn()).toBe(true);
+    expect(battle.getSnapshot().turnPhase).toBe("attacks");
+    expect(battle.getSnapshot().phase).toBe("player");
+    expect(defender.hp).toBe(10);
+    // Concluir: não usado ataca o defensor automaticamente e o turno passa.
     expect(battle.passTurn()).toBe(true);
 
     const snap = battle.getSnapshot();

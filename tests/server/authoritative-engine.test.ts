@@ -148,8 +148,33 @@ describe("P2.5 Servidor Autoritativo Puro (src/server/)", () => {
       applyMatchIntent(match, "guest-b", { type: "passTurn" }),
     ).toThrowError(/turno/);
 
-    // Host passa o turno -> Convidado começa em Dia 1 · 06:00 com 6 cartas
-    match = applyMatchIntent(match, "host-a", { type: "passTurn" });
+    // Host não conclui sem encerrar: ataque/concluir na fase principal é rejeitado
+    expect(() =>
+      applyMatchIntent(match, "host-a", { type: "concludeAttacks" }),
+    ).toThrowError(/fase de ataques/);
+    expect(() =>
+      applyMatchIntent(match, "host-a", {
+        type: "attack",
+        attackerUid: 1,
+        target: { type: "hero" },
+      }),
+    ).toThrowError(/fase de ataques/);
+
+    // Host encerra -> fase de ataques (turno continua do host, cartas travadas)
+    match = applyMatchIntent(match, "host-a", { type: "startAttackPhase" });
+    expect(match.activeRole).toBe("host");
+    expect(match.state?.turnPhase).toBe("attacks");
+    expect(projectPublicView(match).turnPhase).toBe("attacks");
+    expect(() =>
+      applyMatchIntent(match, "host-a", { type: "playCard", handIndex: 0 }),
+    ).toThrowError(/Fase de ataques/);
+    expect(() =>
+      applyMatchIntent(match, "host-a", { type: "useHeroPower" }),
+    ).toThrowError(/Fase de ataques/);
+
+    // Host conclui -> Convidado começa em Dia 1 · 06:00 com 6 cartas
+    match = applyMatchIntent(match, "host-a", { type: "concludeAttacks" });
+    expect(match.state?.turnPhase).toBe("main");
     expect(match.activeRole).toBe("guest");
     expect(match.state?.hour).toBe(6);
     expect(match.state?.ai.hand).toHaveLength(6);
@@ -165,8 +190,9 @@ describe("P2.5 Servidor Autoritativo Puro (src/server/)", () => {
       expect(match.state!.ai.board.length).toBeGreaterThanOrEqual(1);
     }
 
-    // Convidado passa turno -> endsRound=true avança relógio 06h -> 09h e Host compra 1 carta
-    match = applyMatchIntent(match, "guest-b", { type: "passTurn" });
+    // Convidado encerra e conclui -> endsRound avança relógio 06h -> 09h e Host compra
+    match = applyMatchIntent(match, "guest-b", { type: "startAttackPhase" });
+    match = applyMatchIntent(match, "guest-b", { type: "concludeAttacks" });
     expect(match.activeRole).toBe("host");
     expect(match.state?.hour).toBe(9);
 

@@ -1,4 +1,4 @@
-import type { GameState, PlayerState } from "@engine/types";
+import type { GameState, PlayerState, TurnPhase } from "@engine/types";
 import type { FactionId } from "@factions/types";
 import {
   createAuthoritativePvpClient,
@@ -33,6 +33,7 @@ export interface PvpWireState {
   hour: number;
   turnCount: number;
   turnStamp: number;
+  turnPhase?: TurnPhase;
   uidCounter: number;
   midnightWarnedDay: number;
   host: PlayerState;
@@ -133,6 +134,7 @@ export function buildPvpSnapshot(
     hour: state.hour,
     turnCount: state.turnCount,
     turnStamp: state.turnStamp,
+    turnPhase: state.turnPhase,
     uidCounter: state.uidCounter,
     midnightWarnedDay: state.midnightWarnedDay,
     host: hostPlayer,
@@ -177,6 +179,7 @@ export function adoptPvpSnapshot(
     started: true,
     turnStamp: wire.turnStamp,
     activeSide: wire.activeRole === myRole ? "player" : "ai",
+    turnPhase: wire.turnPhase === "attacks" ? "attacks" : "main",
     difficulty: "medio",
     tutorial: false,
     pvp: true,
