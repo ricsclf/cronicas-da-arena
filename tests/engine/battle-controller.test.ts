@@ -90,6 +90,31 @@ describe("P2.1 BattleController", () => {
     audio.destroy();
   });
 
+  it("IA recebe elixir/compra a cada turno e continua jogando capangas", () => {
+    const { battle, audio } = makeDeps();
+    battle.startMatch(
+      { mode: "ai", faction: "elf", heroId: "sylvaris", difficulty: "medio" },
+      { aiDelayMs: 0, rng: () => 0.42 },
+    );
+
+    // Várias rodadas só passando o turno: a IA precisa encher o campo.
+    for (let round = 0; round < 6; round++) {
+      const snap = battle.getSnapshot();
+      if (snap.phase !== "player" || snap.state!.over) break;
+      expect(battle.passTurn()).toBe(true);
+    }
+
+    const snap = battle.getSnapshot();
+    // Elixir da IA foi concedido mais de uma vez (turnsTaken avança) e ela
+    // invocou capangas além do que os 2 de elixir de abertura permitiriam.
+    expect(snap.state!.ai.turnsTaken).toBeGreaterThanOrEqual(4);
+    const aiSummons = snap.combatLog.filter((l) => l.includes("invocou")).length;
+    expect(aiSummons).toBeGreaterThanOrEqual(3);
+
+    battle.resetMatch();
+    audio.destroy();
+  });
+
   it("suspende execução da IA quando pausado e retoma ao despausar", () => {
     vi.useFakeTimers();
     try {
