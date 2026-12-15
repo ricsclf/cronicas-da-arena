@@ -370,9 +370,8 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     fullBodySrc: "/assets/editorial/hero-noctis.webp",
     thumbSrc: "/assets/editorial/hero-noctis.webp",
     portraitSrc: "/assets/editorial/hero-noctis.webp",
-    artStatus: "Temporária (teste)",
-    artNote:
-      "Arte temporária gerada para teste interno (/assets/editorial/hero-noctis.webp); substituir quando a identidade visual definitiva for produzida.",
+    artStatus: "Aprovada",
+    artNote: "Retrato Eteriano aprovado para Arconte Noctis.",
     encyclopedia: {
       canonId: "civ-eterianos",
       repoPath: "lore/civilizacoes/civ-eterianos.md",
@@ -396,9 +395,8 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     fullBodySrc: "/assets/editorial/hero-dracula.webp",
     thumbSrc: "/assets/editorial/hero-dracula.webp",
     portraitSrc: "/assets/editorial/hero-dracula.webp",
-    artStatus: "Temporária (teste)",
-    artNote:
-      "Arte temporária gerada para teste interno (/assets/editorial/hero-dracula.webp); substituir quando a identidade visual definitiva for produzida.",
+    artStatus: "Aprovada",
+    artNote: "Retrato Eteriano aprovado para Vesperion, Portador da Brecha.",
     encyclopedia: {
       canonId: "civ-eterianos",
       repoPath: "lore/civilizacoes/civ-eterianos.md",
