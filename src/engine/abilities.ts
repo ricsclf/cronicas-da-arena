@@ -576,6 +576,8 @@ export function resolveBattlecry(
     return;
   }
 
+  // Grito visível na tela (não só no log): o jogador precisa ver que ativou.
+  emitToast(state, `📣 Grito de Guerra de ${m.name}${card.text ? `: ${card.text}` : ""}`);
   p.bcThisTurn += 1;
   if (!state._replayingBC) {
     p.bcEvents.push({ defId: card.id, stamp: state.turnStamp });
