@@ -1006,6 +1006,12 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           publishPvpSnapshot(null, { kind: "attack", detail: "hero" });
         }
         emit();
+      } else {
+        toast.show(
+          "Não dá para atacar o herói agora — capangas defensores (Provocação) precisam cair primeiro.",
+          "warn",
+        );
+        emit();
       }
       return ok;
     },

@@ -114,12 +114,16 @@ export function BattleScreen() {
   const vfxQuality = useSyncExternalStore(visualPrefsService.subscribe, visualPrefsService.getSnapshot);
   const [logOpen, setLogOpen] = useState(false);
   const [inspectedCard, setInspectedCard] = useState<CardDef | null>(null);
+  // Carta da mão aberta em preview: clique NUNCA joga direto, só confirmação.
+  const [handPreview, setHandPreview] = useState<{ index: number; cardId: string } | null>(null);
+  const [heroPowerPreview, setHeroPowerPreview] = useState(false);
   const clockRef = useRef<HTMLDivElement | null>(null);
 
   function inspectMinion(m: MinionInstance) {
     const base = editorialService.getCardPresentation(m.defId);
     if (base) {
-      setInspectedCard(base);
+      // Atributos atuais em campo (buffs/dano), não os impressos na carta.
+      setInspectedCard({ ...base, atk: m.atk, def: m.def, hp: m.hp });
       return;
     }
     const notes = [
@@ -137,7 +141,7 @@ export function BattleScreen() {
       cost: m.cost,
       atk: m.atk,
       def: m.def,
-      hp: m.maxHp,
+      hp: m.hp,
       text: notes || "Unidade invocada em combate.",
       artPath: editorialService.getUnitArtPath(m),
     });
@@ -188,6 +192,30 @@ export function BattleScreen() {
           : battle.phase === "remote-waiting"
             ? "Aguardando jogada do oponente na sala PvP..."
             : null;
+
+  const previewCard =
+    handPreview && state.player.hand[handPreview.index]?.id === handPreview.cardId
+      ? state.player.hand[handPreview.index]
+      : null;
+  const previewPresented = previewCard
+    ? editorialService.getCardPresentation(previewCard) ?? previewCard
+    : null;
+  const previewBoardFull =
+    previewCard?.kind === "minion" &&
+    (previewCard.bc === "infiltrate" ? state.ai.board.length >= 4 : state.player.board.length >= 4);
+  const previewBlockReason = !previewCard
+    ? null
+    : state.over
+      ? "A partida terminou."
+      : !isPlayerTurn
+        ? "Aguarde o seu turno para jogar esta carta."
+        : pt
+          ? "Escolha primeiro o alvo do efeito pendente."
+          : !canAfford(state.player, previewCard)
+            ? `Elixir insuficiente: custa ${previewCard.cost}, você tem ${state.player.elixir}.`
+            : previewBoardFull
+              ? "Campo cheio (máximo 4 capangas)."
+              : null;
 
   const enemyHeroFx = battle.floatingFx.filter((f) => f.target === "enemy-hero");
   const playerHeroFx = battle.floatingFx.filter((f) => f.target === "player-hero");
@@ -410,7 +438,11 @@ export function BattleScreen() {
               .join(" ")}
             disabled={!isPlayerTurn || state.player.heroPowerUsed || state.player.elixir < playerHero.powerCost}
             title={playerHero.powerText}
-            onClick={() => battleController.triggerHeroPower()}
+            onClick={() =>
+              battle.heroPowerTargeting
+                ? battleController.triggerHeroPower()
+                : setHeroPowerPreview(true)
+            }
           >
             <strong style={{ color: "var(--gold-highlight)" }}>
               {playerHero.powerName.split("—")[0]?.trim()} · {playerHero.powerCost}💧
@@ -444,20 +476,19 @@ export function BattleScreen() {
                 className={`g5c-hand-card ${playable ? "is-playable" : "is-cant-afford"}`.trim()}
                 role="button"
                 tabIndex={0}
-                onClick={() => playable ? battleController.playHandCard(idx) : setInspectedCard(presented)}
+                onClick={() => setHandPreview({ index: idx, cardId: card.id })}
                 onContextMenu={(e) => {
                   e.preventDefault();
-                  setInspectedCard(presented);
+                  setHandPreview({ index: idx, cardId: card.id });
                 }}
                 onKeyDown={(e) => {
                   if (e.target !== e.currentTarget) return;
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    if (playable) battleController.playHandCard(idx);
-                    else setInspectedCard(presented);
+                    setHandPreview({ index: idx, cardId: card.id });
                   }
                 }}
-                title={`${presented.name} — Botão direito ou ? para detalhes`}
+                title={`${presented.name} — Clique para ver a carta e confirmar`}
               >
                 <div className="g5c-hand-card-art">
                   <img
@@ -466,7 +497,7 @@ export function BattleScreen() {
                   />
                   <span className="g5c-card-cost">{card.cost}</span>
                 </div>
-                <div className="g5c-hand-card-name" title="Ver detalhes" onClick={(e) => { e.stopPropagation(); setInspectedCard(presented); }}>{presented.name}</div>
+                <div className="g5c-hand-card-name" title="Ver detalhes" onClick={(e) => { e.stopPropagation(); setHandPreview({ index: idx, cardId: card.id }); }}>{presented.name}</div>
                 <div className="g5c-hand-card-foot">
                   <span>
                     {card.kind === "minion"
@@ -479,7 +510,7 @@ export function BattleScreen() {
                     aria-label={`Detalhes de ${presented.name}`}
                     onClick={(e) => {
                       e.stopPropagation();
-                      setInspectedCard(presented);
+                      setHandPreview({ index: idx, cardId: card.id });
                     }}
                   >
                     ?
@@ -534,6 +565,55 @@ export function BattleScreen() {
       )}
 
       <CardInspectModal card={inspectedCard} onClose={() => setInspectedCard(null)} />
+
+      <CardInspectModal
+        card={previewPresented}
+        onClose={() => setHandPreview(null)}
+        action={
+          previewCard && handPreview
+            ? {
+                label:
+                  previewCard.kind === "minion"
+                    ? `Jogar por ${previewCard.cost} de elixir`
+                    : `Conjurar por ${previewCard.cost} de elixir`,
+                disabled: Boolean(previewBlockReason),
+                hint: previewBlockReason ?? undefined,
+                onConfirm: () => {
+                  if (battleController.playHandCard(handPreview.index)) {
+                    setHandPreview(null);
+                  }
+                },
+              }
+            : null
+        }
+      />
+
+      <Modal
+        open={heroPowerPreview}
+        title={playerHero.powerName}
+        onClose={() => setHeroPowerPreview(false)}
+      >
+        <p className="g5c-modal-copy">{playerHero.powerText}</p>
+        <p className="g5c-modal-copy">
+          Custo: {playerHero.powerCost} de elixir
+          {heroPowerUsesTarget ? " · Depois de ativar, clique no capanga alvo." : ""}
+        </p>
+        <div className="g5c-modal-actions">
+          <Button variant="ghost" onClick={() => setHeroPowerPreview(false)}>
+            Cancelar
+          </Button>
+          <Button
+            variant="gold"
+            data-testid="hero-power-confirm"
+            onClick={() => {
+              setHeroPowerPreview(false);
+              battleController.triggerHeroPower();
+            }}
+          >
+            Ativar poder
+          </Button>
+        </div>
+      </Modal>
 
       <Modal
         open={battle.phase === "over"}

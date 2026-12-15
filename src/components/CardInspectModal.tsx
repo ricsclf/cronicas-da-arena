@@ -3,19 +3,29 @@ import { editorialService } from "@editorial/service";
 import type { CardAuditEntry, CardEditorialMeta, EditorialCardDef } from "@editorial/types";
 import { ArcaneCard } from "@components/ArcaneCard";
 import { Badge } from "@components/Badge";
+import { Button } from "@components/Button";
 import { Modal } from "@components/Modal";
 import { cardRarity, RARITY_INFO } from "@services/progression";
+
+export interface CardInspectAction {
+  label: string;
+  disabled?: boolean;
+  hint?: string;
+  onConfirm: () => void;
+}
 
 export interface CardInspectModalProps {
   card: CardDef | EditorialCardDef | null;
   onClose: () => void;
+  /** Quando presente (carta da mão), mostra confirmar/cancelar. Sem ação = só leitura. */
+  action?: CardInspectAction | null;
 }
 
 function isEditorialCard(card: CardDef | EditorialCardDef): card is EditorialCardDef {
   return "editorial" in card && Boolean((card as EditorialCardDef).editorial);
 }
 
-export function CardInspectModal({ card, onClose }: CardInspectModalProps) {
+export function CardInspectModal({ card, onClose, action }: CardInspectModalProps) {
   const presented: EditorialCardDef | CardDef | null = card
     ? isEditorialCard(card)
       ? card
@@ -54,6 +64,29 @@ export function CardInspectModal({ card, onClose }: CardInspectModalProps) {
               <strong>Taxonomia:</strong> {audit.taxonomy.speciesOrigin} ·{" "}
               {audit.taxonomy.politicalFaction} ·{" "}
               {audit.taxonomy.institution} ({audit.taxonomy.era})
+            </div>
+          )}
+
+          {action && (
+            <div className="g5c-modal-actions" style={{ flexDirection: "column", alignItems: "stretch", gap: 8 }}>
+              {action.hint && (
+                <p className="g5c-modal-copy" style={{ margin: 0, textAlign: "center" }}>
+                  {action.hint}
+                </p>
+              )}
+              <div style={{ display: "flex", gap: 8, justifyContent: "center" }}>
+                <Button variant="ghost" onClick={onClose} data-testid="inspect-cancel">
+                  Cancelar
+                </Button>
+                <Button
+                  variant="gold"
+                  disabled={action.disabled}
+                  onClick={action.onConfirm}
+                  data-testid="inspect-confirm-play"
+                >
+                  {action.label}
+                </Button>
+              </div>
             </div>
           )}
 
