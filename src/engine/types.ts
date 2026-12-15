@@ -2,6 +2,9 @@ import type { CardDef, DifficultyId, FactionId } from "@factions/types";
 
 export type Side = "player" | "ai";
 
+/** Fase do turno ativo: principal (cartas/poder) ou ataques (só ataques). */
+export type TurnPhase = "main" | "attacks";
+
 export type TimePhase = "midnight" | "predawn" | "dawn" | "day" | "dusk" | "twilight";
 
 export type StructureKind = "tower" | "forge" | "ballista";
@@ -196,6 +199,7 @@ export interface GameState {
   started: boolean;
   turnStamp: number;
   activeSide: Side;
+  turnPhase: TurnPhase;
   difficulty: DifficultyId;
   tutorial: boolean;
   tutorialPhase?: 1 | 2 | 3 | 4;

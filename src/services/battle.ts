@@ -18,6 +18,7 @@ import {
   type GameResult,
   type GameState,
   type Rng,
+  type TurnPhase,
 } from "@engine/index";
 import type { CardDef, FactionId } from "@factions/types";
 import { editorialService } from "@editorial/service";
@@ -60,6 +61,8 @@ export interface BattleSnapshot {
   matchInfo: ActiveMatchInfo | null;
   state: GameState | null;
   phase: BattlePhase;
+  /** Fase do turno do jogador: principal ou ataques. */
+  turnPhase: TurnPhase;
   paused: boolean;
   pvpRole: PvpRole | null;
   selectedAttackerUid: number | null;
@@ -161,6 +164,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       matchInfo,
       state,
       phase,
+      turnPhase: state?.turnPhase === "attacks" ? "attacks" : "main",
       paused,
       pvpRole,
       selectedAttackerUid,
@@ -513,6 +517,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       started: true,
       turnStamp: view.turnCount,
       activeSide: view.isMyTurn ? "player" : "ai",
+      turnPhase: view.turnPhase,
       difficulty: "medio",
       tutorial: false,
       pvp: true,
@@ -556,8 +561,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
 
     state = buildDisplayStateFromAuthoritative(view);
     combatLog = view.log.map((line) => editorialService.translateCombatText(line));
-    if (!view.isMyTurn || view.over) {
+    if (!view.isMyTurn || view.over || view.turnPhase !== "attacks") {
       selectedAttackerUid = null;
+    }
+    if (!view.isMyTurn || view.over || view.turnPhase === "attacks") {
       heroPowerTargeting = false;
     }
 
@@ -740,6 +747,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
 
     playHandCard(handIndex: number): boolean {
       if (!state || state.over || phase !== "player") return false;
+      if (state.turnPhase === "attacks") {
+        toast.show("Fase de ataques: cartas travadas. Escolha os alvos ou conclua os ataques.", "warn");
+        return false;
+      }
       if (state.pendingTarget) {
         toast.show(
           editorialService.translateCombatText(
@@ -796,6 +807,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
 
     triggerHeroPower(): boolean {
       if (!state || state.over || phase !== "player") return false;
+      if (state.turnPhase === "attacks") {
+        toast.show("Fase de ataques: poder de herói travado.", "warn");
+        return false;
+      }
       if (state.pendingTarget) {
         toast.show("Conclua a escolha de alvo atual primeiro.", "warn");
         return false;
@@ -943,9 +958,6 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
             target: { type: "minion", minionUid: uid },
           });
         }
-        if (state.player.attackStartedStamp !== state.turnStamp) {
-          startAttackPhase(state, "player", { rng });
-        }
         const ok = performAttack(state, "player", selectedAttackerUid, {
           type: "minion",
           minionUid: uid,
@@ -968,6 +980,13 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       if (side === "ally") {
         const unit = state.player.board.find((m) => m.uid === uid);
         if (!unit) return false;
+        if (state.turnPhase !== "attacks") {
+          toast.show(
+            "Ataques só na fase de ataques: encerre o turno primeiro.",
+            "info",
+          );
+          return false;
+        }
         if (!unit.canAttack) {
           toast.show(`${unit.name} ainda não pode atacar neste turno.`, "info");
           return false;
@@ -983,6 +1002,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
 
     attackEnemyHero(): boolean {
       if (!state || state.over || phase !== "player" || selectedAttackerUid === null) return false;
+      if (state.turnPhase !== "attacks") return false;
       if (state.pendingTarget || heroPowerTargeting) return false;
 
       if (sendIntentCb) {
@@ -995,9 +1015,6 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         });
       }
 
-      if (state.player.attackStartedStamp !== state.turnStamp) {
-        startAttackPhase(state, "player", { rng });
-      }
       const ok = performAttack(state, "player", selectedAttackerUid, { type: "hero" });
       selectedAttackerUid = null;
       if (ok) {
@@ -1025,6 +1042,14 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       emit();
     },
 
+    /**
+     * Botão de turno em duas etapas (desenho original):
+     * 1) fase principal -> "Encerrar turno" abre a fase de ataques
+     *    (estrutura resolve, cartas/poder travam, turno NÃO passa);
+     * 2) fase de ataques -> "Concluir ataques — passar turno" faz os
+     *    prontos não usados atacarem alvo válido aleatório e só então
+     *    passa o turno para a IA/PvP.
+     */
     passTurn(): boolean {
       if (!state || state.over || phase !== "player") return false;
       if (state.pendingTarget) {
@@ -1032,17 +1057,42 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         return false;
       }
 
+      if (state.turnPhase !== "attacks") {
+        selectedAttackerUid = null;
+        heroPowerTargeting = false;
+        if (sendIntentCb) {
+          return dispatchAuthoritativeIntent({ type: "startAttackPhase" });
+        }
+        startAttackPhase(state, "player", { rng });
+        audio.playCue("click");
+        const events = drainEvents(state);
+        processEvents(events);
+        if (state.over) {
+          if (state.pvp) publishPvpSnapshot(null, { kind: "endTurn", detail: "over" });
+          emit();
+          return true;
+        }
+        if (state.pvp) {
+          publishPvpSnapshot(null, { kind: "attackPhase", detail: pvpRole ?? "player" });
+        }
+        toast.show(
+          "Fase de ataques: clique num capanga pronto e depois no alvo. Concluir ataques passa o turno.",
+          "info",
+        );
+        emit();
+        return true;
+      }
+
       if (sendIntentCb) {
         selectedAttackerUid = null;
         heroPowerTargeting = false;
-        return dispatchAuthoritativeIntent({ type: "passTurn" });
+        return dispatchAuthoritativeIntent({ type: "concludeAttacks" });
       }
 
       selectedAttackerUid = null;
       heroPowerTargeting = false;
 
-      // Fase de ataques antes de passar: capangas prontos não usados
-      // atacam alvo válido; só depois o turno vai para a IA/PvP.
+      // Concluir: prontos não usados atacam alvo válido aleatório.
       resolveAttackPhase(state, "player", { rng });
 
       endTurn(state, "player");

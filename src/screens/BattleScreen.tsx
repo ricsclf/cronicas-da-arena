@@ -171,21 +171,32 @@ export function BattleScreen() {
     playerHero.power === "lunaAmbush";
 
   const isPlayerTurn = battle.phase === "player" && !state.over;
+  const inAttackPhase = isPlayerTurn && battle.turnPhase === "attacks";
   const midnightOn = isMidnightWindow(state);
+  // Provocação primeiro; herói só sem defensores (ou bypass ativo).
+  const enemyTaunts = state.ai.board.filter((m) => m.taunt);
+  const bypassActive = state.player.bypassMinionsTurn === state.turnStamp;
 
   const enemyHeroAttackable =
-    isPlayerTurn &&
+    inAttackPhase &&
     battle.selectedAttackerUid !== null &&
     !pt &&
-    !battle.heroPowerTargeting;
+    !battle.heroPowerTargeting &&
+    (state.ai.board.length === 0 || bypassActive);
 
   const contextualPrompt = pt
     ? `${editorialService.translateCombatText(pt.label)}: ${editorialService.translateCombatText(pt.hint || "Clique em um capanga válido.")}`
     : battle.heroPowerTargeting
       ? `Alvo de ${playerHero.powerName}: clique no capanga desejado.`
       : battle.selectedAttackerUid !== null
-        ? "Atacante selecionado: clique em um capanga inimigo ou no herói adversário."
-        : battle.phase === "ai-thinking"
+        ? enemyTaunts.length && !bypassActive
+          ? "Atacante selecionado: Provocação em campo — clique no capanga com 🛡."
+          : state.ai.board.length > 0 && !bypassActive
+            ? "Atacante selecionado: clique num capanga inimigo (defensores protegem o herói)."
+            : "Atacante selecionado: clique num capanga inimigo ou no herói adversário."
+        : inAttackPhase
+          ? "Fase de ataques: clique num capanga pronto e depois no alvo — ou conclua os ataques."
+          : battle.phase === "ai-thinking"
           ? battle.paused
             ? "Partida pausada aguardando retomada..."
             : "Turno do adversário em andamento..."
@@ -209,7 +220,9 @@ export function BattleScreen() {
       ? "A partida terminou."
       : !isPlayerTurn
         ? "Aguarde o seu turno para jogar esta carta."
-        : pt
+        : inAttackPhase
+          ? "Fase de ataques: cartas travadas até o próximo turno."
+          : pt
           ? "Escolha primeiro o alvo do efeito pendente."
           : !canAfford(state.player, previewCard)
             ? `Elixir insuficiente: custa ${previewCard.cost}, você tem ${state.player.elixir}.`
@@ -328,7 +341,11 @@ export function BattleScreen() {
                   isPlayerTurn &&
                     ((pt && pt.side === "enemy" && targetActionEligible(pt, m, state.ai)) ||
                       (battle.heroPowerTargeting && playerHero.power === "draculaDrain") ||
-                      (battle.selectedAttackerUid !== null && !pt && !battle.heroPowerTargeting)),
+                      (inAttackPhase &&
+                        battle.selectedAttackerUid !== null &&
+                        !pt &&
+                        !battle.heroPowerTargeting &&
+                        (bypassActive || enemyTaunts.length === 0 || m.taunt))),
                 );
                 return (
                   <UnitCard
@@ -385,7 +402,7 @@ export function BattleScreen() {
                     isSelected={battle.selectedAttackerUid === m.uid}
                     isTargetable={targetable}
                     fxItems={battle.floatingFx.filter((f) => f.target === "minion" && f.uid === m.uid)}
-                    onClick={() => targetable || (isPlayerTurn && m.canAttack && !pt && !battle.heroPowerTargeting) || battle.selectedAttackerUid === m.uid ? battleController.selectTargetMinion("ally", m.uid) : inspectMinion(m)}
+                    onClick={() => targetable || (inAttackPhase && m.canAttack && !pt && !battle.heroPowerTargeting) || battle.selectedAttackerUid === m.uid ? battleController.selectTargetMinion("ally", m.uid) : inspectMinion(m)}
                     onInspect={() => inspectMinion(m)}
                   />
                 );
@@ -436,7 +453,7 @@ export function BattleScreen() {
             ]
               .filter(Boolean)
               .join(" ")}
-            disabled={!isPlayerTurn || state.player.heroPowerUsed || state.player.elixir < playerHero.powerCost}
+            disabled={!isPlayerTurn || inAttackPhase || state.player.heroPowerUsed || state.player.elixir < playerHero.powerCost}
             title={playerHero.powerText}
             onClick={() =>
               battle.heroPowerTargeting
@@ -448,13 +465,15 @@ export function BattleScreen() {
               {playerHero.powerName.split("—")[0]?.trim()} · {playerHero.powerCost}💧
             </strong>
             <span style={{ opacity: 0.85 }}>
-              {state.player.heroPowerUsed
-                ? "Usado neste turno"
+              {inAttackPhase
+                ? "Travado na fase de ataques"
+                : state.player.heroPowerUsed
+                  ? "Usado neste turno"
                 : battle.heroPowerTargeting
                   ? "Selecione alvo"
-                  : heroPowerUsesTarget
-                    ? "Ativar (escolher alvo)"
-                    : "Ativar Poder"}
+                    : heroPowerUsesTarget
+                      ? "Ativar (escolher alvo)"
+                      : "Ativar Poder"}
             </span>
           </button>
         </div>
@@ -466,7 +485,7 @@ export function BattleScreen() {
             const boardFull =
               card.kind === "minion" &&
               (card.bc === "infiltrate" ? state.ai.board.length >= 4 : state.player.board.length >= 4);
-            const playable = isPlayerTurn && affordable && !boardFull && !pt;
+            const playable = isPlayerTurn && !inAttackPhase && affordable && !boardFull && !pt;
             return (
               <div
                 key={`${card.id}-${idx}`}
@@ -534,11 +553,13 @@ export function BattleScreen() {
           >
             <img src="/assets/ui/ui-hourglass-icon.png" alt="" />
             <span>
-              {isPlayerTurn
-                ? "Encerrar turno · ⚔️ Atacar"
-                : battle.phase === "remote-waiting"
-                  ? "Vez do Oponente"
-                  : "Vez da IA..."}
+              {inAttackPhase
+                ? "Concluir ataques — passar turno"
+                : isPlayerTurn
+                  ? "Encerrar turno · ⚔️ Fase de ataques"
+                  : battle.phase === "remote-waiting"
+                    ? "Vez do Oponente"
+                    : "Vez da IA..."}
             </span>
           </button>
         </div>

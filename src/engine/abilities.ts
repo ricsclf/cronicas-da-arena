@@ -1803,6 +1803,8 @@ export function useHeroPower(
   opts: EngineOptions = {}
 ): boolean {
   if (state.over || p.heroPowerUsed) return false;
+  // Fase de ataques: poder de herói travado (só ataques acontecem).
+  if (state.turnPhase === "attacks") return false;
   state._spellDmg = false;
   const foe = foeOf(state, p.side);
   const hero = heroOf(p);

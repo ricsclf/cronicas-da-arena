@@ -1,5 +1,5 @@
 import type { CardDef, FactionId } from "@factions/types";
-import type { GameState, MinionInstance, PendingTarget, StructureState } from "@engine/types";
+import type { GameState, MinionInstance, PendingTarget, StructureState, TurnPhase } from "@engine/types";
 import type { PvpRole } from "@multiplayer/pvp";
 
 export type MatchIntent =
@@ -7,6 +7,9 @@ export type MatchIntent =
   | { type: "selectTarget"; side: "ally" | "enemy"; uid: number }
   | { type: "attack"; attackerUid: number; target: { type: "hero" } | { type: "minion"; minionUid: number } }
   | { type: "useHeroPower"; targetUid?: number }
+  | { type: "startAttackPhase" }
+  | { type: "concludeAttacks" }
+  /** Compatibilidade: equivale a concludeAttacks (exige fase de ataques). */
   | { type: "passTurn" }
   | { type: "abandon" }
   | { type: "requestRematch" };
@@ -89,6 +92,7 @@ export interface AuthoritativePublicView {
   day: number;
   hour: number;
   turnCount: number;
+  turnPhase: TurnPhase;
   over: boolean;
   winnerUid: string | null;
   rematch: { host: boolean; guest: boolean };

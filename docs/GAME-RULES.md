@@ -21,3 +21,6 @@ Toque no nome ou em ? para consultar uma carta mesmo sem elixir. A arte continua
 
 ## Composição imperial
 Na batalha, use o botão ? para inspecionar uma unidade. A mão exibe os nomes e permite rolagem lateral quando cheia. O astrolábio exibe a hora controlada pela partida.
+
+## Fase de ataques manual (2026-12-15)
+Na fase principal o jogador só joga cartas e usa o poder do herói; nenhum capanga ataca. "Encerrar turno" abre a fase de ataques: a estrutura anã resolve uma vez, cartas e poder travam, e o jogador escolhe atacante e alvo um por um (Provocação primeiro; herói só sem defensores ou com bypass; ataque duplo pode selecionar de novo). "Concluir ataques — passar turno" faz cada capanga pronto não usado atacar um alvo válido aleatório e só então passa o turno. Exemplo: capanga pronto sacrificado na fase principal não ataca; capanga usado manualmente não ataca de novo ao concluir. Vale para IA (ordem inalterada), PvP por snapshot e servidor autoritativo (intenções `startAttackPhase`, `attack`, `concludeAttacks`).

@@ -375,6 +375,9 @@ export function applyMatchIntent(
   const rng = makeSeededRng(priv);
 
   if (intent.type === "playCard") {
+    if (state.turnPhase === "attacks") {
+      throw new ServerActionError(409, "Fase de ataques: cartas travadas, escolha os alvos ou conclua os ataques.");
+    }
     if (priv.pendingTargetRole || state.pendingTarget) {
       throw new ServerActionError(409, "Finalize o alvo pendente antes de jogar outra carta.");
     }
@@ -442,12 +445,12 @@ export function applyMatchIntent(
     if (priv.pendingTargetRole || state.pendingTarget) {
       throw new ServerActionError(409, "Finalize o alvo pendente antes de atacar.");
     }
-    const ok = withActivePerspective(state, role, (oriented) => {
-      if (oriented.player.attackStartedStamp !== oriented.turnStamp) {
-        startAttackPhase(oriented, "player", { rng });
-      }
-      return performAttack(oriented, "player", intent.attackerUid, intent.target);
-    });
+    if (state.turnPhase !== "attacks") {
+      throw new ServerActionError(409, "Ataques só na fase de ataques: encerre o turno primeiro.");
+    }
+    const ok = withActivePerspective(state, role, (oriented) =>
+      performAttack(oriented, "player", intent.attackerUid, intent.target),
+    );
 
     if (!ok) {
       throw new ServerActionError(400, "Ataque inválido.");
@@ -465,6 +468,9 @@ export function applyMatchIntent(
   }
 
   if (intent.type === "useHeroPower") {
+    if (state.turnPhase === "attacks") {
+      throw new ServerActionError(409, "Fase de ataques: poder de herói travado.");
+    }
     if (priv.pendingTargetRole || state.pendingTarget) {
       throw new ServerActionError(409, "Finalize o alvo pendente antes de usar o poder.");
     }
@@ -499,9 +505,29 @@ export function applyMatchIntent(
     return priv;
   }
 
-  if (intent.type === "passTurn") {
+  if (intent.type === "startAttackPhase") {
+    if (priv.pendingTargetRole || state.pendingTarget) {
+      throw new ServerActionError(409, "Escolha o alvo pendente antes de encerrar o turno.");
+    }
+    if (state.turnPhase === "attacks") {
+      throw new ServerActionError(409, "A fase de ataques já começou.");
+    }
+    withActivePerspective(state, role, (oriented) => {
+      startAttackPhase(oriented, "player", { rng });
+    });
+    priv.lastAction = { kind: "attackPhase", detail: role, actorRole: role };
+    priv.v += 1;
+    appendDrainLogs(priv, state);
+    finalizeMatchOutcome(priv);
+    return priv;
+  }
+
+  if (intent.type === "concludeAttacks" || intent.type === "passTurn") {
     if (priv.pendingTargetRole || state.pendingTarget) {
       throw new ServerActionError(409, "Escolha o alvo pendente antes de passar o turno.");
+    }
+    if (state.turnPhase !== "attacks") {
+      throw new ServerActionError(409, "Encerre o turno para entrar na fase de ataques antes de concluir.");
     }
 
     withActivePerspective(state, role, (oriented) => {

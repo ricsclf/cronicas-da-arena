@@ -53,6 +53,9 @@ test.describe("Release Candidate MVP (Entrada principal / React)", () => {
     await expect(page.locator("body")).toContainText("Arconte Noctis");
     await expect(page.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 12:00");
 
+    // Encerrar turno abre a fase de ataques; concluir passa o turno.
+    await page.locator('[data-testid="battle-end-turn"]').click();
+    await expect(page.locator('[data-testid="battle-end-turn"]')).toContainText("Concluir ataques", { timeout: 10_000 });
     await page.locator('[data-testid="battle-end-turn"]').click();
     await expect(page.locator('[data-testid="battle-clock"]')).not.toContainText("Dia 1 · 12:00", { timeout: 10_000 });
     await expect(page.locator('[data-testid="battle-end-turn"]')).toBeEnabled({ timeout: 10_000 });
@@ -99,6 +102,9 @@ test.describe("Release Candidate MVP (Entrada principal / React)", () => {
     await expect(page.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 21:00");
     await assertNoOverflow();
 
+    // Encerrar turno abre a fase de ataques; concluir passa o turno.
+    await page.locator('[data-testid="battle-end-turn"]').click();
+    await expect(page.locator('[data-testid="battle-end-turn"]')).toContainText("Concluir ataques", { timeout: 10_000 });
     await page.locator('[data-testid="battle-end-turn"]').click();
     await expect(page.locator('[data-testid="battle-end-turn"]')).toBeEnabled({ timeout: 10_000 });
     await assertNoOverflow();

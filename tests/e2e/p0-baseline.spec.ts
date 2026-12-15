@@ -217,6 +217,9 @@ test.describe("Nova Arquitetura v2 (React Nativa sem Iframe + P1.2 Audio + P1.3 
       }
 
       // Passar Turno -> IA responde -> Relógio avança (06:00 -> 09:00+ se IA usar poder/feitiço de relógio)
+      // Encerrar turno abre a fase de ataques; concluir passa o turno.
+      await page.locator('[data-testid="battle-end-turn"]').click();
+      await expect(page.locator('[data-testid="battle-end-turn"]')).toContainText("Concluir ataques", { timeout: 10_000 });
       await page.locator('[data-testid="battle-end-turn"]').click();
       await expect(page.locator('[data-testid="battle-clock"]')).not.toContainText("Dia 1 · 06:00", { timeout: 10_000 });
       await expect(page.locator('[data-testid="battle-end-turn"]')).toBeEnabled({ timeout: 10_000 });

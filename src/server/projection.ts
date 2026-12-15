@@ -57,6 +57,7 @@ export function projectPublicView(priv: AuthoritativePrivateMatch): Authoritativ
     day: st ? st.day : 1,
     hour: st ? st.hour : 6,
     turnCount: st ? st.turnCount : 1,
+    turnPhase: st?.turnPhase === "attacks" ? "attacks" : "main",
     over: Boolean(st?.over),
     winnerUid: priv.winnerUid,
     rematch: {
