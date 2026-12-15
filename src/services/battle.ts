@@ -384,7 +384,13 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       return;
     }
     aiPendingWhilePaused = false;
-    runAiTurn(state, { rng, autoPickTargets: true });
+    // Inicia o turno da IA (compra, elixir do turno, reset de poder/ataques).
+    // Sem isto a IA ficava com o elixir de abertura para sempre e parava de
+    // jogar capangas depois do primeiro turno.
+    startTurn(state, "ai", { rng, autoPickTargets: true });
+    if (!state.over) {
+      runAiTurn(state, { rng, autoPickTargets: true });
+    }
     const events = drainEvents(state);
     processEvents(events);
     if (!state.over) {
