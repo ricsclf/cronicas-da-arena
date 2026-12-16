@@ -790,8 +790,8 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
       }
 
       const free = prog.freePulls[race] || 0;
-      const useFree = free >= count;
-      const cost = useFree ? 0 : count * 10;
+      const freeUsed = Math.min(free, count);
+      const cost = (count - freeUsed) * 10;
       if (prog.gold < cost) {
         return {
           ok: false,
@@ -800,8 +800,8 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
         };
       }
 
-      if (useFree) prog.freePulls[race] = free - count;
-      else prog.gold -= cost;
+      prog.freePulls[race] = free - freeUsed;
+      prog.gold -= cost;
 
       const heroId = SECOND_HERO_BY_FACTION[race];
       const poolForRarity = (rarity: CardRarity): Array<{ kind: "card"; card: CardDef } | { kind: "hero"; heroId: string }> => {

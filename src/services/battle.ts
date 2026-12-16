@@ -207,14 +207,24 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     burstKind = kind;
   }
 
+  let fxStagger = 0;
   function pushFx(item: Omit<FloatingFxItem, "id">) {
     const id = fxIdCounter++;
-    floatingFx = [...floatingFx.slice(-9), { ...item, id }];
+    const delay = fxStagger;
+    fxStagger = Math.min(fxStagger + 220, 2200);
+    const show = () => {
+      floatingFx = [...floatingFx.slice(-11), { ...item, id }];
+      emit();
+    };
+    if (delay > 0) {
+      const h = setTimeout(() => { fxTimers.delete(h); show(); }, delay);
+      fxTimers.add(h);
+    } else show();
     const handle = setTimeout(() => {
       fxTimers.delete(handle);
       floatingFx = floatingFx.filter((f) => f.id !== id);
       emit();
-    }, 1250);
+    }, delay + 1250);
     fxTimers.add(handle);
   }
 
@@ -254,6 +264,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
 
   function processEvents(events: GameEvent[]) {
     if (!state) return;
+    fxStagger = 0;
     let playedAttackCue = false;
     let playedHealCue = false;
 
@@ -279,7 +290,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           pushFx({
             target: "minion",
             uid: ev.uid,
-            text: ev.amount > 0 ? `-${ev.amount}` : `🛡 -${ev.blocked}`,
+            text: ev.blocked > 0 && ev.amount > 0 ? `-${ev.amount + ev.blocked} (🛡${ev.blocked})` : ev.amount > 0 ? `-${ev.amount}` : `🛡 -${ev.blocked}`,
             tone: "damage",
           });
           break;
@@ -351,6 +362,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           finalizeGameOver(ev.result);
           break;
         case "death":
+          triggerBurst("attack");
+          pushFx({ target: "arena", text: `💀 ${editorialService.translateCombatText(ev.name)} morreu`, tone: "damage" });
           break;
       }
     }
@@ -392,9 +405,11 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     // Inicia o turno da IA (compra, elixir do turno, reset de poder/ataques).
     // Sem isto a IA ficava com o elixir de abertura para sempre e parava de
     // jogar capangas depois do primeiro turno.
-    startTurn(state, "ai", { rng, autoPickTargets: true });
-    if (!state.over) {
-      runAiTurn(state, { rng, autoPickTargets: true });
+    try {
+      startTurn(state, "ai", { rng, autoPickTargets: true });
+      if (!state.over) runAiTurn(state, { rng, autoPickTargets: true });
+    } catch (err) {
+      console.error("Turno da IA falhou; devolvendo o turno ao jogador.", err);
     }
     const events = drainEvents(state);
     processEvents(events);
@@ -534,13 +549,16 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     };
   }
 
+  let intentInFlight = false;
   function dispatchAuthoritativeIntent(intent: MatchIntent): boolean {
-    if (!sendIntentCb) return false;
-    void sendIntentCb(intent).then((res) => {
-      if (!res.ok) {
-        toast.show(res.error || "Ação rejeitada pelo servidor.", "warn");
-      }
-    });
+    if (!sendIntentCb || intentInFlight) return false;
+    intentInFlight = true;
+    void sendIntentCb(intent)
+      .then((res) => {
+        if (!res.ok) toast.show(res.error || "Ação rejeitada pelo servidor.", "warn");
+      })
+      .catch(() => toast.show("Falha de rede ao enviar a jogada.", "warn"))
+      .finally(() => { intentInFlight = false; });
     return true;
   }
 

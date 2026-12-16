@@ -196,7 +196,7 @@
       "type": "Capanga",
       "cost": 4,
       "stats": "4/1/4",
-      "text": "Grito de Guerra: mata todos os outros capangas aliados e herda o ATK e a DEF deles.",
+      "text": "Grito de Guerra: mata todos os outros capangas aliados e herda o ATK, a DEF e a Vida deles.",
       "art": "eteriano-v11",
       "path": "public/assets/editorial/card-v11-v3.webp",
       "status": "Aprovada"
@@ -322,7 +322,7 @@
       "type": "Capanga",
       "cost": 6,
       "stats": "5/5/7",
-      "text": "Quando morre, invoca um Iniciado do Véu.",
+      "text": "Quando morre, invoca um Servo do Véu (ATK 3 · DEF 1 · Vida 1).",
       "art": "eteriano-v18",
       "path": "public/assets/editorial/card-v18-v3.webp",
       "status": "Aprovada"
@@ -358,7 +358,7 @@
       "type": "Feitiço",
       "cost": 2,
       "stats": "",
-      "text": "Cause 5 de dano ao seu herói e 10 em todos os inimigos.",
+      "text": "Cause 3 de dano ao seu herói e 3 em todos os inimigos.",
       "art": "eteriano-vs2",
       "path": "public/assets/editorial/card-vs2.webp",
       "status": "Aprovada"
@@ -376,7 +376,7 @@
       "type": "Feitiço",
       "cost": 1,
       "stats": "",
-      "text": "Todos os capangas inimigos perdem 4 de DEF (escudo).",
+      "text": "Adicione um escudo de 6 ao seu herói.",
       "art": "eteriano-vs3",
       "path": "public/assets/editorial/card-vs3.webp",
       "status": "Aprovada"
@@ -430,7 +430,7 @@
       "type": "Feitiço",
       "cost": 3,
       "stats": "",
-      "text": "Cause 8 de dano em todos os inimigos e cure seu herói pelo dano total causado.",
+      "text": "Cause 4 de dano em todos os inimigos e cure seu herói pelo dano total causado.",
       "art": "eteriano-vs6",
       "path": "public/assets/editorial/card-vs6-eteriano.webp",
       "status": "Aprovada"
@@ -448,7 +448,7 @@
       "type": "Feitiço",
       "cost": 2,
       "stats": "",
-      "text": "Cause 5 de dano a um capanga inimigo e cure seu herói em 4.",
+      "text": "Cause 2 de dano a um capanga inimigo e cure seu herói em 3.",
       "art": "eteriano-vs7",
       "path": "public/assets/editorial/card-vs7-eteriano.webp",
       "status": "Aprovada"
@@ -466,7 +466,7 @@
       "type": "Feitiço",
       "cost": 2,
       "stats": "",
-      "text": "Sacrifique um capanga aliado: compre 5 cartas.",
+      "text": "Sacrifique um capanga aliado: compre 3 cartas.",
       "art": "eteriano-vs8",
       "path": "public/assets/editorial/card-vs8-eteriano.webp",
       "status": "Aprovada"
@@ -484,7 +484,7 @@
       "type": "Feitiço",
       "cost": 2,
       "stats": "",
-      "text": "A próxima rodada começa às 18h (noite). Compre 2 cartas.",
+      "text": "A próxima rodada começa às 18h (noite).",
       "art": "eteriano-vs9",
       "path": "public/assets/editorial/card-vs9-eteriano.webp",
       "status": "Aprovada"
@@ -862,7 +862,7 @@
       "type": "Feitiço",
       "cost": 3,
       "stats": "",
-      "text": "Compre 4 cartas (5 à Meia-Noite).",
+      "text": "Nesta rodada, seus capangas ignoram os capangas inimigos e podem atacar o herói inimigo diretamente.",
       "art": "ws3",
       "path": "public/assets/extracted/cards/art-ws3.webp",
       "status": "Revisar original"
@@ -898,7 +898,7 @@
       "type": "Feitiço",
       "cost": 1,
       "stats": "",
-      "text": "Seus capangas aliados ganham +2 de ATK permanente.",
+      "text": "Seus capangas aliados ganham +6 de ATK neste turno.",
       "art": "hs5",
       "path": "public/assets/extracted/cards/art-hs5.webp",
       "status": "Arte emprestada"
@@ -916,7 +916,7 @@
       "type": "Feitiço",
       "cost": 2,
       "stats": "",
-      "text": "Os capangas inimigos não podem atacar nesta rodada; compre 1 carta.",
+      "text": "Os capangas inimigos não contra-atacam nesta rodada.",
       "art": "ws6",
       "path": "public/assets/extracted/cards/art-ws6.webp",
       "status": "Revisar original"
@@ -952,7 +952,7 @@
       "type": "Feitiço",
       "cost": 2,
       "stats": "",
-      "text": "Cause 8 de dano a um capanga inimigo; à meia-noite, 10 de dano.",
+      "text": "Cause 3 de dano a um capanga inimigo; à meia-noite, 5 de dano.",
       "art": "ds8",
       "path": "public/assets/extracted/cards/art-ds8.webp",
       "status": "Arte emprestada"

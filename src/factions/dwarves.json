@@ -139,7 +139,7 @@
     "bc": "structClericHeal",
     "cost": 4,
     "def": 6,
-    "detail": "Estrutura com durabilidade 3 cura 6; com durabilidade 1, cura 2. Sem estrutura em campo, ele não cura nada.",
+    "detail": "Estrutura com durabilidade 3 cura 9; com durabilidade 1, cura 3. Sem estrutura em campo, ele não cura nada.",
     "hp": 7,
     "id": "d11",
     "kind": "minion",
@@ -314,7 +314,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ds7.webp",
     "cost": 2,
-    "detail": "Estrutura com durabilidade 3 cura 6; com durabilidade 1, cura 2. Sem estrutura em campo, o feitiço não faz nada.",
+    "detail": "Estrutura com durabilidade 3 cura 9; com durabilidade 1, cura 3. Sem estrutura em campo, o feitiço não faz nada.",
     "id": "ds7",
     "kind": "spell",
     "name": "Demolição Controlada",

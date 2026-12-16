@@ -13,6 +13,7 @@ import { audioService } from "@services/audio";
 import { battleController } from "@services/battle";
 import { firebaseService } from "@services/firebase";
 import { navigationService, type ScreenId } from "@services/navigation";
+import { progressionService } from "@services/progression";
 import { visualPrefsService } from "@services/visualPrefs";
 
 const ModesScreen = lazy(() => import("@screens/ModesScreen").then((m) => ({ default: m.ModesScreen })));
@@ -79,6 +80,10 @@ export function App() {
   const showHeroOnBackdrop = nav.screen === "home" || nav.screen === "heroes";
   const heroId = nav.selectedHeroByFaction[nav.selectedFaction];
   const pauseCtx = nav.activeMatch ? PAUSE_CONTEXT_INFO[nav.activeMatch.mode] : PAUSE_CONTEXT_INFO.ai;
+
+  useEffect(() => {
+    progressionService.checkResets();
+  }, [nav.screen]);
 
   useEffect(() => {
     if (isAuthoritativeMode() || nav.screen === "account" || nav.screen === "pvp") {

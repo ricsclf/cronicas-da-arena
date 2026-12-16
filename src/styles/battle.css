@@ -744,3 +744,22 @@
   .g5c-stat-pill::before { display: none; }
   .g5c-unit-art { height: 65px; }
 }
+
+/* Animações de batalha (invocação/dano/morte/área) */
+@keyframes g5c-fx-pop {
+  0% { transform: translateY(8px) scale(.7); opacity: 0; }
+  25% { transform: translateY(-4px) scale(1.15); opacity: 1; }
+  100% { transform: translateY(-22px) scale(1); opacity: 0; }
+}
+.g5c-fx-badge { animation: g5c-fx-pop 1.25s ease-out forwards; }
+@keyframes g5c-unit-in {
+  from { transform: translateY(14px) scale(.92); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+.g5c-unit { animation: g5c-unit-in .35s ease-out; }
+.g5c-arena-fx {
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%);
+  z-index: 20; display: flex; flex-direction: column; gap: 6px; align-items: center;
+}
+.g5c-arena-fx .g5c-fx-badge { position: static; font-size: .9rem; padding: 4px 12px; }
+.g5c-battle-banner { pointer-events: none; }

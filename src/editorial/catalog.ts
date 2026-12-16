@@ -31,14 +31,14 @@ const CARD_DETAIL_OVERRIDES: Record<string, string> = {
   v5: "Ao jogar, você clica no capanga inimigo elegível. Sem alvo de custo 3 ou menos, nada acontece.",
   v7: "A morte deles ativa a passiva eteriana (cura pelo custo) e os Ecos mantêm os bônus acumulados.",
   v9: "Ao jogar, você clica no capanga inimigo que muda de lado. Se o seu campo estiver cheio (4 capangas), ele morre em vez de trocar de lado — e o seu herói se cura pelo custo dele.",
-  v11: "Ele soma o ATK e a DEF atuais de cada aliado sacrificado — a Vida NÃO é herdada. As mortes alimentam a passiva eteriana normalmente.",
+  v11: "Ele soma o ATK, a DEF e a Vida atuais de cada aliado sacrificado. As mortes alimentam a passiva eteriana normalmente.",
   v12: "É uma característica passiva: vale continuamente enquanto ele estiver vivo em campo — não é Grito de Guerra. Vale para TODO o dano que o herói eteriano sofrer, de qualquer fonte: ataques, feitiços, poderes de herói, fadiga e até o desgaste solar diurno dos Eterianos. O dano espelhado é direto: não passa por escudo nem por capangas, e não dispara outro espelho (sem recursão).",
   v14: "É uma característica passiva: vale enquanto ele estiver vivo em campo, a cada aliado que cai.",
   v15: "Você clica no capanga inimigo elegível (ATK 3 ou menos). Noite é das 18h às 05:59 — à noite, a compra de 1 carta acontece junto.",
   v17: "O herói inimigo perde 5 de vida (dano direto) e o seu herói recupera 5.",
-  v18: "O Iniciado do Véu (ATK 2 · DEF 0 · Vida 3) entra em campo no lugar dele, se houver espaço (máximo de 4 capangas).",
-  vs2: "Nos capangas inimigos, o dano consome a DEF-escudo de cada um antes da Vida; no herói inimigo são 10 diretos. O dano em você é auto-infligido — um escudo no herói o bloqueia.",
-  vs3: "Remove 4 da DEF-escudo atual de cada capanga inimigo (mínimo 0).",
+  v18: "O Servo do Véu (ATK 3 · DEF 1 · Vida 1) entra em campo no lugar dele, se houver espaço (máximo de 4 capangas).",
+  vs2: "Nos capangas inimigos, o dano consome a DEF-escudo de cada um antes da Vida; no herói inimigo são 3 diretos. O dano em você é auto-infligido — um escudo no herói o bloqueia.",
+  vs3: "O escudo bloqueia dano antes da Vida do herói e se consome ao bloquear.",
   vs4: "Sacrifique todos os capangas aliados afetáveis e destrua os capangas inimigos afetáveis (imunes a feitiços permanecem). O custo total dos aliados sacrificados vira dano direto no herói inimigo.",
   vs6: "Conta os capangas inimigos e o herói inimigo; a cura não passa da vida máxima.",
   vs7: "Ao lançar, você clica no capanga inimigo atingido — o dano consome a DEF-escudo antes da Vida. A cura acontece junto com o impacto.",
@@ -57,8 +57,8 @@ const CARD_DETAIL_OVERRIDES: Record<string, string> = {
   w16: "Ao jogar, você clica no capanga inimigo atingido. À meia-noite (00h–05:59) são 7 de dano; fora dela, 5. O dano consome a DEF-escudo antes da Vida.",
   w17: "Ele NÃO tem Provocação. O bônus de DEF é permanente e vale só para os outros orcs aliados — ele mesmo não recebe.",
   ws4: "Se entrar na meia-noite (00h–05:59), os efeitos dos Orcs despertam na hora; a meia-noite dura até às 06h, sem acumular.",
-  ws6: "No próximo turno do oponente, nenhum capanga dele ataca — nem os que entrarem em campo naquele turno.",
-  ws8: "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 10 de dano; fora dela, 8. O dano consome a DEF-escudo antes da Vida.",
+  ws6: "Quando seus capangas atacarem nesta rodada, os capangas inimigos atingidos não revidam. Capanga imune a feitiços revida normalmente.",
+  ws8: "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 5 de dano; fora dela, 3. O dano consome a DEF-escudo antes da Vida.",
   ws9: "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 11 de dano; fora dela, 8. O dano consome a DEF-escudo antes da Vida.",
 };
 
@@ -207,7 +207,7 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
     badgeSrc: "/previa/scenarios/scenario-vampire.webp",
     passiveTitle: "Ressonância Lunar & Desgaste Solar",
     passiveText:
-      "Aliado morto cura você pelo custo dele; de dia (06h–17:59), o desgaste solar causa 5 de dano no início do turno; à noite, o sol não queima, mas não há cura.",
+      "Aliado morto cura você pelo custo dele; de dia (06h–17:59), o desgaste solar causa 5 de dano no início do turno; à noite, o sol não queima.",
     fragName: "Fragmentos Eterianos",
     unlockPhase: 2,
     artStatus: "Cenário provisório",
@@ -266,7 +266,7 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
 };
 
 const ETERIAN_PASSIVE_CANON =
-  "Aliado morto cura você pelo custo dele; de dia (06h–17:59), perde 5 de vida pelo desgaste solar no início do turno; à noite, o sol não queima, mas não há cura.";
+  "Aliado morto cura você pelo custo dele; de dia (06h–17:59), perde 5 de vida pelo desgaste solar no início do turno; à noite, o sol não queima.";
 const ORC_PASSIVE_CANON =
   "À meia-noite, orcs aliados em campo ganham +3/+3/+3 temporário — o bônus dura pelas rodadas das 00h e das 03h, até às 06h.";
 

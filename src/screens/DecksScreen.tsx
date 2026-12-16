@@ -14,13 +14,15 @@ import { toastService } from "@services/toast";
 export function DecksScreen() {
   useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const progSnap = useSyncExternalStore(progressionService.subscribe, progressionService.getSnapshot);
-  const [race, setRace] = useState<FactionId>("elf");
-  const [selectedIds, setSelectedIds] = useState<string[]>(() => progressionService.getDeckIds("elf"));
+  const [race, setRace] = useState<FactionId>(() => navigationService.getSnapshot().selectedFaction);
+  const [selectedIds, setSelectedIds] = useState<string[]>(() => progressionService.getDeckIds(navigationService.getSnapshot().selectedFaction));
   const [inspected, setInspected] = useState<EditorialCardDef | null>(null);
 
   useEffect(() => {
     setSelectedIds(progressionService.getDeckIds(race));
-  }, [race, progSnap]);
+    // Só ao trocar de raça: emits de progressão não descartam edição não salva.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race]);
 
   const unlocked = progressionService.isRaceUnlocked(race);
   const check = validateDeckSelection(race, selectedIds, progSnap.prog.owned);
