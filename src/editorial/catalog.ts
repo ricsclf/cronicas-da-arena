@@ -27,7 +27,7 @@ export function toPublicAssetUrl(rawPath: string): string {
 export const MIGRACAO_54_RECORDS: readonly Migracao54Record[] = migData.cards;
 
 const CARD_DETAIL_OVERRIDES: Record<string, string> = {
-  v4: "O ATK e a DEF vão inteiros, cada um para um aliado sorteado, e o Absorvedor de Essência também entra no sorteio. A Vida do sacrificado NÃO é transferida. O herói nunca recebe stats; sem outro aliado para sacrificar, nada acontece.",
+  v4: "O ATK e a DEF vão inteiros, cada um para um aliado sorteado, e o Repartidor de Essência também entra no sorteio. A Vida do sacrificado NÃO é transferida. O herói nunca recebe stats; sem outro aliado para sacrificar, nada acontece.",
   v5: "Ao jogar, você clica no capanga inimigo elegível. Sem alvo de custo 3 ou menos, nada acontece.",
   v7: "A morte deles ativa a passiva eteriana (cura pelo custo) e os Ecos mantêm os bônus acumulados.",
   v9: "Ao jogar, você clica no capanga inimigo que muda de lado. Se o seu campo estiver cheio (4 capangas), ele morre em vez de trocar de lado — e o seu herói se cura pelo custo dele.",
@@ -36,7 +36,7 @@ const CARD_DETAIL_OVERRIDES: Record<string, string> = {
   v14: "É uma característica passiva: vale enquanto ele estiver vivo em campo, a cada aliado que cai.",
   v15: "Você clica no capanga inimigo elegível (ATK 3 ou menos). Noite é das 18h às 05:59 — à noite, a compra de 1 carta acontece junto.",
   v17: "O herói inimigo perde 5 de vida (dano direto) e o seu herói recupera 5.",
-  v18: "O Neófito do Véu (ATK 2 · DEF 0 · Vida 3) entra em campo no lugar dele, se houver espaço (máximo de 4 capangas).",
+  v18: "O Iniciado do Véu (ATK 2 · DEF 0 · Vida 3) entra em campo no lugar dele, se houver espaço (máximo de 4 capangas).",
   vs2: "Nos capangas inimigos, o dano consome a DEF-escudo de cada um antes da Vida; no herói inimigo são 10 diretos. O dano em você é auto-infligido — um escudo no herói o bloqueia.",
   vs3: "Remove 4 da DEF-escudo atual de cada capanga inimigo (mínimo 0).",
   vs4: "Sacrifique todos os capangas aliados afetáveis e destrua os capangas inimigos afetáveis (imunes a feitiços permanecem). O custo total dos aliados sacrificados vira dano direto no herói inimigo.",

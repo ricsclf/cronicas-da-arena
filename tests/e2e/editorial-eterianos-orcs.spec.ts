@@ -118,7 +118,7 @@ test.describe("P2.7 Migração Narrativa — Eterianos & Orcs na Interface v2", 
 
     await page.locator('[data-collection-faction="vampire"]').click();
     await expect(page.locator("[data-card-id]")).toHaveCount(27);
-    await expect(page.locator('[data-card-id="v1"]')).toContainText("Neófito do Véu");
+    await expect(page.locator('[data-card-id="v1"]')).toContainText("Iniciado do Véu");
     await expect(page.locator('[data-card-id="vs9"]')).toContainText("Eclipse do Véu");
     await assertNoObsoleteAndImagesOk(page, "collection-eterianos");
     await capture(page, "06-collection-eterianos-1440x900.png");
@@ -132,7 +132,7 @@ test.describe("P2.7 Migração Narrativa — Eterianos & Orcs na Interface v2", 
 
     await page.locator('[data-collection-faction="werewolf"]').click();
     await expect(page.locator("[data-card-id]")).toHaveCount(27);
-    await expect(page.locator('[data-card-id="w1"]')).toContainText("Batedor Jovem do Clã");
+    await expect(page.locator('[data-card-id="w1"]')).toContainText("Jovem da Estacada");
     await expect(page.locator('[data-card-id="w9"]')).toContainText("Falso Desertor");
     await assertNoObsoleteAndImagesOk(page, "collection-orcs");
     await capture(page, "08-collection-orcs-1440x900.png");
