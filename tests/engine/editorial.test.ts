@@ -186,7 +186,7 @@ describe("P2.7 Camada Editorial Centralizada (Eterianos & Orcs)", () => {
     const storage = new MemoryStorage();
     const ed = createEditorialService({ storage, initialVersion: "canon-v2" });
     expect(ed.getFactionLabel("vampire")).toBe("Eterianos");
-    expect(ed.getCardPresentation("v1")?.name).toBe("Neófito do Véu");
+    expect(ed.getCardPresentation("v1")?.name).toBe("Iniciado do Véu");
 
     ed.setVersion("legacy-v1");
     expect(ed.getFactionLabel("vampire")).toBe("Vampiros");

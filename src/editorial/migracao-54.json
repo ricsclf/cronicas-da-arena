@@ -6,7 +6,7 @@
     {
       "id": "v1",
       "old": "Servo da Cripta",
-      "name": "Neófito do Véu",
+      "name": "Iniciado do Véu",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -18,13 +18,13 @@
       "stats": "2/0/3",
       "text": "",
       "art": "eteriano-v1",
-      "path": "public/assets/editorial/card-v1.webp",
+      "path": "public/assets/editorial/card-v1-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v2",
       "old": "Necromante Menor",
-      "name": "Tecelão de Ecos",
+      "name": "Invocador de Ecos",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -36,13 +36,13 @@
       "stats": "2/1/2",
       "text": "Grito de Guerra: invoca um Eco Astral 3/1/1.",
       "art": "eteriano-v2",
-      "path": "public/assets/editorial/card-v2.webp",
+      "path": "public/assets/editorial/card-v2-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v3",
       "old": "Arauto Carmesim",
-      "name": "Canalizador Lunar",
+      "name": "Curandeiro do Luar",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -54,13 +54,13 @@
       "stats": "2/0/5",
       "text": "Grito de Guerra: cura seu herói em 3 de vida.",
       "art": "eteriano-v3",
-      "path": "public/assets/editorial/card-v3.webp",
+      "path": "public/assets/editorial/card-v3-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v4",
       "old": "Devorador de Almas",
-      "name": "Absorvedor de Essência",
+      "name": "Repartidor de Essência",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -72,13 +72,13 @@
       "stats": "3/1/6",
       "text": "Grito de Guerra: sacrifica o aliado mais fraco e reparte o ATK e a DEF dele entre os aliados em campo — inclusive ele.",
       "art": "eteriano-v4",
-      "path": "public/assets/editorial/card-v4.webp",
+      "path": "public/assets/editorial/card-v4-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v5",
       "old": "Confessor Carmesim",
-      "name": "Juiz do Eclipse",
+      "name": "Executor do Eclipse",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -90,13 +90,13 @@
       "stats": "3/0/3",
       "text": "Grito de Guerra: elimina um inimigo de custo 3 ou menos e cura seu herói pelo custo dele.",
       "art": "eteriano-v5",
-      "path": "public/assets/editorial/card-v5.webp",
+      "path": "public/assets/editorial/card-v5-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v6",
       "old": "Assassino Carmesim",
-      "name": "Lâmina do Crepúsculo",
+      "name": "Dardo Etérico",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -108,13 +108,13 @@
       "stats": "6/1/1",
       "text": "Grito de Guerra: Investida.",
       "art": "eteriano-v6",
-      "path": "public/assets/editorial/card-v6.webp",
+      "path": "public/assets/editorial/card-v6-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v7",
       "old": "Senhor das Múmias",
-      "name": "Moldador de Cinzas",
+      "name": "Arquiteto de Ecos",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -126,13 +126,13 @@
       "stats": "3/3/4",
       "text": "Grito de Guerra: sacrifica os outros aliados e os traz de volta como Ecos com os stats atuais.",
       "art": "eteriano-v7",
-      "path": "public/assets/editorial/card-v7-eteriano.webp",
+      "path": "public/assets/editorial/card-v7-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v8",
       "old": "Patriarca da Noite",
-      "name": "Primaz Lunar",
+      "name": "Soberano do Véu",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -144,13 +144,13 @@
       "stats": "6/1/10",
       "text": "Grito de Guerra: elimina todos os capangas inimigos de custo 5 ou menos.",
       "art": "eteriano-v8",
-      "path": "public/assets/editorial/card-v8-eteriano.webp",
+      "path": "public/assets/editorial/card-v8-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v9",
       "old": "Dominadora da Noite",
-      "name": "Soberana da Ressonância",
+      "name": "Usurpadora de Vontades",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -162,13 +162,13 @@
       "stats": "4/0/4",
       "text": "Grito de Guerra: um capanga inimigo vira seu aliado.",
       "art": "eteriano-v9",
-      "path": "public/assets/editorial/card-v9-eteriano.webp",
+      "path": "public/assets/editorial/card-v9-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v10",
       "old": "Cavaleiro da Cripta",
-      "name": "Guardião Eteriano",
+      "name": "Guardião de Lápis-Lazúli",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -180,13 +180,13 @@
       "stats": "6/6/9",
       "text": "",
       "art": "eteriano-v10",
-      "path": "public/assets/editorial/card-v10-eteriano.webp",
+      "path": "public/assets/editorial/card-v10-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v11",
       "old": "Glutão da Cripta",
-      "name": "Convergente da Fenda",
+      "name": "Devorador de Ecos",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -198,13 +198,13 @@
       "stats": "4/1/4",
       "text": "Grito de Guerra: mata todos os outros capangas aliados e herda o ATK e a DEF deles.",
       "art": "eteriano-v11",
-      "path": "public/assets/editorial/card-v11-eteriano.webp",
+      "path": "public/assets/editorial/card-v11-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v12",
       "old": "Senhor do Espelho",
-      "name": "Oráculo do Reflexo",
+      "name": "Reflexo do Véu",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -214,15 +214,15 @@
       "type": "Capanga",
       "cost": 6,
       "stats": "4/4/6",
-      "text": "Passiva: enquanto ele estiver em campo, TODO o dano que o herói ETERIANO sofrer, o herói inimigo também sofre — sem exceção.",
+      "text": "Passiva: enquanto ele estiver em campo, TODO o dano que o herói eteriano sofrer, o herói inimigo também sofre — sem exceção.",
       "art": "eteriano-v12",
-      "path": "public/assets/editorial/card-v12-eteriano.webp",
+      "path": "public/assets/editorial/card-v12-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v13",
       "old": "Morcego Sangrento",
-      "name": "Sonda da Fenda",
+      "name": "Dreno Lunar",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -234,13 +234,13 @@
       "stats": "3/0/3",
       "text": "Grito de Guerra: causa 2 de dano ao herói inimigo e cura seu herói em 2.",
       "art": "eteriano-v13",
-      "path": "public/assets/editorial/card-v13-eteriano.webp",
+      "path": "public/assets/editorial/card-v13-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v14",
       "old": "Carniçal Faminto",
-      "name": "Assimilador Eteriano",
+      "name": "Coletor de Essências",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -252,13 +252,13 @@
       "stats": "2/6/8",
       "text": "Sempre que um capanga aliado morre, ganha +1 de ATK.",
       "art": "eteriano-v14",
-      "path": "public/assets/editorial/card-v14-eteriano.webp",
+      "path": "public/assets/editorial/card-v14-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v15",
       "old": "Ceifador da Noite",
-      "name": "Silenciador Lunar",
+      "name": "Caçador do Crepúsculo",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -270,13 +270,13 @@
       "stats": "2/2/4",
       "text": "Grito de Guerra: destrói um capanga inimigo com 3 ou menos de ATK; se for noite, compre 1 carta também.",
       "art": "eteriano-v15",
-      "path": "public/assets/editorial/card-v15-eteriano.webp",
+      "path": "public/assets/editorial/card-v15-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v16",
       "old": "Barão da Peste",
-      "name": "Arauto da Propagação",
+      "name": "Arquivista Lunar",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -288,13 +288,13 @@
       "stats": "2/3/4",
       "text": "Grito de Guerra: compre 2 cartas.",
       "art": "eteriano-v16",
-      "path": "public/assets/editorial/card-v16-eteriano.webp",
+      "path": "public/assets/editorial/card-v16-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v17",
       "old": "Vampira Anciã",
-      "name": "Anciã da Transcendência",
+      "name": "Drenadora Ancestral",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -306,13 +306,13 @@
       "stats": "3/4/5",
       "text": "Grito de Guerra: rouba 5 de vida do herói inimigo.",
       "art": "eteriano-v17",
-      "path": "public/assets/editorial/card-v17-eteriano.webp",
+      "path": "public/assets/editorial/card-v17-v3.webp",
       "status": "Aprovada"
     },
     {
       "id": "v18",
       "old": "Cavaleiro do Caos",
-      "name": "Templário da Brecha",
+      "name": "Cavaleiro do Véu",
       "people": "Eterianos",
       "lore": "civ-eterianos",
       "affinity": "Lunar",
@@ -322,9 +322,9 @@
       "type": "Capanga",
       "cost": 6,
       "stats": "5/5/7",
-      "text": "Quando morre, invoca um Neófito do Véu.",
+      "text": "Quando morre, invoca um Iniciado do Véu.",
       "art": "eteriano-v18",
-      "path": "public/assets/editorial/card-v18-eteriano.webp",
+      "path": "public/assets/editorial/card-v18-v3.webp",
       "status": "Aprovada"
     },
     {
@@ -492,7 +492,7 @@
     {
       "id": "w1",
       "old": "Filhote da Alcateia",
-      "name": "Batedor Jovem do Clã",
+      "name": "Jovem da Estacada",
       "people": "Orcs",
       "lore": "civ-orcs",
       "affinity": "Noite profunda",
@@ -504,8 +504,8 @@
       "stats": "3/2/1",
       "text": "",
       "art": "temp-w1",
-      "path": "public/assets/editorial/card-w1.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w1-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w2",
@@ -522,13 +522,13 @@
       "stats": "5/2/3",
       "text": "",
       "art": "temp-w2",
-      "path": "public/assets/editorial/card-w2.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w2-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w3",
       "old": "Filhote da Meia-Noite",
-      "name": "Aprendiz do Ocaso",
+      "name": "Filho da Meia-Noite",
       "people": "Orcs",
       "lore": "civ-orcs",
       "affinity": "Noite profunda",
@@ -540,8 +540,8 @@
       "stats": "4/2/3",
       "text": "Meia-Noite: ganha +2/+2/+2 permanente.",
       "art": "temp-w3",
-      "path": "public/assets/editorial/card-w3.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w3-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w4",
@@ -558,13 +558,13 @@
       "stats": "7/3/3",
       "text": "Meia-Noite: ganha Investida.",
       "art": "temp-w4",
-      "path": "public/assets/editorial/card-w4.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w4-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w5",
       "old": "Guardião do Retorno",
-      "name": "Campeão do Rito",
+      "name": "Herdeiro do Rito",
       "people": "Orcs",
       "lore": "civ-orcs",
       "affinity": "Noite profunda",
@@ -576,8 +576,8 @@
       "stats": "6/3/3",
       "text": "Grito de Guerra: sacrifica outro orc aliado, assume a liderança e soma o ATK e a DEF dele (dobra à Meia-Noite).",
       "art": "temp-w5",
-      "path": "public/assets/editorial/card-w5.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w5-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w6",
@@ -594,8 +594,8 @@
       "stats": "6/3/3",
       "text": "Grito de Guerra: causa 4 de dano a todos os capangas inimigos; à meia-noite, 6 de dano.",
       "art": "temp-w6",
-      "path": "public/assets/editorial/card-w6.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w6-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w7",
@@ -612,8 +612,8 @@
       "stats": "8/6/5",
       "text": "Meia-Noite: aliados ganham Ataque Duplo (atacam 2× por turno).",
       "art": "temp-w7",
-      "path": "public/assets/editorial/card-w7.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w7-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w8",
@@ -630,8 +630,8 @@
       "stats": "8/7/5",
       "text": "Meia-Noite: dobra ATK, DEF e Vida dos aliados temporariamente.",
       "art": "temp-w8",
-      "path": "public/assets/editorial/card-w8.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w8-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w9",
@@ -648,8 +648,8 @@
       "stats": "2/2/1",
       "text": "Grito de Guerra: ele se infiltra e joga 2 rodadas ao lado do oponente; ao fim das 2 rodadas, mata todos os capangas daquele lado e a si mesmo.",
       "art": "temp-w9",
-      "path": "public/assets/editorial/card-w9.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w9-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w10",
@@ -666,8 +666,8 @@
       "stats": "5/4/5",
       "text": "Grito de Guerra: elimina um capanga inimigo à escolha.",
       "art": "temp-w10",
-      "path": "public/assets/editorial/card-w10.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w10-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w11",
@@ -684,8 +684,8 @@
       "stats": "4/5/4",
       "text": "Passiva: enquanto ela estiver em campo, no começo de cada turno seu, ela invoca um Vigia da Estacada — à meia-noite, um Bruto do Clã.",
       "art": "temp-w11",
-      "path": "public/assets/editorial/card-w11.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w11-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w12",
@@ -702,13 +702,13 @@
       "stats": "4/1/3",
       "text": "Grito de Guerra: avança o relógio em +6h.",
       "art": "temp-w12",
-      "path": "public/assets/editorial/card-w12.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w12-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w13",
       "old": "Filhote Faminto",
-      "name": "Escaramuçador Orc",
+      "name": "Aprendiz do Clã",
       "people": "Orcs",
       "lore": "civ-orcs",
       "affinity": "Noite profunda",
@@ -720,8 +720,8 @@
       "stats": "3/0/1",
       "text": "Grito de Guerra: se você tem outro orc em campo, ganha +1 de ATK e +1 de Vida permanente.",
       "art": "temp-w13",
-      "path": "public/assets/editorial/card-w13.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w13-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w14",
@@ -738,8 +738,8 @@
       "stats": "5/2/2",
       "text": "Grito de Guerra: um capanga inimigo perde 2 de DEF (escudo).",
       "art": "temp-w14",
-      "path": "public/assets/editorial/card-w14.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w14-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w15",
@@ -756,13 +756,13 @@
       "stats": "5/2/3",
       "text": "Grito de Guerra: todos os seus orcs ganham +2 de ATK permanente.",
       "art": "temp-w15",
-      "path": "public/assets/editorial/card-w15.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w15-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w16",
       "old": "Caçadora da Lua Cheia",
-      "name": "Arqueira Orc da Lua",
+      "name": "Arqueira da Lua",
       "people": "Orcs",
       "lore": "civ-orcs",
       "affinity": "Noite profunda",
@@ -774,8 +774,8 @@
       "stats": "7/3/2",
       "text": "Grito de Guerra: causa 5 de dano a um capanga inimigo; à meia-noite, 7 de dano.",
       "art": "temp-w16",
-      "path": "public/assets/editorial/card-w16.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w16-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w17",
@@ -792,8 +792,8 @@
       "stats": "8/7/4",
       "text": "Grito de Guerra: os outros orcs aliados ganham +2 de DEF (escudo); à meia-noite, +4 de DEF.",
       "art": "temp-w17",
-      "path": "public/assets/editorial/card-w17.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w17-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "w18",
@@ -810,8 +810,8 @@
       "stats": "5/4/4",
       "text": "Grito de Guerra: compre 3 cartas; à meia-noite, compre 4.",
       "art": "temp-w18",
-      "path": "public/assets/editorial/card-w18.webp",
-      "status": "Temporária (teste)"
+      "path": "public/assets/editorial/card-w18-v3.webp",
+      "status": "Aprovada"
     },
     {
       "id": "ws1",
