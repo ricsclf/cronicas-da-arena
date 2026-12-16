@@ -48,6 +48,13 @@ test.describe("Release Candidate MVP (Entrada principal / React)", () => {
 
     // 5. Tutorial Fase 3 (Eterianos) -> Combate -> Passar Turno -> Relógio -> Pausa (Esc) -> Abandono
     await page.goto("/#/modes", { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => {
+      const key = "cronicas-da-arena-progresso-v1";
+      const prog = JSON.parse(localStorage.getItem(key) || "{}");
+      prog.tut = { ...(prog.tut || {}), p1: 1, p2: 1, p3: 1 };
+      localStorage.setItem(key, JSON.stringify(prog));
+    });
+    await page.reload({ waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Jogar Fase 3" }).click();
     await expect(page.locator('[data-screen="match"]')).toBeVisible();
     await expect(page.locator("body")).toContainText("Arconte Noctis");
@@ -96,6 +103,13 @@ test.describe("Release Candidate MVP (Entrada principal / React)", () => {
     await page.goto("/#/modes", { waitUntil: "domcontentloaded" });
     await assertNoOverflow();
 
+    await page.evaluate(() => {
+      const key = "cronicas-da-arena-progresso-v1";
+      const prog = JSON.parse(localStorage.getItem(key) || "{}");
+      prog.tut = { ...(prog.tut || {}), p1: 1, p2: 1, p3: 1 };
+      localStorage.setItem(key, JSON.stringify(prog));
+    });
+    await page.reload({ waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Jogar Fase 4" }).click();
     await expect(page.locator('[data-screen="match"]')).toBeVisible();
     await expect(page.locator("body")).toContainText("Korgath, Arauto da Noite");

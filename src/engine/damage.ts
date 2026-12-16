@@ -252,12 +252,19 @@ export function killMinion(state: GameState, owner: PlayerState, m: MinionInstan
     const sumDef = CARDS_BY_ID[m.deathSummon];
     if (sumDef && owner.board.length < MAX_BOARD_MINIONS) {
       const summoned = createMinionFromCard(state, sumDef);
+      if (m.defId === "v18") {
+        // Servo do Cavaleiro do Caos: 3/1/1 (ATK/DEF/VIDA), como na planilha.
+        summoned.atk = 3; summoned.baseAtk = 3;
+        summoned.def = 1; summoned.baseDef = 1;
+        summoned.hp = 1; summoned.maxHp = 1; summoned.baseHp = 1;
+        summoned.name = "Servo do Véu";
+      }
       owner.board.push(summoned);
       state.lastSummonedUid = summoned.uid;
       state.events.push({ type: "summon", side: uiSide(owner.side), uid: summoned.uid, name: summoned.name });
       emitLog(
         state,
-        `Cavaleiro do Caos: ao cair, ele invoca um ${sumDef.name} (ATK ${sumDef.atk ?? 0} · DEF ${sumDef.def ?? 0} · Vida ${sumDef.hp ?? 1}) para ${sideName(state, owner)}.`
+        `Cavaleiro do Caos: ao cair, ele invoca um ${summoned.name} (ATK ${summoned.atk} · DEF ${summoned.def} · Vida ${summoned.hp}) para ${sideName(state, owner)}.`
       );
     } else if (sumDef) {
       emitLog(state, `Cavaleiro do Caos caiu, mas o campo de ${sideName(state, owner)} está cheio.`);

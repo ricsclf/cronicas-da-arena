@@ -14,12 +14,13 @@ import {
   RACE_ORDER,
   RARITY_INFO,
 } from "@services/progression";
+import { navigationService } from "@services/navigation";
 import { toastService } from "@services/toast";
 
 export function GachaScreen() {
   useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const progSnap = useSyncExternalStore(progressionService.subscribe, progressionService.getSnapshot);
-  const [race, setRace] = useState<FactionId>("elf");
+  const [race, setRace] = useState<FactionId>(() => navigationService.getSnapshot().selectedFaction);
   const [inspected, setInspected] = useState<EditorialCardDef | null>(null);
 
   const activeRace: FactionId = progressionService.isRaceUnlocked(race) ? race : "elf";

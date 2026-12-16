@@ -18,7 +18,7 @@ export const STRUCT_DEFS: Record<
     name: "Forja Ancestral",
     maxDurability: 3,
     art: "art-struct-forja",
-    effect: "Ao passar para a fase de ataques: sua heroína ganha +4 de escudo e os capangas inimigos perdem 2 de DEF permanente.",
+    effect: "Ao passar para a fase de ataques: sua heroína ganha +2 de escudo e os capangas inimigos perdem 1 de DEF permanente.",
   },
   ballista: {
     kind: "ballista",

@@ -230,6 +230,16 @@ export function BattleScreen() {
               ? "Campo cheio (máximo 4 capangas)."
               : null;
 
+  const arenaFx = battle.floatingFx.filter((f) => f.target === "arena");
+  const tutorialCoach = state.tutorial
+    ? battle.phase === "ai-thinking"
+      ? "Turno do inimigo: observe."
+      : inAttackPhase
+        ? "Clique num capanga pronto, depois no alvo. Ou conclua."
+        : state.player.board.length === 0
+          ? "Clique numa carta da mão e confirme para invocar."
+          : "Jogue cartas se quiser. Depois, encerre o turno para atacar."
+    : null;
   const enemyHeroFx = battle.floatingFx.filter((f) => f.target === "enemy-hero");
   const playerHeroFx = battle.floatingFx.filter((f) => f.target === "player-hero");
 
@@ -364,9 +374,14 @@ export function BattleScreen() {
           </div>
         </div>
 
-        {contextualPrompt && (
-          <div className="g5c-battle-banner" role="status">
-            <span>{contextualPrompt}</span>
+        {arenaFx.length > 0 && (
+          <div className="g5c-arena-fx" aria-live="polite" style={{ pointerEvents: "none" }}>
+            {renderFxBadges(arenaFx)}
+          </div>
+        )}
+        {(tutorialCoach || contextualPrompt) && (
+          <div className="g5c-battle-banner" role="status" style={{ pointerEvents: "none" }}>
+            <span>{tutorialCoach ?? contextualPrompt}</span>
             {(battle.selectedAttackerUid !== null || battle.heroPowerTargeting) && (
               <Button size="sm" variant="ghost" onClick={() => battleController.cancelSelection()}>
                 Cancelar

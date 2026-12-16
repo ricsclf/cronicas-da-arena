@@ -333,6 +333,9 @@ export function createNavigationService(deps: NavigationDeps = {}) {
       if (!prog.isRaceUnlocked(match.faction) && match.mode !== "tutorial") {
         return false;
       }
+      if (!prog.isHeroUnlocked(match.heroId)) {
+        match = { ...match, heroId: ORIGINAL_HERO_BY_FACTION[match.faction] };
+      }
       audio.playCue("power");
       audio.setContext("combat");
       audio.setAmbience("night", match.faction);

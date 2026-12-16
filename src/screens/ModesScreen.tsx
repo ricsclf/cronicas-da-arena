@@ -122,6 +122,7 @@ export function ModesScreen() {
         <div className="g5c-grid-2">
           {tutorialPhases.map((phase) => {
             const done = Boolean(progSnap.prog.tut[`p${phase.n}`]);
+            const locked = phase.n > 1 && !progSnap.prog.tut[`p${phase.n - 1}`] && !done;
             const defaultHero = nav.selectedHeroByFaction[phase.race];
             return (
               <div
@@ -139,6 +140,7 @@ export function ModesScreen() {
                   <Button
                     size="sm"
                     variant="primary"
+                    disabled={locked}
                     onClick={() =>
                       navigationService.startMatch({
                         mode: "tutorial",
@@ -148,7 +150,7 @@ export function ModesScreen() {
                       })
                     }
                   >
-                    Jogar Fase {phase.n}
+                    {locked ? `🔒 Conclua a Fase ${phase.n - 1}` : `Jogar Fase ${phase.n}`}
                   </Button>
                 </div>
               </div>

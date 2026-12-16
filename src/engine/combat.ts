@@ -203,6 +203,8 @@ export function playCard(
   if (!card || !canAfford(p, card)) return false;
 
   if (card.bc === "infiltrate" && foe.board.length >= MAX_BOARD_MINIONS) return false;
+  // Com grito bloqueado (Veto), o infiltrado fica no próprio campo: respeita o limite.
+  if (card.bc === "infiltrate" && p.bcBlocked && p.board.length >= MAX_BOARD_MINIONS) return false;
   if (card.kind === "minion" && card.bc !== "infiltrate" && p.board.length >= MAX_BOARD_MINIONS) return false;
 
   p.elixir -= card.cost;
@@ -334,15 +336,18 @@ export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}
     emitLog(state, `Veto de Guerra: os Gritos de Guerra de ${sideName(state, p)} estão BLOQUEADOS neste turno.`);
   }
 
-  for (const gm of p.board.slice()) {
-    if (gm.generator && p.board.length < MAX_BOARD_MINIONS) {
-      summonGenerated(state, p, gm, opts);
-    }
-  }
-
   for (const m of p.board) {
     m.canAttack = true;
     m.usedExtraAttack = false;
+  }
+
+  // Geradora invoca DEPOIS do reset: o invocado não tem Investida.
+  for (const gm of p.board.slice()) {
+    if (gm.generator && p.board.length < MAX_BOARD_MINIONS) {
+      const before = new Set(p.board.map((x) => x.uid));
+      summonGenerated(state, p, gm, opts);
+      for (const x of p.board) if (!before.has(x.uid)) x.canAttack = false;
+    }
   }
 
   if (p.attackBlockNext) {
@@ -428,7 +433,7 @@ export function resolveAttackPhase(state: GameState, side: Side, opts: EngineOpt
       emitLog(state, `⚔️ Fase de ataques: ${m.name} atacou.`);
     }
     // Ataque duplo da meia-noite: entra de novo na fila se ainda pode atacar.
-    if (m.canAttack && m.hp > 0 && p.board.includes(m)) queue.push(m);
+    if (m.canAttack && m.hp > 0 && p.board.includes(m) && attacks > 0) queue.push(m);
   }
   return attacks;
 }

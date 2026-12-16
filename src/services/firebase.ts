@@ -106,7 +106,12 @@ export function createFirebaseService() {
     return parseLocalHostPort(raw, defaultPort);
   }
 
-  async function ensureInitialized() {
+  let initPromise: ReturnType<typeof doEnsureInitialized> | null = null;
+  function ensureInitialized() {
+    if (!initPromise) initPromise = doEnsureInitialized().then((r) => { if (!r) initPromise = null; return r; });
+    return initPromise;
+  }
+  async function doEnsureInitialized() {
     if (initialized && authInstance && dbInstance && authApi && dbApi) {
       return { authApi, dbApi, auth: authInstance, db: dbInstance };
     }
@@ -180,6 +185,20 @@ export function createFirebaseService() {
     }
   }
 
+  let autosyncStarted = false;
+  let autosyncTimer: ReturnType<typeof setTimeout> | null = null;
+  function startAutosync() {
+    if (autosyncStarted) return;
+    autosyncStarted = true;
+    progressionService.subscribe(() => {
+      if (!snapshot.user) return;
+      if (autosyncTimer) clearTimeout(autosyncTimer);
+      autosyncTimer = setTimeout(() => {
+        if (snapshot.user) void syncProfileToCloud(snapshot.user.uid, progressionService.getSnapshot().prog);
+      }, 1500);
+    });
+  }
+
   async function loadOrCreateRemoteProfile(user: import("firebase/auth").User) {
     if (!dbInstance || !dbApi) return;
     emit({ syncStatus: "syncing" });
@@ -223,6 +242,7 @@ export function createFirebaseService() {
           createdAt: typeof val.criadoEm === "number" ? val.criadoEm : null,
           error: null,
         });
+        startAutosync();
       } else {
         const nowTs = Date.now();
         const progSnap = progressionService.getSnapshot();
@@ -244,6 +264,7 @@ export function createFirebaseService() {
           progresso: prog,
         });
         emit({ syncStatus: "synced", createdAt: nowTs, error: null });
+        startAutosync();
       }
     } catch (err) {
       emit({
@@ -351,6 +372,10 @@ export function createFirebaseService() {
     },
 
     async signOut(): Promise<void> {
+      // Sincroniza antes de sair e limpa o local: o próximo usuário do
+      // aparelho não herda o progresso de quem saiu.
+      if (snapshot.user) await this.syncProfileNow().catch(() => false);
+      progressionService.resetProgress();
       if (authInstance && authApi) {
         await authApi.signOut(authInstance).catch(() => {});
       }
@@ -373,8 +398,9 @@ export function createFirebaseService() {
           decks: customDecks,
           audio: audioPrefs,
         });
-        await syncProfileToCloud(snapshot.user.uid, progressionService.getSnapshot().prog);
-        return true;
+        const ok = await syncProfileToCloud(snapshot.user.uid, progressionService.getSnapshot().prog);
+        if (!ok) emit({ syncStatus: "offline-error", error: "Falha ao sincronizar o progresso." });
+        return ok;
       } catch (err) {
         emit({ syncStatus: "offline-error", error: friendlyFirebaseError(err) });
         return false;

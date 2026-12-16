@@ -134,6 +134,7 @@ export function lunaAmbushPick(state: GameState, p: PlayerState): MinionInstance
 
 export function boardMinionsWithBC(p: PlayerState): MinionInstance[] {
   return p.board.filter((m) => {
+    if (m.isSoul) return false;
     const def = CARDS_BY_ID[m.defId];
     return !!(def && def.bc);
   });
@@ -750,7 +751,7 @@ export function resolveBattlecry(
         souls.push(soul);
         killMinion(state, p, x, "mumificado pelo Senhor das Múmias");
       }
-      for (const s of souls) p.board.push(s);
+      for (const s of souls) if (p.board.length < MAX_BOARD_MINIONS) p.board.push(s);
       emitLog(state, `Mumificação: ${souls.map((s) => s.name).join(", ")}.`);
       break;
     }
@@ -946,15 +947,19 @@ export function resolveBattlecry(
       }
       let sAtk = 0;
       let sDef = 0;
+      let sHp = 0;
       for (const x of othersV.slice()) {
         sAtk += x.atk;
         sDef += x.def;
+        sHp += x.hp;
         killMinion(state, p, x, "devorado pelo Glutão da Cripta");
       }
       m.atk += sAtk;
       m.def += sDef;
-      state.events.push({ type: "statBuff", uid: m.uid, text: `+${sAtk} ATK · +${sDef} DEF` });
-      emitLog(state, `Glutão da Cripta devorou ${othersV.length} aliado(s): +${sAtk} ATK, +${sDef} DEF.`);
+      m.hp += sHp;
+      m.maxHp += sHp;
+      state.events.push({ type: "statBuff", uid: m.uid, text: `+${sAtk} ATK · +${sDef} DEF · +${sHp} Vida` });
+      emitLog(state, `Glutão da Cripta devorou ${othersV.length} aliado(s): +${sAtk} ATK, +${sDef} DEF, +${sHp} Vida.`);
       break;
     }
     case "infiltrate":

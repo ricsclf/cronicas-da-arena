@@ -137,13 +137,13 @@
     "bc": "devourAllAllies",
     "cost": 4,
     "def": 1,
-    "detail": "Ele soma o ATK e a DEF atuais de cada aliado sacrificado — a Vida NÃO é herdada. As mortes alimentam a passiva vampírica normalmente.",
+    "detail": "Ele soma o ATK, a DEF e a Vida atuais de cada aliado sacrificado. As mortes alimentam a passiva vampírica normalmente.",
     "hp": 5,
     "id": "v11",
     "kind": "minion",
     "name": "Glutão da Cripta",
     "race": "vampire",
-    "text": "Grito de Guerra: mata todos os outros capangas aliados e herda o ATK e a DEF deles."
+    "text": "Grito de Guerra: mata todos os outros capangas aliados e herda o ATK, a DEF e a Vida deles."
   },
   {
     "artPath": "/assets/extracted/cards/art-v12.webp",
@@ -219,7 +219,7 @@
     "bc": "elderVampiress",
     "cost": 5,
     "def": 4,
-    "detail": "O herói inimigo perde 3 de vida (dano direto) e o seu herói recupera 3.",
+    "detail": "O herói inimigo perde 5 de vida (dano direto) e o seu herói recupera 5.",
     "hp": 5,
     "id": "v17",
     "kind": "minion",
@@ -233,13 +233,13 @@
     "cost": 6,
     "deathSummon": "v1",
     "def": 5,
-    "detail": "O Servo da Cripta (ATK 3 · DEF 1 · Vida 1) entra em campo no lugar dele, se houver espaço (máximo de 4 capangas).",
+    "detail": "O Servo do Véu (ATK 3 · DEF 1 · Vida 1) entra em campo no lugar dele, se houver espaço (máximo de 4 capangas).",
     "hp": 7,
     "id": "v18",
     "kind": "minion",
     "name": "Cavaleiro do Caos",
     "race": "vampire",
-    "text": "Quando morre, invoca um Servo da Cripta."
+    "text": "Quando morre, invoca um Servo do Véu."
   },
   {
     "artPath": "/assets/extracted/cards/art-vs1.webp",
