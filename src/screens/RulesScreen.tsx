@@ -85,7 +85,7 @@ export function RulesScreen() {
           <>
             <p className="g5c-modal-copy" style={{ margin: 0 }}>
               Cada jogador inicia com <strong>30 de vida</strong> e baralho de <strong>12 cartas</strong> (8 capangas + 4 feitiços),
-              com limite de 4 capangas em campo e até 30 cartas resgatadas antes da fadiga.
+              com limite de 4 capangas em campo e até 30 cartas para puxar (reembaralhando o baralho); da 31ª compra em diante, sem carta, a fadiga causa 1, depois 2, 3… de dano crescente. A partida não tem tempo nem limite de turnos: só acaba quando um herói zera a vida.
               O relógio avança <strong>+3h por rodada</strong> segundo a{" "}
               <a
                 href={editorialService.getCodexUrl("mag-ressonancia-cosmica")}
@@ -96,6 +96,11 @@ export function RulesScreen() {
                 Ressonância Cósmica
               </a>
               , alternando Dia (06h–17:59) e Noite (18h–05:59).
+            </p>
+            <p className="g5c-modal-copy" style={{ margin: 0 }}>
+              Nos capangas, a <strong>DEF é um escudo</strong>: ela absorve o dano antes da Vida e se
+              consome ao absorver — não regenera sozinha. Exemplo: capanga com DEF 2 e Vida 4 que sofre
+              5 de dano fica com DEF 0 e Vida 1.
             </p>
             <div className="g5c-grid-2">
               {clockPeriods.map((p) => (

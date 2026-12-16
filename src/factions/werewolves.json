@@ -56,13 +56,13 @@
     "bc": "guardianAlpha",
     "cost": 3,
     "def": 3,
-    "detail": "Ao jogar, escolha o lobo aliado clicando nele. Só ATK e DEF são herdados — a Vida, não. O bônus da meia-noite do lobo sacrificado NÃO conta: a herança usa o ATK e a DEF dele sem esse bônus (em dobro, se for meia-noite); outros bônus contam com o valor já aumentado. O ganho é permanente.",
+    "detail": "Ao jogar, clique no lobo aliado sacrificado. Exemplo: lobo com ATK 5 e DEF 2 → você ganha +5 de ATK e +2 de DEF; à meia-noite, +10 e +4. O bônus de meia-noite do sacrificado não conta na herança. O ganho é permanente.",
     "hp": 4,
     "id": "w5",
     "kind": "minion",
     "name": "Guardião do Retorno",
     "race": "werewolf",
-    "text": "Grito de Guerra: sacrifica outro lobo aliado, vira Alfa e soma o ATK e a DEF dele (dobra à Meia-Noite)."
+    "text": "Grito de Guerra: sacrifica outro lobo aliado à sua escolha e ganha o ATK e a DEF dele (o dobro à meia-noite). A Vida dele não é herdada."
   },
   {
     "artPath": "/assets/extracted/cards/art-w6.webp",
@@ -70,7 +70,7 @@
     "bc": "bruteRoar",
     "cost": 5,
     "def": 4,
-    "detail": "Dispara sempre que ele entra em campo — inclusive quando a Convocadora da Alcateia o invoca à meia-noite. À meia-noite são 6 de dano; fora dela, 4. O dano consome a DEF-escudo de cada alvo antes da Vida.",
+    "detail": "Dispara sempre que ele entra em campo — inclusive quando a Convocadora da Alcateia o invoca à meia-noite. À meia-noite são 6 de dano em cada capanga inimigo; fora dela, 4.",
     "hp": 5,
     "id": "w6",
     "kind": "minion",
@@ -90,7 +90,7 @@
     "kind": "minion",
     "name": "Matriarca do Uivo",
     "race": "werewolf",
-    "text": "Meia-Noite: aliados ganham Ataque Duplo (atacam 2× por turno)."
+    "text": "Meia-Noite: todos os seus lobos em campo (inclusive ela) atacam 2× por turno, até às 06h."
   },
   {
     "artPath": "/assets/extracted/cards/art-w8.webp",
@@ -104,7 +104,7 @@
     "kind": "minion",
     "name": "Alfa da Meia-Noite",
     "race": "werewolf",
-    "text": "Meia-Noite: dobra ATK, DEF e Vida dos aliados temporariamente."
+    "text": "Meia-Noite: dobra o ATK, a DEF e a Vida de todos os seus lobos em campo (inclusive ele), até às 06h."
   },
   {
     "artPath": "/assets/extracted/cards/art-w9.webp",
@@ -118,7 +118,7 @@
     "kind": "minion",
     "name": "Lobo em Pele de Cordeiro",
     "race": "werewolf",
-    "text": "Grito de Guerra: ele se infiltra e joga 2 rodadas ao lado do oponente; ao fim das 2 rodadas, mata todos os capangas daquele lado e a si mesmo."
+    "text": "Grito de Guerra: entra no campo do oponente e luta por ele por 2 rodadas. Ao fim das 2 rodadas, mata todos os capangas daquele lado e a si mesmo."
   },
   {
     "artPath": "/assets/extracted/cards/art-w10.webp",
@@ -132,7 +132,7 @@
     "kind": "minion",
     "name": "Anciã do Luar",
     "race": "werewolf",
-    "text": "Grito de Guerra: elimina um capanga inimigo à escolha."
+    "text": "Grito de Guerra: elimina 1 capanga inimigo à escolha."
   },
   {
     "artPath": "/assets/extracted/cards/art-w11.webp",
@@ -146,7 +146,7 @@
     "kind": "minion",
     "name": "Convocadora da Alcateia",
     "race": "werewolf",
-    "text": "Passiva: enquanto ela estiver em campo, no começo de cada turno seu, ela invoca um Vigia da Clareira — à meia-noite, um Bruto da Alcateia."
+    "text": "Passiva: no começo de cada turno seu, invoca 1 Vigia da Clareira (ATK 5 · DEF 2 · Vida 3); à meia-noite, 1 Bruto da Alcateia (ATK 6 · DEF 4 · Vida 5), que causa 6 de dano a todos os capangas inimigos ao entrar."
   },
   {
     "artPath": "/assets/extracted/cards/art-w12.webp",
@@ -180,13 +180,13 @@
     "bc": "packTracker",
     "cost": 2,
     "def": 3,
-    "detail": "Remove 2 da DEF-escudo atual do capanga inimigo com maior DEF (mínimo 0).",
+    "detail": "Remove 2 da DEF atual do capanga inimigo com maior DEF (mínimo 0).",
     "hp": 2,
     "id": "w14",
     "kind": "minion",
     "name": "Rastreador da Alcateia",
     "race": "werewolf",
-    "text": "Grito de Guerra: um capanga inimigo perde 2 de DEF (escudo)."
+    "text": "Grito de Guerra: o capanga inimigo com maior DEF perde 2 de DEF (mínimo 0)."
   },
   {
     "artPath": "/assets/extracted/cards/art-w15.webp",
@@ -200,7 +200,7 @@
     "kind": "minion",
     "name": "Uivador da Caça",
     "race": "werewolf",
-    "text": "Grito de Guerra: todos os seus lobos ganham +2 de ATK permanente."
+    "text": "Grito de Guerra: todos os seus lobos em campo (inclusive ele) ganham +2 de ATK permanente."
   },
   {
     "artPath": "/assets/extracted/cards/art-w16.webp",
@@ -208,7 +208,7 @@
     "bc": "fullMoonHuntress",
     "cost": 4,
     "def": 4,
-    "detail": "Ao jogar, você clica no capanga inimigo atingido. À meia-noite (00h–05:59) são 7 de dano; fora dela, 5. O dano consome a DEF-escudo antes da Vida.",
+    "detail": "Ao jogar, você clica no capanga inimigo atingido. À meia-noite (00h–05:59) são 7 de dano; fora dela, 5.",
     "hp": 3,
     "id": "w16",
     "kind": "minion",
@@ -228,7 +228,7 @@
     "kind": "minion",
     "name": "Lobo Alfa Jovem",
     "race": "werewolf",
-    "text": "Grito de Guerra: os outros lobos aliados ganham +2 de DEF (escudo); à meia-noite, +4 de DEF."
+    "text": "Grito de Guerra: os outros lobos aliados ganham +2 de DEF (escudo) permanente; à meia-noite, +4 de DEF."
   },
   {
     "artPath": "/assets/extracted/cards/art-w18.webp",
@@ -320,7 +320,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ws8.webp",
     "cost": 2,
-    "detail": "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 5 de dano; fora dela, 3. O dano consome a DEF-escudo antes da Vida.",
+    "detail": "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 5 de dano; fora dela, 3.",
     "id": "ws8",
     "kind": "spell",
     "name": "Mordida Selvagem",
@@ -331,7 +331,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ws9.webp",
     "cost": 6,
-    "detail": "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 11 de dano; fora dela, 8. O dano consome a DEF-escudo antes da Vida.",
+    "detail": "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 11 de dano; fora dela, 8.",
     "id": "ws9",
     "kind": "spell",
     "name": "Lua de Sangue",

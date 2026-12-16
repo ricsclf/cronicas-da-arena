@@ -47,8 +47,8 @@ function minion(uid: number, atk: number, hp: number, extra: Record<string, unkn
   };
 }
 
-describe("Fase de ataques manual (desenho original)", () => {
-  it("fluxo inteiro: principal sem ataque, encerrar trava cartas/poder, escolha manual respeita Provocação, concluir ataca os não usados", () => {
+describe("Fase de ataque manual (desenho original)", () => {
+  it("fluxo inteiro: principal sem ataque, encerrar trava cartas/poder, escolha manual respeita Provocação, passar turno ataca os não usados", () => {
     const { battle, audio } = makeBattle();
     battle.startMatch(
       { mode: "ai", faction: "elf", heroId: "sylvaris", difficulty: "facil" },
@@ -70,7 +70,7 @@ describe("Fase de ataques manual (desenho original)", () => {
     expect(battle.attackEnemyHero()).toBe(false);
     expect(taunt.hp).toBe(20);
 
-    // Encerrar turno: abre a fase de ataques, turno NÃO passa.
+    // Encerrar turno: abre a fase de ataque, turno NÃO passa.
     expect(battle.passTurn()).toBe(true);
     let snap = battle.getSnapshot();
     expect(snap.turnPhase).toBe("attacks");
@@ -78,7 +78,7 @@ describe("Fase de ataques manual (desenho original)", () => {
     expect(snap.state!.hour).toBe(hour);
     expect(taunt.hp).toBe(20);
 
-    // Cartas e poder travados na fase de ataques.
+    // Cartas e poder travados na fase de ataque.
     const handIdx = snap.state!.player.hand.findIndex((c) => c.cost <= snap.state!.player.elixir);
     if (handIdx >= 0) expect(battle.playHandCard(handIdx)).toBe(false);
     expect(battle.triggerHeroPower()).toBe(false);
@@ -95,7 +95,7 @@ describe("Fase de ataques manual (desenho original)", () => {
     expect(taunt.hp).toBe(16); // dano no alvo escolhido, não aleatório
     expect(manual.canAttack).toBe(false);
 
-    // Concluir: o não usado ataca sozinho (Provocação), o manual não repete,
+    // Passar turno: o não usado ataca sozinho (Provocação), o manual não repete,
     // e só então o turno passa para a IA e volta em fase principal.
     expect(battle.passTurn()).toBe(true);
     snap = battle.getSnapshot();
@@ -108,7 +108,7 @@ describe("Fase de ataques manual (desenho original)", () => {
     audio.destroy();
   });
 
-  it("ataque duplo permite selecionar o mesmo capanga de novo na fase de ataques", () => {
+  it("ataque duplo permite selecionar o mesmo capanga de novo na fase de ataque", () => {
     const { battle, audio } = makeBattle();
     battle.startMatch(
       { mode: "ai", faction: "werewolf", heroId: "fenris", difficulty: "facil" },
@@ -153,8 +153,7 @@ describe("Fase de ataques manual (desenho original)", () => {
     expect(st.player.board.some((m) => m.uid === 1000)).toBe(false);
     expect(st.ai.hp).toBe(aiHp - 3);
 
-    // Encerrar + concluir: o sacrificado não ataca o defensor.
-    expect(battle.passTurn()).toBe(true);
+    // Encerrar sem prontos: turno passa sozinho e o sacrificado não ataca.
     expect(battle.passTurn()).toBe(true);
     expect(defender.hp).toBe(30);
 
@@ -162,7 +161,7 @@ describe("Fase de ataques manual (desenho original)", () => {
     audio.destroy();
   });
 
-  it("estrutura anã resolve uma única vez ao entrar na fase de ataques", () => {
+  it("estrutura anã resolve uma única vez e, sem prontos, o turno passa sozinho", () => {
     const { battle, audio } = makeBattle();
     battle.startMatch(
       { mode: "ai", faction: "dwarf", heroId: "thorgar", difficulty: "facil" },
@@ -175,11 +174,13 @@ describe("Fase de ataques manual (desenho original)", () => {
     const defender = minion(1102, 0, 20);
     st.ai.board.push(defender as never);
 
-    expect(battle.passTurn()).toBe(true); // encerrar: estrutura dispara
-    expect(defender.hp).toBe(18);
+    // Encerrar: estrutura dispara e, sem capanga pronto, passa direto
+    // (IA joga e devolve em fase principal, sem disparar de novo).
+    expect(battle.passTurn()).toBe(true);
+    expect(defender.hp).toBeLessThanOrEqual(18);
     expect(st.player.structure?.durability).toBe(2);
-    expect(battle.passTurn()).toBe(true); // concluir: não dispara de novo
-    expect(st.player.structure?.durability).toBe(2);
+    expect(battle.getSnapshot().phase).toBe("player");
+    expect(battle.getSnapshot().turnPhase).toBe("main");
 
     battle.resetMatch();
     audio.destroy();
@@ -195,7 +196,7 @@ describe("Fase de ataques manual (desenho original)", () => {
     expect(performAttack(st, "player", 1200, { type: "hero" })).toBe(false);
 
     startAttackPhase(st, "player", { rng: () => 0 });
-    // Fase de ataques: carta e poder proibidos, ataque liberado.
+    // Fase de ataque: carta e poder proibidos, ataque liberado.
     expect(playCard(st, "player", 0, undefined, { rng: () => 0 })).toBe(false);
     expect(useHeroPower(st, st.player, undefined, { rng: () => 0 })).toBe(false);
     const aiHp = st.ai.hp;

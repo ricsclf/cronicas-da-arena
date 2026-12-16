@@ -1,7 +1,7 @@
 import type { FactionId } from "@factions/types";
 import type { VisualQuality } from "@services/visualPrefs";
 
-export type ArenaVfxBurstKind = "summon" | "attack" | "spell" | "power" | "clock";
+export type ArenaVfxBurstKind = "summon" | "attack" | "spell" | "power" | "clock" | "battlecry";
 
 export interface ArenaVfxMood {
   hour: number;
@@ -49,6 +49,7 @@ const BURST_COLOR: Record<ArenaVfxBurstKind, string> = {
   spell: "130, 194, 255",
   power: "84, 224, 255",
   clock: "242, 198, 109",
+  battlecry: "255, 190, 84",
 };
 
 export function createCanvasArenaVfx(): ArenaVfxAdapter {

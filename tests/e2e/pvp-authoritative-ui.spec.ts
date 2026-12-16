@@ -144,11 +144,9 @@ test.describe("P2.6 UI Autoritativa End-to-End (2 Navegadores + Firebase Emulato
       expect(guestSnoopRes.status).toBe(401);
 
       // 5. Turno Host -> Guest: Guest recebe 6ª carta e botão ativo via RTDB v2 onValue
-      // Encerrar turno abre a fase de ataques; concluir passa o turno.
+      // Sem capanga pronto, encerrar passa o turno automaticamente.
       await hostPage.locator('[data-testid="battle-end-turn"]').click();
-      await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toContainText("Concluir ataques", { timeout: 10_000 });
-      await hostPage.locator('[data-testid="battle-end-turn"]').click();
-      await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled({ timeout: 10_000 });
+            await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled({ timeout: 10_000 });
       await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled({ timeout: 10_000 });
       await expect(guestPage.locator("[data-hand-card]")).toHaveCount(6);
 
@@ -166,11 +164,9 @@ test.describe("P2.6 UI Autoritativa End-to-End (2 Navegadores + Firebase Emulato
       await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled();
 
       // Guest passa o turno -> relógio avança 06:00 -> 09:00 e Host retoma o turno
-      // Encerrar turno abre a fase de ataques; concluir passa o turno.
+      // Sem capanga pronto, encerrar passa o turno automaticamente.
       await guestPage.locator('[data-testid="battle-end-turn"]').click();
-      await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toContainText("Concluir ataques", { timeout: 10_000 });
-      await guestPage.locator('[data-testid="battle-end-turn"]').click();
-      await expect(hostPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 09:00", {
+            await expect(hostPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 09:00", {
         timeout: 10_000,
       });
       await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled({ timeout: 10_000 });

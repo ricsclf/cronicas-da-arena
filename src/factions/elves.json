@@ -61,7 +61,8 @@
     "kind": "minion",
     "name": "Mártir Arcano",
     "race": "elf",
-    "text": "Grito de Guerra: ao morrer, devolve +3 de elixir no seu próximo turno."
+    "text": "Ao morrer, devolve +3 de elixir no seu próximo turno.",
+    "detail": "Não é ao entrar em campo: o +3 de elixir só entra no seu próximo turno depois que ele morrer."
   },
   {
     "artPath": "/assets/extracted/cards/art-e6.webp",
@@ -88,7 +89,8 @@
     "kind": "minion",
     "name": "Druida da Nascente",
     "race": "elf",
-    "text": "Grito de Guerra: cura seu herói em 3× seu elixir restante."
+    "text": "Grito de Guerra: cura seu herói em 3× seu elixir restante.",
+    "detail": "Exemplo: com 4 de elixir restante, cura 12 (3 × 4). O elixir não é gasto."
   },
   {
     "artPath": "/assets/extracted/cards/art-e8.webp",
@@ -207,7 +209,7 @@
     "bc": "dawnHunter",
     "cost": 4,
     "def": 6,
-    "detail": "Dia é das 06h às 17:59; à noite, o Grito não dispara. Ao jogar de dia, você clica no capanga inimigo atingido — o dano consome a DEF-escudo dele antes da Vida.",
+    "detail": "Dia é das 06h às 17:59; à noite, o Grito não dispara. Ao jogar de dia, você clica no capanga inimigo que sofre os 6 de dano.",
     "hp": 2,
     "id": "e16",
     "kind": "minion",
@@ -235,7 +237,7 @@
     "bc": "greenStorm",
     "cost": 7,
     "def": 6,
-    "detail": "De dia (06h–17:59), são 6 de dano; à noite, 4. O dano consome a DEF-escudo de cada alvo antes da Vida.",
+    "detail": "De dia (06h–17:59), são 6 de dano em cada capanga inimigo; à noite, 4.",
     "hp": 7,
     "id": "e18",
     "kind": "minion",
@@ -281,7 +283,7 @@
     "name": "Silêncio Arcano",
     "race": "elf",
     "spell": "zeroNext",
-    "text": "Zera todo o elixir do oponente no próximo turno dele."
+    "text": "Zera (0) todo o elixir do oponente no próximo turno dele."
   },
   {
     "artPath": "/assets/extracted/cards/art-es5.webp",
@@ -301,7 +303,7 @@
     "name": "Cântico de Guerra",
     "race": "elf",
     "spell": "buffAllAtk1",
-    "text": "Seus capangas aliados ganham +3 de ATK."
+    "text": "Seus capangas aliados ganham +3 de ATK permanente."
   },
   {
     "artPath": "/assets/extracted/cards/art-es7.webp",
@@ -316,7 +318,7 @@
   {
     "artPath": "/assets/extracted/cards/art-es8.webp",
     "cost": 3,
-    "detail": "Ao lançar, você clica no capanga inimigo atingido. O dano consome a DEF-escudo antes da Vida.",
+    "detail": "Ao lançar, você clica no capanga inimigo que sofre os 4 de dano.",
     "id": "es8",
     "kind": "spell",
     "name": "Teia de Espinhos",

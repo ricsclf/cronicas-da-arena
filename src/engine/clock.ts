@@ -93,9 +93,23 @@ export function hasVampireHero(state: GameState): boolean {
   return state.player.race === "vampire" || state.ai.race === "vampire";
 }
 
+/** Orc (werewolf) em campo lutando em qualquer lado. */
+export function hasOrcInField(state: GameState): boolean {
+  return [...state.player.board, ...state.ai.board].some((m) => m.race === "werewolf" && m.hp > 0);
+}
+
+/**
+ * 21h com orc em campo: pelo relógio (+3h no fim da rodada) o próximo
+ * turno já é meia-noite (00h). A UI mantém o aviso visível enquanto
+ * esta condição valer (não é só o toast passageiro).
+ */
+export function midnightNextTurnWarning(state: GameState): boolean {
+  return state.hour === 21 && hasOrcInField(state);
+}
+
 export function maybeWarnMidnightApproaching(state: GameState, origin: string): void {
   if (state.hour !== 21) return;
-  if (!hasWerewolfHero(state)) return;
+  if (!hasWerewolfHero(state) && !hasOrcInField(state)) return;
   if (state.midnightWarnedDay === state.day) return;
   state.midnightWarnedDay = state.day;
   emitLog(

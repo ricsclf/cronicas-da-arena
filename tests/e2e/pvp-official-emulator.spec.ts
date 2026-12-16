@@ -117,21 +117,17 @@ test.describe("P2.4 Firebase Emulator Suite Oficial (Auth + RTDB)", () => {
       expect(anonRoom?.state?.guest.hand.length).toBe(5);
 
       // 4. Sincronização de turno Host -> Guest e confirmação awaitingStart === null
-      // Encerrar turno abre a fase de ataques; concluir passa o turno.
+      // Sem capanga pronto, encerrar passa o turno automaticamente.
       await hostPage.locator('[data-testid="battle-end-turn"]').click();
-      await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toContainText("Concluir ataques", { timeout: 10_000 });
-      await hostPage.locator('[data-testid="battle-end-turn"]').click();
-      await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled();
+            await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled();
       await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled({ timeout: 10_000 });
       await expect(guestPage.locator("[data-hand-card]")).toHaveCount(6);
       await expect.poll(async () => (await fetchRoom(roomCode))?.state?.awaitingStart ?? null).toBeNull();
 
       // Guest passa turno -> relógio avança 06:00 -> 09:00 e Host recebe o turno
-      // Encerrar turno abre a fase de ataques; concluir passa o turno.
+      // Sem capanga pronto, encerrar passa o turno automaticamente.
       await guestPage.locator('[data-testid="battle-end-turn"]').click();
-      await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toContainText("Concluir ataques", { timeout: 10_000 });
-      await guestPage.locator('[data-testid="battle-end-turn"]').click();
-      await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled();
+            await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled();
       await expect(hostPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 09:00", {
         timeout: 10_000,
       });
@@ -180,11 +176,9 @@ test.describe("P2.4 Firebase Emulator Suite Oficial (Auth + RTDB)", () => {
 
       // Turno continua sincronizando após queda simultânea
       await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled();
-      // Encerrar turno abre a fase de ataques; concluir passa o turno.
+      // Sem capanga pronto, encerrar passa o turno automaticamente.
       await hostPage.locator('[data-testid="battle-end-turn"]').click();
-      await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toContainText("Concluir ataques", { timeout: 10_000 });
-      await hostPage.locator('[data-testid="battle-end-turn"]').click();
-      await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled({ timeout: 10_000 });
+            await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled({ timeout: 10_000 });
       await expect.poll(async () => (await fetchRoom(roomCode))?.state?.awaitingStart ?? null).toBeNull();
 
       // 6. Abandono do Guest -> Host vence partida 1 -> Recompensa única + anti-duplicação no reload

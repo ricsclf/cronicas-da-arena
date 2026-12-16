@@ -2,6 +2,7 @@ import type { TurnPhase } from "@engine/types";
 import type { FactionId } from "@factions/types";
 import type { PvpRole } from "@multiplayer/pvp";
 import type {
+  AuthoritativeLastAction,
   AuthoritativePrivateHandView,
   AuthoritativePublicView,
   MatchIntent,
@@ -35,6 +36,7 @@ export interface MergedMatchView {
   opponent: PublicPlayerView;
   myHand: AuthoritativePrivateHandView["hand"];
   myPendingTarget: AuthoritativePrivateHandView["pendingTarget"];
+  lastAction: AuthoritativeLastAction | null;
 }
 
 export function resolveAuthoritativeServerUrl(): string | null {
@@ -173,6 +175,7 @@ export function mergePublicAndPrivateView(
     opponent,
     myHand: privHand.hand,
     myPendingTarget: privHand.pendingTarget,
+    lastAction: pub.lastAction ?? null,
   };
 }
 

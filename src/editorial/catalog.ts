@@ -27,39 +27,39 @@ export function toPublicAssetUrl(rawPath: string): string {
 export const MIGRACAO_54_RECORDS: readonly Migracao54Record[] = migData.cards;
 
 const CARD_DETAIL_OVERRIDES: Record<string, string> = {
-  v4: "O ATK e a DEF vão inteiros, cada um para um aliado sorteado, e o Repartidor de Essência também entra no sorteio. A Vida do sacrificado NÃO é transferida. O herói nunca recebe stats; sem outro aliado para sacrificar, nada acontece.",
+  v4: "Mais fraco = menor soma de ATK + DEF + Vida. Exemplo: aliado sacrificado com ATK 3 e DEF 2 → um aliado sorteado ganha +3 de ATK e um aliado sorteado ganha +2 de DEF. A Vida do sacrificado não é transferida. Sem outro aliado em campo, nada acontece.",
   v5: "Ao jogar, você clica no capanga inimigo elegível. Sem alvo de custo 3 ou menos, nada acontece.",
   v7: "A morte deles ativa a passiva eteriana (cura pelo custo) e os Ecos mantêm os bônus acumulados.",
   v9: "Ao jogar, você clica no capanga inimigo que muda de lado. Se o seu campo estiver cheio (4 capangas), ele morre em vez de trocar de lado — e o seu herói se cura pelo custo dele.",
   v11: "Ele soma o ATK, a DEF e a Vida atuais de cada aliado sacrificado. As mortes alimentam a passiva eteriana normalmente.",
-  v12: "É uma característica passiva: vale continuamente enquanto ele estiver vivo em campo — não é Grito de Guerra. Vale para TODO o dano que o herói eteriano sofrer, de qualquer fonte: ataques, feitiços, poderes de herói, fadiga e até o desgaste solar diurno dos Eterianos. O dano espelhado é direto: não passa por escudo nem por capangas, e não dispara outro espelho (sem recursão).",
+  v12: "Passiva: vale enquanto ele estiver vivo em campo. Todo dano que seu herói sofrer, o herói inimigo sofre igual (1 para 1), de qualquer fonte — ataques, feitiços, poderes, fadiga e desgaste solar. O dano espelhado não é bloqueado por escudo e não dispara outro espelho.",
   v14: "É uma característica passiva: vale enquanto ele estiver vivo em campo, a cada aliado que cai.",
   v15: "Você clica no capanga inimigo elegível (ATK 3 ou menos). Noite é das 18h às 05:59 — à noite, a compra de 1 carta acontece junto.",
   v17: "O herói inimigo perde 5 de vida (dano direto) e o seu herói recupera 5.",
   v18: "O Servo do Véu (ATK 3 · DEF 1 · Vida 1) entra em campo no lugar dele, se houver espaço (máximo de 4 capangas).",
-  vs2: "Nos capangas inimigos, o dano consome a DEF-escudo de cada um antes da Vida; no herói inimigo são 3 diretos. O dano em você é auto-infligido — um escudo no herói o bloqueia.",
-  vs3: "O escudo bloqueia dano antes da Vida do herói e se consome ao bloquear.",
-  vs4: "Sacrifique todos os capangas aliados afetáveis e destrua os capangas inimigos afetáveis (imunes a feitiços permanecem). O custo total dos aliados sacrificados vira dano direto no herói inimigo.",
-  vs6: "Conta os capangas inimigos e o herói inimigo; a cura não passa da vida máxima.",
-  vs7: "Ao lançar, você clica no capanga inimigo atingido — o dano consome a DEF-escudo antes da Vida. A cura acontece junto com o impacto.",
+  vs2: "São 3 de dano em cada capanga inimigo, 3 no herói inimigo e 3 no seu herói.",
+  vs3: "Seu herói ganha 6 de escudo.",
+  vs4: "Capangas imunes a feitiços não são sacrificados nem destruídos e não entram na soma. Exemplo: sacrificou capangas de custo 2 e 3 → 5 de dano no herói inimigo.",
+  vs6: "São 4 de dano em cada capanga inimigo e 4 no herói inimigo. A cura é igual ao dano que entrou na Vida deles (dano bloqueado não conta) e não passa da vida máxima do seu herói.",
+  vs7: "Ao lançar, você clica no capanga inimigo que sofre os 2 de dano. A cura de 3 acontece junto.",
   vs8: "Ao lançar, você clica no capanga aliado que será sacrificado.",
   vs9: "Quando a rodada atual fechar, o relógio pula direto para as 18:00 em vez de avançar só 3h — a noite cai de uma vez.",
   w3: "O +2/+2/+2 é permanente ao ser jogado entre 00h e 05:59 (não some às 06h).",
-  w5: "Ao jogar, escolha o orc aliado clicando nele. Só ATK e DEF são herdados — a Vida, não. O bônus da meia-noite do orc sacrificado NÃO conta: a herança usa o ATK e a DEF dele sem esse bônus (em dobro, se for meia-noite); outros bônus contam com o valor já aumentado. O ganho é permanente.",
-  w6: "Dispara sempre que ele entra em campo — inclusive quando a Convocadora do Clã o invoca à meia-noite. À meia-noite são 6 de dano; fora dela, 4. O dano consome a DEF-escudo de cada alvo antes da Vida.",
+  w5: "Ao jogar, clique no orc aliado sacrificado. Exemplo: orc com ATK 5 e DEF 2 → você ganha +5 de ATK e +2 de DEF; à meia-noite, +10 e +4. O bônus de meia-noite do sacrificado não conta na herança. O ganho é permanente.",
+  w6: "Dispara sempre que ele entra em campo — inclusive quando a Convocadora do Clã o invoca à meia-noite. À meia-noite são 6 de dano em cada capanga inimigo; fora dela, 4.",
   w7: "Bônus temporário: dura enquanto o relógio estiver entre 00h e 05:59.",
   w8: "Quando o relógio sair de 00h–05:59, os stats dobrados voltam ao normal.",
   w9: "Ele só pode ser jogado no lado oposto — nunca do lado de quem jogou. Se o campo inimigo estiver cheio (4 capangas), ele não pode ser jogado. Enquanto infiltrado, ele luta PELO oponente (ataca os seus capangas).",
   w10: "Ao jogar, você clica no capanga inimigo eliminado.",
   w11: "É uma característica passiva: vale continuamente enquanto ela estiver viva em campo — não é Grito de Guerra (não dispara só ao entrar, não é vetada pela Inquisidora Helena e não é reativada pelo Eco de Guerra). A invocação só acontece se houver espaço no campo (máximo de 4 capangas).",
-  w14: "Remove 2 da DEF-escudo atual do capanga inimigo com maior DEF (mínimo 0).",
-  w15: "O bônus de +2 de ATK é permanente para todos os seus orcs em campo.",
-  w16: "Ao jogar, você clica no capanga inimigo atingido. À meia-noite (00h–05:59) são 7 de dano; fora dela, 5. O dano consome a DEF-escudo antes da Vida.",
+  w14: "Remove 2 da DEF atual do capanga inimigo com maior DEF (mínimo 0).",
+  w15: "O bônus de +2 de ATK é permanente e inclui o próprio Chamador de Guerra.",
+  w16: "Ao jogar, você clica no capanga inimigo atingido. À meia-noite (00h–05:59) são 7 de dano; fora dela, 5.",
   w17: "Ele NÃO tem Provocação. O bônus de DEF é permanente e vale só para os outros orcs aliados — ele mesmo não recebe.",
   ws4: "Se entrar na meia-noite (00h–05:59), os efeitos dos Orcs despertam na hora; a meia-noite dura até às 06h, sem acumular.",
   ws6: "Quando seus capangas atacarem nesta rodada, os capangas inimigos atingidos não revidam. Capanga imune a feitiços revida normalmente.",
-  ws8: "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 5 de dano; fora dela, 3. O dano consome a DEF-escudo antes da Vida.",
-  ws9: "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 11 de dano; fora dela, 8. O dano consome a DEF-escudo antes da Vida.",
+  ws8: "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 5 de dano; fora dela, 3.",
+  ws9: "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 11 de dano; fora dela, 8.",
 };
 
 export const BASE_FACTION_ENCYCLOPEDIA: Record<FactionId, EncyclopediaRef> = {
@@ -349,7 +349,7 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     passive: "+1 de elixir extra por rodada, só de dia.",
     powerName: "Rajada da Reserva — mínimo 3 de elixir",
     powerText:
-      "Gasta todo o seu elixir (mínimo 3) e causa a mesma quantidade de dano a todos os capangas inimigos, consumindo a DEF-escudo de cada um antes da Vida.",
+      "Gasta todo o seu elixir (mínimo 3) e causa dano igual ao elixir gasto a todos os capangas inimigos. Exemplo: gastou 5 de elixir → 5 de dano em cada um.",
     fullBodySrc: "/previa/heroes-full/kaelith.webp",
     thumbSrc: "/previa/art/hero-kaelith.webp",
     portraitSrc: "/assets/extracted/heroes/kaelith.webp",
@@ -587,7 +587,7 @@ export const EDITORIAL_TUTORIAL_PHASES: readonly EditorialTutorialPhase[] = [
     race: "elf",
     org: "Sentinelas de Verdemora · Círculo Alquímico",
     title: "Elfos — Elixir e cartas",
-    focus: "Gestão de Elixir, invocação de capangas, feitiços imediatos e fase de ataques.",
+    focus: "Gestão de Elixir, invocação de capangas, feitiços imediatos e fase de ataque.",
     statusLabel: "Fase 1 · Fundamentos",
     rewardSummary: "Desbloqueia Solária (Humanos) + 10 invocações grátis humanas",
   },
@@ -621,6 +621,8 @@ export const EDITORIAL_TUTORIAL_PHASES: readonly EditorialTutorialPhase[] = [
 ];
 
 export const EDITORIAL_KEYWORDS_PATCH: Record<string, string> = {
+  "DEF (escudo)":
+    "Nos capangas, a DEF absorve o dano antes da Vida e se consome ao absorver — não regenera sozinha. Exemplo: capanga com DEF 2 e Vida 4 que sofre 5 de dano fica com DEF 0 e Vida 1.",
   Escudo:
     "Absorve dano de capangas e feitiços antes da vida do herói — inclusive o dano auto-infligido da Ruptura de Contenção.",
   "Meia-Noite": "A meia-noite dos Orcs dura das 00h às 06h (rodadas das 00h e das 03h), sem acumular.",

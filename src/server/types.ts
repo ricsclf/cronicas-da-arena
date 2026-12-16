@@ -9,7 +9,7 @@ export type MatchIntent =
   | { type: "useHeroPower"; targetUid?: number }
   | { type: "startAttackPhase" }
   | { type: "concludeAttacks" }
-  /** Compatibilidade: equivale a concludeAttacks (exige fase de ataques). */
+  /** Compatibilidade: mesmo botão da UI — encerrar (auto-passa sem prontos) ou passar o turno na fase de ataque. */
   | { type: "passTurn" }
   | { type: "abandon" }
   | { type: "requestRematch" };

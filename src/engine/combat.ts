@@ -195,7 +195,7 @@ export function playCard(
   opts: EngineOptions = {}
 ): boolean {
   if (state.over) return false;
-  // Fase de ataques: cartas travadas (só ataques acontecem).
+  // Fase de ataque: cartas travadas (só ataques acontecem).
   if (state.turnPhase === "attacks") return false;
   const p = playerOf(state, side);
   const foe = foeOf(state, side);
@@ -236,13 +236,32 @@ export function playCard(
     }
   } else {
     emitLog(state, `${capitalize(sideName(state, p))} lançou o feitiço ${card.name}.`);
+    // Efeito visível do feitiço na tela (burst + selo), não só o log.
+    state.events.push({ type: "spellCast", side: uiSide(side), name: card.name });
     resolveSpell(state, p, foe, card, explicitTargetUid, opts);
   }
 
   sweepDeaths(state, state.player);
   sweepDeaths(state, state.ai);
   checkGameOver(state);
+  // Orc que entra em campo às 21h: avisa já que a meia-noite é no próximo turno.
+  maybeWarnMidnightApproaching(state, "orc em campo às 21h");
   return true;
+}
+
+/**
+ * Capangas disponíveis para atacar agora (prontos e vivos, inclusive
+ * ATK 0; quem está sob Escudo do Luar não está disponível, salvo imune
+ * a feitiços). Sem nenhum, encerrar o turno passa o turno direto.
+ */
+export function hasReadyAttacker(state: GameState, side: Side): boolean {
+  const p = playerOf(state, side);
+  return p.board.some(
+    (m) =>
+      m.canAttack &&
+      m.hp > 0 &&
+      !(p.attackBlockedTurn === state.turnStamp && !isSpellImmune(p, m)),
+  );
 }
 
 export function performAttack(
@@ -256,7 +275,7 @@ export function performAttack(
   const attacker = attPlayer.board.find((m) => m.uid === attackerUid);
   if (!attacker || state.over) return false;
   // Nenhum ataque na fase principal: atacar só depois de encerrar o turno
-  // e entrar na fase de ataques (impede atacar e depois sacrificar).
+  // e entrar na fase de ataque (impede atacar e depois sacrificar).
   if (state.turnPhase !== "attacks") return false;
 
   state._spellDmg = false;
@@ -288,13 +307,42 @@ export function performAttack(
   if (resolvedTarget.type === "minion") {
     const t = defPlayer.board.find((m) => m.uid === resolvedTarget.minionUid);
     if (!t) return false;
+    // Animação: atacante avança sobre o defensor (inclusive com ATK 0).
+    state.events.push({
+      type: "attack",
+      attackerUid: attacker.uid,
+      attackerName: attacker.name,
+      attackerSide: uiSide(attSide),
+      targetUid: t.uid,
+      targetName: t.name,
+      counter: false,
+    });
     damageMinion(state, defPlayer, t, attacker.atk, attacker.name);
+    // Capanga morto NÃO contra-ataca: o revide só acontece se ele sobreviver.
     if (t.hp > 0 && !(defPlayer.noCounterTurn === state.turnStamp && !isSpellImmune(defPlayer, t))) {
+      state.events.push({
+        type: "attack",
+        attackerUid: t.uid,
+        attackerName: t.name,
+        attackerSide: uiSide(defPlayer.side),
+        targetUid: attacker.uid,
+        targetName: attacker.name,
+        counter: true,
+      });
       damageMinion(state, attPlayer, attacker, t.atk, `${t.name} (revide do combate)`);
     }
     sweepDeaths(state, defPlayer);
     sweepDeaths(state, attPlayer);
   } else {
+    state.events.push({
+      type: "attack",
+      attackerUid: attacker.uid,
+      attackerName: attacker.name,
+      attackerSide: uiSide(attSide),
+      targetUid: null,
+      targetName: "herói",
+      counter: false,
+    });
     damageHero(state, defPlayer, attacker.atk, attacker.name, "attack");
   }
 
@@ -383,7 +431,7 @@ export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}
 }
 
 /**
- * Entra na fase de ataques do turno ativo: cartas e poder travam e a
+ * Entra na fase de ataque do turno ativo: cartas e poder travam e a
  * estrutura anã resolve uma vez, antes de qualquer ataque. Retorna se a
  * estrutura ativou. Idempotente dentro do mesmo turno.
  */
@@ -393,16 +441,17 @@ export function startAttackPhase(state: GameState, side: Side, opts: EngineOptio
   state.turnPhase = "attacks";
   if (p.attackStartedStamp === state.turnStamp) return false;
   p.attackStartedStamp = state.turnStamp;
-  emitLog(state, `⚔️ Fase de ataques de ${sideName(state, p)}: escolha os alvos dos capangas prontos.`);
+  emitLog(state, `⚔️ Fase de ataque de ${sideName(state, p)}: escolha os alvos dos capangas prontos.`);
   if (!p.structure) return false;
-  return activateStructure(state, p, "início da fase de ataques", 1, opts.rng ?? Math.random);
+  return activateStructure(state, p, "início da fase de ataque", 1, opts.rng ?? Math.random);
 }
 
 /**
- * Conclui a fase de ataques: cada capanga pronto que o jogador não usou
- * manualmente ataca um alvo válido aleatório — Provocação primeiro,
- * defensores protegem o herói, ataque direto ao herói só sem defensores
- * (ou com bypass ativo). Retorna quantos ataques automáticos aconteceram.
+ * Conclui a fase de ataque: TODOS os capangas prontos que o jogador não
+ * usou manualmente atacam um alvo válido aleatório — inclusive ATK 0 —
+ * Provocação primeiro, defensores protegem o herói, ataque direto ao
+ * herói só sem defensores (ou com bypass ativo). Retorna quantos
+ * ataques automáticos aconteceram.
  */
 export function resolveAttackPhase(state: GameState, side: Side, opts: EngineOptions = {}): number {
   const p = playerOf(state, side);
@@ -419,6 +468,9 @@ export function resolveAttackPhase(state: GameState, side: Side, opts: EngineOpt
     if (state.over) break;
     const m = queue[i];
     if (!m.canAttack || m.hp <= 0 || !p.board.includes(m)) continue;
+    // Sob Escudo do Luar não está disponível (salvo imune): não tenta
+    // atacar — tentar falharia sem consumir o ataque e travaria a fila.
+    if (p.attackBlockedTurn === state.turnStamp && !isSpellImmune(p, m)) continue;
     let target: AttackTarget;
     const bypass = p.bypassMinionsTurn === state.turnStamp;
     if (foe.board.length === 0 || bypass) {
@@ -428,12 +480,14 @@ export function resolveAttackPhase(state: GameState, side: Side, opts: EngineOpt
       const pool = taunts.length ? taunts : foe.board;
       target = { type: "minion", minionUid: pool[Math.floor(rng() * pool.length)].uid };
     }
-    if (performAttack(state, side, m.uid, target)) {
+    const attacked = performAttack(state, side, m.uid, target);
+    if (attacked) {
       attacks += 1;
-      emitLog(state, `⚔️ Fase de ataques: ${m.name} atacou.`);
+      emitLog(state, `⚔️ Fase de ataque: ${m.name} atacou.`);
     }
-    // Ataque duplo da meia-noite: entra de novo na fila se ainda pode atacar.
-    if (m.canAttack && m.hp > 0 && p.board.includes(m) && attacks > 0) queue.push(m);
+    // Ataque duplo da meia-noite: só volta à fila quem atacou e segue
+    // pronto (um ataque que falhou não pode reentrar e travar a fila).
+    if (attacked && m.canAttack && m.hp > 0 && p.board.includes(m)) queue.push(m);
   }
   return attacks;
 }

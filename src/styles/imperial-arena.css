@@ -196,3 +196,32 @@
 .g5c-turn-btn img{width:14px}
 }
 .hud-separator{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre}
+
+/* Provocação: borda bem mais chamativa que a moldura comum (vence o
+   tema imperial, que sobrescrevia a borda azul antiga). */
+@keyframes g5c-taunt-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px #ff5d6c, 0 0 18px rgba(255, 93, 108, .85), 0 3px 7px #000d; }
+  50% { box-shadow: 0 0 0 4px #ffd166, 0 0 30px rgba(255, 93, 108, 1), 0 3px 7px #000d; }
+}
+.g5c-battle-shell .g5c-unit.is-taunt {
+  outline: 3px solid #ff5d6c;
+  outline-offset: 2px;
+  animation: g5c-taunt-pulse 1.6s ease-in-out infinite;
+}
+.g5c-battle-shell .g5c-unit.is-taunt.is-attacking { outline-color: #ffd166; animation: g5c-lunge-ally .65s ease-in-out; }
+.g5c-battle-shell .g5c-unit[data-board-side="enemy"].is-taunt.is-attacking { animation-name: g5c-lunge-enemy; }
+.g5c-battle-shell .g5c-unit.is-taunt.is-countering { outline-color: #ffd166; animation: g5c-counter-ally .6s ease-in-out; }
+.g5c-battle-shell .g5c-unit[data-board-side="enemy"].is-taunt.is-countering { animation-name: g5c-counter-enemy; }
+.g5c-battle-shell .g5c-unit.is-taunt.is-casting { outline-color: #ffd166; animation: g5c-casting .65s ease-in-out; }
+
+/* Aviso persistente: meia-noite no próximo turno (orc em campo às 21h). */
+@keyframes g5c-midnight-warn {
+  0%, 100% { box-shadow: 0 0 8px rgba(130, 194, 255, .55); }
+  50% { box-shadow: 0 0 22px rgba(130, 194, 255, .95); }
+}
+.next-watch.is-midnight-warning {
+  background: linear-gradient(#1d2c52, #0a1226);
+  border-color: #82c2ff;
+  color: #dceeff;
+  animation: g5c-midnight-warn 1.4s ease-in-out infinite;
+}

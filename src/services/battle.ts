@@ -4,6 +4,7 @@ import {
   drainEvents,
   endTurn,
   executePendingTarget,
+  hasReadyAttacker,
   heroOf,
   lunaAmbushEligible,
   performAttack,
@@ -41,6 +42,13 @@ import { toastService } from "@services/toast";
 
 export type BattlePhase = "idle" | "player" | "ai-thinking" | "remote-waiting" | "over";
 
+export interface UnitAnimationItem {
+  id: number;
+  uid: number;
+  kind: "attack" | "counter" | "battlecry" | "ability";
+  side: "ally" | "enemy";
+}
+
 export interface FloatingFxItem {
   id: number;
   target: "minion" | "player-hero" | "enemy-hero" | "arena";
@@ -69,6 +77,7 @@ export interface BattleSnapshot {
   heroPowerTargeting: boolean;
   combatLog: string[];
   floatingFx: FloatingFxItem[];
+  unitAnimations: UnitAnimationItem[];
   burstNonce: number;
   burstKind: ArenaVfxBurstKind;
   result: GameResult | null;
@@ -140,6 +149,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   let heroPowerTargeting = false;
   let combatLog: string[] = [];
   let floatingFx: FloatingFxItem[] = [];
+  let unitAnimations: UnitAnimationItem[] = [];
   let burstNonce = 0;
   let burstKind: ArenaVfxBurstKind = "clock";
   let result: GameResult | null = null;
@@ -171,6 +181,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       heroPowerTargeting,
       combatLog: [...combatLog],
       floatingFx: [...floatingFx],
+      unitAnimations: [...unitAnimations],
       burstNonce,
       burstKind,
       result,
@@ -208,10 +219,32 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   }
 
   let fxStagger = 0;
-  function pushFx(item: Omit<FloatingFxItem, "id">) {
-    const id = fxIdCounter++;
+  function nextFxDelay(): number {
     const delay = fxStagger;
     fxStagger = Math.min(fxStagger + 220, 2200);
+    return delay;
+  }
+  function pushUnitAnim(item: Omit<UnitAnimationItem, "id">) {
+    const id = fxIdCounter++;
+    const delay = nextFxDelay();
+    const show = () => {
+      unitAnimations = [...unitAnimations.slice(-11), { ...item, id }];
+      emit();
+    };
+    if (delay > 0) {
+      const h = setTimeout(() => { fxTimers.delete(h); show(); }, delay);
+      fxTimers.add(h);
+    } else show();
+    const handle = setTimeout(() => {
+      fxTimers.delete(handle);
+      unitAnimations = unitAnimations.filter((a) => a.id !== id);
+      emit();
+    }, delay + 700);
+    fxTimers.add(handle);
+  }
+  function pushFx(item: Omit<FloatingFxItem, "id">) {
+    const id = fxIdCounter++;
+    const delay = nextFxDelay();
     const show = () => {
       floatingFx = [...floatingFx.slice(-11), { ...item, id }];
       emit();
@@ -267,6 +300,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     fxStagger = 0;
     let playedAttackCue = false;
     let playedHealCue = false;
+    let playedSpellCue = false;
+    let playedPowerCue = false;
 
     for (const ev of events) {
       switch (ev.type) {
@@ -276,6 +311,69 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         case "toast":
           toast.show(editorialService.translateCombatText(ev.text), "info");
           break;
+        case "attack": {
+          // Atacante avança/recua; defensor vivo revida (contra-ataque).
+          if (!playedAttackCue) audio.playCue("attack");
+          triggerBurst("attack");
+          playedAttackCue = true;
+          pushUnitAnim({
+            uid: ev.attackerUid,
+            kind: ev.counter ? "counter" : "attack",
+            side: ev.attackerSide === "player" ? "ally" : "enemy",
+          });
+          pushFx({
+            target: "arena",
+            text: ev.counter
+              ? `↩ ${editorialService.translateCombatText(ev.attackerName)} contra-atacou!`
+              : `⚔ ${editorialService.translateCombatText(ev.attackerName)} atacou ${editorialService.translateCombatText(ev.targetName)}!`,
+            tone: "damage",
+          });
+          break;
+        }
+        case "spellCast":
+          if (!playedSpellCue) { audio.playCue("spell"); playedSpellCue = true; }
+          triggerBurst("spell");
+          pushFx({
+            target: "arena",
+            text: `✨ ${editorialService.translateCombatText(ev.name)}`,
+            tone: "info",
+          });
+          break;
+        case "battlecry":
+          if (!playedPowerCue) { audio.playCue("power"); playedPowerCue = true; }
+          triggerBurst("battlecry");
+          pushUnitAnim({
+            uid: ev.uid,
+            kind: "battlecry",
+            side: state.player.board.some((m) => m.uid === ev.uid) ? "ally" : "enemy",
+          });
+          pushFx({ target: "minion", uid: ev.uid, text: "📣 Grito de Guerra!", tone: "buff" });
+          break;
+        case "ability": {
+          const isClock = ev.name.includes("Apressar a Lua");
+          if (!playedPowerCue) { audio.playCue(isClock ? "timeShift" : "power"); playedPowerCue = true; }
+          triggerBurst(isClock ? "clock" : "power");
+          if (ev.uid !== null) {
+            pushUnitAnim({
+              uid: ev.uid,
+              kind: "ability",
+              side: state.player.board.some((m) => m.uid === ev.uid) ? "ally" : "enemy",
+            });
+            pushFx({
+              target: "minion",
+              uid: ev.uid,
+              text: `✦ ${editorialService.translateCombatText(ev.name)}`,
+              tone: "info",
+            });
+          } else {
+            pushFx({
+              target: "arena",
+              text: `✦ ${editorialService.translateCombatText(ev.name)}`,
+              tone: "info",
+            });
+          }
+          break;
+        }
         case "summon":
           audio.playCue("summon");
           triggerBurst("summon");
@@ -354,7 +452,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           break;
         case "midnightWarning":
           toast.show(
-            editorialService.translateCombatText("A meia-noite se aproxima! Às 00h os lobisomens ficam mais fortes."),
+            editorialService.translateCombatText("🌕 Meia-noite no próximo turno! Às 00h os Orcs ficam mais fortes."),
             "warn",
           );
           break;
@@ -586,6 +684,18 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       heroPowerTargeting = false;
     }
 
+    fxStagger = 0;
+    // Animação da última ação (ataque/feitiço/grito/poder) também no PvP
+    // autoritativo: burst + selo visível, não só o log.
+    if (view.lastAction && view.v > 0) {
+      const kind = view.lastAction.kind;
+      if (kind === "attack") { triggerBurst("attack"); pushFx({ target: "arena", text: "⚔ Ataque!", tone: "damage" }); }
+      else if (kind === "spell") { triggerBurst("spell"); pushFx({ target: "arena", text: "✨ Feitiço!", tone: "info" }); }
+      else if (kind === "battlecry") { triggerBurst("battlecry"); pushFx({ target: "arena", text: "📣 Grito de Guerra!", tone: "buff" }); }
+      else if (kind === "power" || kind === "ability") { triggerBurst("power"); pushFx({ target: "arena", text: "✦ Habilidade!", tone: "info" }); }
+      else if (kind === "play") triggerBurst("summon");
+    }
+
     if (lastAuthAudioHour !== view.hour) {
       lastAuthAudioHour = view.hour;
       audio.setContext("combat");
@@ -626,6 +736,49 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     return true;
   }
 
+  /**
+   * Passa o turno de fato: todos os prontos não usados atacam alvo
+   * válido (inclusive ATK 0), efeitos de fim de turno resolvem e o
+   * turno vai para a IA/PvP. Usado pelo botão "Passar turno" na fase
+   * de ataque e pelo passe automático ao encerrar sem prontos.
+   */
+  function concludeAttacksAndPass(): boolean {
+    if (!state || state.over || phase !== "player") return false;
+    selectedAttackerUid = null;
+    heroPowerTargeting = false;
+    resolveAttackPhase(state, "player", { rng });
+    endTurn(state, "player");
+    audio.playCue("turnPass");
+    processEvents(drainEvents(state));
+
+    if (state.over) {
+      if (state.pvp) publishPvpSnapshot(null, { kind: "endTurn", detail: "over" });
+      emit();
+      return true;
+    }
+
+    if (state.pvp && pvpRole) {
+      const nextRole = otherPvpRole(pvpRole);
+      state.activeSide = "ai";
+      phase = "remote-waiting";
+      publishPvpSnapshot(nextRole, { kind: "endTurn", detail: nextRole });
+      emit();
+      return true;
+    }
+
+    phase = "ai-thinking";
+    emit();
+    if (aiDelayMs <= 0) {
+      executeAiTurnNow();
+    } else {
+      aiTimer = setTimeout(() => {
+        aiTimer = null;
+        executeAiTurnNow();
+      }, aiDelayMs);
+    }
+    return true;
+  }
+
   return {
     subscribe(listener: () => void): () => void {
       listeners.add(listener);
@@ -663,6 +816,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       heroPowerTargeting = false;
       combatLog = [];
       floatingFx = [];
+      unitAnimations = [];
       result = null;
       rewardsSummary = [];
       recordedResult = false;
@@ -733,11 +887,14 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       audio.setContext("combat");
       audio.setAmbience(hourToAmbiencePeriod(state.hour), state.player.race);
 
+      fxStagger = 0;
       if (wire.lastAction) {
-        if (wire.lastAction.kind === "attack") triggerBurst("attack");
-        else if (wire.lastAction.kind === "spell") triggerBurst("spell");
-        else if (wire.lastAction.kind === "power") triggerBurst("power");
-        else if (wire.lastAction.kind === "play") triggerBurst("summon");
+        const kind = wire.lastAction.kind;
+        if (kind === "attack") { triggerBurst("attack"); pushFx({ target: "arena", text: "⚔ Ataque!", tone: "damage" }); }
+        else if (kind === "spell") { triggerBurst("spell"); pushFx({ target: "arena", text: "✨ Feitiço!", tone: "info" }); }
+        else if (kind === "battlecry") { triggerBurst("battlecry"); pushFx({ target: "arena", text: "📣 Grito de Guerra!", tone: "buff" }); }
+        else if (kind === "power" || kind === "ability" || kind === "bc") { triggerBurst("power"); pushFx({ target: "arena", text: "✦ Habilidade!", tone: "info" }); }
+        else if (kind === "play") triggerBurst("summon");
       }
 
       if (adopted.shouldStartMyTurn && !state.over) {
@@ -766,7 +923,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     playHandCard(handIndex: number): boolean {
       if (!state || state.over || phase !== "player") return false;
       if (state.turnPhase === "attacks") {
-        toast.show("Fase de ataques: cartas travadas. Escolha os alvos ou conclua os ataques.", "warn");
+        toast.show("Fase de ataque: cartas travadas. Escolha os alvos ou passe o turno.", "warn");
         return false;
       }
       if (state.pendingTarget) {
@@ -808,11 +965,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       if (!ok) return false;
 
       if (card.kind === "minion") stats.minionsPlayed += 1;
-      else {
-        stats.spellsPlayed += 1;
-        audio.playCue("spell");
-        triggerBurst("spell");
-      }
+      else stats.spellsPlayed += 1; // fx do feitiço vem do evento spellCast
 
       const events = drainEvents(state);
       processEvents(events);
@@ -826,7 +979,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     triggerHeroPower(): boolean {
       if (!state || state.over || phase !== "player") return false;
       if (state.turnPhase === "attacks") {
-        toast.show("Fase de ataques: poder de herói travado.", "warn");
+        toast.show("Fase de ataque: poder de herói travado.", "warn");
         return false;
       }
       if (state.pendingTarget) {
@@ -892,9 +1045,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
 
       const ok = useHeroPower(state, state.player, undefined, { rng, autoPickTargets: false });
       if (!ok) return false;
-      stats.powersUsed += 1;
-      audio.playCue(hero.power === "advanceMoon" ? "timeShift" : "power");
-      triggerBurst(hero.power === "advanceMoon" ? "clock" : "power");
+      stats.powersUsed += 1; // fx do poder vem do evento ability
       const events = drainEvents(state);
       processEvents(events);
       if (state.pvp) {
@@ -954,9 +1105,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           return false;
         }
         heroPowerTargeting = false;
-        stats.powersUsed += 1;
-        audio.playCue("power");
-        triggerBurst("power");
+        stats.powersUsed += 1; // fx do poder vem do evento ability
         const events = drainEvents(state);
         processEvents(events);
         if (state.pvp) {
@@ -1000,7 +1149,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         if (!unit) return false;
         if (state.turnPhase !== "attacks") {
           toast.show(
-            "Ataques só na fase de ataques: encerre o turno primeiro.",
+            "Ataques só na fase de ataque: encerre o turno primeiro.",
             "info",
           );
           return false;
@@ -1061,11 +1210,13 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     },
 
     /**
-     * Botão de turno em duas etapas (desenho original):
-     * 1) fase principal -> "Encerrar turno" abre a fase de ataques
-     *    (estrutura resolve, cartas/poder travam, turno NÃO passa);
-     * 2) fase de ataques -> "Concluir ataques — passar turno" faz os
-     *    prontos não usados atacarem alvo válido aleatório e só então
+     * Botão de turno em duas etapas:
+     * 1) fase principal -> "Encerrar turno" abre a fase de ataque
+     *    (estrutura e demais efeitos de início da fase resolvem,
+     *    cartas/poder travam). Sem nenhum capanga disponível para
+     *    atacar, o turno passa automaticamente, sem segundo clique;
+     * 2) fase de ataque -> "Passar turno" faz TODOS os prontos não
+     *    usados atacarem alvo válido (inclusive ATK 0) e só então
      *    passa o turno para a IA/PvP.
      */
     passTurn(): boolean {
@@ -1079,22 +1230,26 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         selectedAttackerUid = null;
         heroPowerTargeting = false;
         if (sendIntentCb) {
+          // Servidor autoritativo: sem prontos, ele mesmo passa o turno.
           return dispatchAuthoritativeIntent({ type: "startAttackPhase" });
         }
         startAttackPhase(state, "player", { rng });
         audio.playCue("click");
-        const events = drainEvents(state);
-        processEvents(events);
+        processEvents(drainEvents(state));
         if (state.over) {
           if (state.pvp) publishPvpSnapshot(null, { kind: "endTurn", detail: "over" });
           emit();
           return true;
         }
+        if (!hasReadyAttacker(state, "player")) {
+          toast.show("Sem capangas prontos para atacar: turno passado.", "info");
+          return concludeAttacksAndPass();
+        }
         if (state.pvp) {
           publishPvpSnapshot(null, { kind: "attackPhase", detail: pvpRole ?? "player" });
         }
         toast.show(
-          "Fase de ataques: clique num capanga pronto e depois no alvo. Concluir ataques passa o turno.",
+          "Fase de ataque: clique num capanga pronto e depois no alvo. Passar turno ataca com os restantes.",
           "info",
         );
         emit();
@@ -1106,45 +1261,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         heroPowerTargeting = false;
         return dispatchAuthoritativeIntent({ type: "concludeAttacks" });
       }
-
-      selectedAttackerUid = null;
-      heroPowerTargeting = false;
-
-      // Concluir: prontos não usados atacam alvo válido aleatório.
-      resolveAttackPhase(state, "player", { rng });
-
-      endTurn(state, "player");
-      audio.playCue("turnPass");
-      const events = drainEvents(state);
-      processEvents(events);
-
-      if (state.over) {
-        if (state.pvp) publishPvpSnapshot(null, { kind: "endTurn", detail: "over" });
-        emit();
-        return true;
-      }
-
-      if (state.pvp && pvpRole) {
-        const nextRole = otherPvpRole(pvpRole);
-        state.activeSide = "ai";
-        phase = "remote-waiting";
-        publishPvpSnapshot(nextRole, { kind: "endTurn", detail: nextRole });
-        emit();
-        return true;
-      }
-
-      phase = "ai-thinking";
-      emit();
-
-      if (aiDelayMs <= 0) {
-        executeAiTurnNow();
-      } else {
-        aiTimer = setTimeout(() => {
-          aiTimer = null;
-          executeAiTurnNow();
-        }, aiDelayMs);
-      }
-      return true;
+      return concludeAttacksAndPass();
     },
 
     forfeitPvpMatch(): boolean {
@@ -1173,6 +1290,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       heroPowerTargeting = false;
       combatLog = [];
       floatingFx = [];
+      unitAnimations = [];
       result = null;
       rewardsSummary = [];
       recordedResult = false;
@@ -1227,6 +1345,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       heroPowerTargeting = false;
       combatLog = [];
       floatingFx = [];
+      unitAnimations = [];
       result = null;
       rewardsSummary = [];
       recordedResult = false;

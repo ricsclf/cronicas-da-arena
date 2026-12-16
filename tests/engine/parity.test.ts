@@ -228,7 +228,7 @@ describe.skip("Paridade Estrita: Motor Legado (febf33d6) × Novo Motor TS", () =
     startAttackPhase(tsState, "player", { rng: tsRng });
     expect(extractComparableState(tsState)).toEqual(legacy.snapshot());
 
-    // Forja Ancestral da IA ativa na fase de ataques da IA
+    // Forja Ancestral da IA ativa na fase de ataque da IA
     await legacy.run(`startAttacks(G.ai);`);
     startAttackPhase(tsState, "ai", { rng: tsRng });
     expect(extractComparableState(tsState)).toEqual(legacy.snapshot());

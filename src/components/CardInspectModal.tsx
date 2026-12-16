@@ -53,22 +53,9 @@ export function CardInspectModal({ card, onClose, action }: CardInspectModalProp
             )}
           </div>
 
-          <ArcaneCard card={presented} variant="inspect" showEffect={false} />
-
-          <p className="g5c-modal-copy" style={{ margin: 0 }}>
-            {presented.detail || presented.text || "Carta tática sem texto adicional."}
-          </p>
-
-          {audit && (
-            <div className="g5c-modal-detail" style={{ margin: 0, fontSize: "0.8rem" }}>
-              <strong>Taxonomia:</strong> {audit.taxonomy.speciesOrigin} ·{" "}
-              {audit.taxonomy.politicalFaction} ·{" "}
-              {audit.taxonomy.institution} ({audit.taxonomy.era})
-            </div>
-          )}
-
+          {/* Escolher/cancelar bem acima, sem precisar rolar o modal. */}
           {action && (
-            <div className="g5c-modal-actions" style={{ flexDirection: "column", alignItems: "stretch", gap: 8 }}>
+            <div className="g5c-modal-actions g5c-inspect-actions" style={{ flexDirection: "column", alignItems: "stretch", gap: 8 }}>
               {action.hint && (
                 <p className="g5c-modal-copy" style={{ margin: 0, textAlign: "center" }}>
                   {action.hint}
@@ -87,6 +74,21 @@ export function CardInspectModal({ card, onClose, action }: CardInspectModalProp
                   {action.label}
                 </Button>
               </div>
+            </div>
+          )}
+
+
+          <ArcaneCard card={presented} variant="inspect" showEffect={false} />
+
+          <p className="g5c-modal-copy" style={{ margin: 0 }}>
+            {presented.detail || presented.text || "Carta tática sem texto adicional."}
+          </p>
+
+          {audit && (
+            <div className="g5c-modal-detail" style={{ margin: 0, fontSize: "0.8rem" }}>
+              <strong>Taxonomia:</strong> {audit.taxonomy.speciesOrigin} ·{" "}
+              {audit.taxonomy.politicalFaction} ·{" "}
+              {audit.taxonomy.institution} ({audit.taxonomy.era})
             </div>
           )}
 
