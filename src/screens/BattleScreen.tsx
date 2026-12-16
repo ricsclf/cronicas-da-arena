@@ -1,7 +1,7 @@
 import { Astrolabe } from "@components/Astrolabe";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
-import { canAfford, heroOf, isMidnightWindow, padHour, phaseName, targetActionEligible, type MinionInstance } from "@engine/index";
+import { canAfford, heroOf, isMidnightWindow, midnightNextTurnWarning, padHour, phaseName, targetActionEligible, type MinionInstance } from "@engine/index";
 import type { CardDef } from "@factions/types";
 import { editorialService } from "@editorial/service";
 import { ArenaStage25D } from "@components/ArenaStage25D";
@@ -10,7 +10,7 @@ import { CardInspectModal } from "@components/CardInspectModal";
 import { Modal } from "@components/Modal";
 import { pvpController } from "@multiplayer/pvp";
 import { audioService } from "@services/audio";
-import { battleController, type FloatingFxItem } from "@services/battle";
+import { battleController, type FloatingFxItem, type UnitAnimationItem } from "@services/battle";
 import { navigationService } from "@services/navigation";
 import { toastService } from "@services/toast";
 import { visualPrefsService } from "@services/visualPrefs";
@@ -29,6 +29,7 @@ function UnitCard({
   isSelected,
   isTargetable,
   fxItems,
+  animKind,
   onClick,
   onInspect,
 }: {
@@ -37,6 +38,7 @@ function UnitCard({
   isSelected: boolean;
   isTargetable: boolean;
   fxItems: FloatingFxItem[];
+  animKind?: UnitAnimationItem["kind"] | null;
   onClick: () => void;
   onInspect: () => void;
 }) {
@@ -50,12 +52,17 @@ function UnitCard({
       data-board-side={side}
       data-unit-uid={minion.uid}
       data-can-attack={minion.canAttack ? "true" : "false"}
+      data-taunt={minion.taunt ? "true" : "false"}
+      data-anim={animKind ?? undefined}
       className={[
         "g5c-unit",
         side === "ally" && minion.canAttack ? "can-attack" : "",
         isSelected ? "is-selected" : "",
         isTargetable ? "is-targetable" : "",
         minion.taunt ? "is-taunt" : "",
+        animKind === "attack" ? "is-attacking" : "",
+        animKind === "counter" ? "is-countering" : "",
+        animKind === "battlecry" || animKind === "ability" ? "is-casting" : "",
       ]
         .filter(Boolean)
         .join(" ")}
@@ -90,7 +97,7 @@ function UnitCard({
       <div className="g5c-unit-art">
         <img src={imgSrc} alt={displayName} />
         <div className="g5c-unit-tags">
-          {minion.taunt && <span className="g5c-unit-tag">🛡</span>}
+          {minion.taunt && <span className="g5c-unit-tag g5c-unit-tag--taunt">🛡 Provocação</span>}
           {minion.spellImmune && <span className="g5c-unit-tag">✦</span>}
           {minion.moonBuffed && <span className="g5c-unit-tag">🌕</span>}
         </div>
@@ -173,6 +180,8 @@ export function BattleScreen() {
   const isPlayerTurn = battle.phase === "player" && !state.over;
   const inAttackPhase = isPlayerTurn && battle.turnPhase === "attacks";
   const midnightOn = isMidnightWindow(state);
+  // Orc em campo às 21h: aviso visível e persistente da meia-noite.
+  const midnightNext = midnightNextTurnWarning(state);
   // Provocação primeiro; herói só sem defensores (ou bypass ativo).
   const enemyTaunts = state.ai.board.filter((m) => m.taunt);
   const bypassActive = state.player.bypassMinionsTurn === state.turnStamp;
@@ -195,7 +204,7 @@ export function BattleScreen() {
             ? "Atacante selecionado: clique num capanga inimigo (defensores protegem o herói)."
             : "Atacante selecionado: clique num capanga inimigo ou no herói adversário."
         : inAttackPhase
-          ? "Fase de ataques: clique num capanga pronto e depois no alvo — ou conclua os ataques."
+          ? "Fase de ataque: clique num capanga pronto e depois no alvo — ou passe o turno."
           : battle.phase === "ai-thinking"
           ? battle.paused
             ? "Partida pausada aguardando retomada..."
@@ -221,7 +230,7 @@ export function BattleScreen() {
       : !isPlayerTurn
         ? "Aguarde o seu turno para jogar esta carta."
         : inAttackPhase
-          ? "Fase de ataques: cartas travadas até o próximo turno."
+          ? "Fase de ataque: cartas travadas até o próximo turno."
           : pt
           ? "Escolha primeiro o alvo do efeito pendente."
           : !canAfford(state.player, previewCard)
@@ -235,10 +244,10 @@ export function BattleScreen() {
     ? battle.phase === "ai-thinking"
       ? "Turno do inimigo: observe."
       : inAttackPhase
-        ? "Clique num capanga pronto, depois no alvo. Ou conclua."
+        ? "Clique num capanga pronto, depois no alvo. A DEF absorve o dano antes da Vida. Ou passe o turno."
         : state.player.board.length === 0
           ? "Clique numa carta da mão e confirme para invocar."
-          : "Jogue cartas se quiser. Depois, encerre o turno para atacar."
+          : "Jogue cartas se quiser. Depois, encerre o turno para a fase de ataque."
     : null;
   const enemyHeroFx = battle.floatingFx.filter((f) => f.target === "enemy-hero");
   const playerHeroFx = battle.floatingFx.filter((f) => f.target === "player-hero");
@@ -301,7 +310,13 @@ export function BattleScreen() {
           <span className="imperial-time">Dia {state.day}<span className="hud-separator"> · </span></span>
           <Astrolabe hour={currentHour} />
           <span className="imperial-phase"><strong>{padHour(state.hour)}</strong>{phaseName(state.hour)}</span>
-          <span className="next-watch">✧ Próximo · {padHour(state.hour + 3)} — {phaseName(state.hour + 3)}</span>
+          {midnightNext ? (
+            <span className="next-watch is-midnight-warning" data-testid="midnight-next-turn-warning" role="alert">
+              🌕 Meia-noite no próximo turno — Orcs despertam!
+            </span>
+          ) : (
+            <span className="next-watch">✧ Próximo · {padHour(state.hour + 3)} — {phaseName(state.hour + 3)}</span>
+          )}
         </div>
 
         <div className="g5c-battle-controls">
@@ -365,6 +380,7 @@ export function BattleScreen() {
                     isSelected={false}
                     isTargetable={targetable}
                     fxItems={battle.floatingFx.filter((f) => f.target === "minion" && f.uid === m.uid)}
+                    animKind={battle.unitAnimations.filter((a) => a.uid === m.uid).at(-1)?.kind ?? null}
                     onClick={() => targetable ? battleController.selectTargetMinion("enemy", m.uid) : inspectMinion(m)}
                     onInspect={() => inspectMinion(m)}
                   />
@@ -417,6 +433,7 @@ export function BattleScreen() {
                     isSelected={battle.selectedAttackerUid === m.uid}
                     isTargetable={targetable}
                     fxItems={battle.floatingFx.filter((f) => f.target === "minion" && f.uid === m.uid)}
+                    animKind={battle.unitAnimations.filter((a) => a.uid === m.uid).at(-1)?.kind ?? null}
                     onClick={() => targetable || (inAttackPhase && m.canAttack && !pt && !battle.heroPowerTargeting) || battle.selectedAttackerUid === m.uid ? battleController.selectTargetMinion("ally", m.uid) : inspectMinion(m)}
                     onInspect={() => inspectMinion(m)}
                   />
@@ -481,7 +498,7 @@ export function BattleScreen() {
             </strong>
             <span style={{ opacity: 0.85 }}>
               {inAttackPhase
-                ? "Travado na fase de ataques"
+                ? "Travado na fase de ataque"
                 : state.player.heroPowerUsed
                   ? "Usado neste turno"
                 : battle.heroPowerTargeting
@@ -569,9 +586,9 @@ export function BattleScreen() {
             <img src="/assets/ui/ui-hourglass-icon.png" alt="" />
             <span>
               {inAttackPhase
-                ? "Concluir ataques — passar turno"
+                ? "⚔️ Passar turno"
                 : isPlayerTurn
-                  ? "Encerrar turno · ⚔️ Fase de ataques"
+                  ? "Encerrar turno · ⚔️ Fase de ataque"
                   : battle.phase === "remote-waiting"
                     ? "Vez do Oponente"
                     : "Vez da IA..."}

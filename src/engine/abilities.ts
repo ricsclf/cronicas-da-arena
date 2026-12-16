@@ -335,6 +335,25 @@ export function executePendingTarget(
   targetUid: number,
   opts: EngineOptions = {}
 ): boolean {
+  const ptBefore = state.pendingTarget;
+  const ok = executePendingTargetInternal(state, targetUid, opts);
+  if (ok && ptBefore) {
+    // Habilidade resolvida: efeito visível na tela, não só o log.
+    state.events.push({
+      type: "ability",
+      side: uiSide(ptBefore.ownerSide),
+      uid: ptBefore.uid,
+      name: ptBefore.label,
+    });
+  }
+  return ok;
+}
+
+function executePendingTargetInternal(
+  state: GameState,
+  targetUid: number,
+  opts: EngineOptions = {}
+): boolean {
   const pt = state.pendingTarget;
   if (!pt) return false;
   const p = playerOf(state, pt.ownerSide);
@@ -392,7 +411,7 @@ export function executePendingTarget(
     return executeVampireSacrifice(state, p, target);
   }
   if (pt.action === "lunaAmbush") {
-    return useHeroPower(state, p, target.uid, opts);
+    return useHeroPowerInternal(state, p, target.uid, opts);
   }
 
   state._spellDmg = false;
@@ -577,7 +596,8 @@ export function resolveBattlecry(
     return;
   }
 
-  // Grito visível na tela (não só no log): o jogador precisa ver que ativou.
+  // Grito visível na tela (não só no log): selo/animação no capanga + toast.
+  state.events.push({ type: "battlecry", uid: m.uid, name: m.name });
   emitToast(state, `📣 Grito de Guerra de ${m.name}${card.text ? `: ${card.text}` : ""}`);
   p.bcThisTurn += 1;
   if (!state._replayingBC) {
@@ -1807,8 +1827,27 @@ export function useHeroPower(
   powerTargetUid?: number,
   opts: EngineOptions = {}
 ): boolean {
+  const ok = useHeroPowerInternal(state, p, powerTargetUid, opts);
+  if (ok) {
+    // Poder de herói: efeito visível na tela, não só o log.
+    state.events.push({
+      type: "ability",
+      side: uiSide(p.side),
+      uid: powerTargetUid ?? null,
+      name: heroOf(p).powerName.split(" — ")[0].trim(),
+    });
+  }
+  return ok;
+}
+
+function useHeroPowerInternal(
+  state: GameState,
+  p: PlayerState,
+  powerTargetUid?: number,
+  opts: EngineOptions = {}
+): boolean {
   if (state.over || p.heroPowerUsed) return false;
-  // Fase de ataques: poder de herói travado (só ataques acontecem).
+  // Fase de ataque: poder de herói travado (só ataques acontecem).
   if (state.turnPhase === "attacks") return false;
   state._spellDmg = false;
   const foe = foeOf(state, p.side);

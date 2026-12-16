@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { defaultDeckIds } from "../../src/engine/deck";
-import { CARDS_BY_FACTION } from "../../src/factions/index";
+import { createMinionFromCard, defaultDeckIds } from "../../src/engine/index";
+import { CARDS_BY_FACTION, CARDS_BY_ID } from "../../src/factions/index";
 import {
   applyMatchIntent,
   createAuthoritativeMatch,
@@ -151,26 +151,30 @@ describe("P2.5 Servidor Autoritativo Puro (src/server/)", () => {
     // Host não conclui sem encerrar: ataque/concluir na fase principal é rejeitado
     expect(() =>
       applyMatchIntent(match, "host-a", { type: "concludeAttacks" }),
-    ).toThrowError(/fase de ataques/);
+    ).toThrowError(/fase de ataque/);
     expect(() =>
       applyMatchIntent(match, "host-a", {
         type: "attack",
         attackerUid: 1,
         target: { type: "hero" },
       }),
-    ).toThrowError(/fase de ataques/);
+    ).toThrowError(/fase de ataque/);
 
-    // Host encerra -> fase de ataques (turno continua do host, cartas travadas)
+    // Host com capanga pronto encerra -> fase de ataque (turno continua
+    // do host, cartas travadas; sem prontos passaria direto).
+    const hostReady = createMinionFromCard(match.state!, CARDS_BY_ID["e1"]);
+    hostReady.canAttack = true;
+    match.state!.player.board.push(hostReady);
     match = applyMatchIntent(match, "host-a", { type: "startAttackPhase" });
     expect(match.activeRole).toBe("host");
     expect(match.state?.turnPhase).toBe("attacks");
     expect(projectPublicView(match).turnPhase).toBe("attacks");
     expect(() =>
       applyMatchIntent(match, "host-a", { type: "playCard", handIndex: 0 }),
-    ).toThrowError(/Fase de ataques/);
+    ).toThrowError(/Fase de ataque/);
     expect(() =>
       applyMatchIntent(match, "host-a", { type: "useHeroPower" }),
-    ).toThrowError(/Fase de ataques/);
+    ).toThrowError(/Fase de ataque/);
 
     // Host conclui -> Convidado começa em Dia 1 · 06:00 com 6 cartas
     match = applyMatchIntent(match, "host-a", { type: "concludeAttacks" });
@@ -190,7 +194,11 @@ describe("P2.5 Servidor Autoritativo Puro (src/server/)", () => {
       expect(match.state!.ai.board.length).toBeGreaterThanOrEqual(1);
     }
 
-    // Convidado encerra e conclui -> endsRound avança relógio 06h -> 09h e Host compra
+    // Convidado com capanga pronto encerra e passa -> endsRound avança
+    // relógio 06h -> 09h e Host compra
+    const guestReady = createMinionFromCard(match.state!, CARDS_BY_ID["h1"]);
+    guestReady.canAttack = true;
+    match.state!.ai.board.push(guestReady);
     match = applyMatchIntent(match, "guest-b", { type: "startAttackPhase" });
     match = applyMatchIntent(match, "guest-b", { type: "concludeAttacks" });
     expect(match.activeRole).toBe("host");

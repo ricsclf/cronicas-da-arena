@@ -1,8 +1,9 @@
 {
   "Contra-ataque": "Ao ser atacado, revida causando o próprio ATK.",
+  "DEF (escudo)": "Nos capangas, a DEF absorve o dano antes da Vida e se consome ao absorver — não regenera sozinha. Exemplo: capanga com DEF 2 e Vida 4 que sofre 5 de dano fica com DEF 0 e Vida 1.",
   "Durabilidade": "A 'vida' da estrutura dos Anões (máximo 3; Balista, 2). Cada ativação consome 1; efeitos de reparo restauram até o valor original, nunca acima dele.",
   "Escudo": "Absorve dano de capangas e feitiços antes da vida do herói — inclusive o dano auto-infligido da Nova de Sangue.",
-  "Estrutura": "Engenharia Ancestral (Anões): espaço exclusivo em campo para UMA estrutura, invocada pelo poder de herói. Não ocupa espaço de capanga, não pode ser atacada nem protege o herói; ativa no início da fase de ataques do dono consumindo 1 de durabilidade e some ao zerar. Nova estrutura substitui a anterior.",
+  "Estrutura": "Engenharia Ancestral (Anões): espaço exclusivo em campo para UMA estrutura, invocada pelo poder de herói. Não ocupa espaço de capanga, não pode ser atacada nem protege o herói; ativa no início da fase de ataque do dono consumindo 1 de durabilidade e some ao zerar. Nova estrutura substitui a anterior.",
   "Grito de Guerra": "Efeito dispara assim que o capanga entra em campo.",
   "Imunidade a Feitiços": "Nenhum feitiço afeta este capanga — nem dano, nem debuff, nem eliminação, nem qualquer outro efeito. Só grito de guerra e poder de herói o afetam.",
   "Investida": "Pode atacar no mesmo turno em que entra em campo.",

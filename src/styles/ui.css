@@ -424,3 +424,16 @@
   font-size: 1rem;
   line-height: 1;
 }
+
+/* Ações da inspeção de carta: no topo e fixas ao rolar o modal. */
+.g5c-inspect-actions {
+  position: sticky;
+  top: -12px;
+  z-index: 5;
+  margin-top: 0;
+  padding: 10px 8px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(197, 165, 98, 0.5);
+  background: rgba(8, 15, 28, 0.94);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+}

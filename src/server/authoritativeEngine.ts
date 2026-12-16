@@ -5,6 +5,7 @@ import {
   drainEvents,
   endTurn,
   executePendingTarget,
+  hasReadyAttacker,
   heroOf,
   lunaAmbushEligible,
   performAttack,
@@ -374,15 +375,38 @@ export function applyMatchIntent(
 
   const rng = makeSeededRng(priv);
 
+  // Passa o turno: prontos não usados atacam (inclusive ATK 0), fim de
+  // turno resolve e o próximo jogador começa. Sem limite de turnos:
+  // a partida só acaba quando um herói zera a vida (ou abandono).
+  const concludeAndAdvance = () => {
+    withActivePerspective(state, role, (oriented) => {
+      resolveAttackPhase(oriented, "player", { rng });
+      endTurn(oriented, "player");
+    });
+    if (!state.over) {
+      const nextRole: PvpRole = role === "host" ? "guest" : "host";
+      priv.activeRole = nextRole;
+      withActivePerspective(state, nextRole, (oriented) => {
+        startTurn(oriented, "player", { rng, autoPickTargets: false });
+      });
+      state.activeSide = nextRole === "host" ? "player" : "ai";
+      priv.lastAction = { kind: "endTurn", detail: nextRole, actorRole: role };
+    } else {
+      priv.lastAction = { kind: "endTurn", detail: "over", actorRole: role };
+    }
+  };
+
   if (intent.type === "playCard") {
     if (state.turnPhase === "attacks") {
-      throw new ServerActionError(409, "Fase de ataques: cartas travadas, escolha os alvos ou conclua os ataques.");
+      throw new ServerActionError(409, "Fase de ataque: cartas travadas, escolha os alvos ou passe o turno.");
     }
     if (priv.pendingTargetRole || state.pendingTarget) {
       throw new ServerActionError(409, "Finalize o alvo pendente antes de jogar outra carta.");
     }
+    let playedKind = "play";
     const ok = withActivePerspective(state, role, (oriented) => {
       const card = oriented.player.hand[intent.handIndex];
+      if (card) playedKind = card.kind === "spell" ? "spell" : card.bc ? "battlecry" : "play";
       if (!card || !canAfford(oriented.player, card)) {
         return false;
       }
@@ -405,7 +429,7 @@ export function applyMatchIntent(
     if (nextPt) {
       nextPt.ownerSide = role === "host" ? "player" : "ai";
     }
-    priv.lastAction = { kind: "play", detail: String(intent.handIndex), actorRole: role };
+    priv.lastAction = { kind: playedKind, detail: String(intent.handIndex), actorRole: role };
     priv.v += 1;
     appendDrainLogs(priv, state);
     finalizeMatchOutcome(priv);
@@ -434,7 +458,7 @@ export function applyMatchIntent(
     if (nextPt) {
       nextPt.ownerSide = role === "host" ? "player" : "ai";
     }
-    priv.lastAction = { kind: "target", detail: String(intent.uid), actorRole: role };
+    priv.lastAction = { kind: "ability", detail: String(intent.uid), actorRole: role };
     priv.v += 1;
     appendDrainLogs(priv, state);
     finalizeMatchOutcome(priv);
@@ -446,7 +470,7 @@ export function applyMatchIntent(
       throw new ServerActionError(409, "Finalize o alvo pendente antes de atacar.");
     }
     if (state.turnPhase !== "attacks") {
-      throw new ServerActionError(409, "Ataques só na fase de ataques: encerre o turno primeiro.");
+      throw new ServerActionError(409, "Ataques só na fase de ataque: encerre o turno primeiro.");
     }
     const ok = withActivePerspective(state, role, (oriented) =>
       performAttack(oriented, "player", intent.attackerUid, intent.target),
@@ -469,7 +493,7 @@ export function applyMatchIntent(
 
   if (intent.type === "useHeroPower") {
     if (state.turnPhase === "attacks") {
-      throw new ServerActionError(409, "Fase de ataques: poder de herói travado.");
+      throw new ServerActionError(409, "Fase de ataque: poder de herói travado.");
     }
     if (priv.pendingTargetRole || state.pendingTarget) {
       throw new ServerActionError(409, "Finalize o alvo pendente antes de usar o poder.");
@@ -505,48 +529,46 @@ export function applyMatchIntent(
     return priv;
   }
 
-  if (intent.type === "startAttackPhase") {
+  if (intent.type === "startAttackPhase" || intent.type === "passTurn") {
     if (priv.pendingTargetRole || state.pendingTarget) {
       throw new ServerActionError(409, "Escolha o alvo pendente antes de encerrar o turno.");
     }
     if (state.turnPhase === "attacks") {
-      throw new ServerActionError(409, "A fase de ataques já começou.");
+      // Botão na fase de ataque = "Passar turno".
+      if (intent.type === "startAttackPhase") {
+        throw new ServerActionError(409, "A fase de ataque já começou.");
+      }
+      concludeAndAdvance();
+      priv.v += 1;
+      appendDrainLogs(priv, state);
+      finalizeMatchOutcome(priv);
+      return priv;
     }
-    withActivePerspective(state, role, (oriented) => {
+    // Encerrar: estrutura e efeitos de início da fase de ataque resolvem
+    // primeiro; sem capanga disponível para atacar, passa direto.
+    const autoPass = withActivePerspective(state, role, (oriented) => {
       startAttackPhase(oriented, "player", { rng });
+      return !oriented.over && !hasReadyAttacker(oriented, "player");
     });
-    priv.lastAction = { kind: "attackPhase", detail: role, actorRole: role };
+    if (autoPass) {
+      concludeAndAdvance();
+    } else {
+      priv.lastAction = { kind: "attackPhase", detail: role, actorRole: role };
+    }
     priv.v += 1;
     appendDrainLogs(priv, state);
     finalizeMatchOutcome(priv);
     return priv;
   }
 
-  if (intent.type === "concludeAttacks" || intent.type === "passTurn") {
+  if (intent.type === "concludeAttacks") {
     if (priv.pendingTargetRole || state.pendingTarget) {
       throw new ServerActionError(409, "Escolha o alvo pendente antes de passar o turno.");
     }
     if (state.turnPhase !== "attacks") {
-      throw new ServerActionError(409, "Encerre o turno para entrar na fase de ataques antes de concluir.");
+      throw new ServerActionError(409, "Encerre o turno para entrar na fase de ataque antes de passar o turno.");
     }
-
-    withActivePerspective(state, role, (oriented) => {
-      resolveAttackPhase(oriented, "player", { rng });
-      endTurn(oriented, "player");
-    });
-
-    if (!state.over) {
-      const nextRole: PvpRole = role === "host" ? "guest" : "host";
-      priv.activeRole = nextRole;
-      withActivePerspective(state, nextRole, (oriented) => {
-        startTurn(oriented, "player", { rng, autoPickTargets: false });
-      });
-      state.activeSide = nextRole === "host" ? "player" : "ai";
-      priv.lastAction = { kind: "endTurn", detail: nextRole, actorRole: role };
-    } else {
-      priv.lastAction = { kind: "endTurn", detail: "over", actorRole: role };
-    }
-
+    concludeAndAdvance();
     priv.v += 1;
     appendDrainLogs(priv, state);
     finalizeMatchOutcome(priv);

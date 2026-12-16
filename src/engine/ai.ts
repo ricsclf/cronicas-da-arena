@@ -12,7 +12,7 @@ import {
   useHeroPower,
   vampireSacrificePick,
 } from "./abilities";
-import { endTurn, performAttack, playCard, startAttackPhase, startTurn } from "./combat";
+import { endTurn, performAttack, playCard, resolveAttackPhase, startAttackPhase, startTurn } from "./combat";
 import type { AttackTarget, EngineOptions, GameState, MinionInstance, PlayerState } from "./types";
 
 export interface AiActionRecord {
@@ -698,31 +698,24 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
       }
     }
 
-    if (diff === "dificil" && target.type === "minion") {
-      const tHard = me.board.find((x) => x.uid === target.minionUid)!;
-      const dmgHard = effectiveAttackDamage(m, tHard);
-      const killsHard = dmgHard >= tHard.hp;
-      const diesHard = effDamage(tHard.atk, m.def) >= m.hp;
-      const threatHard = midnightApproaching(state, me) && isMidnightThreat(tHard);
-      const focusFire =
-        ai.board
-          .filter((x) => x.canAttack && x.hp > 0)
-          .reduce((sum, x) => sum + effectiveAttackDamage(x, tHard), 0) >= tHard.hp;
-      if (!killsHard && !focusFire && (dmgHard === 0 || (diesHard && dmgHard <= 2 && !threatHard))) {
-        emitLog(state, `${m.name} segura o ataque contra ${tHard.name}.`);
-        continue;
-      }
-    }
+    // Todas as cartas prontas são obrigadas a atacar ao passar o turno
+    // (inclusive no difícil e com ATK 0): ninguém segura o ataque.
 
-    if (performAttack(state, "ai", m.uid, target)) {
+    const attacked = performAttack(state, "ai", m.uid, target);
+    if (attacked) {
       actions.push({
         kind: "attack",
         detail: `${m.name}->${target.type === "hero" ? "hero" : target.minionUid}`,
       });
     }
-    if (m.canAttack && ai.board.includes(m)) attackers.push(m);
+    // Ataque duplo: só volta à fila quem atacou e segue pronto.
+    if (attacked && m.canAttack && ai.board.includes(m)) attackers.push(m);
   }
 
+  if (state.over) return actions;
+  // Garantia final: qualquer pronto que tenha sobrado (ex.: ataque que
+  // falhou na escolha da IA) ataca um alvo válido antes de passar.
+  resolveAttackPhase(state, "ai", execOpts);
   if (state.over) return actions;
   endTurn(state, "ai");
   actions.push({ kind: "endTurn", detail: "ai" });

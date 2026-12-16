@@ -11,21 +11,21 @@ export const STRUCT_DEFS: Record<
     name: "Torre Rúnica",
     maxDurability: 3,
     art: "art-struct-torre",
-    effect: "Ao passar para a fase de ataques: 2 de dano a todos os capangas inimigos.",
+    effect: "Ao passar para a fase de ataque: 2 de dano a todos os capangas inimigos.",
   },
   forge: {
     kind: "forge",
     name: "Forja Ancestral",
     maxDurability: 3,
     art: "art-struct-forja",
-    effect: "Ao passar para a fase de ataques: sua heroína ganha +2 de escudo e os capangas inimigos perdem 1 de DEF permanente.",
+    effect: "Ao passar para a fase de ataque: sua heroína ganha +2 de escudo e os capangas inimigos perdem 1 de DEF permanente.",
   },
   ballista: {
     kind: "ballista",
     name: "Balista",
     maxDurability: 2,
     art: "art-struct-balista",
-    effect: "Ao passar para a fase de ataques: 2 de dano a um capanga inimigo aleatório.",
+    effect: "Ao passar para a fase de ataque: 2 de dano a um capanga inimigo aleatório.",
   },
 };
 

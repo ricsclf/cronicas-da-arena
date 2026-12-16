@@ -70,7 +70,7 @@
       "type": "Capanga",
       "cost": 3,
       "stats": "3/1/6",
-      "text": "Grito de Guerra: sacrifica o aliado mais fraco e reparte o ATK e a DEF dele entre os aliados em campo — inclusive ele.",
+      "text": "Grito de Guerra: sacrifica seu aliado mais fraco. O ATK dele vai inteiro para 1 aliado sorteado e a DEF dele, inteira, para 1 aliado sorteado (pode ser o mesmo; o Repartidor entra no sorteio).",
       "art": "eteriano-v4",
       "path": "public/assets/editorial/card-v4-v3.webp",
       "status": "Aprovada"
@@ -88,7 +88,7 @@
       "type": "Capanga",
       "cost": 5,
       "stats": "3/0/3",
-      "text": "Grito de Guerra: elimina um inimigo de custo 3 ou menos e cura seu herói pelo custo dele.",
+      "text": "Grito de Guerra: elimina 1 capanga inimigo de custo 3 ou menos e cura seu herói pelo custo dele.",
       "art": "eteriano-v5",
       "path": "public/assets/editorial/card-v5-v3.webp",
       "status": "Aprovada"
@@ -124,7 +124,7 @@
       "type": "Capanga",
       "cost": 5,
       "stats": "3/3/4",
-      "text": "Grito de Guerra: sacrifica os outros aliados e os traz de volta como Ecos com os stats atuais.",
+      "text": "Grito de Guerra: sacrifica seus outros aliados e os traz de volta como Ecos, mantendo o ATK, a DEF e a Vida atuais de cada um.",
       "art": "eteriano-v7",
       "path": "public/assets/editorial/card-v7-v3.webp",
       "status": "Aprovada"
@@ -196,7 +196,7 @@
       "type": "Capanga",
       "cost": 4,
       "stats": "4/1/4",
-      "text": "Grito de Guerra: mata todos os outros capangas aliados e herda o ATK, a DEF e a Vida deles.",
+      "text": "Grito de Guerra: sacrifica todos os outros aliados e soma o ATK, a DEF e a Vida atual de cada um aos seus.",
       "art": "eteriano-v11",
       "path": "public/assets/editorial/card-v11-v3.webp",
       "status": "Aprovada"
@@ -250,7 +250,7 @@
       "type": "Capanga",
       "cost": 4,
       "stats": "2/6/8",
-      "text": "Sempre que um capanga aliado morre, ganha +1 de ATK.",
+      "text": "Passiva: sempre que um capanga aliado morre, ganha +1 de ATK permanente.",
       "art": "eteriano-v14",
       "path": "public/assets/editorial/card-v14-v3.webp",
       "status": "Aprovada"
@@ -304,7 +304,7 @@
       "type": "Capanga",
       "cost": 5,
       "stats": "3/4/5",
-      "text": "Grito de Guerra: rouba 5 de vida do herói inimigo.",
+      "text": "Grito de Guerra: causa 5 de dano direto ao herói inimigo e cura seu herói em 5.",
       "art": "eteriano-v17",
       "path": "public/assets/editorial/card-v17-v3.webp",
       "status": "Aprovada"
@@ -394,7 +394,7 @@
       "type": "Feitiço",
       "cost": 5,
       "stats": "",
-      "text": "Sacrifique os capangas aliados afetados e destrua os capangas inimigos afetados. Cause ao herói inimigo dano igual à soma dos custos dos aliados sacrificados.",
+      "text": "Sacrifique todos os seus capangas e destrua todos os capangas inimigos. O herói inimigo sofre dano igual à soma dos custos dos seus capangas sacrificados.",
       "art": "eteriano-vs4",
       "path": "public/assets/editorial/card-vs4-eteriano.webp",
       "status": "Aprovada"
@@ -412,7 +412,7 @@
       "type": "Feitiço",
       "cost": 2,
       "stats": "",
-      "text": "Seus capangas aliados ganham +3 de ATK.",
+      "text": "Seus capangas aliados ganham +3 de ATK permanente.",
       "art": "eteriano-vs5",
       "path": "public/assets/editorial/card-vs5-eteriano.webp",
       "status": "Aprovada"
@@ -574,7 +574,7 @@
       "type": "Capanga",
       "cost": 3,
       "stats": "6/3/3",
-      "text": "Grito de Guerra: sacrifica outro orc aliado, assume a liderança e soma o ATK e a DEF dele (dobra à Meia-Noite).",
+      "text": "Grito de Guerra: sacrifica outro orc aliado à sua escolha e ganha o ATK e a DEF dele (o dobro à meia-noite). A Vida dele não é herdada.",
       "art": "temp-w5",
       "path": "public/assets/editorial/card-w5-v3.webp",
       "status": "Aprovada"
@@ -610,7 +610,7 @@
       "type": "Capanga",
       "cost": 5,
       "stats": "8/6/5",
-      "text": "Meia-Noite: aliados ganham Ataque Duplo (atacam 2× por turno).",
+      "text": "Meia-Noite: todos os seus orcs em campo (inclusive ela) atacam 2× por turno, até às 06h.",
       "art": "temp-w7",
       "path": "public/assets/editorial/card-w7-v3.webp",
       "status": "Aprovada"
@@ -628,7 +628,7 @@
       "type": "Capanga",
       "cost": 6,
       "stats": "8/7/5",
-      "text": "Meia-Noite: dobra ATK, DEF e Vida dos aliados temporariamente.",
+      "text": "Meia-Noite: dobra o ATK, a DEF e a Vida de todos os seus orcs em campo (inclusive ele), até às 06h.",
       "art": "temp-w8",
       "path": "public/assets/editorial/card-w8-v3.webp",
       "status": "Aprovada"
@@ -646,7 +646,7 @@
       "type": "Capanga",
       "cost": 3,
       "stats": "2/2/1",
-      "text": "Grito de Guerra: ele se infiltra e joga 2 rodadas ao lado do oponente; ao fim das 2 rodadas, mata todos os capangas daquele lado e a si mesmo.",
+      "text": "Grito de Guerra: entra no campo do oponente e luta por ele por 2 rodadas. Ao fim das 2 rodadas, mata todos os capangas daquele lado e a si mesmo.",
       "art": "temp-w9",
       "path": "public/assets/editorial/card-w9-v3.webp",
       "status": "Aprovada"
@@ -664,7 +664,7 @@
       "type": "Capanga",
       "cost": 8,
       "stats": "5/4/5",
-      "text": "Grito de Guerra: elimina um capanga inimigo à escolha.",
+      "text": "Grito de Guerra: elimina 1 capanga inimigo à escolha.",
       "art": "temp-w10",
       "path": "public/assets/editorial/card-w10-v3.webp",
       "status": "Aprovada"
@@ -682,7 +682,7 @@
       "type": "Capanga",
       "cost": 6,
       "stats": "4/5/4",
-      "text": "Passiva: enquanto ela estiver em campo, no começo de cada turno seu, ela invoca um Vigia da Estacada — à meia-noite, um Bruto do Clã.",
+      "text": "Passiva: no começo de cada turno seu, invoca 1 Vigia da Estacada (ATK 5 · DEF 2 · Vida 3); à meia-noite, 1 Bruto do Clã (ATK 6 · DEF 4 · Vida 5), que causa 6 de dano a todos os capangas inimigos ao entrar.",
       "art": "temp-w11",
       "path": "public/assets/editorial/card-w11-v3.webp",
       "status": "Aprovada"
@@ -736,7 +736,7 @@
       "type": "Capanga",
       "cost": 2,
       "stats": "5/2/2",
-      "text": "Grito de Guerra: um capanga inimigo perde 2 de DEF (escudo).",
+      "text": "Grito de Guerra: o capanga inimigo com maior DEF perde 2 de DEF (mínimo 0).",
       "art": "temp-w14",
       "path": "public/assets/editorial/card-w14-v3.webp",
       "status": "Aprovada"
@@ -754,7 +754,7 @@
       "type": "Capanga",
       "cost": 3,
       "stats": "5/2/3",
-      "text": "Grito de Guerra: todos os seus orcs ganham +2 de ATK permanente.",
+      "text": "Grito de Guerra: todos os seus orcs em campo (inclusive ele) ganham +2 de ATK permanente.",
       "art": "temp-w15",
       "path": "public/assets/editorial/card-w15-v3.webp",
       "status": "Aprovada"
@@ -790,7 +790,7 @@
       "type": "Capanga",
       "cost": 5,
       "stats": "8/7/4",
-      "text": "Grito de Guerra: os outros orcs aliados ganham +2 de DEF (escudo); à meia-noite, +4 de DEF.",
+      "text": "Grito de Guerra: os outros orcs aliados ganham +2 de DEF (escudo) permanente; à meia-noite, +4 de DEF.",
       "art": "temp-w17",
       "path": "public/assets/editorial/card-w17-v3.webp",
       "status": "Aprovada"

@@ -180,6 +180,22 @@ export type GameEvent =
   | { type: "buffMinion"; uid: number; amount: number }
   | { type: "statBuff"; uid: number; text: string }
   | { type: "death"; uid: number; name: string }
+  /** Animação de combate: atacante avança; counter=true é o revide do defensor vivo. */
+  | {
+      type: "attack";
+      attackerUid: number;
+      attackerName: string;
+      attackerSide: "player" | "enemy";
+      targetUid: number | null;
+      targetName: string;
+      counter: boolean;
+    }
+  /** Feitiço conjurado: efeito visível na tela (não só log). */
+  | { type: "spellCast"; side: "player" | "enemy"; name: string }
+  /** Grito de Guerra ativado pelo capanga uid. */
+  | { type: "battlecry"; uid: number; name: string }
+  /** Poder de herói / habilidade com alvo resolvida. */
+  | { type: "ability"; side: "player" | "enemy"; uid: number | null; name: string }
   | { type: "summon"; side: "player" | "enemy"; uid: number; name: string }
   | { type: "structSummon"; side: "player" | "enemy"; name: string; text: string }
   | { type: "structAct"; side: "player" | "enemy"; name: string; text: string }

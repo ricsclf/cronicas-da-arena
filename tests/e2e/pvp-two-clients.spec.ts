@@ -296,11 +296,9 @@ test.describe("PvP 2 Clientes Independentes (Emulador RTDB + database.rules.json
 
       // 7. Sincronização de turno Host -> Guest + confirmação awaitingStart === null
       // Regra oficial do relógio: +3h avança ao fim da rodada (após o turno do Convidado / endsRound=true)
-      // Encerrar turno abre a fase de ataques; concluir passa o turno.
+      // Sem capanga pronto, encerrar passa o turno automaticamente.
       await hostPage.locator('[data-testid="battle-end-turn"]').click();
-      await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toContainText("Concluir ataques", { timeout: 10_000 });
-      await hostPage.locator('[data-testid="battle-end-turn"]').click();
-      await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled();
+            await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled();
 
       await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled({ timeout: 5_000 });
       await expect(guestPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00");
@@ -332,11 +330,9 @@ test.describe("PvP 2 Clientes Independentes (Emulador RTDB + database.rules.json
 
       // Guest passa o turno após reconectar -> relógio avança 06:00 -> 09:00 e Host recebe o turno
       await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled();
-      // Encerrar turno abre a fase de ataques; concluir passa o turno.
+      // Sem capanga pronto, encerrar passa o turno automaticamente.
       await guestPage.locator('[data-testid="battle-end-turn"]').click();
-      await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toContainText("Concluir ataques", { timeout: 10_000 });
-      await guestPage.locator('[data-testid="battle-end-turn"]').click();
-      await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled();
+            await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled();
 
       await expect(hostPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 09:00", {
         timeout: 5_000,

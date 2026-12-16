@@ -99,21 +99,10 @@ describe("P2.2 PvP Realtime Sync", () => {
       expect(guestClient.battle.getSnapshot().state!.ai.board.length).toBeGreaterThanOrEqual(1);
     }
 
-    // Host encerra -> fase de ataques publicada; convidado vê a fase, turno não passa
-    expect(hostClient.battle.passTurn()).toBe(true);
-    expect(hostClient.battle.getSnapshot().turnPhase).toBe("attacks");
-    expect(hostClient.battle.getSnapshot().phase).toBe("player");
-    const attackWire = wireLog[wireLog.length - 1];
-    expect(attackWire.turnPhase).toBe("attacks");
-    expect(attackWire.awaitingStart).toBeNull();
-    expect(guestClient.battle.adoptRemoteSnapshot(attackWire)).toBe(true);
-    expect(guestClient.battle.getSnapshot().phase).toBe("remote-waiting");
-    expect(guestClient.battle.getSnapshot().turnPhase).toBe("attacks");
-
-    // Host conclui os ataques -> publica awaitingStart = "guest"
+    // Host encerra sem capanga pronto (recém-jogado não ataca): o turno
+    // passa automaticamente e publica awaitingStart = "guest".
     expect(hostClient.battle.passTurn()).toBe(true);
     expect(hostClient.battle.getSnapshot().phase).toBe("remote-waiting");
-
     const passWire = wireLog[wireLog.length - 1];
     expect(passWire.awaitingStart).toBe("guest");
 
