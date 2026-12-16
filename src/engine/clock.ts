@@ -155,6 +155,47 @@ export function applyMidnightPassive(state: GameState, p: PlayerState, origin: s
   }
 }
 
+/**
+ * Matriarca (w7) e Alfa/Chefe (w8) já em campo quando a janela da
+ * meia-noite abre (00h–06h): o efeito vale durante toda a janela para
+ * quem está em campo, não só para quem entra nela. A expiração já é
+ * feita por revertMidnightCardTemps ao sair da janela.
+ */
+export function applyMidnightCardEffects(state: GameState, p: PlayerState, origin: string): void {
+  if (!isMidnightWindow(state)) return;
+  const matriarca = p.board.find((m) => m.defId === "w7" && m.hp > 0);
+  if (matriarca) {
+    const affected = p.board.filter((m) => m.hp > 0 && !m.doubleAttack);
+    for (const m of affected) m.doubleAttack = true;
+    if (affected.length) {
+      emitLog(
+        state,
+        `🌕 ${matriarca.name} já estava em campo quando a meia-noite chegou (${origin}): ATAQUE DUPLO para ${affected.map((m) => m.name).join(", ")} até às 06h.`
+      );
+    }
+  }
+  const alfa = p.board.find((m) => m.defId === "w8" && m.hp > 0);
+  if (alfa) {
+    const affected: string[] = [];
+    for (const m of p.board) {
+      if (m.hp <= 0 || m.tempDouble) continue;
+      m.tempDouble = { atk: m.atk, def: m.def, hp: m.hp };
+      m.atk += m.tempDouble.atk;
+      m.def += m.tempDouble.def;
+      m.hp += m.tempDouble.hp;
+      m.maxHp += m.tempDouble.hp;
+      state.events.push({ type: "statBuff", uid: m.uid, text: "stats ×2" });
+      affected.push(m.name);
+    }
+    if (affected.length) {
+      emitLog(
+        state,
+        `🌕 ${alfa.name} já estava em campo quando a meia-noite chegou (${origin}): stats dobrados de ${affected.join(", ")} até às 06h.`
+      );
+    }
+  }
+}
+
 export function revertMoonForce(state: GameState, p: PlayerState, reason: string): void {
   const reverted: string[] = [];
   for (const m of p.board) {
@@ -285,6 +326,10 @@ export function advanceGameClock(state: GameState, hours: number, sourceLabel: s
     if (state.player.race === "werewolf") applyMidnightPassive(state, state.player, sourceLabel);
     if (state.ai.race === "werewolf") applyMidnightPassive(state, state.ai, sourceLabel);
   }
+  if (!wasWindow && isMidnightWindow(state)) {
+    applyMidnightCardEffects(state, state.player, sourceLabel);
+    applyMidnightCardEffects(state, state.ai, sourceLabel);
+  }
 
   maybeWarnMidnightApproaching(state, sourceLabel);
   state.events.push({
@@ -328,6 +373,10 @@ export function advanceClock(state: GameState): void {
       : "o relógio marcou 03h — a Força da Meia-Noite continua";
     if (state.player.race === "werewolf") applyMidnightPassive(state, state.player, label);
     if (state.ai.race === "werewolf") applyMidnightPassive(state, state.ai, label);
+  }
+  if (!wasWindow && isMidnightWindow(state)) {
+    applyMidnightCardEffects(state, state.player, "o relógio marcou 00h — a meia-noite chegou");
+    applyMidnightCardEffects(state, state.ai, "o relógio marcou 00h — a meia-noite chegou");
   }
 
   maybeWarnMidnightApproaching(state, "o relógio marcou 21h no fim da rodada");

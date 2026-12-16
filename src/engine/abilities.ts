@@ -833,7 +833,7 @@ export function resolveBattlecry(
         for (const x of p.board) x.doubleAttack = true;
         emitLog(state, "Grito de Guerra da Matriarca do Uivo: ATAQUE DUPLO na janela da meia-noite.");
       } else {
-        emitLog(state, "Grito de Guerra da Matriarca do Uivo: fora da janela da meia-noite.");
+        emitLog(state, "Matriarca fora da janela da meia-noite: o ATAQUE DUPLO ativa à meia-noite se ela estiver em campo.");
       }
       break;
     case "midnightDoubleStats":
@@ -849,7 +849,7 @@ export function resolveBattlecry(
         }
         emitLog(state, "Grito de Guerra do Alfa da Meia-Noite: stats dobrados na janela da meia-noite.");
       } else {
-        emitLog(state, "Grito de Guerra do Alfa da Meia-Noite: fora da janela da meia-noite.");
+        emitLog(state, "Alfa fora da janela da meia-noite: os stats dobrados ativam à meia-noite se ele estiver em campo.");
       }
       break;
     case "devastate":
