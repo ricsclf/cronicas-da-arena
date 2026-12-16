@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { ALL_CARDS, CARDS_BY_ID, HEROES_BY_ID } from "@factions/index";
 import {
+  advanceClock,
   advanceGameClock,
   createGame,
   damageMinion,
@@ -177,5 +178,58 @@ describe("Motor Puro TS (Regras e Cobertura Estrutural)", () => {
     advanceGameClock(st, 3, "Teste");
     expect(st.hour).toBe(6);
     expect(st.player.board[0].atk).toBe(baseAtk);
+  });
+
+  it("Matriarca/Alfa já em campo ativam na janela 00h–06h e expiram ao sair", () => {
+    const rng = createSeededRng(44);
+    const st = createGame({ playerRace: "werewolf", aiRace: "human", startingHour: 21, rng });
+    st.player.hand = [{ ...CARDS_BY_ID.w1 }, { ...CARDS_BY_ID.w7 }, { ...CARDS_BY_ID.w8 }];
+    st.player.elixir = 20;
+    playCard(st, "player", 0, undefined, { rng });
+    playCard(st, "player", 0, undefined, { rng }); // Matriarca às 21h
+    playCard(st, "player", 0, undefined, { rng }); // Alfa às 21h
+    const bases = st.player.board.map((m) => ({ atk: m.atk, def: m.def, hp: m.hp }));
+    expect(st.player.board.every((m) => !m.doubleAttack && !m.tempDouble)).toBe(true);
+
+    // 21h -> 00h: janela abre com Matriarca/Alfa já em campo
+    advanceGameClock(st, 3, "Teste");
+    expect(st.hour).toBe(0);
+    for (const [i, m] of st.player.board.entries()) {
+      expect(m.doubleAttack).toBe(true);
+      // passiva +3/+3/+3 primeiro, depois o Alfa dobra o total
+      expect(m.atk).toBe((bases[i].atk + 3) * 2);
+      expect(m.def).toBe((bases[i].def + 3) * 2);
+      expect(m.hp).toBe((bases[i].hp + 3) * 2);
+    }
+    const atMidnight = st.player.board.map((m) => m.atk);
+
+    // 00h -> 03h: continua na janela, sem dobrar de novo
+    advanceGameClock(st, 3, "Teste");
+    expect(st.hour).toBe(3);
+    expect(st.player.board.map((m) => m.atk)).toEqual(atMidnight);
+    expect(st.player.board.every((m) => m.doubleAttack)).toBe(true);
+
+    // 03h -> 06h: sai da janela, efeitos expiram por completo
+    advanceGameClock(st, 3, "Teste");
+    expect(st.hour).toBe(6);
+    for (const [i, m] of st.player.board.entries()) {
+      expect(m.doubleAttack).toBe(false);
+      expect(m.tempDouble).toBeNull();
+      expect(m.atk).toBe(bases[i].atk);
+      expect(m.def).toBe(bases[i].def);
+      expect(m.hp).toBe(bases[i].hp);
+    }
+  });
+
+  it("fim de rodada (advanceClock) também ativa Matriarca já em campo às 00h", () => {
+    const rng = createSeededRng(45);
+    const st = createGame({ playerRace: "werewolf", aiRace: "human", startingHour: 21, rng });
+    st.player.hand = [{ ...CARDS_BY_ID.w7 }];
+    st.player.elixir = 20;
+    playCard(st, "player", 0, undefined, { rng });
+    expect(st.player.board[0].doubleAttack).toBe(false);
+    advanceClock(st);
+    expect(st.hour).toBe(0);
+    expect(st.player.board[0].doubleAttack).toBe(true);
   });
 });
