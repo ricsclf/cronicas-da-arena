@@ -39,9 +39,9 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-h4.webp",
-    "atk": 2,
+    "atk": 1,
     "cost": 3,
-    "def": 4,
+    "def": 5,
     "hp": 6,
     "id": "h4",
     "kind": "minion",
@@ -52,12 +52,12 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-h5.webp",
-    "atk": 3,
+    "atk": 4,
     "bc": "buffDef",
     "cost": 3,
-    "def": 1,
+    "def": 3,
     "detail": "Ele mesmo não recebe o bônus; o número roxo vem da Passiva Humana (+2 de dia, +1 à noite).",
-    "hp": 5,
+    "hp": 6,
     "id": "h5",
     "kind": "minion",
     "name": "Capitão da Guarda",
@@ -70,19 +70,19 @@
     "bc": "aoeMinions",
     "cost": 4,
     "def": 3,
-    "detail": "Soma o bônus da Passiva Humana (+2 de dia, +1 à noite): são 5 de dano de dia e 4 à noite, em cada capanga inimigo.",
+    "detail": "Soma o bônus da Passiva Humana (+2 de dia, +1 à noite): são 9 de dano de dia e 8 à noite, em cada capanga inimigo.",
     "hp": 5,
     "id": "h6",
     "kind": "minion",
     "name": "Campeão Justiceiro",
     "race": "human",
-    "text": "Grito de Guerra: causa 3 de dano a todos os capangas inimigos."
+    "text": "Grito de Guerra: causa 7 de dano a todos os capangas inimigos."
   },
   {
     "artPath": "/assets/extracted/cards/art-h7.webp",
     "atk": 12,
     "bc": "hasteSelf",
-    "cost": 5,
+    "cost": 7,
     "def": 0,
     "hp": 1,
     "id": "h7",
@@ -95,8 +95,8 @@
     "artPath": "/assets/extracted/cards/art-h8.webp",
     "atk": 5,
     "cost": 7,
-    "def": 6,
-    "hp": 11,
+    "def": 5,
+    "hp": 6,
     "id": "h8",
     "kind": "minion",
     "name": "Colosso da Fronteira",
@@ -108,26 +108,26 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-h9.webp",
-    "atk": 5,
+    "atk": 3,
     "bc": "chronicleBlast",
     "cost": 8,
     "def": 1,
-    "detail": "Ao jogar, você clica no capanga inimigo eliminado. Nos outros, são 5 de dano + Passiva Humana: 7 de dia e 6 à noite.",
-    "hp": 7,
+    "detail": "Ao jogar, você clica no capanga inimigo eliminado. Nos outros, são 4 de dano + Passiva Humana: 6 de dia e 5 à noite.",
+    "hp": 3,
     "id": "h9",
     "kind": "minion",
     "name": "Cronista da Batalha",
     "race": "human",
-    "text": "Grito de Guerra: elimina um capanga inimigo à escolha e causa 5 de dano a cada outro capanga inimigo."
+    "text": "Grito de Guerra: elimina um capanga inimigo à escolha e causa 4 de dano a cada outro capanga inimigo."
   },
   {
     "artPath": "/assets/extracted/cards/art-h10.webp",
-    "atk": 4,
+    "atk": 5,
     "bc": "buffAllDef2",
     "cost": 7,
-    "def": 9,
+    "def": 10,
     "detail": "Ele mesmo não recebe o bônus; o valor soma o bônus da Passiva Humana (+2 de dia, +1 à noite).",
-    "hp": 10,
+    "hp": 12,
     "id": "h10",
     "kind": "minion",
     "name": "Guardião da Muralha",
@@ -136,12 +136,12 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-h11.webp",
-    "atk": 3,
+    "atk": 4,
     "bc": "buffAllAtk2",
-    "cost": 5,
+    "cost": 4,
     "def": 2,
     "detail": "Ele mesmo não recebe o bônus; o valor soma o bônus da Passiva Humana (+2 de dia, +1 à noite).",
-    "hp": 8,
+    "hp": 9,
     "id": "h11",
     "kind": "minion",
     "name": "Capitão de Assalto",
@@ -153,9 +153,9 @@
     "atk": 3,
     "bc": "shieldAllies",
     "cost": 4,
-    "def": 2,
+    "def": 3,
     "detail": "Prioriza aliados com maior ATK (em empate, maior Vida). O Escudeiro não se protege nem acumula escudos. O escudo anula 1 golpe e some.",
-    "hp": 5,
+    "hp": 6,
     "id": "h12",
     "kind": "minion",
     "name": "Escudeiro Jurado",
@@ -164,7 +164,7 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-h13.webp",
-    "atk": 1,
+    "atk": 2,
     "bc": "frontierScout",
     "cost": 1,
     "def": 1,
@@ -177,10 +177,10 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-h14.webp",
-    "atk": 3,
+    "atk": 2,
     "bc": "judgmentKnight",
     "cost": 4,
-    "def": 3,
+    "def": 4,
     "detail": "Provocação é passiva: vale desde que ele entra em campo. O bônus de DEF conta os capangas inimigos no momento em que ele entra (máximo de +4, com 4 capangas inimigos).",
     "hp": 7,
     "id": "h14",
@@ -192,12 +192,12 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-h15.webp",
-    "atk": 3,
+    "atk": 4,
     "bc": "dawnCleric",
     "cost": 2,
     "def": 2,
     "detail": "Ela mesma conta como aliada em campo: sozinha, cura 2 + 1 = 3, mais a Passiva Humana (+2 de dia, +1 à noite) — 5 de dia e 4 à noite.",
-    "hp": 1,
+    "hp": 2,
     "id": "h15",
     "kind": "minion",
     "name": "Clériga da Aurora",
@@ -216,7 +216,7 @@
     "kind": "minion",
     "name": "Arqueiro de Elite",
     "race": "human",
-    "text": "Grito de Guerra: causa 2 de dano a um capanga inimigo à escolha."
+    "text": "Grito de Guerra: causa 5 de dano a um capanga inimigo à escolha."
   },
   {
     "artPath": "/assets/extracted/cards/art-h17.webp",
@@ -230,16 +230,16 @@
     "kind": "minion",
     "name": "Ferreiro de Guerra",
     "race": "human",
-    "text": "Grito de Guerra: causa 3 de dano a todos os capangas inimigos."
+    "text": "Grito de Guerra: causa 7 de dano a todos os capangas inimigos."
   },
   {
     "angelGuard": true,
     "artPath": "/assets/extracted/cards/art-h18.webp",
     "atk": 5,
     "cost": 7,
-    "def": 7,
+    "def": 5,
     "detail": "Provocação é passiva. A cura dispara a cada aliado que morre enquanto o Anjo estiver vivo em campo (a morte do próprio Anjo não dispara).",
-    "hp": 11,
+    "hp": 7,
     "id": "h18",
     "kind": "minion",
     "name": "Anjo da Guarda",
@@ -275,11 +275,11 @@
     "name": "Chuva de Aço",
     "race": "human",
     "spell": "aoeMinions5",
-    "text": "Cause 3 de dano em todos os capangas inimigos."
+    "text": "Cause 2 de dano em todos os capangas inimigos."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs4.webp",
-    "cost": 6,
+    "cost": 7,
     "id": "hs4",
     "kind": "spell",
     "name": "Mobilização Total",
@@ -295,7 +295,7 @@
     "name": "Incentivo de Guerra",
     "race": "human",
     "spell": "buffAllAtk1",
-    "text": "Seus capangas aliados ganham +2 de ATK permanente."
+    "text": "Seus capangas aliados ganham +3 de ATK permanente."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs6.webp",
@@ -317,17 +317,17 @@
     "name": "Marcha Forçada",
     "race": "human",
     "spell": "forcedMarch",
-    "text": "Todos os capangas inimigos perdem 2 de ATK permanentemente."
+    "text": "Todos os capangas inimigos perdem 3 de ATK permanentemente."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs8.webp",
-    "cost": 3,
+    "cost": 6,
     "id": "hs8",
     "kind": "spell",
     "name": "Tratado de Paz",
     "race": "human",
     "spell": "peaceTreaty",
-    "text": "Cure seu herói em 10 e compre 3 cartas."
+    "text": "Cure seu herói em 9 e compre 2 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs9.webp",
