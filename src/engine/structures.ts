@@ -155,15 +155,15 @@ export function activateStructure(
     if (p === state.player && !p.isRemote) {
       emitToast(state, `🛡 Forja Ancestral: +${forgeShield} de escudo.`);
     }
-    const defLoss = (1 + bonus) * mult;
+    const atkLoss = (1 + bonus) * mult;
     if (foe.board.length) {
       for (const t of foe.board.slice()) {
-        t.def = Math.max(0, t.def - defLoss);
-        state.events.push({ type: "statBuff", uid: t.uid, text: `−${defLoss} DEF` });
+        t.atk = Math.max(0, t.atk - atkLoss);
+        state.events.push({ type: "statBuff", uid: t.uid, text: `−${atkLoss} ATK` });
       }
       emitLog(
         state,
-        `Forja Ancestral: ${foe.board.map((t) => t.name).join(", ")} perdem ${defLoss} de DEF (escudo, mínimo 0).`
+        `Forja Ancestral: ${foe.board.map((t) => t.name).join(", ")} perdem ${atkLoss} de ATK (mínimo 0).`
       );
     }
   } else if (st.kind === "ballista") {

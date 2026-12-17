@@ -154,6 +154,7 @@ describe("P2.1 BattleController", () => {
 
       // Ao despausar, a IA executa e devolve o turno às 09h
       battle.setPaused(false);
+      vi.advanceTimersByTime(6000); // animações do adversário em sequência
       expect(battle.getSnapshot().phase).toBe("player");
       expect(battle.getSnapshot().state!.hour).toBe(9);
 

@@ -233,6 +233,11 @@ export function revertMidnightCardTemps(state: GameState, p: PlayerState, reason
       m.doubleAttack = false;
       had = true;
     }
+    if (m.tempMidnightDef) {
+      m.def = Math.max(0, m.def - m.tempMidnightDef);
+      delete m.tempMidnightDef;
+      had = true;
+    }
     if (m.lunarAmbushDay != null) {
       if (m.lunarAmbushAtk) {
         m.atk = Math.max(0, m.atk - m.lunarAmbushAtk);

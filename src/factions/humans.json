@@ -173,7 +173,7 @@
     "kind": "minion",
     "name": "Batedor de Fronteira",
     "race": "human",
-    "text": "Grito de Guerra: se você tem menos cartas na mão que o oponente, compre 1 carta."
+    "text": "Grito de Guerra: se você tem menos cartas na mão que o oponente, compre 2 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-h14.webp",
@@ -255,7 +255,7 @@
     "name": "Suprimento Rápido",
     "race": "human",
     "spell": "swapGain",
-    "text": "Ganhe +1 de elixir e compre 1 carta."
+    "text": "Ganhe +1 de elixir e compre 2 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs2.webp",
@@ -265,7 +265,7 @@
     "name": "Bênção Restauradora",
     "race": "human",
     "spell": "blessingHeal",
-    "text": "Cure seu herói em 5 e compre 1 carta."
+    "text": "Cure seu herói em 5 e compre 2 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs3.webp",
@@ -285,7 +285,7 @@
     "name": "Mobilização Total",
     "race": "human",
     "spell": "draw5",
-    "text": "Compre 4 cartas."
+    "text": "Compre 5 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs5.webp",
@@ -327,7 +327,7 @@
     "name": "Tratado de Paz",
     "race": "human",
     "spell": "peaceTreaty",
-    "text": "Cure seu herói em 9 e compre 2 cartas."
+    "text": "Cure seu herói em 9 e compre 3 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs9.webp",

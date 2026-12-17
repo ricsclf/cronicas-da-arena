@@ -64,6 +64,8 @@ export function isAuthoritativeMode(): boolean {
 }
 
 export function isPvpEnabledForEnvironment(): boolean {
+  // PvP liberado por Ricardo (2026-12-17): fluxo de sala existente no online.
+  return true;
   if (isAuthoritativeMode()) return true;
   if (resolveHttpEmulatorUrl()) return true;
   if (typeof window !== "undefined" && isLocalEmulatorAllowed()) {

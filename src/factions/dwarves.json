@@ -38,7 +38,7 @@
     "kind": "minion",
     "name": "Mineiro Veterano",
     "race": "dwarf",
-    "text": "Grito de Guerra: se você tem uma estrutura em campo, compre 1 carta."
+    "text": "Grito de Guerra: se você tem uma estrutura em campo, compre 2 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-d4.webp",
@@ -255,7 +255,7 @@
     "name": "Reparo Rápido",
     "race": "dwarf",
     "spell": "swapGain",
-    "text": "Ganhe +1 de elixir e compre 1 carta."
+    "text": "Ganhe +1 de elixir e compre 2 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-ds2.webp",
@@ -265,7 +265,7 @@
     "name": "Planta da Fortaleza",
     "race": "dwarf",
     "spell": "blueprintDraw",
-    "text": "Compre 2 cartas; se você não tem estrutura em campo, compre 3."
+    "text": "Compre 3 cartas; se você não tem estrutura em campo, compre 4."
   },
   {
     "artPath": "/assets/extracted/cards/art-ds3.webp",
@@ -320,7 +320,7 @@
     "name": "Demolição Controlada",
     "race": "dwarf",
     "spell": "controlledDemo",
-    "text": "Destrua sua estrutura, cure seu herói em 2× a durabilidade restante dela e compre 1 carta."
+    "text": "Destrua sua estrutura, cure seu herói em 2× a durabilidade restante dela e compre 2 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-ds8.webp",

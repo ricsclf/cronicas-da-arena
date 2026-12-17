@@ -119,7 +119,6 @@ export function BattleScreen() {
   const battle = useSyncExternalStore(battleController.subscribe, battleController.getSnapshot);
   const audioSnap = useSyncExternalStore(audioService.subscribe, audioService.getSnapshot);
   const vfxQuality = useSyncExternalStore(visualPrefsService.subscribe, visualPrefsService.getSnapshot);
-  const [logOpen, setLogOpen] = useState(false);
   const [inspectedCard, setInspectedCard] = useState<CardDef | null>(null);
   // Carta da mão aberta em preview: clique NUNCA joga direto, só confirmação.
   const [handPreview, setHandPreview] = useState<{ index: number; cardId: string } | null>(null);
@@ -320,14 +319,6 @@ export function BattleScreen() {
         </div>
 
         <div className="g5c-battle-controls">
-          <button
-            type="button"
-            className={`g5c-pill-btn ${logOpen ? "is-active" : ""}`.trim()}
-            data-testid="battle-log-toggle"
-            onClick={() => setLogOpen((v) => !v)}
-          >
-            Log ({battle.combatLog.length})
-          </button>
           <button
             type="button"
             className="g5c-pill-btn"
@@ -597,25 +588,11 @@ export function BattleScreen() {
         </div>
       </footer>
 
-      {logOpen && (
-        <aside className="g5c-log-drawer" aria-label="Registro de combate">
-          <div className="g5c-modal-head" style={{ marginBottom: 4 }}>
-            <h2 className="g5c-modal-title" style={{ fontSize: "1rem" }}>
-              Registro de Combate
-            </h2>
-            <Button size="sm" variant="ghost" onClick={() => setLogOpen(false)}>
-              ✕
-            </Button>
-          </div>
-          <div className="g5c-log-list">
-            {battle.combatLog.slice().reverse().map((line, i) => (
-              <div key={i} style={{ paddingBottom: 4, borderBottom: "1px solid rgba(197,165,98,0.14)" }}>
-                {line}
-              </div>
-            ))}
-          </div>
-        </aside>
-      )}
+      <aside className="g5c-history" aria-label="Histórico de jogadas">
+        {battle.combatLog.slice(-6).map((line, i) => (
+          <div key={i} className="g5c-history-line">{line}</div>
+        ))}
+      </aside>
 
       <CardInspectModal card={inspectedCard} onClose={() => setInspectedCard(null)} />
 

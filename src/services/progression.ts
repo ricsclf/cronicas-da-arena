@@ -42,8 +42,8 @@ export const RARITY_INFO: Record<ItemRarity, { name: string; chance: number; dup
   incomum: { name: "Incomum", chance: 35, dup: 2, color: "#58C88A" },
   rara: { name: "Rara", chance: 10, dup: 3, color: "#5288C7" },
   epica: { name: "Épica", chance: 4, dup: 5, color: "#B875E3" },
-  lendaria: { name: "Lendária", chance: 1, dup: 10, color: "#EAD296" },
-  heroica: { name: "Heroica", chance: 0, dup: 10, color: "#54e0ff" },
+  lendaria: { name: "Lendária", chance: 0.8, dup: 10, color: "#EAD296" },
+  heroica: { name: "Heroica", chance: 0.2, dup: 10, color: "#54e0ff" },
 };
 
 export const CARD_RARITY: Record<string, CardRarity> = {
@@ -808,9 +808,6 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
         const entries: Array<{ kind: "card"; card: CardDef } | { kind: "hero"; heroId: string }> = CARDS_BY_FACTION[race]
           .filter((c) => cardRarity(c.id) === rarity)
           .map((card) => ({ kind: "card", card }));
-        if (rarity === "lendaria" && heroId) {
-          entries.push({ kind: "hero", heroId });
-        }
         return entries;
       };
 
@@ -835,7 +832,12 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
             break;
           }
         }
-        rolled.push(pickOne(chosen));
+        // Carta herói: faixa própria de 0,2% (lendária 0,8%) — Ricardo, 2026-12-17.
+        if (heroId && roll >= 100 - RARITY_INFO.heroica.chance) {
+          rolled.push({ kind: "hero", heroId });
+        } else {
+          rolled.push(pickOne(chosen));
+        }
       }
 
       // Garantia de pacote de 10: pelo menos 1 épica, lendária ou herói heroico

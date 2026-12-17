@@ -192,13 +192,13 @@
     "bc": "nightReaper",
     "cost": 4,
     "def": 1,
-    "detail": "Você clica no capanga inimigo elegível (ATK 3 ou menos). Noite é das 18h às 05:59 — à noite, a compra de 1 carta acontece junto.",
+    "detail": "Você clica no capanga inimigo elegível (ATK 3 ou menos). Noite é das 18h às 05:59 — à noite, a compra de 2 cartas acontece junto.",
     "hp": 4,
     "id": "v15",
     "kind": "minion",
     "name": "Ceifador da Noite",
     "race": "vampire",
-    "text": "Grito de Guerra: destrói um capanga inimigo com 3 ou menos de ATK; se for noite, compre 1 carta também."
+    "text": "Grito de Guerra: destrói um capanga inimigo com 3 ou menos de ATK; se for noite, compre 2 cartas também."
   },
   {
     "artPath": "/assets/extracted/cards/art-v16.webp",
@@ -211,7 +211,7 @@
     "kind": "minion",
     "name": "Barão da Peste",
     "race": "vampire",
-    "text": "Grito de Guerra: compre 2 cartas."
+    "text": "Grito de Guerra: compre 3 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-v17.webp",
@@ -249,7 +249,7 @@
     "name": "Pacto Rápido",
     "race": "vampire",
     "spell": "swapGain",
-    "text": "Ganhe +1 de elixir e compre 1 carta."
+    "text": "Ganhe +1 de elixir e compre 2 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-vs2.webp",
@@ -325,7 +325,7 @@
     "name": "Pacto de Sangue",
     "race": "vampire",
     "spell": "bloodPact",
-    "text": "Sacrifique um capanga aliado: compre 1 carta."
+    "text": "Sacrifique um capanga aliado: compre 2 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-vs9.webp",

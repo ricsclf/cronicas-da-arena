@@ -495,7 +495,7 @@ function executePendingTargetInternal(
       const sacName = target.name;
       killMinion(state, p, target, "sacrificado pelo Pacto de Sangue");
       let gotP = 0;
-      for (let iP = 0; iP < 1; iP++) {
+      for (let iP = 0; iP < 2; iP++) {
         if (drawCard(state, p, false, rng)) gotP++;
         if (state.over) break;
       }
@@ -1019,6 +1019,7 @@ export function resolveBattlecry(
       break;
     case "frontierScout":
       if (p.hand.length < foe.hand.length) {
+        drawCard(state, p, false, rng);
         const cB = drawCard(state, p, false, rng);
         emitLog(state, `Batedor de Fronteira: comprou ${cB ? cB.name : "fadiga"}.`);
       } else {
@@ -1169,7 +1170,8 @@ export function resolveBattlecry(
     case "nightReaper": {
       if (!isDaytime(state.hour)) {
         drawCard(state, p, false, rng);
-        emitLog(state, `Ceifador da Noite (${padHour(state.hour)}): comprou 1 carta.`);
+        drawCard(state, p, false, rng);
+        emitLog(state, `Ceifador da Noite (${padHour(state.hour)}): comprou 2 cartas.`);
       }
       const eligR = foe.board.filter((x) => x.hp > 0 && x.atk <= 3);
       if (!eligR.length) {
@@ -1197,7 +1199,7 @@ export function resolveBattlecry(
     }
     case "plagueBaron": {
       let gotB = 0;
-      for (let iB = 0; iB < 2; iB++) {
+      for (let iB = 0; iB < 3; iB++) {
         if (drawCard(state, p, false, rng)) gotB++;
         if (state.over) break;
       }
@@ -1272,13 +1274,15 @@ export function resolveBattlecry(
       const othersY = p.board.filter((x) => x !== m && x.race === "werewolf");
       for (const x of othersY) {
         x.def += amtY;
+        // +2 DEF base é permanente; o extra de meia-noite (+2) expira às 06h.
+        if (amtY > 2) x.tempMidnightDef = (x.tempMidnightDef ?? 0) + (amtY - 2);
         state.events.push({ type: "statBuff", uid: x.uid, text: `+${amtY} DEF` });
       }
       emitLog(state, `Lobo Alfa Jovem: +${amtY} DEF em ${othersY.length} outro(s) lobo(s).`);
       break;
     }
     case "ancestralWolf": {
-      const wantA = isMidnightWindow(state) ? 4 : 3;
+      const wantA = isMidnightWindow(state) ? 5 : 4;
       let gotA = 0;
       for (let iA = 0; iA < wantA; iA++) {
         if (drawCard(state, p, false, rng)) gotA++;
@@ -1299,6 +1303,7 @@ export function resolveBattlecry(
         emitLog(state, "Mineiro Veterano: nenhuma estrutura em campo.");
         break;
       }
+      drawCard(state, p, false, rng);
       drawCard(state, p, false, rng);
       break;
     case "structBonusDmg":
@@ -1444,6 +1449,7 @@ export function resolveSpell(
   switch (card.spell) {
     case "swapGain": {
       p.elixir += 1;
+      drawCard(state, p, false, rng);
       const c = drawCard(state, p, false, rng);
       emitLog(state, `+1 elixir e compra: ${c ? c.name : "fadiga"}.`);
       break;
@@ -1451,7 +1457,8 @@ export function resolveSpell(
     case "blessingHeal": {
       healHero(state, p, 5);
       drawCard(state, p, false, rng);
-      emitLog(state, "Bênção Restauradora: cura 5 no herói e compra 1 carta.");
+      drawCard(state, p, false, rng);
+      emitLog(state, "Bênção Restauradora: cura 5 no herói e compra 2 cartas.");
       break;
     }
     case "aoeMinions5":
@@ -1460,7 +1467,7 @@ export function resolveSpell(
       break;
     case "draw5": {
       let got5 = 0;
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 5; i++) {
         if (drawCard(state, p, false, rng)) got5++;
         if (state.over) break;
       }
@@ -1579,7 +1586,7 @@ export function resolveSpell(
     }
     case "peaceTreaty":
       healHero(state, p, 9);
-      for (let i = 0; i < 2; i++) {
+      for (let i = 0; i < 3; i++) {
         drawCard(state, p, false, rng);
         if (state.over) break;
       }
@@ -1592,7 +1599,7 @@ export function resolveSpell(
     }
     case "lifeSeed":
       healHero(state, p, 3);
-      for (let i = 0; i < 1; i++) {
+      for (let i = 0; i < 2; i++) {
         drawCard(state, p, false, rng);
         if (state.over) break;
       }
@@ -1682,7 +1689,7 @@ export function resolveSpell(
       emitLog(state, "Eclipse Total: ao fechar a rodada o relógio pula para 18:00.");
       break;
     case "bloodScent": {
-      const wantS = isMidnightWindow(state) ? 3 : 2;
+      const wantS = isMidnightWindow(state) ? 4 : 3;
       let gotS = 0;
       for (let i = 0; i < wantS; i++) {
         if (drawCard(state, p, false, rng)) gotS++;
@@ -1714,7 +1721,7 @@ export function resolveSpell(
       break;
     }
     case "blueprintDraw": {
-      const bpWant = p.structure ? 2 : 3;
+      const bpWant = p.structure ? 3 : 4;
       let bpGot = 0;
       for (let i = 0; i < bpWant; i++) {
         if (drawCard(state, p, false, rng)) bpGot++;
@@ -1766,7 +1773,8 @@ export function resolveSpell(
       destroyStructure(state, p, "Demolição Controlada");
       healHero(state, p, demoHeal);
       drawCard(state, p, false, rng);
-      emitLog(state, `Demolição Controlada: cura ${demoHeal} no herói e compra 1 carta.`);
+      drawCard(state, p, false, rng);
+      emitLog(state, `Demolição Controlada: cura ${demoHeal} no herói e compra 2 cartas.`);
       break;
     }
     case "earthquake": {

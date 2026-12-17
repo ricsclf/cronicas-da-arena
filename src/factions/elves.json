@@ -253,7 +253,7 @@
     "name": "Dádiva da Natureza",
     "race": "elf",
     "spell": "swapGain",
-    "text": "Ganhe +1 de elixir e compre 1 carta."
+    "text": "Ganhe +1 de elixir e compre 2 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-es2.webp",
@@ -313,7 +313,7 @@
     "name": "Semente da Vida",
     "race": "elf",
     "spell": "lifeSeed",
-    "text": "Cure seu herói em 3 e compre 1 carta."
+    "text": "Cure seu herói em 3 e compre 2 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-es8.webp",
