@@ -49,7 +49,7 @@
     "kind": "minion",
     "name": "Devorador de Almas",
     "race": "vampire",
-    "text": "Grito de Guerra: sacrifica seu aliado mais fraco. O ATK dele vai inteiro para 1 aliado sorteado e a DEF dele, inteira, para 1 aliado sorteado (pode ser o mesmo; o Repartidor entra no sorteio)."
+    "text": "Grito de Guerra: sacrifique seu aliado mais fraco; o ATK dele vai para um aliado sorteado e a DEF para outro sorteado."
   },
   {
     "artPath": "/assets/extracted/cards/art-v5.webp",
@@ -90,7 +90,7 @@
     "kind": "minion",
     "name": "Senhor das Múmias",
     "race": "vampire",
-    "text": "Grito de Guerra: sacrifica seus outros aliados e os traz de volta como Ecos, mantendo o ATK, a DEF e a Vida atuais de cada um."
+    "text": "Grito de Guerra: sacrifique seus outros aliados e traga-os de volta como Ecos com os atributos atuais."
   },
   {
     "artPath": "/assets/extracted/cards/art-v8.webp",
@@ -157,7 +157,7 @@
     "name": "Senhor do Espelho",
     "painMirror": true,
     "race": "vampire",
-    "text": "Passiva: enquanto ele estiver em campo, TODO o dano que o herói VAMPIRO sofrer, o herói inimigo também sofre — sem exceção."
+    "text": "Passiva: todo dano que seu herói sofrer, o herói inimigo sofre igual."
   },
   {
     "artPath": "/assets/extracted/cards/art-v13.webp",
@@ -281,7 +281,7 @@
     "name": "Sacrifício Final",
     "race": "vampire",
     "spell": "finalSacrifice",
-    "text": "Sacrifique todos os seus capangas e destrua todos os capangas inimigos. O herói inimigo sofre dano igual à soma dos custos dos seus capangas sacrificados.",
+    "text": "Destrua todos os capangas; o custo total dos seus aliados vira dano ao herói inimigo.",
     "detail": "Capangas imunes a feitiços não são sacrificados nem destruídos e não entram na soma. Exemplo: sacrificou capangas de custo 2 e 3 → 5 de dano no herói inimigo."
   },
   {

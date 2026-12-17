@@ -505,9 +505,25 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     // jogar capangas depois do primeiro turno.
     try {
       startTurn(state, "ai", { rng, autoPickTargets: true });
+    } catch (err) {
+      // Mesmo se o início do turno falhar, a IA ainda tenta jogar com o
+      // que tem — abortar aqui fazia ela só apanhar sem jogar capanga.
+      console.error("Início do turno da IA falhou; tentando jogar mesmo assim.", err);
+    }
+    try {
       if (!state.over) runAiTurn(state, { rng, autoPickTargets: true });
     } catch (err) {
       console.error("Turno da IA falhou; devolvendo o turno ao jogador.", err);
+      // Recuperação: garante que o turno volta de verdade pro jogador
+      // (relógio avança, compra e elixir acontecem), sem repetir a falha.
+      try {
+        if (!state.over && state.activeSide !== "player") {
+          endTurn(state, "ai");
+          if (!state.over) startTurn(state, "player", { rng, autoPickTargets: false });
+        }
+      } catch {
+        // último recurso: fase do jogador abaixo destrava a partida
+      }
     }
     const events = drainEvents(state);
     processEvents(events);

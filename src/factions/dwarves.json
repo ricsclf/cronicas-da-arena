@@ -187,7 +187,7 @@
     "kind": "minion",
     "name": "Construtor de Balistas",
     "race": "dwarf",
-    "text": "Grito de Guerra: Repara e fortifica — restaura 2 de durabilidade da sua estrutura e os capangas aliados ganham +2 de DEF."
+    "text": "Grito de Guerra: restaure 2 de durabilidade da estrutura e aliados ganham +2 de DEF."
   },
   {
     "artPath": "/assets/extracted/cards/art-d15.webp",
@@ -216,7 +216,7 @@
     "kind": "minion",
     "name": "Runeiro Ancião",
     "race": "dwarf",
-    "text": "Grito de Guerra: restaura toda a durabilidade da sua estrutura (até o valor original) e a próxima ativação dela tem efeito dobrado."
+    "text": "Grito de Guerra: restaure toda a durabilidade da estrutura e dobre o efeito da próxima ativação."
   },
   {
     "artPath": "/assets/extracted/cards/art-d17.webp",

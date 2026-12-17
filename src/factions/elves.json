@@ -48,7 +48,7 @@
     "name": "Oráculo do Luto",
     "oracleWatch": true,
     "race": "elf",
-    "text": "Passiva: enquanto ele estiver em campo, sempre que um capanga aliado morrer, o oponente perde 1 de elixir no próximo turno dele."
+    "text": "Passiva: quando um aliado morrer, o oponente perde 1 de elixir no próximo turno."
   },
   {
     "artPath": "/assets/extracted/cards/art-e5.webp",
