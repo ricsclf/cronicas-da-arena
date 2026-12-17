@@ -34,7 +34,7 @@
     "kind": "minion",
     "name": "Ladino do Crepúsculo",
     "race": "elf",
-    "text": "Grito de Guerra: drena 1 de elixir do oponente no próximo turno dele."
+    "text": "Grito de Guerra: drena 4 de elixir do oponente no próximo turno dele."
   },
   {
     "artPath": "/assets/extracted/cards/art-e4.webp",
@@ -42,7 +42,7 @@
     "cost": 3,
     "def": 2,
     "detail": "É uma característica passiva: vale continuamente enquanto ele estiver vivo em campo — não é grito de guerra.",
-    "hp": 2,
+    "hp": 4,
     "id": "e4",
     "kind": "minion",
     "name": "Oráculo do Luto",
@@ -61,7 +61,7 @@
     "kind": "minion",
     "name": "Mártir Arcano",
     "race": "elf",
-    "text": "Ao morrer, devolve +3 de elixir no seu próximo turno.",
+    "text": "Ao morrer, devolve +5 de elixir no seu próximo turno.",
     "detail": "Não é ao entrar em campo: o +3 de elixir só entra no seu próximo turno depois que ele morrer."
   },
   {
@@ -76,15 +76,15 @@
     "kind": "minion",
     "name": "Tecelão de Elixir",
     "race": "elf",
-    "text": "Grito de Guerra: o oponente perde 6 de elixir no próximo turno dele."
+    "text": "Grito de Guerra: o oponente perde 8 de elixir no próximo turno dele."
   },
   {
     "artPath": "/assets/extracted/cards/art-e7.webp",
-    "atk": 10,
+    "atk": 11,
     "bc": "healByElixir",
     "cost": 6,
     "def": 8,
-    "hp": 6,
+    "hp": 7,
     "id": "e7",
     "kind": "minion",
     "name": "Druida da Nascente",
@@ -94,12 +94,12 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-e8.webp",
-    "atk": 7,
+    "atk": 5,
     "bc": "devastate",
     "cost": 10,
     "def": 0,
     "detail": "Nenhum capanga inimigo é poupado — e o Avatar NÃO morre no fim do turno: ele permanece em campo.",
-    "hp": 11,
+    "hp": 1,
     "id": "e8",
     "kind": "minion",
     "name": "Avatar da Devastação",
@@ -118,13 +118,13 @@
     "kind": "minion",
     "name": "Sentinela do Juízo",
     "race": "elf",
-    "text": "Grito de Guerra: escolha um capanga inimigo — ele sofre 6 de dano."
+    "text": "Grito de Guerra: escolha um capanga inimigo — ele sofre 5 de dano."
   },
   {
     "artPath": "/assets/extracted/cards/art-e10.webp",
-    "atk": 9,
+    "atk": 8,
     "cost": 4,
-    "def": 8,
+    "def": 7,
     "hp": 3,
     "id": "e10",
     "kind": "minion",
@@ -135,11 +135,11 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-e11.webp",
-    "atk": 12,
+    "atk": 11,
     "cost": 7,
     "def": 4,
     "detail": "A imunidade vale SOMENTE contra feitiços: NENHUM feitiço afeta ele — nem dano, nem debuff, nem eliminação, nem devolução, nem qualquer outro efeito. Ataques, gritos de guerra e poderes de herói funcionam normalmente — tanto os que causam dano quanto os que eliminam na hora.",
-    "hp": 9,
+    "hp": 6,
     "id": "e11",
     "kind": "minion",
     "name": "Guardião Antimagia",
@@ -150,11 +150,11 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-e12.webp",
-    "atk": 7,
+    "atk": 8,
     "cost": 5,
     "def": 6,
     "detail": "A imunidade vale SOMENTE contra feitiços: NENHUM feitiço afeta os outros aliados — nem dano, nem debuff, nem eliminação, nem qualquer outro efeito. Ataques, gritos de guerra e poderes de herói funcionam normalmente. O próprio Titã NÃO ganha imunidade.",
-    "hp": 7,
+    "hp": 8,
     "id": "e12",
     "kind": "minion",
     "name": "Titã da Floresta",
@@ -167,7 +167,7 @@
     "atk": 4,
     "bc": "thornSprout",
     "cost": 1,
-    "def": 0,
+    "def": 1,
     "detail": "Dia é das 06h às 17:59. O ganho é permanente — não some quando a noite cai.",
     "hp": 1,
     "id": "e13",
@@ -178,12 +178,12 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-e14.webp",
-    "atk": 6,
+    "atk": 8,
     "bc": "leafDancer",
     "cost": 3,
-    "def": 2,
+    "def": 3,
     "detail": "Escolha um capanga inimigo de custo 4 ou menos. Ele volta para a mão do dono e perde os bônus de campo.",
-    "hp": 3,
+    "hp": 4,
     "id": "e14",
     "kind": "minion",
     "name": "Dançarina das Folhas",
@@ -192,11 +192,11 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-e15.webp",
-    "atk": 6,
+    "atk": 8,
     "bc": "forestSpy",
     "cost": 2,
     "def": 0,
-    "hp": 2,
+    "hp": 3,
     "id": "e15",
     "kind": "minion",
     "name": "Espião da Floresta",
@@ -215,14 +215,14 @@
     "kind": "minion",
     "name": "Caçador do Alvorecer",
     "race": "elf",
-    "text": "Grito de Guerra: se for dia, causa 6 de dano a um capanga inimigo."
+    "text": "Grito de Guerra: se for dia, causa 3 de dano a um capanga inimigo."
   },
   {
     "artPath": "/assets/extracted/cards/art-e17.webp",
     "atk": 8,
     "bc": "springElder",
     "cost": 5,
-    "def": 10,
+    "def": 9,
     "detail": "Ele mesmo conta como aliado em campo. O elixir extra entra junto com o ganho do seu próximo turno.",
     "hp": 4,
     "id": "e17",
@@ -303,7 +303,7 @@
     "name": "Cântico de Guerra",
     "race": "elf",
     "spell": "buffAllAtk1",
-    "text": "Seus capangas aliados ganham +3 de ATK permanente."
+    "text": "Seus capangas aliados ganham +4 de ATK permanente."
   },
   {
     "artPath": "/assets/extracted/cards/art-es7.webp",
@@ -324,11 +324,11 @@
     "name": "Teia de Espinhos",
     "race": "elf",
     "spell": "thornWeb",
-    "text": "Cause 4 de dano a um capanga inimigo à escolha."
+    "text": "Cause 3 de dano a um capanga inimigo à escolha."
   },
   {
     "artPath": "/assets/extracted/cards/art-es9.webp",
-    "cost": 7,
+    "cost": 2,
     "detail": "Dia é das 06h às 17:59 — o bônus maior é o do dia; à noite vale +3/+3.",
     "id": "es9",
     "kind": "spell",

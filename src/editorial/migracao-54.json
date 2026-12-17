@@ -232,7 +232,7 @@
       "type": "Capanga",
       "cost": 2,
       "stats": "3/0/3",
-      "text": "Grito de Guerra: causa 2 de dano ao herói inimigo e cura seu herói em 2.",
+      "text": "Grito de Guerra: causa 6 de dano ao herói inimigo e cura seu herói em 2.",
       "art": "eteriano-v13",
       "path": "public/assets/editorial/card-v13-v3.webp",
       "status": "Aprovada"
@@ -430,7 +430,7 @@
       "type": "Feitiço",
       "cost": 3,
       "stats": "",
-      "text": "Cause 4 de dano em todos os inimigos e cure seu herói pelo dano total causado.",
+      "text": "Cause 4 de dano em todos os inimigos e cure seu herói em até 5 pelo dano total causado.",
       "art": "eteriano-vs6",
       "path": "public/assets/editorial/card-vs6-eteriano.webp",
       "status": "Aprovada"
@@ -448,7 +448,7 @@
       "type": "Feitiço",
       "cost": 2,
       "stats": "",
-      "text": "Cause 2 de dano a um capanga inimigo e cure seu herói em 3.",
+      "text": "Cause 1 de dano a um capanga inimigo e cure seu herói em 3.",
       "art": "eteriano-vs7",
       "path": "public/assets/editorial/card-vs7-eteriano.webp",
       "status": "Aprovada"
@@ -466,7 +466,7 @@
       "type": "Feitiço",
       "cost": 2,
       "stats": "",
-      "text": "Sacrifique um capanga aliado: compre 3 cartas.",
+      "text": "Sacrifique um capanga aliado: compre 1 carta.",
       "art": "eteriano-vs8",
       "path": "public/assets/editorial/card-vs8-eteriano.webp",
       "status": "Aprovada"
@@ -592,7 +592,7 @@
       "type": "Capanga",
       "cost": 5,
       "stats": "6/3/3",
-      "text": "Grito de Guerra: causa 4 de dano a todos os capangas inimigos; à meia-noite, 6 de dano.",
+      "text": "Grito de Guerra: causa 6 de dano a todos os capangas inimigos; à meia-noite, 8 de dano.",
       "art": "temp-w6",
       "path": "public/assets/editorial/card-w6-v3.webp",
       "status": "Aprovada"
@@ -682,7 +682,7 @@
       "type": "Capanga",
       "cost": 6,
       "stats": "4/5/4",
-      "text": "Passiva: no começo de cada turno seu, invoca 1 Vigia da Estacada (ATK 5 · DEF 2 · Vida 3); à meia-noite, 1 Bruto do Clã (ATK 6 · DEF 4 · Vida 5), que causa 6 de dano a todos os capangas inimigos ao entrar.",
+      "text": "Passiva: no começo de cada turno seu, invoca 1 Vigia da Estacada (ATK 5 · DEF 2 · Vida 3); à meia-noite, 1 Bruto do Clã (ATK 6 · DEF 4 · Vida 5), que causa 8 de dano a todos os capangas inimigos ao entrar.",
       "art": "temp-w11",
       "path": "public/assets/editorial/card-w11-v3.webp",
       "status": "Aprovada"
@@ -772,7 +772,7 @@
       "type": "Capanga",
       "cost": 4,
       "stats": "7/3/2",
-      "text": "Grito de Guerra: causa 5 de dano a um capanga inimigo; à meia-noite, 7 de dano.",
+      "text": "Grito de Guerra: causa 6 de dano a um capanga inimigo; à meia-noite, 8 de dano.",
       "art": "temp-w16",
       "path": "public/assets/editorial/card-w16-v3.webp",
       "status": "Aprovada"
@@ -844,7 +844,7 @@
       "type": "Feitiço",
       "cost": 3,
       "stats": "",
-      "text": "Cause 7 de dano em todos os capangas inimigos (10 à Meia-Noite).",
+      "text": "Cause 6 de dano em todos os capangas inimigos (9 à Meia-Noite).",
       "art": "ws2",
       "path": "public/assets/extracted/cards/art-ws2.webp",
       "status": "Revisar original"
@@ -952,7 +952,7 @@
       "type": "Feitiço",
       "cost": 2,
       "stats": "",
-      "text": "Cause 3 de dano a um capanga inimigo; à meia-noite, 5 de dano.",
+      "text": "Cause 2 de dano a um capanga inimigo; à meia-noite, 4 de dano.",
       "art": "ds8",
       "path": "public/assets/extracted/cards/art-ds8.webp",
       "status": "Arte emprestada"

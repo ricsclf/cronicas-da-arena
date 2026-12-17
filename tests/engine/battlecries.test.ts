@@ -49,7 +49,7 @@ describe("Gritos de guerra de todos os capangas", () => {
     });
   }
 
-  it("Bruto do Clã (w6) causa 4 de dano em todos os capangas inimigos", () => {
+  it("Bruto do Clã (w6) causa 6 de dano em todos os capangas inimigos", () => {
     const rng = createSeededRng(3);
     const st = createGame({ playerRace: "werewolf", aiRace: "human", rng });
     st.player.elixir = 99;
@@ -62,6 +62,6 @@ describe("Gritos de guerra de todos os capangas", () => {
     enemy.maxHp = 20;
     enemy.def = 0;
     expect(playCard(st, "player", 0, undefined, { rng, autoPickTargets: true })).toBe(true);
-    expect(enemy.hp).toBe(16);
+    expect(enemy.hp).toBe(14);
   });
 });

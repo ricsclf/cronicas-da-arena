@@ -227,8 +227,8 @@ export function executeSnipe(
   state._spellDmg = false;
   const foe = foeOf(state, p.side);
   if (p.board.indexOf(m) === -1 || foe.board.indexOf(target) === -1) return false;
-  emitLog(state, `Grito de Guerra da Sentinela do Juízo: ${target.name} sofre 6 de dano.`);
-  damageMinion(state, foe, target, 6, "Sentinela do Juízo");
+  emitLog(state, `Grito de Guerra da Sentinela do Juízo: ${target.name} sofre 5 de dano.`);
+  damageMinion(state, foe, target, 5, "Sentinela do Juízo");
   sweepDeaths(state, foe, "tiro da Sentinela do Juízo");
   if (state.pendingTarget?.uid === m.uid) state.pendingTarget = null;
   return true;
@@ -420,7 +420,7 @@ function executePendingTargetInternal(
   switch (pt.action) {
     case "archerShot":
       emitLog(state, `Grito de Guerra do Arqueiro de Elite: a flecha acerta ${target.name}.`);
-      damageMinion(state, foe, target, bcScale(state, p, 2), "Arqueiro de Elite");
+      damageMinion(state, foe, target, bcScale(state, p, 5), "Arqueiro de Elite");
       sweepDeaths(state, foe, "flecha do Arqueiro de Elite");
       break;
     case "leafBounce":
@@ -428,7 +428,7 @@ function executePendingTargetInternal(
       break;
     case "dawnShot":
       emitLog(state, `Grito de Guerra do Caçador do Alvorecer: o disparo acerta ${target.name}.`);
-      damageMinion(state, foe, target, 6, "Caçador do Alvorecer");
+      damageMinion(state, foe, target, 3, "Caçador do Alvorecer");
       sweepDeaths(state, foe, "disparo do Caçador do Alvorecer");
       break;
     case "chronicleBlast": {
@@ -436,7 +436,7 @@ function executePendingTargetInternal(
       killMinion(state, foe, target, "apagado da história pelo Cronista da Batalha");
       emitLog(state, `Grito de Guerra do Cronista da Batalha: ${chName} foi eliminado.`);
       for (const t of foe.board.slice()) {
-        damageMinion(state, foe, t, bcScale(state, p, 5), "Cronista da Batalha");
+        damageMinion(state, foe, t, bcScale(state, p, 4), "Cronista da Batalha");
       }
       sweepDeaths(state, foe, "crônica do Cronista da Batalha");
       break;
@@ -449,8 +449,8 @@ function executePendingTargetInternal(
     }
     case "thornWebShot":
       state._spellDmg = true;
-      emitLog(state, `Teia de Espinhos: os espinhos rasgam ${target.name} — 4 de dano.`);
-      damageMinion(state, foe, target, 4, "Teia de Espinhos");
+      emitLog(state, `Teia de Espinhos: os espinhos rasgam ${target.name} — 3 de dano.`);
+      damageMinion(state, foe, target, 3, "Teia de Espinhos");
       sweepDeaths(state, foe, "Teia de Espinhos");
       state._spellDmg = false;
       break;
@@ -470,14 +470,14 @@ function executePendingTargetInternal(
       break;
     }
     case "artilleryShot": {
-      const artDmgT = p.structure ? 7 : 5;
+      const artDmgT = p.structure ? 8 : 6;
       emitLog(state, `Grito de Guerra do Artilheiro Anão: acerta ${target.name} causando ${artDmgT} de dano.`);
       damageMinion(state, foe, target, artDmgT, "Artilheiro Anão");
       sweepDeaths(state, foe, "disparo do Artilheiro Anão");
       break;
     }
     case "huntressShot": {
-      const hDmg = isMidnightWindow(state) ? 7 : 5;
+      const hDmg = isMidnightWindow(state) ? 8 : 6;
       emitLog(state, `Grito de Guerra da Caçadora da Lua Cheia: acerta ${target.name} causando ${hDmg} de dano.`);
       damageMinion(state, foe, target, hDmg, "Caçadora da Lua Cheia");
       sweepDeaths(state, foe, "tiro da Caçadora da Lua Cheia");
@@ -486,7 +486,7 @@ function executePendingTargetInternal(
     case "vampBite":
       state._spellDmg = true;
       emitLog(state, `Mordida Vampírica: acerta ${target.name} — e o herói se cura em 3.`);
-      damageMinion(state, foe, target, 2, "Mordida Vampírica");
+      damageMinion(state, foe, target, 1, "Mordida Vampírica");
       sweepDeaths(state, foe, "Mordida Vampírica");
       state._spellDmg = false;
       healHero(state, p, 3);
@@ -495,7 +495,7 @@ function executePendingTargetInternal(
       const sacName = target.name;
       killMinion(state, p, target, "sacrificado pelo Pacto de Sangue");
       let gotP = 0;
-      for (let iP = 0; iP < 3; iP++) {
+      for (let iP = 0; iP < 1; iP++) {
         if (drawCard(state, p, false, rng)) gotP++;
         if (state.over) break;
       }
@@ -503,7 +503,7 @@ function executePendingTargetInternal(
       break;
     }
     case "wildBite": {
-      const wDmg = isMidnightWindow(state) ? 5 : 3;
+      const wDmg = isMidnightWindow(state) ? 4 : 2;
       state._spellDmg = true;
       emitLog(state, `Mordida Selvagem: rasga ${target.name} — ${wDmg} de dano.`);
       damageMinion(state, foe, target, wDmg, "Mordida Selvagem");
@@ -635,7 +635,7 @@ export function resolveBattlecry(
       break;
     }
     case "aoeMinions": {
-      const dmg = bcScale(state, p, 3);
+      const dmg = bcScale(state, p, 7);
       for (const t of foe.board.slice()) {
         damageMinion(state, foe, t, dmg, "Grito de Guerra do Campeão Justiceiro");
       }
@@ -643,16 +643,16 @@ export function resolveBattlecry(
       break;
     }
     case "drain1":
-      foe.pendingDrain += 1;
-      emitLog(state, "Grito de Guerra do Ladino: o oponente perderá 1 de elixir no próximo turno dele.");
+      foe.pendingDrain += 4;
+      emitLog(state, "Grito de Guerra do Ladino: o oponente perderá 4 de elixir no próximo turno dele.");
       break;
     case "deathGain":
       m.deathGain = true;
-      emitLog(state, "Grito de Guerra do Mártir Arcano: ao morrer, devolverá 3 de elixir no próximo turno.");
+      emitLog(state, "Grito de Guerra do Mártir Arcano: ao morrer, devolverá 5 de elixir no próximo turno.");
       break;
     case "elixirWeave":
-      foe.pendingDrain = (foe.pendingDrain || 0) + 6;
-      emitLog(state, "Grito de Guerra do Tecelão de Elixir: o oponente perde 6 de elixir no próximo turno.");
+      foe.pendingDrain = (foe.pendingDrain || 0) + 8;
+      emitLog(state, "Grito de Guerra do Tecelão de Elixir: o oponente perde 8 de elixir no próximo turno.");
       break;
     case "healByElixir": {
       const heal = 3 * p.elixir;
@@ -928,8 +928,8 @@ export function resolveBattlecry(
           side: "enemy",
           label: "Sentinela do Juízo",
           ownerSide: p.side,
-          logMsg: "Grito de Guerra da Sentinela do Juízo: escolha um capanga INIMIGO para sofrer 6 de dano.",
-          hint: "🌿 Sentinela do Juízo: clique num capanga INIMIGO para ele sofrer 6 de dano.",
+          logMsg: "Grito de Guerra da Sentinela do Juízo: escolha um capanga INIMIGO para sofrer 5 de dano.",
+          hint: "🌿 Sentinela do Juízo: clique num capanga INIMIGO para ele sofrer 5 de dano.",
         },
         () => snipePickAI(foe),
         explicitTargetUid,
@@ -1055,10 +1055,10 @@ export function resolveBattlecry(
           side: "enemy",
           label: "Arqueiro de Elite",
           ownerSide: p.side,
-          logMsg: `Arqueiro de Elite: escolha um capanga INIMIGO para sofrer ${bcScale(state, p, 2)} de dano.`,
+          logMsg: `Arqueiro de Elite: escolha um capanga INIMIGO para sofrer ${bcScale(state, p, 5)} de dano.`,
           hint: `🏹 Arqueiro de Elite: clique num capanga INIMIGO.`,
         },
-        () => aiPickDamageTarget(foe, bcScale(state, p, 2), false),
+        () => aiPickDamageTarget(foe, bcScale(state, p, 5), false),
         explicitTargetUid,
         opts
       );
@@ -1068,7 +1068,7 @@ export function resolveBattlecry(
         emitLog(state, "Ferreiro de Guerra: nenhum capanga inimigo em campo.");
         break;
       }
-      const smithDmg = bcScale(state, p, 3);
+      const smithDmg = bcScale(state, p, 7);
       for (const t of foe.board.slice()) {
         damageMinion(state, foe, t, smithDmg, "Ferreiro de Guerra");
       }
@@ -1134,10 +1134,10 @@ export function resolveBattlecry(
           side: "enemy",
           label: "Caçador do Alvorecer",
           ownerSide: p.side,
-          logMsg: "Caçador do Alvorecer: escolha um capanga INIMIGO para sofrer 6 de dano.",
-          hint: "🌅 Caçador do Alvorecer: clique num capanga INIMIGO para sofrer 6 de dano.",
+          logMsg: "Caçador do Alvorecer: escolha um capanga INIMIGO para sofrer 3 de dano.",
+          hint: "🌅 Caçador do Alvorecer: clique num capanga INIMIGO para sofrer 3 de dano.",
         },
-        () => aiPickDamageTarget(foe, 6, false),
+        () => aiPickDamageTarget(foe, 3, false),
         explicitTargetUid,
         opts
       );
@@ -1162,8 +1162,8 @@ export function resolveBattlecry(
       break;
     }
     case "bloodBat":
-      emitLog(state, "Morcego Sangrento: 2 de dano no herói inimigo e cura 2.");
-      damageHero(state, foe, 2, "Morcego Sangrento");
+      emitLog(state, "Morcego Sangrento: 6 de dano no herói inimigo e cura 2.");
+      damageHero(state, foe, 6, "Morcego Sangrento");
       healHero(state, p, 2);
       break;
     case "nightReaper": {
@@ -1247,7 +1247,7 @@ export function resolveBattlecry(
         emitLog(state, "Caçadora da Lua Cheia: nenhum capanga inimigo em campo.");
         break;
       }
-      const hDmg = isMidnightWindow(state) ? 7 : 5;
+      const hDmg = isMidnightWindow(state) ? 8 : 6;
       armOrAutoTarget(
         state,
         p,
@@ -1315,7 +1315,7 @@ export function resolveBattlecry(
         emitLog(state, "Artilheiro Anão: nenhum capanga inimigo em campo.");
         break;
       }
-      const artDmg = p.structure ? 7 : 5;
+      const artDmg = p.structure ? 8 : 6;
       armOrAutoTarget(
         state,
         p,
@@ -1341,7 +1341,7 @@ export function resolveBattlecry(
         break;
       }
       const demSt = p.structure;
-      const demDmg = 4;
+      const demDmg = 3;
       emitLog(state, `Demolidor: detona a ${demSt.name} — ${demDmg} de dano em todos os capangas inimigos.`);
       if (foe.board.length) {
         for (const t of foe.board.slice()) {
@@ -1380,14 +1380,17 @@ export function resolveBattlecry(
         activateStructure(state, p, "Grito de Guerra do Capitão da Guarda Real", 1, rng);
       }
       break;
-    case "ballistaBuilder":
-      if (!p.structure) {
-        summonStructure(state, p, "ballista", "Grito de Guerra do Construtor de Balistas");
-      } else {
-        restoreStructure(state, p, 2, "Grito de Guerra do Construtor de Balistas");
-        if (p.structure) activateStructure(state, p, "Grito de Guerra do Construtor de Balistas", 1, rng);
+    case "ballistaBuilder": {
+      // Repara e fortifica (planilha 2026-12-16): restaura 2 de durabilidade
+      // da estrutura e os capangas aliados ganham +2 de DEF. Não invoca Balista.
+      if (p.structure) restoreStructure(state, p, 2, "Grito de Guerra do Construtor de Balistas");
+      for (const x of p.board) {
+        x.def += 2;
+        state.events.push({ type: "statBuff", uid: x.uid, text: "+2 DEF" });
       }
+      emitLog(state, "Construtor de Balistas: repara e fortifica — +2 DEF nos capangas aliados.");
       break;
+    }
     case "elderRunesmith":
       if (!p.structure) {
         emitLog(state, "Runeiro Ancião: nenhuma estrutura em campo.");
@@ -1417,7 +1420,7 @@ export function resolveBattlecry(
         emitLog(state, "Bruto da Alcateia: nenhum capanga inimigo em campo.");
         break;
       }
-      const bruteDmg = isMidnightWindow(state) ? 6 : 4;
+      const bruteDmg = isMidnightWindow(state) ? 8 : 6;
       for (const t of foe.board.slice()) {
         damageMinion(state, foe, t, bruteDmg, "Bruto da Alcateia");
       }
@@ -1452,7 +1455,7 @@ export function resolveSpell(
       break;
     }
     case "aoeMinions5":
-      for (const t of foe.board.slice()) damageMinion(state, foe, t, 3, "Chuva de Aço");
+      for (const t of foe.board.slice()) damageMinion(state, foe, t, 2, "Chuva de Aço");
       sweepDeaths(state, foe, "Chuva de Aço");
       break;
     case "draw5": {
@@ -1489,7 +1492,7 @@ export function resolveSpell(
       emitLog(state, `Escudo Carmesim: +6 de escudo no herói (total ${p.shield}).`);
       break;
     case "moonFury": {
-      const furyDmg = isMidnightWindow(state) ? 10 : 7;
+      const furyDmg = isMidnightWindow(state) ? 9 : 6;
       for (const t of foe.board.slice()) damageMinion(state, foe, t, furyDmg, "Fúria do Luar");
       sweepDeaths(state, foe, "Fúria do Luar");
       break;
@@ -1524,7 +1527,7 @@ export function resolveSpell(
     case "buffAllAtk1": {
       const hit = spellAffectable(p);
       if (!hit.length) break;
-      const buffAmt = card.id === "es6" || card.id === "vs5" ? 3 : 2;
+      const buffAmt = card.id === "es6" ? 4 : 3;
       for (const x of hit) {
         x.atk += buffAmt;
         state.events.push({ type: "statBuff", uid: x.uid, text: `+${buffAmt} ATK` });
@@ -1558,7 +1561,7 @@ export function resolveSpell(
       for (const t of foe.board.slice()) totalD += damageMinion(state, foe, t, 4, "Colheita de Sangue");
       sweepDeaths(state, foe, "Colheita de Sangue");
       totalD += damageHero(state, foe, 4, "Colheita de Sangue", "spell");
-      healHero(state, p, totalD);
+      healHero(state, p, Math.min(totalD, 5));
       break;
     }
     case "moonWard":
@@ -1568,15 +1571,15 @@ export function resolveSpell(
     case "forcedMarch": {
       const hit = spellAffectable(foe);
       for (const t of hit) {
-        t.atk = Math.max(0, t.atk - 2);
+        t.atk = Math.max(0, t.atk - 5);
         state.events.push({ type: "statBuff", uid: t.uid, text: "−2 ATK" });
       }
-      emitLog(state, "Marcha Forçada: capangas inimigos perdem 2 de ATK.");
+      emitLog(state, "Marcha Forçada: capangas inimigos perdem 3 de ATK.");
       break;
     }
     case "peaceTreaty":
-      healHero(state, p, 10);
-      for (let i = 0; i < 3; i++) {
+      healHero(state, p, 9);
+      for (let i = 0; i < 2; i++) {
         drawCard(state, p, false, rng);
         if (state.over) break;
       }
@@ -1606,10 +1609,10 @@ export function resolveSpell(
           side: "enemy",
           label: "Teia de Espinhos",
           ownerSide: p.side,
-          logMsg: "Teia de Espinhos: escolha um capanga INIMIGO para sofrer 4 de dano.",
+          logMsg: "Teia de Espinhos: escolha um capanga INIMIGO para sofrer 3 de dano.",
           hint: "🕸️ Teia de Espinhos: clique num capanga INIMIGO.",
         },
-        () => aiPickDamageTarget(foe, 4, false, true),
+        () => aiPickDamageTarget(foe, 3, false, true),
         explicitTargetUid,
         opts
       );
@@ -1642,10 +1645,10 @@ export function resolveSpell(
           side: "enemy",
           label: "Mordida Vampírica",
           ownerSide: p.side,
-          logMsg: "Mordida Vampírica: escolha um capanga INIMIGO para sofrer 2 de dano — cura 3.",
+          logMsg: "Mordida Vampírica: escolha um capanga INIMIGO para sofrer 1 de dano — cura 3.",
           hint: "🦇 Mordida Vampírica: clique num capanga INIMIGO.",
         },
-        () => aiPickDamageTarget(foe, 2, false, true),
+        () => aiPickDamageTarget(foe, 1, false, true),
         explicitTargetUid,
         opts
       );
@@ -1662,7 +1665,7 @@ export function resolveSpell(
           side: "ally",
           label: "Pacto de Sangue",
           ownerSide: p.side,
-          logMsg: "Pacto de Sangue: escolha um capanga ALIADO seu para sacrificar — compra 3 cartas.",
+          logMsg: "Pacto de Sangue: escolha um capanga ALIADO seu para sacrificar — compra 1 carta.",
           hint: "🩸 Pacto de Sangue: clique num capanga SEU.",
         },
         () => {
@@ -1690,7 +1693,7 @@ export function resolveSpell(
     }
     case "wildBite": {
       if (!spellAffectable(foe).length) break;
-      const wDmg = isMidnightWindow(state) ? 5 : 3;
+      const wDmg = isMidnightWindow(state) ? 4 : 2;
       armOrAutoTarget(
         state,
         p,
@@ -1731,7 +1734,7 @@ export function resolveSpell(
     case "rockRain": {
       const rainHit = spellAffectable(foe);
       if (!rainHit.length) break;
-      for (const t of rainHit.slice()) damageMinion(state, foe, t, 4, "Chuva de Pedras");
+      for (const t of rainHit.slice()) damageMinion(state, foe, t, 2, "Chuva de Pedras");
       sweepDeaths(state, foe, "Chuva de Pedras");
       break;
     }
@@ -1739,10 +1742,10 @@ export function resolveSpell(
       const wallHit = spellAffectable(foe);
       if (!wallHit.length) break;
       for (const t of wallHit) {
-        t.atk = Math.max(0, t.atk - 3);
+        t.atk = Math.max(0, t.atk - 5);
         state.events.push({ type: "statBuff", uid: t.uid, text: "−3 ATK" });
       }
-      emitLog(state, "Muralha de Pedra: capangas inimigos perdem 3 de ATK.");
+      emitLog(state, "Muralha de Pedra: capangas inimigos perdem 5 de ATK.");
       break;
     }
     case "solidFoundation":
@@ -1771,12 +1774,12 @@ export function resolveSpell(
       const quakeAlly = spellAffectable(p);
       emitLog(
         state,
-        `Terremoto: 5 de dano em TODOS os capangas${
+        `Terremoto: 2 de dano em TODOS os capangas${
           spellImmuneNames(foe) || spellImmuneNames(p) ? " (imunes poupados)" : ""
         }.`
       );
-      for (const t of quakeFoe.slice()) damageMinion(state, foe, t, 5, "Terremoto");
-      for (const t of quakeAlly.slice()) damageMinion(state, p, t, 5, "Terremoto");
+      for (const t of quakeFoe.slice()) damageMinion(state, foe, t, 2, "Terremoto");
+      for (const t of quakeAlly.slice()) damageMinion(state, p, t, 2, "Terremoto");
       sweepDeaths(state, foe, "Terremoto");
       sweepDeaths(state, p, "Terremoto");
       if (p.structure) {
