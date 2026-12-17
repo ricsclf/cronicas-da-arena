@@ -160,7 +160,7 @@
     "kind": "minion",
     "name": "Escudeiro Jurado",
     "race": "human",
-    "text": "Grito de Guerra: até 2 outros capangas aliados sem escudo ganham um escudo que anula o próximo dano que sofrerem."
+    "text": "Grito de Guerra: até 2 aliados sem escudo ganham um escudo que anula o próximo dano."
   },
   {
     "artPath": "/assets/extracted/cards/art-h13.webp",

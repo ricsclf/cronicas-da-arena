@@ -42,12 +42,11 @@ describe("Textos e valores das cartas (2026-12-16)", () => {
     expect([lamina.atk, lamina.def, lamina.hp]).toEqual([12, 0, 1]);
   });
 
-  it("Repartidor de Essência (v4) diz exatamente o que acontece, com exemplo", () => {
+  it("Repartidor de Essência (v4) diz exatamente o que acontece, em uma frase", () => {
     const svc = createEditorialService({ storage: null, initialVersion: "canon-v2" });
     const card = svc.getCardPresentation("v4");
-    expect(card?.text).toMatch(/mais fraco/);
-    expect(card?.text).toMatch(/1 aliado sorteado/);
-    expect(card?.detail ?? "").toMatch(/\+3 de ATK/);
-    expect(card?.detail ?? "").toMatch(/\+2 de DEF/);
+    expect(card?.detail).toBe(
+      "Sacrifique seu aliado mais fraco: o ATK dele vai para um aliado sorteado e a DEF para outro sorteado."
+    );
   });
 });

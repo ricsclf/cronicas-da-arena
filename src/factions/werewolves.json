@@ -62,7 +62,7 @@
     "kind": "minion",
     "name": "Guardião do Retorno",
     "race": "werewolf",
-    "text": "Grito de Guerra: sacrifica outro lobo aliado à sua escolha e ganha o ATK e a DEF dele (o dobro à meia-noite). A Vida dele não é herdada."
+    "text": "Grito de Guerra: sacrifique um orc aliado para herdar seu ATK e DEF; à meia-noite, herde o dobro."
   },
   {
     "artPath": "/assets/extracted/cards/art-w6.webp",
@@ -118,7 +118,7 @@
     "kind": "minion",
     "name": "Lobo em Pele de Cordeiro",
     "race": "werewolf",
-    "text": "Grito de Guerra: entra no campo do oponente e luta por ele por 2 rodadas. Ao fim das 2 rodadas, mata todos os capangas daquele lado e a si mesmo."
+    "text": "Grito de Guerra: infiltra-se no lado inimigo por 2 rodadas; ao fim, mata todos os capangas daquele lado e a si mesmo."
   },
   {
     "artPath": "/assets/extracted/cards/art-w10.webp",
@@ -146,7 +146,7 @@
     "kind": "minion",
     "name": "Convocadora da Alcateia",
     "race": "werewolf",
-    "text": "Passiva: no começo de cada turno seu, invoca 1 Vigia da Clareira (ATK 5 · DEF 2 · Vida 3); à meia-noite, 1 Bruto da Alcateia (ATK 6 · DEF 4 · Vida 5), que causa 8 de dano a todos os capangas inimigos ao entrar."
+    "text": "Passiva: no começo do seu turno, invoque um Vigia 5/2/3; à meia-noite, um Bruto 6/4/5 que causa 8 de dano em área."
   },
   {
     "artPath": "/assets/extracted/cards/art-w12.webp",

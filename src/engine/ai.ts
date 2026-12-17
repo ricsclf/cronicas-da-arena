@@ -435,8 +435,12 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
   emitLog(state, `— Turno da IA (${raceName(ai.race)}) · Dia ${state.day}, ${padHour(state.hour)} —`);
 
   const tryPower = (label: string) => {
-    if (useHeroPower(state, ai, undefined, execOpts)) {
-      actions.push({ kind: "power", detail: label });
+    try {
+      if (useHeroPower(state, ai, undefined, execOpts)) {
+        actions.push({ kind: "power", detail: label });
+      }
+    } catch {
+      // Poder que falhar não pode abortar o turno inteiro da IA.
     }
   };
 
@@ -469,7 +473,7 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
   let guard = 0;
   let tutPlays = 0;
   let diffPlays = 0;
-  const hardSkipped: CardDef[] = [];
+  const skipped: CardDef[] = [];
 
   while (guard++ < 30) {
     if (state.over) break;
@@ -484,7 +488,7 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
           !(x.c.bc === "infiltrate"
             ? me.board.length >= MAX_BOARD_MINIONS
             : x.c.kind === "minion" && ai.board.length >= MAX_BOARD_MINIONS) &&
-          !hardSkipped.includes(x.c)
+          !skipped.includes(x.c)
       )
       .sort(
         diff === "dificil"
@@ -497,33 +501,73 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
     let pick: { c: CardDef; i: number };
     if (diff === "facil") {
       const nonArea = playable.filter((x) => !isAreaCard(x.c));
-      if (!nonArea.length && rng() >= 0.15) break;
-      const poolF = nonArea.length ? nonArea : playable;
+      const areaMinions = playable.filter((x) => x.c.kind === "minion");
+      if (!nonArea.length && !areaMinions.length && rng() >= 0.15) break;
+      // Campo vazio: a única carta do fácil vai pra um capanga, não feitiço.
+      const poolF =
+        ai.board.length === 0 && areaMinions.length
+          ? areaMinions
+          : nonArea.length
+            ? nonArea
+            : areaMinions.length
+              ? areaMinions
+              : playable;
       pick = poolF[Math.floor(rng() * poolF.length)];
     } else {
       pick = playable[0];
     }
 
     if (diff === "dificil" && aiCardHasNoValue(state, pick.c, ai, me)) {
-      hardSkipped.push(pick.c);
+      skipped.push(pick.c);
       continue;
     }
     if (pick.c.spell === "draw5" && ai.hand.length > 6) {
-      if (diff === "dificil") {
-        hardSkipped.push(pick.c);
-        continue;
-      }
-      break;
+      skipped.push(pick.c);
+      continue;
     }
 
-    if (playCard(state, "ai", pick.i, undefined, execOpts)) {
+    let played = false;
+    try {
+      played = playCard(state, "ai", pick.i, undefined, execOpts);
+    } catch {
+      played = false;
+    }
+    if (played) {
       actions.push({ kind: "play", detail: pick.c.id });
       tutPlays++;
       diffPlays++;
     } else {
-      break;
+      // Carta que não entrou é pulada e a IA tenta a próxima — nunca
+      // abandona o turno inteiro por causa de uma carta (era assim que
+      // ela ficava só apanhando sem jogar capanga nenhum).
+      skipped.push(pick.c);
+      continue;
     }
     if (state.over) return actions;
+  }
+
+  // 2a) Garantia: campo vazio + capanga pagável na mão = joga o capanga,
+  // em qualquer modo (respeitando o limite de 1 carta do fácil/tutorial).
+  if (
+    !state.over &&
+    ai.board.length === 0 &&
+    !(state.tutorial && tutPlays >= 1) &&
+    !(diff === "facil" && diffPlays >= 1)
+  ) {
+    const minionIdx = ai.hand.findIndex(
+      (c) => c.kind === "minion" && c.cost <= ai.elixir && c.bc !== "infiltrate"
+    );
+    if (minionIdx >= 0) {
+      try {
+        if (playCard(state, "ai", minionIdx, undefined, execOpts)) {
+          actions.push({ kind: "play", detail: ai.board[ai.board.length - 1]?.defId ?? "minion" });
+          tutPlays++;
+          diffPlays++;
+        }
+      } catch {
+        // sem travar o turno
+      }
+    }
   }
 
   // 2b) Human AI echo
