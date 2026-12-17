@@ -496,9 +496,9 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     org: "Guilda das Nove Forjas",
     passive:
       "Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Ela ativa ao apertar Passar turno consumindo 1 de durabilidade — sempre antes de qualquer capanga atacar.",
-    powerName: "Forja Ancestral — 4 de elixir",
+    powerName: "Forja Ancestral — 3 de elixir",
     powerText:
-      "Invoca a Forja Ancestral (durabilidade 3): ao apertar Passar turno, antes de qualquer capanga atacar, sua heroína ganha +2 de escudo e os capangas inimigos perdem 1 de DEF permanente (mínimo 0), consumindo 1 de durabilidade. Nova estrutura substitui a anterior.",
+      "Invoca a Forja Ancestral (durabilidade 3): ao apertar Passar turno, antes de qualquer capanga atacar, sua heroína ganha +2 de escudo e os capangas inimigos perdem 1 de ATK permanente (mínimo 0), consumindo 1 de durabilidade. Nova estrutura substitui a anterior.",
     fullBodySrc: "/previa/heroes-full/brunhilda.webp",
     thumbSrc: "/previa/art/hero-brunhilda.webp",
     portraitSrc: "/assets/extracted/heroes/brunhilda.webp",
