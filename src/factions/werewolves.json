@@ -25,12 +25,12 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-w3.webp",
-    "atk": 5,
+    "atk": 3,
     "bc": "midnightPlus",
     "cost": 2,
     "def": 2,
     "detail": "O +2/+2/+2 é permanente ao ser jogado entre 00h e 05:59 (não some às 03h).",
-    "hp": 3,
+    "hp": 2,
     "id": "w3",
     "kind": "minion",
     "name": "Filhote da Meia-Noite",
@@ -241,7 +241,7 @@
     "kind": "minion",
     "name": "Lobo Ancestral",
     "race": "werewolf",
-    "text": "Grito de Guerra: compre 3 cartas; à meia-noite, compre 4."
+    "text": "Grito de Guerra: compre 4 cartas; à meia-noite, compre 5."
   },
   {
     "artPath": "/assets/extracted/cards/art-ws1.webp",
@@ -251,7 +251,7 @@
     "name": "Instinto Selvagem",
     "race": "werewolf",
     "spell": "swapGain",
-    "text": "Ganhe +1 de elixir e compre 1 carta."
+    "text": "Ganhe +1 de elixir e compre 2 cartas."
   },
   {
     "artPath": "/assets/extracted/cards/art-ws2.webp",
@@ -315,7 +315,7 @@
     "name": "Faro de Sangue",
     "race": "werewolf",
     "spell": "bloodScent",
-    "text": "Compre 2 cartas; à meia-noite, compre 3."
+    "text": "Compre 3 cartas; à meia-noite, compre 4."
   },
   {
     "artPath": "/assets/extracted/cards/art-ws8.webp",

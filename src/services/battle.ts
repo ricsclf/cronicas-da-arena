@@ -221,12 +221,13 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   let fxStagger = 0;
   function nextFxDelay(): number {
     const delay = fxStagger;
-    fxStagger = Math.min(fxStagger + 220, 2200);
+    fxStagger = Math.min(fxStagger + 350, 4200);
     return delay;
   }
   function pushUnitAnim(item: Omit<UnitAnimationItem, "id">) {
     const id = fxIdCounter++;
-    const delay = nextFxDelay();
+    // Ataque/contra-ataque aparecem na hora; o resto entra na sequência.
+    const delay = item.kind === "attack" || item.kind === "counter" ? 0 : nextFxDelay();
     const show = () => {
       unitAnimations = [...unitAnimations.slice(-11), { ...item, id }];
       emit();
@@ -239,7 +240,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       fxTimers.delete(handle);
       unitAnimations = unitAnimations.filter((a) => a.id !== id);
       emit();
-    }, delay + 700);
+    }, delay + 950);
     fxTimers.add(handle);
   }
   function pushFx(item: Omit<FloatingFxItem, "id">) {
@@ -309,7 +310,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           appendLog(editorialService.translateCombatText(ev.text));
           break;
         case "toast":
-          toast.show(editorialService.translateCombatText(ev.text), "info");
+          // Sem aviso pra fechar: vai pro histórico fixo à esquerda.
+          appendLog(editorialService.translateCombatText(ev.text));
           break;
         case "attack": {
           // Atacante avança/recua; defensor vivo revida (contra-ataque).
@@ -377,6 +379,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         case "summon":
           audio.playCue("summon");
           triggerBurst("summon");
+          pushUnitAnim({ uid: ev.uid, kind: "battlecry", side: state.player.board.some((m) => m.uid === ev.uid) ? "ally" : "enemy" });
           pushFx({ target: "minion", uid: ev.uid, text: "Invocado!", tone: "buff" });
           break;
         case "dmgMinion":
@@ -451,10 +454,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           });
           break;
         case "midnightWarning":
-          toast.show(
-            editorialService.translateCombatText("🌕 Meia-noite no próximo turno! Às 00h os Orcs ficam mais fortes."),
-            "warn",
-          );
+          appendLog(editorialService.translateCombatText("🌕 Meia-noite no próximo turno! Às 00h os Orcs ficam mais fortes."));
           break;
         case "gameOver":
           finalizeGameOver(ev.result);
@@ -528,6 +528,18 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     const events = drainEvents(state);
     processEvents(events);
     if (!state.over) {
+      // Jogador vê as animações do adversário em sequência antes de jogar.
+      const waitMs = aiDelayMs === 0 ? 0 : Math.min(fxStagger + 500, 4700);
+      if (waitMs > 500) {
+        phase = "ai-thinking";
+        emit();
+        const h = setTimeout(() => {
+          fxTimers.delete(h);
+          if (state && !state.over && phase === "ai-thinking") { phase = "player"; emit(); }
+        }, waitMs);
+        fxTimers.add(h);
+        return;
+      }
       phase = "player";
     }
     emit();
@@ -687,6 +699,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       rewardsSummary = [];
     }
 
+    const prevEnemyUids = new Set((state?.ai.board ?? []).map((m) => m.uid));
+    const prevEnemyHp = new Map((state?.ai.board ?? []).map((m) => [m.uid, m.hp + m.def]));
     pvpRole = view.myRole;
     pvpVersion = view.v;
     pvpMatchId = view.matchNumber;
@@ -712,6 +726,15 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       else if (kind === "play") triggerBurst("summon");
     }
 
+    // Adversário no PvP: capanga novo entra animado; dano sofrido aparece.
+    for (const m of state.ai.board) {
+      if (!prevEnemyUids.has(m.uid)) {
+        pushUnitAnim({ uid: m.uid, kind: "battlecry", side: "enemy" });
+        pushFx({ target: "minion", uid: m.uid, text: "Invocado!", tone: "buff" });
+      } else if ((prevEnemyHp.get(m.uid) ?? 0) > m.hp + m.def) {
+        pushFx({ target: "minion", uid: m.uid, text: `-${(prevEnemyHp.get(m.uid) ?? 0) - (m.hp + m.def)}`, tone: "damage" });
+      }
+    }
     if (lastAuthAudioHour !== view.hour) {
       lastAuthAudioHour = view.hour;
       audio.setContext("combat");
