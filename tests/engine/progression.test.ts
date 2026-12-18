@@ -42,7 +42,7 @@ describe("P1.3 ProgressionService", () => {
     expect(sanitized.owned.h1).toBe(1);
   });
 
-  it("valida deck de exatamente 8 capangas e 4 feitiços possuídos", () => {
+  it("valida deck de exatamente 8 capangas e 4 feitiços do pool completo da raça", () => {
     const storage = new MemoryStorage();
     const svc = createProgressionService({ storage });
     const elfCards = CARDS_BY_FACTION.elf;
@@ -61,10 +61,14 @@ describe("P1.3 ProgressionService", () => {
     expect(saved.ok).toBe(true);
     expect(storage.getItem(DECKS_KEY)).toBeTruthy();
 
-    // Tentar salvar carta bloqueada de elfo falha
-    const lockedCard = elfCards.find((c) => !owned[c.id])!;
-    const badSave = svc.saveDeck("elf", [...baseDeck.slice(0, 11), lockedCard.id]);
-    expect(badSave.ok).toBe(false);
+    // Pool completo da raça (Ricardo, 2026-12-18): carta não possuída pode entrar no deck
+    const poolCard = elfCards.find((c) => !owned[c.id] && baseDeck.some((id) => elfCards.find((x) => x.id === id)?.kind === c.kind))!;
+    const swapOut = baseDeck.find((id) => elfCards.find((x) => x.id === id)?.kind === poolCard.kind)!;
+    const customDeck = baseDeck.map((id) => (id === swapOut ? poolCard.id : id));
+    expect(validateDeckSelection("elf", customDeck, owned).valid).toBe(true);
+    const customSave = svc.saveDeck("elf", customDeck);
+    expect(customSave.ok).toBe(true);
+    expect(svc.getDeckIds("elf")).toContain(poolCard.id);
   });
 
   it("executa Gacha 10x com garantia épica+ e troca de fragmentos", () => {

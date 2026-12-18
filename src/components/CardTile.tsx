@@ -14,7 +14,7 @@ export interface CardTileProps {
 }
 
 export function CardTile({ card, owned, inDeck = false, onClick, onInspect, actionLabel }: CardTileProps) {
-  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
+  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion, editorialService.getVersion);
   const presented = editorialService.getCardPresentation(card) ?? card;
   const rarity = cardRarity(card.id);
   const rarityMeta = RARITY_INFO[rarity];
