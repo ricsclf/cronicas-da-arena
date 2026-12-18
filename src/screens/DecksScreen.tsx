@@ -12,8 +12,8 @@ import { progressionService, validateDeckSelection } from "@services/progression
 import { toastService } from "@services/toast";
 
 export function DecksScreen() {
-  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
-  const progSnap = useSyncExternalStore(progressionService.subscribe, progressionService.getSnapshot);
+  useSyncExternalStore(editorialService.subscribe, editorialService.getVersion, editorialService.getVersion);
+  const progSnap = useSyncExternalStore(progressionService.subscribe, progressionService.getSnapshot, progressionService.getSnapshot);
   const [race, setRace] = useState<FactionId>(() => navigationService.getSnapshot().selectedFaction);
   const [selectedIds, setSelectedIds] = useState<string[]>(() => progressionService.getDeckIds(navigationService.getSnapshot().selectedFaction));
   const [inspected, setInspected] = useState<EditorialCardDef | null>(null);
@@ -120,19 +120,28 @@ export function DecksScreen() {
           )}
         </div>
 
-        <p style={{ fontSize: "0.85rem", opacity: 0.85 }}>Clique numa carta para tirar ou colocar no deck. Todas as cartas da raça estão disponíveis: 18 capangas e 9 feitiços.</p>
-        <div className="g5c-grid-cards">
-          {cards.map((card) => (
+        <p style={{ margin: 0, fontSize: "0.9rem", opacity: 0.85 }}>
+          Todas as cartas da raça estão disponíveis: clique numa carta do deck para tirar e numa de fora para colocar (8 capangas + 4 feitiços).
+        </p>
+        {(["minion", "spell"] as const).map((kind) => (
+          <div key={kind}>
+            <h2 style={{ margin: "0 0 8px", fontSize: "1rem" }}>
+              {kind === "minion" ? `Capangas (${cards.filter((c) => c.kind === "minion").length} disponíveis)` : `Feitiços (${cards.filter((c) => c.kind === "spell").length} disponíveis)`}
+            </h2>
+            <div className="g5c-grid-cards">
+              {cards.filter((card) => card.kind === kind).map((card) => (
             <CardTile
               key={card.id}
               card={card}
-              owned={true}
+              owned
               inDeck={selectedSet.has(card.id)}
               onClick={() => toggleCard(card.id)}
-              onInspect={() => setInspected(card)}
-            />
-          ))}
-        </div>
+                onInspect={() => setInspected(card)}
+              />
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
       <CardInspectModal card={inspected} onClose={() => setInspected(null)} />
     </section>
