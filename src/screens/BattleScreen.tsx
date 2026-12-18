@@ -10,6 +10,7 @@ import { CardInspectModal } from "@components/CardInspectModal";
 import { Modal } from "@components/Modal";
 import { pvpController } from "@multiplayer/pvp";
 import { audioService } from "@services/audio";
+import { tutorialCoachMessage } from "@services/tutorialCoach";
 import { battleController, type FloatingFxItem, type UnitAnimationItem } from "@services/battle";
 import { navigationService } from "@services/navigation";
 import { toastService } from "@services/toast";
@@ -240,13 +241,13 @@ export function BattleScreen() {
 
   const arenaFx = battle.floatingFx.filter((f) => f.target === "arena");
   const tutorialCoach = state.tutorial
-    ? battle.phase === "ai-thinking"
-      ? "Turno do inimigo: observe."
-      : inAttackPhase
-        ? "Clique num capanga pronto, depois no alvo. A DEF absorve o dano antes da Vida. Ou passe o turno."
-        : state.player.board.length === 0
-          ? "Clique numa carta da mão e confirme para invocar."
-          : "Jogue cartas se quiser. Depois, encerre o turno para a fase de ataque."
+    ? tutorialCoachMessage({
+        phase: state.tutorialPhase,
+        aiThinking: battle.phase === "ai-thinking",
+        attackPhase: inAttackPhase,
+        boardEmpty: state.player.board.length === 0,
+        hour: state.hour,
+      })
     : null;
   const enemyHeroFx = battle.floatingFx.filter((f) => f.target === "enemy-hero");
   const playerHeroFx = battle.floatingFx.filter((f) => f.target === "player-hero");
