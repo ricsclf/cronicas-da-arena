@@ -35,10 +35,6 @@ export function DecksScreen() {
       toastService.show(`Conclua o tutorial para editar o deck dos ${raceLabel}.`, "warn");
       return;
     }
-    if (!progSnap.prog.owned[id]) {
-      toastService.show("Você ainda não possui esta carta. Desbloqueie nas Invocações.", "warn");
-      return;
-    }
     const card = CARDS_BY_ID[id];
     if (!card) return;
 
@@ -124,12 +120,13 @@ export function DecksScreen() {
           )}
         </div>
 
+        <p style={{ fontSize: "0.85rem", opacity: 0.85 }}>Clique numa carta para tirar ou colocar no deck. Todas as cartas da raça estão disponíveis: 18 capangas e 9 feitiços.</p>
         <div className="g5c-grid-cards">
           {cards.map((card) => (
             <CardTile
               key={card.id}
               card={card}
-              owned={Boolean(progSnap.prog.owned[card.id])}
+              owned={true}
               inDeck={selectedSet.has(card.id)}
               onClick={() => toggleCard(card.id)}
               onInspect={() => setInspected(card)}

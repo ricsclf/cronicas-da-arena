@@ -412,9 +412,9 @@ export function validateDeckSelection(race: FactionId, cardIds: string[], owned:
     if (!def || def.race !== race) {
       return { valid: false, minions, spells, error: `Carta inválida para ${editorialService.getFactionLabel(race)}: ${id}.` };
     }
-    if (!owned[id]) {
-      return { valid: false, minions, spells, error: `Você ainda não possui ${def.name} na coleção.` };
-    }
+    // Pool completo da raça liberado no montador (Ricardo, 2026-12-18):
+    // posse no gacha não trava personalizar o deck.
+    void owned;
     if (unique.has(id)) {
       return { valid: false, minions, spells, error: `Carta duplicada no deck: ${def.name}.` };
     }
