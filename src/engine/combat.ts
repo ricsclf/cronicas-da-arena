@@ -28,6 +28,7 @@ import {
   killMinion,
   spellImmuneNames,
   sweepDeaths,
+  vampireNightHeal,
   vampireSunLoss,
 } from "./damage";
 import {
@@ -419,9 +420,14 @@ export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}
 
   maybeWarnMidnightApproaching(state, "o turno começou às 21h");
 
-  if (p.race === "vampire" && !sunPaidOpening && isDaytime(state.hour)) {
-    vampireSunLoss(state, p);
-    if (!p.isAI) emitToast(state, `☀️ Dia (${padHour(state.hour)}): seu herói vampiro perdeu 5 de vida para o sol.`);
+  if (p.race === "vampire" && !sunPaidOpening) {
+    if (isDaytime(state.hour)) {
+      vampireSunLoss(state, p);
+      if (!p.isAI) emitToast(state, `☀️ Dia (${padHour(state.hour)}): seu herói eteriano perdeu 6 de vida para o sol.`);
+    } else {
+      vampireNightHeal(state, p);
+      if (!p.isAI) emitToast(state, `🌙 Noite (${padHour(state.hour)}): seu herói eteriano recuperou 2 de vida.`);
+    }
     if (checkGameOver(state)) return;
   }
 

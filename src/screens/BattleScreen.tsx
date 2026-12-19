@@ -10,7 +10,7 @@ import { CardInspectModal } from "@components/CardInspectModal";
 import { Modal } from "@components/Modal";
 import { pvpController } from "@multiplayer/pvp";
 import { audioService } from "@services/audio";
-import { tutorialCoachMessage } from "@services/tutorialCoach";
+import { tutorialCoachStep } from "@services/tutorialCoach";
 import { battleController, type FloatingFxItem, type UnitAnimationItem } from "@services/battle";
 import { navigationService } from "@services/navigation";
 import { toastService } from "@services/toast";
@@ -240,15 +240,21 @@ export function BattleScreen() {
               : null;
 
   const arenaFx = battle.floatingFx.filter((f) => f.target === "arena");
-  const tutorialCoach = state.tutorial
-    ? tutorialCoachMessage({
+  const tutorialStep = state.tutorial
+    ? tutorialCoachStep({
         phase: state.tutorialPhase,
         aiThinking: battle.phase === "ai-thinking",
         attackPhase: inAttackPhase,
         boardEmpty: state.player.board.length === 0,
         hour: state.hour,
+        turnCount: state.turnCount,
+        playerBoard: state.player.board.length,
+        enemyBoard: state.ai.board.length,
+        handIds: state.player.hand.map((c) => c.id),
       })
     : null;
+  const tutorialCoach = tutorialStep?.message ?? null;
+  const tutorialHighlightId = tutorialStep?.highlightCardId ?? null;
   const enemyHeroFx = battle.floatingFx.filter((f) => f.target === "enemy-hero");
   const playerHeroFx = battle.floatingFx.filter((f) => f.target === "player-hero");
 
@@ -516,7 +522,8 @@ export function BattleScreen() {
                 style={{ transformOrigin: "50% 160%", rotate: (state.player.hand.length <= 6 ? (idx - (state.player.hand.length-1)/2)*3 : 0) + "deg" }}
                 data-hand-card={card.id}
                 data-playable={playable ? "true" : "false"}
-                className={`g5c-hand-card ${playable ? "is-playable" : "is-cant-afford"}`.trim()}
+                data-tutorial-target={tutorialHighlightId === card.id ? "true" : "false"}
+                className={`g5c-hand-card ${playable ? "is-playable" : "is-cant-afford"} ${tutorialHighlightId === card.id ? "is-tutorial-target" : ""}`.trim()}
                 role="button"
                 tabIndex={0}
                 onClick={() => setHandPreview({ index: idx, cardId: card.id })}

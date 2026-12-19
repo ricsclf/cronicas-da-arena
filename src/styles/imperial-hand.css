@@ -21,3 +21,5 @@
 .g5c-hand-card-foot{flex:0 0 auto;min-height:23px;padding:2px 5px;margin:0;border-radius:3px;color:#efdbad;background:#120e0bd9;font-size:.68rem}
 .g5c-inspect-btn{min-width:23px;min-height:22px}
 @media(max-width:760px){.g5c-hand-strip{max-width:100%;justify-content:flex-start;gap:0;padding:12px 18px 5px}.g5c-hand-card{flex-basis:clamp(112px,32vw,145px);width:clamp(112px,32vw,145px);height:clamp(160px,22dvh,195px)}}
+.g5c-hand-card.is-tutorial-target{outline:3px solid #ffd75e;outline-offset:2px;box-shadow:0 0 18px rgba(255,215,94,.85);animation:tutorialPulse 1s ease-in-out infinite alternate}
+@keyframes tutorialPulse{from{transform:translateY(0)}to{transform:translateY(-8px)}}

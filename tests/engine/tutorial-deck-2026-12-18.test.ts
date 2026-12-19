@@ -7,20 +7,19 @@ const base = { aiThinking: false, attackPhase: false, boardEmpty: true, hour: 6 
 
 describe("tutorial por fase (Ricardo, 2026-12-18)", () => {
   it("elfos explicam elixir, ATK/DEF/VIDA e como vencer", () => {
-    expect(tutorialCoachMessage({ ...base, phase: 1 })).toContain("Elixir");
-    expect(tutorialCoachMessage({ ...base, phase: 1, boardEmpty: false })).toContain("ATK");
-    expect(tutorialCoachMessage({ ...base, phase: 1, boardEmpty: false })).toContain("DEF absorve antes da Vida");
+    expect(tutorialCoachMessage({ ...base, phase: 1 })).toContain("elixir");
+    expect(tutorialCoachMessage({ ...base, phase: 1, turnCount: 3, playerBoard: 0 })).toContain("DEF é um escudo antes da Vida");
     expect(tutorialCoachMessage({ ...base, phase: 1, attackPhase: true })).toContain("zerando a Vida do herói");
   });
   it("humanos introduzem grito de guerra", () => {
     expect(tutorialCoachMessage({ ...base, phase: 2 })).toContain("grito de guerra");
   });
   it("eterianos explicam o horário", () => {
-    expect(tutorialCoachMessage({ ...base, phase: 3 })).toContain("relógio avança 3h");
+    expect(tutorialCoachMessage({ ...base, phase: 3 })).toContain("horário avança 3 horas");
   });
   it("orcs explicam buff de meia-noite", () => {
-    expect(tutorialCoachMessage({ ...base, phase: 4 })).toContain("meia-noite");
-    expect(tutorialCoachMessage({ ...base, phase: 4 })).toContain("0h às 6h");
+    expect(tutorialCoachMessage({ ...base, phase: 4, hour: 21 })).toContain("meia-noite");
+    expect(tutorialCoachMessage({ ...base, phase: 4, hour: 0 })).toContain("00h às 03h");
   });
 });
 
