@@ -46,7 +46,7 @@ const CARD_DETAIL_OVERRIDES: Record<string, string> = {
   vs9: "O próximo round será às 18h, noite.",
   w3: "À meia-noite, ganhe +2/+2/+2 — dura das 00h às 03h.",
   w5: "Sacrifique um orc aliado para herdar seu ATK e DEF; à meia-noite, herde o dobro.",
-  w6: "Cause 6 de dano a todos os capangas inimigos; à meia-noite, 8.",
+  w6: "Cause 4 de dano a todos os capangas inimigos; à meia-noite, 6.",
   w7: "À meia-noite, seus aliados ganham ataque duplo.",
   w8: "À meia-noite, dobre ATK, DEF e Vida dos seus aliados.",
   w9: "Infiltra-se no lado inimigo por 2 rodadas; ao fim, mata todos os capangas daquele lado e a si mesmo.",

@@ -48,7 +48,7 @@ describe("tutorial fase 1 roteirizado", () => {
     runAiTurn(st);
 
     // IA jogou o capanga poderoso; turno 2: feitiço +1 elixir marcado
-    expect(st.ai.board.map((m) => m.defId)).toEqual(["h4"]);
+    expect(st.ai.board.map((m) => m.defId)).toEqual(["h5"]);
     expect(st.player.turnsTaken).toBe(2);
     expect(coach().message).toContain("capanga poderoso");
     expect(coach().highlightCardId).toBe("es1");
@@ -65,10 +65,10 @@ describe("tutorial fase 1 roteirizado", () => {
     const e10 = st.player.board.find((m) => m.defId === "e10")!;
     expect(e1.canAttack).toBe(true);
     expect(e10.canAttack).toBe(false);
-    const h4 = st.ai.board[0];
+    const h4 = st.ai.board[0]; // Capitão da Guarda 4/3/6
     expect(performAttack(st, "player", e1.uid, { type: "minion", minionUid: h4.uid })).toBe(true);
-    // ATK 5 só zerou a DEF 5 (escudo), Vida intacta; contra-ataque matou o fraco
-    expect(h4.def).toBe(0);
+    // ATK 3 não zerou DEF+Vida; contra-ataque matou o fraco
+    expect(h4.def).toBe(0); // ATK 3 do Batedor só zerou a DEF 3 (escudo)
     expect(h4.hp).toBe(6);
     expect(st.player.board.map((m) => m.defId)).toEqual(["e10"]);
     resolveAttackPhase(st, "player");

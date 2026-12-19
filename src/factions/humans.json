@@ -66,17 +66,17 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-h6.webp",
-    "atk": 2,
+    "atk": 4,
     "bc": "aoeMinions",
     "cost": 4,
-    "def": 3,
-    "detail": "Soma o bônus da Passiva Humana (+3 de dia, sem bônus à noite): são 10 de dano de dia e 7 à noite, em cada capanga inimigo.",
-    "hp": 5,
+    "def": 4,
+    "detail": "Soma o bônus da Passiva Humana (+3 de dia, sem bônus à noite): são 6 de dano de dia e 3 à noite, em cada capanga inimigo.",
+    "hp": 6,
     "id": "h6",
     "kind": "minion",
     "name": "Campeão Justiceiro",
     "race": "human",
-    "text": "Grito de Guerra: causa 7 de dano a todos os capangas inimigos."
+    "text": "Grito de Guerra: causa 3 de dano a todos os capangas inimigos."
   },
   {
     "artPath": "/assets/extracted/cards/art-h7.webp",
@@ -125,7 +125,7 @@
     "atk": 5,
     "bc": "buffAllDef2",
     "cost": 7,
-    "def": 10,
+    "def": 11,
     "detail": "Ele mesmo não recebe o bônus; o valor soma o bônus da Passiva Humana (+3 de dia, sem bônus à noite).",
     "hp": 12,
     "id": "h10",
@@ -139,7 +139,7 @@
     "atk": 4,
     "bc": "buffAllAtk2",
     "cost": 4,
-    "def": 2,
+    "def": 3,
     "detail": "Ele mesmo não recebe o bônus; o valor soma o bônus da Passiva Humana (+3 de dia, sem bônus à noite).",
     "hp": 9,
     "id": "h11",
@@ -164,10 +164,10 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-h13.webp",
-    "atk": 2,
+    "atk": 1,
     "bc": "frontierScout",
     "cost": 1,
-    "def": 1,
+    "def": 3,
     "hp": 1,
     "id": "h13",
     "kind": "minion",
@@ -216,7 +216,7 @@
     "kind": "minion",
     "name": "Arqueiro de Elite",
     "race": "human",
-    "text": "Grito de Guerra: causa 5 de dano a um capanga inimigo à escolha."
+    "text": "Grito de Guerra: causa 4 de dano a um capanga inimigo à escolha."
   },
   {
     "artPath": "/assets/extracted/cards/art-h17.webp",
@@ -230,7 +230,7 @@
     "kind": "minion",
     "name": "Ferreiro de Guerra",
     "race": "human",
-    "text": "Grito de Guerra: causa 7 de dano a todos os capangas inimigos."
+    "text": "Grito de Guerra: causa 5 de dano a um capanga inimigo à escolha e 2 aos outros capangas inimigos."
   },
   {
     "angelGuard": true,

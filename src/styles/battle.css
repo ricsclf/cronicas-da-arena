@@ -818,8 +818,3 @@
   font-size: 0.62rem;
   letter-spacing: 0.02em;
 }
-
-/* Histórico fixo à esquerda, entre os heróis, sem bloquear clique */
-.g5c-history{position:fixed;left:8px;top:22%;bottom:30%;width:min(230px,34vw);z-index:30;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;overflow:hidden}
-.g5c-history-line{font-size:.72rem;line-height:1.25;color:rgba(230,215,180,.92);background:rgba(8,15,28,.72);border:1px solid rgba(197,165,98,.25);border-radius:8px;padding:4px 7px}
-@media(max-width:640px){.g5c-history{width:32vw;top:20%;bottom:34%}.g5c-history-line{font-size:.62rem}}

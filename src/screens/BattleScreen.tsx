@@ -254,6 +254,8 @@ export function BattleScreen() {
         playerBoard: state.player.board.length,
         enemyBoard: state.ai.board.length,
         handIds: state.player.hand.map((c) => c.id),
+        elixir: state.player.elixir,
+        heroPowerUsed: state.player.heroPowerUsed,
       })
     : null;
   const tutorialCoach = tutorialStep?.message ?? null;
@@ -598,12 +600,6 @@ export function BattleScreen() {
           </button>
         </div>
       </footer>
-
-      <aside className="g5c-history" aria-label="Histórico de jogadas">
-        {battle.combatLog.slice(-6).map((line, i) => (
-          <div key={i} className="g5c-history-line">{line}</div>
-        ))}
-      </aside>
 
       <CardInspectModal card={inspectedCard} onClose={() => setInspectedCard(null)} />
 
