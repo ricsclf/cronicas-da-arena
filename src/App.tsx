@@ -7,7 +7,7 @@ import { CinematicBackdrop } from "@components/CinematicBackdrop";
 import { ConfirmModal, Modal } from "@components/Modal";
 import { ToastHost } from "@components/ToastHost";
 import { TopBar } from "@components/TopBar";
-import { isAuthoritativeMode, pvpController } from "@multiplayer/pvp";
+import { pvpController } from "@multiplayer/pvp";
 import { HomeScreen } from "@screens/HomeScreen";
 import { audioService } from "@services/audio";
 import { battleController } from "@services/battle";
@@ -85,11 +85,11 @@ export function App() {
     progressionService.checkResets();
   }, [nav.screen]);
 
+  // Sessão salva (Ricardo, 2026-12-19): restaura o login já na abertura,
+  // em qualquer tela — atualizar a página não desloga.
   useEffect(() => {
-    if (isAuthoritativeMode() || nav.screen === "account" || nav.screen === "pvp") {
-      void firebaseService.connectSession();
-    }
-  }, [nav.screen]);
+    void firebaseService.connectSession();
+  }, []);
 
   useEffect(() => {
     if (nav.activeMatch && nav.activeMatch !== activeMatchRef.current) {

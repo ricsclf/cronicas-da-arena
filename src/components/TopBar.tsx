@@ -15,7 +15,9 @@ export function TopBar() {
   const inMatch = nav.screen === "match" && nav.activeMatch !== null;
   const accountLabel = acctSnap.user
     ? acctSnap.user.displayName || acctSnap.user.email || "Conta conectada"
-    : "Visitante";
+    : acctSnap.status === "connecting" || acctSnap.status === "idle"
+      ? "Conectando..."
+      : "Visitante";
 
   return (
     <header className="g5c-topbar">

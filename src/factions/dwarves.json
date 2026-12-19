@@ -5,7 +5,7 @@
     "bc": "structRepair1",
     "cost": 1,
     "def": 2,
-    "detail": "Sem estrutura em campo, o Grito de Guerra não faz nada. A durabilidade nunca passa do valor original da estrutura.",
+    "detail": "Grito de Guerra: restaura 2 de durabilidade da sua estrutura.",
     "hp": 1,
     "id": "d1",
     "kind": "minion",
@@ -18,6 +18,7 @@
     "atk": 2,
     "cost": 2,
     "def": 4,
+    "detail": "Provocação.",
     "hp": 1,
     "id": "d2",
     "kind": "minion",
@@ -32,13 +33,13 @@
     "bc": "structDraw",
     "cost": 3,
     "def": 3,
-    "detail": "Sem estrutura em campo, ele entra como um capanga comum e não compra nada.",
+    "detail": "Grito de Guerra: com uma estrutura em campo, compre 1 carta.",
     "hp": 3,
     "id": "d3",
     "kind": "minion",
     "name": "Mineiro Veterano",
     "race": "dwarf",
-    "text": "Grito de Guerra: se você tem uma estrutura em campo, compre 1 carta."
+    "text": "Grito de Guerra: com uma estrutura em campo, compre 1 carta."
   },
   {
     "artPath": "/assets/extracted/cards/art-d4.webp",
@@ -57,6 +58,7 @@
     "atk": 4,
     "cost": 4,
     "def": 6,
+    "detail": "Provocação.",
     "hp": 3,
     "id": "d5",
     "kind": "minion",
@@ -71,7 +73,7 @@
     "bc": "structBonusDmg",
     "cost": 5,
     "def": 5,
-    "detail": "Na Torre Rúnica, o +2 leva o dano da próxima ativação de 2 para 4; na Balista, o +2 também entra no dano da próxima ativação. Na Forja Ancestral (que não causa dano), o +2 aumenta a perda de DEF dos capangas inimigos na próxima ativação. Sem estrutura em campo, o Grito de Guerra não faz nada.",
+    "detail": "Grito de Guerra: sua estrutura causa +2 de dano na próxima ativação.",
     "hp": 5,
     "id": "d6",
     "kind": "minion",
@@ -85,13 +87,13 @@
     "bc": "artilleryShot",
     "cost": 8,
     "def": 8,
-    "detail": "Ao jogar, você clica no capanga inimigo atingido. Com estrutura sua em campo são 9 de dano; sem, 7.",
+    "detail": "Grito de Guerra: causa 7 de dano a um capanga inimigo à escolha; com uma estrutura em campo, 9 de dano.",
     "hp": 4,
     "id": "d7",
     "kind": "minion",
     "name": "Artilheiro Anão",
     "race": "dwarf",
-    "text": "Grito de Guerra: causa 7 de dano a um capanga inimigo; com uma estrutura sua em campo, 9 de dano."
+    "text": "Grito de Guerra: causa 7 de dano a um capanga inimigo à escolha; com uma estrutura em campo, 9 de dano."
   },
   {
     "artPath": "/assets/extracted/cards/art-d8.webp",
@@ -111,13 +113,13 @@
     "bc": "demolisher",
     "cost": 8,
     "def": 5,
-    "detail": "Destruir a estrutura causa 4 de dano em área, independente da durabilidade restante. Sem estrutura em campo, o Grito de Guerra não faz nada.",
+    "detail": "Grito de Guerra: destrua sua estrutura e cause 3 de dano a todos os capangas inimigos.",
     "hp": 5,
     "id": "d9",
     "kind": "minion",
     "name": "Demolidor",
     "race": "dwarf",
-    "text": "Grito de Guerra: destrua sua estrutura causando 3 de dano a todos os capangas inimigos."
+    "text": "Grito de Guerra: destrua sua estrutura e cause 3 de dano a todos os capangas inimigos."
   },
   {
     "artPath": "/assets/extracted/cards/art-d10.webp",
@@ -125,13 +127,13 @@
     "bc": "structEconomy",
     "cost": 6,
     "def": 12,
-    "detail": "O bônus entra no próximo turno, respeitando o limite de elixir. Sem estrutura ao jogar a carta, o Grito de Guerra não faz nada.",
+    "detail": "Grito de Guerra: com uma estrutura em campo, ganhe +1 de elixir no próximo turno.",
     "hp": 6,
     "id": "d10",
     "kind": "minion",
     "name": "Engenheiro de Campo",
     "race": "dwarf",
-    "text": "Grito de Guerra: se você tem uma estrutura em campo, ganhe +1 de elixir no seu próximo turno."
+    "text": "Grito de Guerra: com uma estrutura em campo, ganhe +1 de elixir no próximo turno."
   },
   {
     "artPath": "/assets/extracted/cards/art-d11.webp",
@@ -139,27 +141,27 @@
     "bc": "structClericHeal",
     "cost": 5,
     "def": 6,
-    "detail": "Estrutura com durabilidade 3 cura 9; com durabilidade 1, cura 3. Sem estrutura em campo, ele não cura nada.",
+    "detail": "Grito de Guerra: cura seu herói em 3 por ponto de durabilidade da sua estrutura.",
     "hp": 8,
     "id": "d11",
     "kind": "minion",
     "name": "Clérigo da Pedra",
     "race": "dwarf",
-    "text": "Grito de Guerra: cure seu herói em 3 por ponto de durabilidade da sua estrutura."
+    "text": "Grito de Guerra: cura seu herói em 3 por ponto de durabilidade da sua estrutura."
   },
   {
     "artPath": "/assets/extracted/cards/art-d12.webp",
     "atk": 4,
     "cost": 6,
     "def": 11,
-    "detail": "É uma característica passiva: vale continuamente enquanto ele estiver vivo em campo — não é Grito de Guerra (não dispara só ao entrar, não é vetada pela Inquisidora Helena e não é reativada pelo Eco de Guerra). Vale para a ativação do início do turno e para ativações extras.",
+    "detail": "Passiva: sua estrutura não perde durabilidade ao ativar.",
     "hp": 9,
     "id": "d12",
     "kind": "minion",
     "name": "Mestre de Obras",
     "race": "dwarf",
     "structKeeper": true,
-    "text": "Passiva: enquanto ele estiver em campo, sua estrutura não perde durabilidade ao ativar."
+    "text": "Passiva: sua estrutura não perde durabilidade ao ativar."
   },
   {
     "artPath": "/assets/extracted/cards/art-d13.webp",
@@ -167,13 +169,13 @@
     "bc": "royalCaptain",
     "cost": 6,
     "def": 8,
-    "detail": "A ativação extra consome 1 de durabilidade, como a do início da fase de ataque. O +1 de ATK é permanente, vale para todos os capangas aliados em campo (incluindo o próprio Capitão) e acontece mesmo sem estrutura em campo.",
+    "detail": "Grito de Guerra: ativa sua estrutura agora; capangas aliados ganham +1 de ATK permanente.",
     "hp": 9,
     "id": "d13",
     "kind": "minion",
     "name": "Capitão da Guarda Real",
     "race": "dwarf",
-    "text": "Grito de Guerra: ativa sua estrutura agora; seus capangas aliados ganham +1 de ATK permanente."
+    "text": "Grito de Guerra: ativa sua estrutura agora; capangas aliados ganham +1 de ATK permanente."
   },
   {
     "artPath": "/assets/extracted/cards/art-d14.webp",
@@ -181,20 +183,20 @@
     "bc": "ballistaBuilder",
     "cost": 7,
     "def": 6,
-    "detail": "Sem estrutura em campo, só o +2 de DEF nos aliados acontece.",
+    "detail": "Grito de Guerra: restaura 2 de durabilidade da estrutura; capangas aliados ganham +2 de DEF.",
     "hp": 8,
     "id": "d14",
     "kind": "minion",
     "name": "Construtor de Balistas",
     "race": "dwarf",
-    "text": "Grito de Guerra: restaure 2 de durabilidade da estrutura e aliados ganham +2 de DEF."
+    "text": "Grito de Guerra: restaura 2 de durabilidade da estrutura; capangas aliados ganham +2 de DEF."
   },
   {
     "artPath": "/assets/extracted/cards/art-d15.webp",
     "atk": 5,
     "cost": 7,
     "def": 10,
-    "detail": "A restauração acontece no fim do turno do dono, até o valor original da estrutura. Se a estrutura zerou e sumiu ao passar para os ataques, não há o que restaurar.",
+    "detail": "Provocação. Passiva: no fim do seu turno, restaura 1 de durabilidade da sua estrutura.",
     "hp": 7,
     "id": "d15",
     "kind": "minion",
@@ -210,13 +212,13 @@
     "bc": "elderRunesmith",
     "cost": 6,
     "def": 13,
-    "detail": "Efeito dobrado: Torre Rúnica causa 4 de dano em área; Balista causa 4 de dano; Forja Ancestral dá +4 de escudo à heroína e os capangas inimigos perdem 2 de DEF (escudo). A durabilidade máxima é 3 (Balista, 2) — nunca passa do valor original. Sem estrutura em campo, o Grito de Guerra não faz nada.",
+    "detail": "Grito de Guerra: restaura toda a durabilidade da estrutura e dobra o efeito da próxima ativação.",
     "hp": 9,
     "id": "d16",
     "kind": "minion",
     "name": "Runeiro Ancião",
     "race": "dwarf",
-    "text": "Grito de Guerra: restaure toda a durabilidade da estrutura e dobre o efeito da próxima ativação."
+    "text": "Grito de Guerra: restaura toda a durabilidade da estrutura e dobra o efeito da próxima ativação."
   },
   {
     "artPath": "/assets/extracted/cards/art-d17.webp",
@@ -224,14 +226,14 @@
     "bc": "graniteColossus",
     "cost": 7,
     "def": 10,
-    "detail": "Estrutura com durabilidade 3 concede 6 de escudo; com durabilidade 1, concede 2. Sem estrutura em campo, ele entra só com a Provocação e não concede escudo.",
+    "detail": "Provocação. Grito de Guerra: seu herói ganha escudo igual a 2× a durabilidade da sua estrutura.",
     "hp": 5,
     "id": "d17",
     "kind": "minion",
     "name": "Colosso de Granito",
     "race": "dwarf",
     "taunt": true,
-    "text": "Provocação. Grito de Guerra: seu herói ganha escudo igual à durabilidade da sua estrutura ×2."
+    "text": "Provocação. Grito de Guerra: seu herói ganha escudo igual a 2× a durabilidade da sua estrutura."
   },
   {
     "artPath": "/assets/extracted/cards/art-d18.webp",
@@ -239,17 +241,18 @@
     "bc": "mountainKing",
     "cost": 7,
     "def": 10,
-    "detail": "As duas ativações extras não consomem durabilidade: a estrutura termina o Grito de Guerra com a durabilidade cheia. Na Torre Rúnica, são 2 de dano em cada ativação (4 no total). Como toda construção anã, ela resolve por completo antes de qualquer capanga atacar. Sem estrutura em campo, o Grito de Guerra não faz nada.",
+    "detail": "Grito de Guerra: restaura toda a durabilidade da estrutura e ativa o efeito dela 2 vezes agora.",
     "hp": 10,
     "id": "d18",
     "kind": "minion",
     "name": "Rei da Montanha",
     "race": "dwarf",
-    "text": "Grito de Guerra: restaura toda a durabilidade da sua estrutura e ativa o efeito dela 2 vezes agora."
+    "text": "Grito de Guerra: restaura toda a durabilidade da estrutura e ativa o efeito dela 2 vezes agora."
   },
   {
     "artPath": "/assets/extracted/cards/art-ds1.webp",
     "cost": 0,
+    "detail": "Ganhe +1 de elixir e compre 1 carta.",
     "id": "ds1",
     "kind": "spell",
     "name": "Reparo Rápido",
@@ -260,17 +263,18 @@
   {
     "artPath": "/assets/extracted/cards/art-ds2.webp",
     "cost": 3,
+    "detail": "Compre 3 cartas; sem estrutura em campo, compre 4.",
     "id": "ds2",
     "kind": "spell",
     "name": "Planta da Fortaleza",
     "race": "dwarf",
     "spell": "blueprintDraw",
-    "text": "Compre 3 cartas; se você não tem estrutura em campo, compre 4."
+    "text": "Compre 3 cartas; sem estrutura em campo, compre 4."
   },
   {
     "artPath": "/assets/extracted/cards/art-ds3.webp",
     "cost": 3,
-    "detail": "Sem estrutura em campo, o feitiço não faz nada.",
+    "detail": "Restaure 2 de durabilidade e ative sua estrutura 2 vezes agora.",
     "id": "ds3",
     "kind": "spell",
     "name": "Sobrecarga Rúnica",
@@ -281,7 +285,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ds4.webp",
     "cost": 3,
-    "detail": "Capanga imune a feitiços (Guardião Antimagia e aliados protegidos pelo Titã da Floresta) não é afetado.",
+    "detail": "Cause 2 de dano a todos os capangas inimigos.",
     "id": "ds4",
     "kind": "spell",
     "name": "Chuva de Pedras",
@@ -292,18 +296,18 @@
   {
     "artPath": "/assets/extracted/cards/art-ds5.webp",
     "cost": 2,
-    "detail": "Capanga imune a feitiços não perde ATK.",
+    "detail": "Capangas inimigos perdem 5 de ATK permanente.",
     "id": "ds5",
     "kind": "spell",
     "name": "Muralha de Pedra",
     "race": "dwarf",
     "spell": "stoneWall",
-    "text": "Capangas inimigos perdem 5 de ATK permanente (mínimo 0)."
+    "text": "Capangas inimigos perdem 5 de ATK permanente."
   },
   {
     "artPath": "/assets/extracted/cards/art-ds6.webp",
     "cost": 2,
-    "detail": "Vale para a ativação normal da fase de ataque e para ativações extras, até consumir as 2 proteções. Sem estrutura em campo, o feitiço não faz nada.",
+    "detail": "Sua estrutura não perde durabilidade nas próximas 2 ativações.",
     "id": "ds6",
     "kind": "spell",
     "name": "Fundação Sólida",
@@ -314,7 +318,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ds7.webp",
     "cost": 2,
-    "detail": "Estrutura com durabilidade 3 cura 6 (2 × 3); com durabilidade 1, cura 2. Sem estrutura em campo, o feitiço não faz nada.",
+    "detail": "Destrua sua estrutura, cure seu herói em 2× a durabilidade restante dela e compre 2 cartas.",
     "id": "ds7",
     "kind": "spell",
     "name": "Demolição Controlada",
@@ -325,18 +329,18 @@
   {
     "artPath": "/assets/extracted/cards/art-ds8.webp",
     "cost": 3,
-    "detail": "Capanga imune a feitiços não é afetado, dos dois lados. A perda de durabilidade da estrutura é direta (não é ativação): Mestre de Obras e Fundação Sólida não protegem dela. Se a durabilidade zerar, a estrutura some.",
+    "detail": "Cause 2 de dano a todos os capangas; sua estrutura perde 1 de durabilidade.",
     "id": "ds8",
     "kind": "spell",
     "name": "Terremoto",
     "race": "dwarf",
     "spell": "earthquake",
-    "text": "Cause 2 de dano a todos os capangas (aliados e inimigos); sua estrutura perde 1 de durabilidade."
+    "text": "Cause 2 de dano a todos os capangas; sua estrutura perde 1 de durabilidade."
   },
   {
     "artPath": "/assets/extracted/cards/art-ds9.webp",
     "cost": 3,
-    "detail": "As duas ativações extras não consomem durabilidade: a estrutura termina com a durabilidade cheia. Na Torre Rúnica, são 2 de dano em cada ativação (4 no total). Como toda construção anã, ela resolve por completo antes de qualquer capanga atacar. Sem estrutura em campo, o feitiço não faz nada.",
+    "detail": "Restaure toda a durabilidade da sua estrutura e ative o efeito dela 2 vezes agora.",
     "id": "ds9",
     "kind": "spell",
     "name": "Obra-Prima",
@@ -347,6 +351,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ds7.webp",
     "cost": 2,
+    "detail": "Cure 8 de Vida de todos os capangas aliados.",
     "id": "ds10",
     "kind": "spell",
     "name": "Bálsamo da Montanha",
@@ -357,6 +362,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ds4.webp",
     "cost": 5,
+    "detail": "Cause 5 de dano a um capanga inimigo, ignorando DEF e escudos.",
     "id": "ds11",
     "kind": "spell",
     "name": "Projétil Rúnico",
@@ -367,6 +373,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ds8.webp",
     "cost": 7,
+    "detail": "Cause 3 de dano a todos os capangas inimigos, ignorando DEF e escudos.",
     "id": "ds12",
     "kind": "spell",
     "name": "Saraivada Rúnica",

@@ -29,7 +29,7 @@
     "bc": "hasteAllies",
     "cost": 6,
     "def": 4,
-    "detail": "Não se aplica a ele mesmo. Aliados de custo 3 ou menos que entrarem neste turno podem atacar assim que começar a fase de ataque.",
+    "detail": "Grito de Guerra: outros aliados de custo 3 ou menos jogados neste turno ganham Investida.",
     "hp": 2,
     "id": "h3",
     "kind": "minion",
@@ -42,6 +42,7 @@
     "atk": 2,
     "cost": 5,
     "def": 8,
+    "detail": "Provocação.",
     "hp": 5,
     "id": "h4",
     "kind": "minion",
@@ -56,13 +57,13 @@
     "bc": "buffDef",
     "cost": 4,
     "def": 8,
-    "detail": "Ele mesmo não recebe o bônus; o número roxo vem da Passiva Humana (+3 de dia, sem bônus à noite).",
+    "detail": "Grito de Guerra: +2 de DEF aos outros aliados.",
     "hp": 7,
     "id": "h5",
     "kind": "minion",
     "name": "Capitão da Guarda",
     "race": "human",
-    "text": "Grito de Guerra: +2 de DEF (escudo) aos outros aliados."
+    "text": "Grito de Guerra: +2 de DEF aos outros aliados."
   },
   {
     "artPath": "/assets/extracted/cards/art-h6.webp",
@@ -70,7 +71,7 @@
     "bc": "aoeMinions",
     "cost": 6,
     "def": 4,
-    "detail": "Soma o bônus da Passiva Humana (+3 de dia, sem bônus à noite): são 6 de dano de dia e 3 à noite, em cada capanga inimigo.",
+    "detail": "Grito de Guerra: causa 3 de dano a todos os capangas inimigos.",
     "hp": 6,
     "id": "h6",
     "kind": "minion",
@@ -84,6 +85,7 @@
     "bc": "hasteSelf",
     "cost": 8,
     "def": 2,
+    "detail": "Grito de Guerra: Investida.",
     "hp": 3,
     "id": "h7",
     "kind": "minion",
@@ -96,6 +98,7 @@
     "atk": 5,
     "cost": 7,
     "def": 5,
+    "detail": "Provocação. Escudo: anula o próximo dano.",
     "hp": 6,
     "id": "h8",
     "kind": "minion",
@@ -103,8 +106,7 @@
     "race": "human",
     "shield": true,
     "taunt": true,
-    "text": "Provocação. Escudo: bloqueia o próximo dano que ele sofrer.",
-    "detail": "O escudo anula 1 golpe (o próximo dano que ele sofrer) e depois some."
+    "text": "Provocação. Escudo: anula o próximo dano."
   },
   {
     "artPath": "/assets/extracted/cards/art-h9.webp",
@@ -112,7 +114,7 @@
     "bc": "chronicleBlast",
     "cost": 8,
     "def": 2,
-    "detail": "Ao jogar, você clica no capanga inimigo eliminado. Nos outros, são 4 de dano + Passiva Humana: 7 de dia e 4 à noite.",
+    "detail": "Grito de Guerra: elimina um capanga inimigo à escolha e causa 4 de dano a cada outro capanga inimigo.",
     "hp": 4,
     "id": "h9",
     "kind": "minion",
@@ -126,13 +128,13 @@
     "bc": "buffAllDef2",
     "cost": 7,
     "def": 12,
-    "detail": "Ele mesmo não recebe o bônus; o valor soma o bônus da Passiva Humana (+3 de dia, sem bônus à noite).",
+    "detail": "Grito de Guerra: +4 de DEF aos outros aliados.",
     "hp": 16,
     "id": "h10",
     "kind": "minion",
     "name": "Guardião da Muralha",
     "race": "human",
-    "text": "Grito de Guerra: +4 de DEF (escudo) aos outros capangas aliados."
+    "text": "Grito de Guerra: +4 de DEF aos outros aliados."
   },
   {
     "artPath": "/assets/extracted/cards/art-h11.webp",
@@ -140,7 +142,7 @@
     "bc": "buffAllAtk2",
     "cost": 5,
     "def": 4,
-    "detail": "Ele mesmo não recebe o bônus; o valor soma o bônus da Passiva Humana (+3 de dia, sem bônus à noite).",
+    "detail": "Grito de Guerra: +2 de ATK aos outros capangas aliados.",
     "hp": 13,
     "id": "h11",
     "kind": "minion",
@@ -154,13 +156,13 @@
     "bc": "shieldAllies",
     "cost": 7,
     "def": 4,
-    "detail": "Prioriza aliados com maior ATK (em empate, maior Vida). O Escudeiro não se protege nem acumula escudos. O escudo anula 1 golpe e some.",
+    "detail": "Grito de Guerra: até 2 aliados ganham um escudo que anula o próximo dano.",
     "hp": 7,
     "id": "h12",
     "kind": "minion",
     "name": "Escudeiro Jurado",
     "race": "human",
-    "text": "Grito de Guerra: até 2 aliados sem escudo ganham um escudo que anula o próximo dano."
+    "text": "Grito de Guerra: até 2 aliados ganham um escudo que anula o próximo dano."
   },
   {
     "artPath": "/assets/extracted/cards/art-h13.webp",
@@ -168,6 +170,7 @@
     "bc": "frontierScout",
     "cost": 2,
     "def": 4,
+    "detail": "Grito de Guerra: se você tem menos cartas na mão que o oponente, compre 1 carta.",
     "hp": 1,
     "id": "h13",
     "kind": "minion",
@@ -181,14 +184,14 @@
     "bc": "judgmentKnight",
     "cost": 6,
     "def": 5,
-    "detail": "Provocação é passiva: vale desde que ele entra em campo. O bônus de DEF conta os capangas inimigos no momento em que ele entra (máximo de +4, com 4 capangas inimigos).",
+    "detail": "Provocação. Grito de Guerra: +1 de DEF para cada capanga inimigo em campo.",
     "hp": 8,
     "id": "h14",
     "kind": "minion",
     "name": "Cavaleiro do Julgamento",
     "race": "human",
     "taunt": true,
-    "text": "Provocação. Grito de Guerra: ganha +1 de DEF para cada capanga inimigo em campo."
+    "text": "Provocação. Grito de Guerra: +1 de DEF para cada capanga inimigo em campo."
   },
   {
     "artPath": "/assets/extracted/cards/art-h15.webp",
@@ -196,7 +199,7 @@
     "bc": "dawnCleric",
     "cost": 3,
     "def": 2,
-    "detail": "Ela mesma conta como aliada em campo: sozinha, cura 2 + 1 = 3, mais a Passiva Humana (+3 de dia, sem bônus à noite) — 6 de dia e 3 à noite.",
+    "detail": "Grito de Guerra: cura seu herói em 2 + 1 por aliado em campo.",
     "hp": 3,
     "id": "h15",
     "kind": "minion",
@@ -210,7 +213,7 @@
     "bc": "eliteArcher",
     "cost": 5,
     "def": 4,
-    "detail": "Ao jogar, escolha o capanga inimigo. São 2 de dano + Passiva Humana: 5 de dia e 2 à noite.",
+    "detail": "Grito de Guerra: causa 4 de dano a um capanga inimigo à escolha.",
     "hp": 5,
     "id": "h16",
     "kind": "minion",
@@ -224,7 +227,7 @@
     "bc": "warSmith",
     "cost": 8,
     "def": 4,
-    "detail": "São 3 de dano + Passiva Humana (+3 de dia, sem bônus à noite): 6 de dia e 3 à noite, em cada capanga inimigo.",
+    "detail": "Grito de Guerra: causa 5 de dano a um capanga inimigo à escolha e 2 aos outros capangas inimigos.",
     "hp": 6,
     "id": "h17",
     "kind": "minion",
@@ -238,18 +241,19 @@
     "atk": 5,
     "cost": 7,
     "def": 5,
-    "detail": "Provocação é passiva. A cura dispara a cada aliado que morre enquanto o Anjo estiver vivo em campo (a morte do próprio Anjo não dispara).",
+    "detail": "Provocação. Passiva: sempre que um aliado morre, cura seu herói em 2.",
     "hp": 7,
     "id": "h18",
     "kind": "minion",
     "name": "Anjo da Guarda",
     "race": "human",
     "taunt": true,
-    "text": "Provocação. Sempre que um aliado morre, cura seu herói em 2."
+    "text": "Provocação. Passiva: sempre que um aliado morre, cura seu herói em 2."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs1.webp",
     "cost": 0,
+    "detail": "Ganhe +1 de elixir e compre 1 carta.",
     "id": "hs1",
     "kind": "spell",
     "name": "Suprimento Rápido",
@@ -260,6 +264,7 @@
   {
     "artPath": "/assets/extracted/cards/art-hs2.webp",
     "cost": 3,
+    "detail": "Cure seu herói em 5 e compre 2 cartas.",
     "id": "hs2",
     "kind": "spell",
     "name": "Bênção Restauradora",
@@ -270,6 +275,7 @@
   {
     "artPath": "/assets/extracted/cards/art-hs3.webp",
     "cost": 3,
+    "detail": "Cause 2 de dano em todos os capangas inimigos.",
     "id": "hs3",
     "kind": "spell",
     "name": "Chuva de Aço",
@@ -280,6 +286,7 @@
   {
     "artPath": "/assets/extracted/cards/art-hs4.webp",
     "cost": 7,
+    "detail": "Compre 5 cartas.",
     "id": "hs4",
     "kind": "spell",
     "name": "Mobilização Total",
@@ -290,6 +297,7 @@
   {
     "artPath": "/assets/extracted/cards/art-hs5.webp",
     "cost": 2,
+    "detail": "Seus capangas aliados ganham +3 de ATK permanente.",
     "id": "hs5",
     "kind": "spell",
     "name": "Incentivo de Guerra",
@@ -300,28 +308,29 @@
   {
     "artPath": "/assets/extracted/cards/art-hs6.webp",
     "cost": 7,
-    "detail": "O capanga inimigo mais caro sobrevive; em empate de custo, sobrevive o primeiro dele em campo. Capanga imune a feitiços sobrevive sempre.",
+    "detail": "Elimina todos os capangas inimigos, menos o de maior custo.",
     "id": "hs6",
     "kind": "spell",
     "name": "Julgamento da Arena",
     "race": "human",
     "spell": "purgeKeepHighest",
-    "text": "Elimina todos os capangas inimigos, menos 1: o de maior custo."
+    "text": "Elimina todos os capangas inimigos, menos o de maior custo."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs7.webp",
     "cost": 2,
-    "detail": "A perda de ATK é permanente (mínimo 0) — vale para os capangas inimigos que já estão em campo.",
+    "detail": "Todos os capangas inimigos perdem 3 de ATK permanente.",
     "id": "hs7",
     "kind": "spell",
     "name": "Marcha Forçada",
     "race": "human",
     "spell": "forcedMarch",
-    "text": "Todos os capangas inimigos perdem 3 de ATK permanentemente."
+    "text": "Todos os capangas inimigos perdem 3 de ATK permanente."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs8.webp",
     "cost": 6,
+    "detail": "Cure seu herói em 9 e compre 3 cartas.",
     "id": "hs8",
     "kind": "spell",
     "name": "Tratado de Paz",
@@ -332,6 +341,7 @@
   {
     "artPath": "/assets/extracted/cards/art-hs9.webp",
     "cost": 5,
+    "detail": "Destrói todos os capangas inimigos com 4 ou menos de ATK.",
     "id": "hs9",
     "kind": "spell",
     "name": "Decreto Real",
@@ -342,6 +352,7 @@
   {
     "artPath": "/assets/extracted/cards/art-hs2.webp",
     "cost": 2,
+    "detail": "Cure 7 de Vida de todos os capangas aliados.",
     "id": "hs10",
     "kind": "spell",
     "name": "Prece Restauradora",
@@ -352,6 +363,7 @@
   {
     "artPath": "/assets/extracted/cards/art-hs3.webp",
     "cost": 4,
+    "detail": "Cause 5 de dano a um capanga inimigo, ignorando DEF e escudos.",
     "id": "hs11",
     "kind": "spell",
     "name": "Lança da Coroa",
@@ -362,6 +374,7 @@
   {
     "artPath": "/assets/extracted/cards/art-hs9.webp",
     "cost": 6,
+    "detail": "Cause 3 de dano a todos os capangas inimigos, ignorando DEF e escudos.",
     "id": "hs12",
     "kind": "spell",
     "name": "Saraivada da Coroa",

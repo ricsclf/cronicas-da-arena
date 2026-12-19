@@ -61,7 +61,13 @@ export function AccountScreen() {
         </div>
       )}
 
-      {acct.mode === "authenticated" ? (
+      {acct.mode !== "authenticated" && (acct.status === "connecting" || acct.status === "idle") ? (
+        <article className="g5c-panel" data-testid="account-restoring">
+          <p className="g5c-modal-copy" style={{ margin: 0 }}>
+            Restaurando sessão...
+          </p>
+        </article>
+      ) : acct.mode === "authenticated" ? (
         <article className="g5c-panel" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <p className="g5c-modal-copy" style={{ margin: 0 }}>
             Logado como <strong>{acct.user?.email || acct.user?.displayName}</strong>. Seus decks, heróis e progresso sincronizam em <code>users/{acct.user?.uid}</code> sem alterar regras de produção.
