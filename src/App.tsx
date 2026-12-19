@@ -77,7 +77,7 @@ export function App() {
   const activeMatchRef = useRef<typeof nav.activeMatch>(null);
 
   const inBattleView = nav.screen === "match" && nav.activeMatch !== null;
-  const showHeroOnBackdrop = nav.screen === "home" || nav.screen === "heroes";
+  const showHeroOnBackdrop = nav.screen === "heroes";
   const heroId = nav.selectedHeroByFaction[nav.selectedFaction];
   const pauseCtx = nav.activeMatch ? PAUSE_CONTEXT_INFO[nav.activeMatch.mode] : PAUSE_CONTEXT_INFO.ai;
 

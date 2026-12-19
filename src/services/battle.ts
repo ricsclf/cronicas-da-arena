@@ -240,7 +240,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       fxTimers.delete(handle);
       unitAnimations = unitAnimations.filter((a) => a.id !== id);
       emit();
-    }, delay + 950);
+    }, delay + 1350); // ataque levemente mais demorado (Ricardo, 2026-12-19)
     fxTimers.add(handle);
   }
   function pushFx(item: Omit<FloatingFxItem, "id">) {
@@ -391,7 +391,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           pushFx({
             target: "minion",
             uid: ev.uid,
-            text: ev.blocked > 0 && ev.amount > 0 ? `-${ev.amount + ev.blocked} (🛡${ev.blocked})` : ev.amount > 0 ? `-${ev.amount}` : `🛡 -${ev.blocked}`,
+            // DEF e Vida caindo visíveis, separados (Ricardo, 2026-12-19).
+            text: ev.blocked > 0 && ev.amount > 0 ? `DEF −${ev.blocked} · Vida −${ev.amount}` : ev.amount > 0 ? `Vida −${ev.amount}` : `DEF −${ev.blocked}`,
             tone: "damage",
           });
           break;

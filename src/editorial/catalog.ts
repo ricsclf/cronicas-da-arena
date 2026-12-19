@@ -572,7 +572,7 @@ export const EDITORIAL_CLOCK_PERIODS: readonly EditorialClockPeriod[] = [
 ];
 
 export interface EditorialTutorialPhase {
-  n: 1 | 2 | 3 | 4;
+  n: 1 | 2 | 3 | 4 | 5;
   race: FactionId;
   org: string;
   title: string;
@@ -617,6 +617,15 @@ export const EDITORIAL_TUTORIAL_PHASES: readonly EditorialTutorialPhase[] = [
     focus: "Às 21h na fronteira: uso de Apressar a Noite e preparação para a janela da meia-noite (00h–03h).",
     statusLabel: "Fase 4 · Noite Profunda",
     rewardSummary: "Desbloqueia Ferrolume (Anões) + 10 invocações grátis anãs + 100 ouro",
+  },
+  {
+    n: 5,
+    race: "dwarf",
+    org: "Ferrolume · Engenharia Ancestral",
+    title: "Anões — Estruturas",
+    focus: "Estrutura no campo junto dos capangas, cristais de durabilidade e habilidade do herói que a invoca.",
+    statusLabel: "Fase 5 · Engenharia",
+    rewardSummary: "+100 ouro",
   },
 ];
 

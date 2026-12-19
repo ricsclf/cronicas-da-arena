@@ -25,7 +25,7 @@ export interface ActiveMatchInfo {
   faction: FactionId;
   heroId: string;
   difficulty?: DifficultyId;
-  tutorialPhase?: 1 | 2 | 3 | 4;
+  tutorialPhase?: 1 | 2 | 3 | 4 | 5;
   roomCode?: string;
 }
 

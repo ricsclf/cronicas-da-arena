@@ -208,9 +208,9 @@
   outline-offset: 2px;
   animation: g5c-taunt-pulse 1.6s ease-in-out infinite;
 }
-.g5c-battle-shell .g5c-unit.is-taunt.is-attacking { outline-color: #ffd166; animation: g5c-lunge-ally .65s ease-in-out; }
+.g5c-battle-shell .g5c-unit.is-taunt.is-attacking { outline-color: #ffd166; animation: g5c-lunge-ally .95s ease-in-out; }
 .g5c-battle-shell .g5c-unit[data-board-side="enemy"].is-taunt.is-attacking { animation-name: g5c-lunge-enemy; }
-.g5c-battle-shell .g5c-unit.is-taunt.is-countering { outline-color: #ffd166; animation: g5c-counter-ally .6s ease-in-out; }
+.g5c-battle-shell .g5c-unit.is-taunt.is-countering { outline-color: #ffd166; animation: g5c-counter-ally .9s ease-in-out; }
 .g5c-battle-shell .g5c-unit[data-board-side="enemy"].is-taunt.is-countering { animation-name: g5c-counter-enemy; }
 .g5c-battle-shell .g5c-unit.is-taunt.is-casting { outline-color: #ffd166; animation: g5c-casting .65s ease-in-out; }
 

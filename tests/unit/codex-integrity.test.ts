@@ -89,7 +89,7 @@ describe("Integridade canônica, Codex de Asterian e inventário 135", () => {
     for (const id of invIds) {
       expect(rawIds.has(id)).toBe(true);
     }
-    expect(rawIds.size).toBe(140);
+    expect(rawIds.size).toBe(150);
   });
 
   it("alinha Thorgar, Asterian, Solária e Culto aos Astros mantendo IDs internos", () => {

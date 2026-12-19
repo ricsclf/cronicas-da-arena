@@ -51,7 +51,7 @@ export function AccountScreen() {
           <Badge tone={acct.mode === "authenticated" ? "gold" : "lunar"}>
             {acct.mode === "authenticated" ? "Conectado (Firebase)" : "Visitante Local"}
           </Badge>
-          <ResourceIndicator icon="🃏" label="Cartas" value={`${progressionService.ownedTotal()}/140`} />
+          <ResourceIndicator icon="🃏" label="Cartas" value={`${progressionService.ownedTotal()}/150`} />
         </div>
       </div>
 
@@ -173,7 +173,7 @@ export function AccountScreen() {
           Pacote Veterano (Teste) &amp; Reiniciar Progresso
         </h2>
         <p className="g5c-modal-copy" style={{ margin: 0, fontSize: "0.94rem" }}>
-          O pacote veterano desbloqueia os 5 povos, conclui as 4 fases do tutorial e credita 10.000 de ouro (resgate único por perfil).
+          O pacote veterano desbloqueia os 5 povos, conclui as 5 fases do tutorial e credita 10.000 de ouro (resgate único por perfil).
         </p>
         <div className="g5c-row">
           <Button

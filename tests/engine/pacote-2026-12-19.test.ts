@@ -35,24 +35,27 @@ describe("pacote 2026-12-19 (Ricardo)", () => {
     expect(attacks.map((e) => (e as { targetUid: number | null }).targetUid)).toEqual([11, 12, null, null]);
   });
 
-  it("tutorial 2: barato em campo primeiro, Arauto depois com elixir e Investida", () => {
+  it("tutorial 2: custo 1 → Soldado Veterano → Capitão da Guarda (grito)", () => {
     const st = createGame({ playerRace: "human", tutorialPhase: 2 });
     const coach = (attackPhase = false) => tutorialCoachStep({ phase: 2, aiThinking: false, attackPhase, boardEmpty: st.player.board.length === 0, hour: st.hour, playerTurns: st.player.turnsTaken, playerBoard: st.player.board.length, enemyBoard: st.ai.board.length, handIds: st.player.hand.map((c) => c.id), elixir: st.player.elixir, heroPowerUsed: st.player.heroPowerUsed });
     const play = (id: string) => { const i = st.player.hand.findIndex((c) => c.id === id); expect(i).toBeGreaterThanOrEqual(0); expect(playCard(st, "player", i)).toBe(true); };
-    expect(st.player.hand.map((c) => c.id)).toEqual(["h1", "h2", "h1", "h3", "h5"]);
+    expect(st.player.hand.map((c) => c.id)).toEqual(["h1", "h2", "h5", "h6", "h1"]);
     expect(coach().highlightCardId).toBe("h1");
+    expect(coach().message).toContain("custa 1");
     play("h1"); endTurn(st, "player"); startTurn(st, "ai"); runAiTurn(st);
     expect(coach().highlightCardId).toBe("h2");
+    expect(coach().message).toContain("Soldado Veterano");
     play("h2"); endTurn(st, "player"); startTurn(st, "ai"); runAiTurn(st);
     expect(st.player.elixir).toBeGreaterThanOrEqual(3);
-    expect(coach().highlightCardId).toBe("h1");
-    play("h1");
-    expect(coach().highlightCardId).toBe("h3");
-    play("h3");
-    const cheap = st.player.board.filter((m) => m.defId === "h1").at(-1)!;
-    expect(cheap.canAttack).toBe(true); // Investida do Arauto
+    expect(coach().highlightCardId).toBe("h5");
+    expect(coach().message).toContain("Capitão da Guarda");
+    const defBefore = st.player.board.map((m) => m.def);
+    play("h5");
+    // Grito de dia: +2 base +3 passiva humana = +5 DEF nos outros aliados.
+    const others = st.player.board.filter((m) => m.defId !== "h5");
+    others.forEach((m, i) => expect(m.def).toBe(defBefore[i] + 5));
     startAttackPhase(st, "player");
-    expect(coach(true).message).toContain("Investida");
+    expect(coach(true).message).toContain("grito do Capitão");
   });
 
   it("tutorial 3 começa pelo relógio; cada fase ensina o poder do herói", () => {

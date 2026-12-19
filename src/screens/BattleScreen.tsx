@@ -15,6 +15,8 @@ import { battleController, type FloatingFxItem, type UnitAnimationItem } from "@
 import { navigationService } from "@services/navigation";
 import { toastService } from "@services/toast";
 import { visualPrefsService } from "@services/visualPrefs";
+import { victoryTitle } from "@services/victory";
+import type { StructureState } from "@engine/types";
 
 function renderFxBadges(items: FloatingFxItem[]) {
   return items.map((fx) => (
@@ -110,9 +112,39 @@ function UnitCard({
 
       <div className="g5c-unit-stats">
         <span title="Ataque" className="g5c-stat-pill g5c-stat-pill--atk">{minion.atk}</span>
-        <span title="Defesa" className="g5c-stat-pill g5c-stat-pill--def">{minion.def}</span>
-        <span title="Vida" className="g5c-stat-pill g5c-stat-pill--hp">{minion.hp}</span>
+        <span title="Defesa" className={`g5c-stat-pill g5c-stat-pill--def${fxItems.some((f) => f.tone === "damage") ? " is-dropping" : ""}`}>{minion.def}</span>
+        <span title="Vida" className={`g5c-stat-pill g5c-stat-pill--hp${fxItems.some((f) => f.tone === "damage") ? " is-dropping" : ""}`}>{minion.hp}</span>
       </div>
+    </div>
+  );
+}
+
+function StructureCard({ structure, side }: { structure: StructureState; side: "ally" | "enemy" }) {
+  const art = { tower: "art-struct-torre", forge: "art-struct-forja", ballista: "art-struct-balista" }[structure.kind];
+  const effect = {
+    tower: "2 de dano a todos os capangas inimigos ao encerrar o turno.",
+    forge: "+2 de escudo à heroína e −1 de ATK nos capangas inimigos ao encerrar o turno.",
+    ballista: "2 de dano a um capanga inimigo aleatório ao encerrar o turno.",
+  }[structure.kind];
+  return (
+    <div
+      className="g5c-structure-slot g5c-structure-card"
+      data-structure-side={side}
+      data-structure-kind={structure.kind}
+      title={`${structure.name} — Durabilidade ${structure.durability}/${structure.maxDurability}. ${effect}`}
+    >
+      <div className="g5c-structure-art">
+        <img src={`/assets/extracted/cards/${art}.webp`} alt={structure.name} />
+      </div>
+      <strong className="g5c-structure-name">{structure.name}</strong>
+      <span className="g5c-structure-crystals" aria-label={`Durabilidade ${structure.durability} de ${structure.maxDurability}`}>
+        {Array.from({ length: structure.maxDurability }, (_, i) => (
+          <span key={i} className={i < structure.durability ? "g5c-crystal is-full" : "g5c-crystal is-empty"} aria-hidden="true">
+            {i < structure.durability ? "◆" : "◇"}
+          </span>
+        ))}
+        <small>{structure.durability}/{structure.maxDurability}</small>
+      </span>
     </div>
   );
 }
@@ -256,10 +288,15 @@ export function BattleScreen() {
         handIds: state.player.hand.map((c) => c.id),
         elixir: state.player.elixir,
         heroPowerUsed: state.player.heroPowerUsed,
+        hasStructure: Boolean(state.player.structure),
+        structureName: state.player.structure?.name,
+        structureDurability: state.player.structure?.durability,
+        structureMaxDurability: state.player.structure?.maxDurability,
       })
     : null;
   const tutorialCoach = tutorialStep?.message ?? null;
   const tutorialHighlightId = tutorialStep?.highlightCardId ?? null;
+  const tutorialHighlightTarget = tutorialStep?.highlightTarget ?? null;
   const enemyHeroFx = battle.floatingFx.filter((f) => f.target === "enemy-hero");
   const playerHeroFx = battle.floatingFx.filter((f) => f.target === "player-hero");
 
@@ -315,7 +352,8 @@ export function BattleScreen() {
 
         <div
           ref={clockRef}
-          className={`g5c-clock-hud ${midnightOn ? "is-midnight" : ""}`.trim()}
+          className={`g5c-clock-hud ${midnightOn ? "is-midnight" : ""} ${tutorialHighlightTarget === "clock" ? "is-tutorial-circled" : ""}`.trim()}
+          data-tutorial-circled={tutorialHighlightTarget === "clock" ? "clock" : undefined}
           data-testid="battle-clock"
         >
           <span className="imperial-time">Dia {state.day}<span className="hud-separator"> · </span></span>
@@ -354,14 +392,9 @@ export function BattleScreen() {
       <main className="g5c-battle-arena">
         {/* Raia do Adversário */}
         <div className="g5c-lane-wrap" aria-label="Campo do adversário">
-          {state.ai.structure && (
-            <div className="g5c-structure-slot">
-              <strong style={{ color: "var(--gold-highlight)" }}>{state.ai.structure.name}</strong>
-              <span>Durabilidade: {state.ai.structure.durability}/{state.ai.structure.maxDurability}</span>
-            </div>
-          )}
           <div className="g5c-lane">
-            {state.ai.board.length === 0 ? (
+            {state.ai.structure && <StructureCard structure={state.ai.structure} side="enemy" />}
+            {state.ai.board.length === 0 && !state.ai.structure ? (
               <div className="g5c-lane-empty">Campo adversário vazio</div>
             ) : (
               state.ai.board.map((m) => {
@@ -411,14 +444,9 @@ export function BattleScreen() {
 
         {/* Raia do Jogador */}
         <div className="g5c-lane-wrap" aria-label="Seu campo">
-          {state.player.structure && (
-            <div className="g5c-structure-slot">
-              <strong style={{ color: "var(--gold-highlight)" }}>{state.player.structure.name}</strong>
-              <span>Durabilidade: {state.player.structure.durability}/{state.player.structure.maxDurability}</span>
-            </div>
-          )}
           <div className="g5c-lane">
-            {state.player.board.length === 0 ? (
+            {state.player.structure && <StructureCard structure={state.player.structure} side="ally" />}
+            {state.player.board.length === 0 && !state.player.structure ? (
               <div className="g5c-lane-empty">Jogue uma carta da sua mão para invocar aqui</div>
             ) : (
               state.player.board.map((m) => {
@@ -473,7 +501,7 @@ export function BattleScreen() {
             </div>
           </div>
 
-          <div className="g5c-elixir-pill" data-testid="player-elixir" title="Elixir disponível">
+          <div className={`g5c-elixir-pill ${tutorialHighlightTarget === "elixir" ? "is-tutorial-circled" : ""}`.trim()} data-testid="player-elixir" data-tutorial-circled={tutorialHighlightTarget === "elixir" ? "elixir" : undefined} title="Elixir disponível">
             <img src="/assets/ui/ui-elixir-flask.png" alt="" />
             <span>{state.player.elixir}</span>
           </div>
@@ -654,13 +682,7 @@ export function BattleScreen() {
 
       <Modal
         open={battle.phase === "over"}
-        title={
-          battle.result === "win"
-            ? "Vitória de Asterian!"
-            : battle.result === "draw"
-              ? "Empate na Arena"
-              : "Derrota no Campo"
-        }
+        title={victoryTitle(battle.result, state.player.race, state.ai.race)}
         ornate
         sigil={battle.result === "win" ? "♛" : "⚔"}
       >

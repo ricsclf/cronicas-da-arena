@@ -24,10 +24,10 @@ describe("tutorial por fase (Ricardo, 2026-12-18)", () => {
 });
 
 describe("montador de deck: pool completo da raça", () => {
-  it("aceita cartas não possuídas do pool (18 capangas + 10 feitiços)", () => {
+  it("aceita cartas não possuídas do pool (18 capangas + 12 feitiços)", () => {
     const pool = CARDS_BY_FACTION.elf;
     expect(pool.filter((c) => c.kind === "minion")).toHaveLength(18);
-    expect(pool.filter((c) => c.kind !== "minion")).toHaveLength(10);
+    expect(pool.filter((c) => c.kind !== "minion")).toHaveLength(12);
     const deck = [
       ...pool.filter((c) => c.kind === "minion").slice(-8),
       ...pool.filter((c) => c.kind !== "minion").slice(-4),

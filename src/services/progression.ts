@@ -53,11 +53,11 @@ export const CARD_RARITY: Record<string, CardRarity> = {
   w1: "comum", w2: "comum", w13: "comum", w15: "comum", ws1: "comum", ws10: "comum", ws4: "comum", ws5: "comum", ws7: "comum",
   d1: "comum", d2: "comum", d3: "comum", d4: "comum", d5: "comum", d8: "comum", ds1: "comum", ds10: "comum", ds2: "comum",
 
-  e3: "incomum", e5: "incomum", e7: "incomum", e15: "incomum", e16: "incomum", e17: "incomum", es2: "incomum", es8: "incomum",
-  h3: "incomum", h14: "incomum", h15: "incomum", h16: "incomum", h17: "incomum", hs2: "incomum", hs3: "incomum", hs7: "incomum",
-  v5: "incomum", v6: "incomum", v14: "incomum", v15: "incomum", v16: "incomum", vs2: "incomum", vs8: "incomum", vs9: "incomum",
-  w3: "incomum", w4: "incomum", w12: "incomum", w14: "incomum", w16: "incomum", w17: "incomum", ws6: "incomum", ws8: "incomum",
-  d6: "incomum", d7: "incomum", d11: "incomum", ds3: "incomum", ds4: "incomum", ds5: "incomum", ds6: "incomum", ds7: "incomum",
+  e3: "incomum", e5: "incomum", e7: "incomum", e15: "incomum", e16: "incomum", e17: "incomum", es2: "incomum", es8: "incomum", es11: "incomum", es12: "incomum",
+  h3: "incomum", h14: "incomum", h15: "incomum", h16: "incomum", h17: "incomum", hs2: "incomum", hs3: "incomum", hs7: "incomum", hs11: "incomum", hs12: "incomum",
+  v5: "incomum", v6: "incomum", v14: "incomum", v15: "incomum", v16: "incomum", vs2: "incomum", vs8: "incomum", vs9: "incomum", vs11: "incomum", vs12: "incomum",
+  w3: "incomum", w4: "incomum", w12: "incomum", w14: "incomum", w16: "incomum", w17: "incomum", ws6: "incomum", ws8: "incomum", ws11: "incomum", ws12: "incomum",
+  d6: "incomum", d7: "incomum", d11: "incomum", ds3: "incomum", ds4: "incomum", ds5: "incomum", ds6: "incomum", ds7: "incomum", ds11: "incomum", ds12: "incomum",
 
   e4: "rara", e6: "rara", e9: "rara", e14: "rara", es3: "rara", es9: "rara",
   h5: "rara", h7: "rara", h10: "rara", h11: "rara", hs6: "rara", hs9: "rara",
@@ -1004,7 +1004,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
       race: FactionId;
       won: boolean;
       difficulty?: DifficultyId;
-      tutorialPhase?: 1 | 2 | 3 | 4;
+      tutorialPhase?: 1 | 2 | 3 | 4 | 5;
       pvpMatchKey?: string;
       minionsPlayed: number;
       spellsPlayed: number;
@@ -1033,7 +1033,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
             rewardsText.push(
               `Fase ${phase} concluída: ${editorialService.getFactionLabel(unlockedRace)} desbloqueados + 10 invocações grátis.`,
             );
-          } else {
+          } else if (phase === 4) {
             prog.gold += 100;
             defaultDeckIds("dwarf").forEach((id) => {
               prog.owned[id] = 1;
@@ -1045,6 +1045,9 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
             rewardsText.push(
               "Fase 4 concluída: +100 de ouro e Anões desbloqueados com 10 invocações grátis.",
             );
+          } else {
+            prog.gold += 100;
+            rewardsText.push("Fase 5 concluída: +100 de ouro. Tutorial completo!");
           }
           persistProg();
           emit();

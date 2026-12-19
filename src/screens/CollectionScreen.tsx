@@ -33,7 +33,7 @@ export function CollectionScreen() {
         <div>
           <p className="g5c-kicker">Grimório de Asterian</p>
           <h1 className="g5c-title">
-            Coleção ({progressionService.ownedTotal()}/140 cartas)
+            Coleção ({progressionService.ownedTotal()}/150 cartas)
           </h1>
         </div>
         <Button variant="primary" onClick={() => navigationService.navigate("decks")}>
@@ -52,7 +52,7 @@ export function CollectionScreen() {
               aria-pressed={race === r}
               onClick={() => setRace(r)}
             >
-              {editorialService.getFactionLabel(r)} ({progressionService.ownedInRace(r)}/28)
+              {editorialService.getFactionLabel(r)} ({progressionService.ownedInRace(r)}/30)
             </button>
           ))}
         </div>

@@ -3,7 +3,7 @@
 // grito humano +3 de dia/sem bônus à noite; eterianos -6 de dia/+2 à noite;
 // buff de meia-noite dos orcs dura das 00h às 03h, um turno.
 export interface TutorialCoachInput {
-  phase?: 1 | 2 | 3 | 4;
+  phase?: 1 | 2 | 3 | 4 | 5;
   aiThinking: boolean;
   attackPhase: boolean;
   boardEmpty: boolean;
@@ -15,10 +15,16 @@ export interface TutorialCoachInput {
   handIds?: string[];
   elixir?: number;
   heroPowerUsed?: boolean;
+  hasStructure?: boolean;
+  structureName?: string;
+  structureDurability?: number;
+  structureMaxDurability?: number;
 }
 export interface TutorialCoachStep {
   message: string;
   highlightCardId?: string;
+  /** Circula um elemento da tela só nesta mensagem; na próxima, apaga. */
+  highlightTarget?: "elixir" | "clock";
 }
 
 export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep {
@@ -30,24 +36,22 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
   if (input.aiThinking) return { message: "Turno do adversário: observe a jogada dele." };
 
   switch (input.phase) {
-    case 2: { // Humanos: grito de guerra (Arauto depois de capanga em campo)
+    case 2: { // Humanos: custo 1 → Soldado Veterano → Capitão da Guarda (grito)
       const pt = input.playerTurns ?? turn;
       if (input.attackPhase)
-        return { message: pt <= 3 ? "Viu? O capanga jogado neste turno ganhou Investida do Arauto e já pode atacar — borda dourada. Selecione quem ataca e depois o alvo." : "Agora ataque com seus capangas e termine o serviço. Vença zerando a Vida do herói inimigo." };
+        return { message: pt <= 3 ? "Viu o grito do Capitão? Seus outros capangas ganharam DEF na hora. Agora ataque: selecione quem ataca e depois o alvo." : "Agora ataque com seus capangas e termine o serviço. Vença zerando a Vida do herói inimigo." };
       if (pt <= 1 && mine === 0)
-        return { message: "Agora você joga com os Humanos. A especialidade deles é o grito de guerra: um efeito que acontece na hora que o capanga entra em campo. Primeiro jogue um capanga barato, a carta marcada.", highlightCardId: "h1" };
+        return { message: "Agora você joga com os Humanos. A especialidade deles é o grito de guerra: um efeito que acontece na hora que o capanga entra em campo. Primeiro jogue a carta marcada, ela custa 1 de elixir.", highlightCardId: "h1" };
       if (pt <= 1)
         return { message: "Muito bem! Agora aperte Encerrar turno para o adversário jogar." };
       if (pt === 2 && has("h2"))
-        return { message: "Jogue outro capanga, a carta marcada. O Arauto de Guerra é suporte: ele precisa de aliados em campo para o grito dele valer a pena.", highlightCardId: "h2" };
+        return { message: "Agora jogue o Soldado Veterano marcado, ele custa 2 de elixir. Deixe ele em campo: no próximo turno o grito do Capitão vai fortalecer quem já estiver aqui.", highlightCardId: "h2" };
       if (pt === 2)
-        return { message: "Aperte Encerrar turno. No próximo turno você terá elixir para o Arauto." };
-      if (pt === 3 && has("h1") && has("h3") && (input.elixir ?? 0) >= 3)
-        return { message: "Agora sim: jogue primeiro o capanga barato marcado e depois o Arauto de Guerra. O grito dele dá Investida aos aliados de custo 3 ou menos jogados neste turno.", highlightCardId: "h1" };
-      if (pt === 3 && has("h3"))
-        return { message: "Agora jogue o Arauto de Guerra marcado: o grito dele acontece na hora que ele entra, sem precisar atacar. De dia, gritos numéricos dos Humanos ganham +3; à noite, nenhum bônus.", highlightCardId: "h3" };
+        return { message: "Aperte Encerrar turno. No próximo turno você terá 3 de elixir para o Capitão da Guarda." };
+      if (pt === 3 && has("h5"))
+        return { message: "Agora jogue o Capitão da Guarda marcado: o grito dele acontece na hora que ele entra e dá +2 de DEF aos outros aliados — de dia, a passiva humana soma +3, então são +5 de DEF no total.", highlightCardId: "h5" };
       if (pt === 3)
-        return { message: "Aperte Encerrar turno para entrar na fase de ataques e usar a Investida." };
+        return { message: "Aperte Encerrar turno para entrar na fase de ataques com a DEF extra do grito." };
       if (!input.heroPowerUsed && (input.elixir ?? 0) >= 3)
         return { message: "Habilidade do herói: Aldric tem Eco de Guerra, custa 3 de elixir e reativa os gritos de guerra dos aliados em campo. Clique no seu herói e ative o poder!" };
       if (foes >= 2 && has("h6"))
@@ -59,7 +63,7 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
       if (input.attackPhase)
         return { message: "Fase de ataques: selecione quem ataca e depois o alvo. Vença zerando a Vida do herói inimigo." };
       if (pt <= 1 && mine === 0)
-        return { message: "Olhe o relógio da partida: cada turno representa 3 horas do dia — o horário avança 3 horas por turno, alternando dia e noite. Agora você joga com os Eterianos, que vivem pelo relógio. Jogue a carta marcada e passe o turno.", highlightCardId: "v1" };
+        return { message: "Olhe o relógio da partida, circulado agora: cada turno representa 3 horas do dia — o horário avança 3 horas por turno, alternando dia e noite. Agora você joga com os Eterianos, que vivem pelo relógio. Jogue a carta marcada e passe o turno.", highlightCardId: "v1", highlightTarget: "clock" };
       if (pt <= 1)
         return { message: "Aperte Encerrar turno e veja o relógio avançar 3 horas." };
       if (pt === 2 && has("v3"))
@@ -100,6 +104,28 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
           highlightCardId: "ws4",
         };
       return { message: "Parabéns! Você completou o tutorial. Agora é com você, comandante!" };
+    case 5: { // Anões: estrutura em campo + habilidade do herói
+      const pt = input.playerTurns ?? turn;
+      if (input.attackPhase)
+        return { message: input.hasStructure ? `Viu? A ${input.structureName ?? "estrutura"} ativou antes dos ataques e gastou 1 cristal de durabilidade (${input.structureDurability ?? "?"}/${input.structureMaxDurability ?? "?"}). Agora ataque: selecione quem ataca e depois o alvo.` : "Fase de ataques: selecione quem ataca e depois o alvo. Vença zerando a Vida do herói inimigo." };
+      if (pt <= 1 && mine === 0)
+        return { message: "Por último, os Anões. A especialidade deles é a estrutura: uma construção que fica no campo junto dos capangas e ativa ao encerrar o turno, antes dos ataques. Primeiro jogue a carta marcada, ela custa 1 de elixir.", highlightCardId: "d1" };
+      if (pt <= 1)
+        return { message: "Muito bem! Agora aperte Encerrar turno para o adversário jogar." };
+      if (pt === 2 && has("d4"))
+        return { message: "Agora jogue o Guerreiro do Clã marcado, ele custa 2 de elixir. No próximo turno você terá 3 de elixir para o poder do herói invocar a estrutura.", highlightCardId: "d4" };
+      if (pt === 2)
+        return { message: "Aperte Encerrar turno. No próximo turno, o poder do herói anão vai erguer a estrutura." };
+      if (!input.hasStructure && !input.heroPowerUsed && (input.elixir ?? 0) >= 3)
+        return { message: "Habilidade do herói: o poder do herói anão custa 3 de elixir e invoca a estrutura dele, com 3 de durabilidade. Clique no seu herói e ative o poder!" };
+      if (input.hasStructure && pt <= 3)
+        return { message: `A ${input.structureName ?? "estrutura"} entrou no campo junto dos capangas: os cristais cheios são a durabilidade restante e os vazios, a já gasta. Aperte Encerrar turno — ela ativa antes dos ataques e gasta 1 cristal.` };
+      if (has("ds1"))
+        return { message: "Use o Reparo Rápido marcado: ele dá +1 de elixir e compra 1 carta.", highlightCardId: "ds1" };
+      if (has("d6") && (input.elixir ?? 0) >= 3)
+        return { message: "Jogue o Ferreiro de Runas marcado: o grito dele aumenta em +2 o efeito da próxima ativação da sua estrutura.", highlightCardId: "d6" };
+      return { message: "Parabéns! Estrutura em campo, cristais de durabilidade e poder do herói — você dominou os Anões. Termine a partida!" };
+    }
     default: { // Fase 1 Elfos: roteiro do Ricardo (2026-12-19), carta marcada em cada passo
       const pt = input.playerTurns ?? turn;
       if (input.attackPhase)
@@ -112,8 +138,9 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
       if (pt <= 1 && mine === 0)
         return {
           message:
-            "Olá! Nesse tutorial vou te ensinar o básico do jogo: jogar as cartas, como elas interagem e a contagem de elixir. Aqui é onde fica seu elixir: você pode jogar as cartas de acordo com o elixir que tem, e ele aumenta a cada turno. Jogue a carta marcada, pois ela custa 1 de elixir.",
+            "Olá! Nesse tutorial vou te ensinar o básico do jogo: jogar as cartas, como elas interagem e a contagem de elixir. Aqui é onde fica seu elixir, circulado agora: você pode jogar as cartas de acordo com o elixir que tem, e ele aumenta a cada turno. Jogue a carta marcada, pois ela custa 1 de elixir.",
           highlightCardId: "e1",
+          highlightTarget: "elixir",
         };
       if (pt <= 1)
         return { message: "Muito bem! Agora aperte Encerrar turno para o adversário jogar." };
