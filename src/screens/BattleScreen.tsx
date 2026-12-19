@@ -11,7 +11,7 @@ import { Modal } from "@components/Modal";
 import { pvpController } from "@multiplayer/pvp";
 import { audioService } from "@services/audio";
 import { tutorialCoachStep } from "@services/tutorialCoach";
-import { battleController, type FloatingFxItem, type UnitAnimationItem } from "@services/battle";
+import { battleController, type FloatingFxItem, type StructureFxItem, type UnitAnimationItem } from "@services/battle";
 import { navigationService } from "@services/navigation";
 import { toastService } from "@services/toast";
 import { visualPrefsService } from "@services/visualPrefs";
@@ -86,6 +86,9 @@ function UnitCard({
       title={`${displayName} — ATK ${minion.atk} / DEF ${minion.def} / VIDA ${minion.hp} · Clique direito ou ? para detalhes`}
     >
       {renderFxBadges(fxItems)}
+      {side === "ally" && attackPhase && minion.canAttack && (
+        <span className="g5c-can-attack-badge" aria-hidden="true">⚔</span>
+      )}
       <button
         type="button"
         className="g5c-inspect-btn g5c-unit-inspect"
@@ -119,8 +122,17 @@ function UnitCard({
   );
 }
 
-function StructureCard({ structure, side }: { structure: StructureState; side: "ally" | "enemy" }) {
+function StructureCard({
+  structure,
+  side,
+  fx,
+}: {
+  structure: StructureState;
+  side: "ally" | "enemy";
+  fx?: StructureFxItem | null;
+}) {
   const art = { tower: "art-struct-torre", forge: "art-struct-forja", ballista: "art-struct-balista" }[structure.kind];
+  const icon = { tower: "ᛟ", forge: "⚒", ballista: "➶" }[structure.kind];
   const effect = {
     tower: "2 de dano a todos os capangas inimigos ao encerrar o turno.",
     forge: "+2 de escudo à heroína e −1 de ATK nos capangas inimigos ao encerrar o turno.",
@@ -128,15 +140,27 @@ function StructureCard({ structure, side }: { structure: StructureState; side: "
   }[structure.kind];
   return (
     <div
-      className="g5c-structure-slot g5c-structure-card"
+      className={[
+        "g5c-structure-slot",
+        "g5c-structure-card",
+        `g5c-structure-card--${structure.kind}`,
+        fx ? `is-${fx.phase === "summon" ? "summoning" : "activating"}-${structure.kind}` : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       data-structure-side={side}
       data-structure-kind={structure.kind}
+      data-structure-fx={fx ? `${fx.phase}-${structure.kind}` : undefined}
       title={`${structure.name} — Durabilidade ${structure.durability}/${structure.maxDurability}. ${effect}`}
     >
+      <strong className="g5c-structure-name">
+        <span className="g5c-structure-icon" aria-hidden="true">{icon}</span> {structure.name}
+      </strong>
       <div className="g5c-structure-art">
         <img src={`/assets/extracted/cards/${art}.webp`} alt={structure.name} />
+        {fx && <span className={`g5c-structure-fx-overlay g5c-structure-fx-overlay--${structure.kind}`} aria-hidden="true" />}
       </div>
-      <strong className="g5c-structure-name">{structure.name}</strong>
+      <span className="g5c-structure-effect">{effect}</span>
       <span className="g5c-structure-crystals" aria-label={`Durabilidade ${structure.durability} de ${structure.maxDurability}`}>
         {Array.from({ length: structure.maxDurability }, (_, i) => (
           <span key={i} className={i < structure.durability ? "g5c-crystal is-full" : "g5c-crystal is-empty"} aria-hidden="true">
@@ -147,6 +171,23 @@ function StructureCard({ structure, side }: { structure: StructureState; side: "
       </span>
     </div>
   );
+}
+
+/** Efeito da ativação sobre a raia atingida: laser fino da Torre varrendo
+    esquerda→direita sobre os capangas, brasas da Forja, virote da Balista. */
+function StructureLaneFx({ fx }: { fx: StructureFxItem }) {
+  if (fx.kind === "tower") {
+    return (
+      <div className="g5c-tower-laser" data-testid="tower-laser" aria-hidden="true">
+        <span className="g5c-tower-laser-beam" />
+        <span className="g5c-tower-laser-head" />
+      </div>
+    );
+  }
+  if (fx.kind === "forge") {
+    return <div className="g5c-forge-embers" data-testid="forge-embers" aria-hidden="true" />;
+  }
+  return <div className="g5c-ballista-bolt" data-testid="ballista-bolt" aria-hidden="true" />;
 }
 
 export function BattleScreen() {
@@ -316,6 +357,17 @@ export function BattleScreen() {
   };
   const enemyHeroFx = battle.floatingFx.filter((f) => f.target === "enemy-hero");
   const playerHeroFx = battle.floatingFx.filter((f) => f.target === "player-hero");
+  // Estruturas anãs: animação na carta do dono + efeito na raia atingida.
+  const structureFxFor = (owner: "ally" | "enemy") =>
+    battle.structureFx.filter((f) => f.owner === owner).at(-1) ?? null;
+  const laneFxFor = (lane: "ally" | "enemy") =>
+    battle.structureFx
+      .filter((f) => f.phase === "activate" && f.owner !== lane)
+      .at(-1) ?? null;
+  const allyStructureFx = structureFxFor("ally");
+  const enemyStructureFx = structureFxFor("enemy");
+  const heroSummonClass = (fx: StructureFxItem | null) =>
+    fx?.phase === "summon" ? ` is-hero-summon-${fx.kind}` : "";
 
   return (
     <div className="g5c-battle-shell" data-screen="match">
@@ -337,7 +389,7 @@ export function BattleScreen() {
             if (enemyHeroAttackable) battleController.attackEnemyHero();
           }}
         >
-          <div className="g5c-hero-avatar-ring">
+          <div className={`g5c-hero-avatar-ring${heroSummonClass(enemyStructureFx)}`}>
             {renderFxBadges(enemyHeroFx)}
             <span className="crest-banner" aria-hidden="true" data-faction={state.ai.race}>
               {{human:"✧",elf:"❧",vampire:"☾",werewolf:"ᛏ",dwarf:"ᛟ"}[state.ai.race]}
@@ -409,8 +461,9 @@ export function BattleScreen() {
       <main className="g5c-battle-arena">
         {/* Raia do Adversário */}
         <div className="g5c-lane-wrap" aria-label="Campo do adversário">
+          {laneFxFor("enemy") && <StructureLaneFx fx={laneFxFor("enemy")!} />}
           <div className="g5c-lane">
-            {state.ai.structure && <StructureCard structure={state.ai.structure} side="enemy" />}
+            {state.ai.structure && <StructureCard structure={state.ai.structure} side="enemy" fx={enemyStructureFx} />}
             {state.ai.board.length === 0 && !state.ai.structure ? (
               <div className="g5c-lane-empty">Campo adversário vazio</div>
             ) : (
@@ -466,8 +519,9 @@ export function BattleScreen() {
 
         {/* Raia do Jogador */}
         <div className="g5c-lane-wrap" aria-label="Seu campo">
+          {laneFxFor("ally") && <StructureLaneFx fx={laneFxFor("ally")!} />}
           <div className="g5c-lane">
-            {state.player.structure && <StructureCard structure={state.player.structure} side="ally" />}
+            {state.player.structure && <StructureCard structure={state.player.structure} side="ally" fx={allyStructureFx} />}
             {state.player.board.length === 0 && !state.player.structure ? (
               <div className="g5c-lane-empty">Jogue uma carta da sua mão para invocar aqui</div>
             ) : (
@@ -500,7 +554,7 @@ export function BattleScreen() {
       {/* 3. Doca Unificada do Jogador */}
       <footer className="g5c-battle-dock">
         <div className="g5c-dock-player">
-          <div className="g5c-hero-avatar-ring">
+          <div className={`g5c-hero-avatar-ring${heroSummonClass(allyStructureFx)}`}>
             {renderFxBadges(playerHeroFx)}
             <span className="crest-banner" aria-hidden="true" data-faction={state.player.race}>
               {{human:"✧",elf:"❧",vampire:"☾",werewolf:"ᛏ",dwarf:"ᛟ"}[state.player.race]}

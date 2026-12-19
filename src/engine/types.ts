@@ -201,9 +201,12 @@ export type GameEvent =
   /** Poder de herói / habilidade com alvo resolvida. */
   | { type: "ability"; side: "player" | "enemy"; uid: number | null; name: string }
   | { type: "summon"; side: "player" | "enemy"; uid: number; name: string }
-  | { type: "structSummon"; side: "player" | "enemy"; name: string; text: string }
-  | { type: "structAct"; side: "player" | "enemy"; name: string; text: string }
-  | { type: "structGone"; side: "player" | "enemy"; name: string; text: string }
+  /** Estrutura anã: kind diz qual figura/animação; activation=true só na
+      ativação de verdade (laser da Torre, brasas da Forja) — reparo,
+      Fundação Sólida e Terremoto usam structAct sem activation. */
+  | { type: "structSummon"; side: "player" | "enemy"; kind: StructureKind; name: string; text: string }
+  | { type: "structAct"; side: "player" | "enemy"; kind: StructureKind; name: string; text: string; activation?: boolean }
+  | { type: "structGone"; side: "player" | "enemy"; kind: StructureKind; name: string; text: string }
   | { type: "clock"; day: number; hour: number; phase: TimePhase; source: string }
   | { type: "midnightWarning"; day: number }
   | { type: "gameOver"; result: GameResult };

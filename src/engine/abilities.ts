@@ -1843,6 +1843,7 @@ export function resolveSpell(
       state.events.push({
         type: "structAct",
         side: uiSide(p.side),
+        kind: p.structure.kind,
         name: p.structure.name,
         text: "🧱 Fundação Sólida",
       });
@@ -1876,6 +1877,7 @@ export function resolveSpell(
         state.events.push({
           type: "structAct",
           side: uiSide(p.side),
+          kind: p.structure.kind,
           name: p.structure.name,
           text: "🌋 −1 de durabilidade",
         });
