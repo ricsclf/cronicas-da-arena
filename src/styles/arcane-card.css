@@ -426,3 +426,12 @@
   color: rgba(230, 215, 180, 0.86);
   line-height: 1.35;
 }
+
+/* Grito/passiva visível já no tile, antes de clicar (Ricardo, 2026-12-19) */
+.arcane-card--tile .arcane-layer--illustration { min-height: 96px; }
+.arcane-card--tile .arcane-effect-box {
+  font-size: 0.66rem;
+  line-height: 1.22;
+  padding: 4px 5px;
+  overflow-wrap: anywhere;
+}

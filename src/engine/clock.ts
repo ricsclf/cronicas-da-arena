@@ -52,7 +52,7 @@ export function isDaytime(hour: number): boolean {
 }
 
 export function isMidnightHour(hour: number): boolean {
-  return hour === 0; // janela da meia-noite: 00h–03h, um turno (Ricardo, 2026-12-18)
+  return hour === 0 || hour === 3; // janela da meia-noite: 00h–06h, dois turnos (Ricardo, 2026-12-19)
 }
 
 export function isMidnightWindow(state: GameState): boolean {
@@ -65,8 +65,7 @@ export function isMoonForceActive(state: GameState): boolean {
 
 export function timePhaseForHour(h: number): TimePhase {
   const hh = ((h % 24) + 24) % 24;
-  if (hh >= 0 && hh < 3) return "midnight";
-  if (hh >= 3 && hh < 6) return "predawn";
+  if (hh >= 0 && hh < 6) return "midnight";
   if (hh >= 6 && hh < 9) return "dawn";
   if (hh >= 9 && hh < 18) return "day";
   if (hh >= 18 && hh < 21) return "dusk";
@@ -114,10 +113,10 @@ export function maybeWarnMidnightApproaching(state: GameState, origin: string): 
   state.midnightWarnedDay = state.day;
   emitLog(
     state,
-    `⚠🌕 21H — ATENÇÃO! (${origin}) No PRÓXIMO TURNO será MEIA-NOITE (00h): abre a janela da meia-noite (00h–03h) e os bônus dos Lobisomens despertam.`
+    `⚠🌕 21H — ATENÇÃO! (${origin}) No PRÓXIMO TURNO será MEIA-NOITE (00h): abre a janela da meia-noite (00h–06h) e os bônus dos Lobisomens despertam.`
   );
   state.events.push({ type: "midnightWarning", day: state.day });
-  emitToast(state, "⚠ 21h! No próximo turno será MEIA-NOITE (00h) — janela dos Orcs: 00h–03h!");
+  emitToast(state, "⚠ 21h! No próximo turno será MEIA-NOITE (00h) — janela dos Orcs: 00h–06h!");
 }
 
 export function applyMidnightBuffToMinion(state: GameState, p: PlayerState, m: MinionInstance): boolean {
@@ -149,7 +148,7 @@ export function applyMidnightPassive(state: GameState, p: PlayerState, origin: s
     if (!p.isAI) {
       emitToast(
         state,
-        `🌕 Força da Meia-Noite (${padHour(state.hour)})! Seus capangas ganharam +${MIDNIGHT_BUFF}/+${MIDNIGHT_BUFF}/+${MIDNIGHT_BUFF} — dura das 00h às 03h.`
+        `🌕 Força da Meia-Noite (${padHour(state.hour)})! Seus capangas ganharam +${MIDNIGHT_BUFF}/+${MIDNIGHT_BUFF}/+${MIDNIGHT_BUFF} — dura das 00h às 06h.`
       );
     }
   }
@@ -157,7 +156,7 @@ export function applyMidnightPassive(state: GameState, p: PlayerState, origin: s
 
 /**
  * Matriarca (w7) e Alfa/Chefe (w8) já em campo quando a janela da
- * meia-noite abre (00h–03h): o efeito vale durante toda a janela para
+ * meia-noite abre (00h–06h): o efeito vale durante toda a janela para
  * quem está em campo, não só para quem entra nela. A expiração já é
  * feita por revertMidnightCardTemps ao sair da janela.
  */
@@ -170,7 +169,7 @@ export function applyMidnightCardEffects(state: GameState, p: PlayerState, origi
     if (affected.length) {
       emitLog(
         state,
-        `🌕 ${matriarca.name} já estava em campo quando a meia-noite chegou (${origin}): ATAQUE DUPLO para ${affected.map((m) => m.name).join(", ")} dura das 00h às 03h.`
+        `🌕 ${matriarca.name} já estava em campo quando a meia-noite chegou (${origin}): ATAQUE DUPLO para ${affected.map((m) => m.name).join(", ")} dura das 00h às 06h.`
       );
     }
   }
@@ -190,7 +189,7 @@ export function applyMidnightCardEffects(state: GameState, p: PlayerState, origi
     if (affected.length) {
       emitLog(
         state,
-        `🌕 ${alfa.name} já estava em campo quando a meia-noite chegou (${origin}): stats dobrados de ${affected.join(", ")} dura das 00h às 03h.`
+        `🌕 ${alfa.name} já estava em campo quando a meia-noite chegou (${origin}): stats dobrados de ${affected.join(", ")} dura das 00h às 06h.`
       );
     }
   }
@@ -212,7 +211,7 @@ export function revertMoonForce(state: GameState, p: PlayerState, reason: string
   if (reverted.length) {
     emitLog(
       state,
-      `O relógio chegou às 03h (${reason}): a Força da Meia-Noite (+${MIDNIGHT_BUFF}/+${MIDNIGHT_BUFF}/+${MIDNIGHT_BUFF}) se perde em ${reverted.join(", ")}.`
+      `O relógio chegou às 06h (${reason}): a Força da Meia-Noite (+${MIDNIGHT_BUFF}/+${MIDNIGHT_BUFF}/+${MIDNIGHT_BUFF}) se perde em ${reverted.join(", ")}.`
     );
   }
 }
@@ -328,8 +327,8 @@ export function advanceGameClock(state: GameState, hours: number, sourceLabel: s
   );
 
   if (wasWindow && !isMidnightWindow(state)) {
-    revertMidnightCardTemps(state, state.player, "o relógio saiu da janela da meia-noite (00h–03h)");
-    revertMidnightCardTemps(state, state.ai, "o relógio saiu da janela da meia-noite (00h–03h)");
+    revertMidnightCardTemps(state, state.player, "o relógio saiu da janela da meia-noite (00h–06h)");
+    revertMidnightCardTemps(state, state.ai, "o relógio saiu da janela da meia-noite (00h–06h)");
   }
   if (wasBuff && !isMoonForceActive(state)) {
     revertMoonForce(state, state.player, "o relógio avançou no meio do turno");
@@ -373,15 +372,15 @@ export function advanceClock(state: GameState): void {
   }
 
   if (wasWindow && !isMidnightWindow(state)) {
-    revertMidnightCardTemps(state, state.player, "o relógio saiu da janela da meia-noite (00h–03h)");
-    revertMidnightCardTemps(state, state.ai, "o relógio saiu da janela da meia-noite (00h–03h)");
+    revertMidnightCardTemps(state, state.player, "o relógio saiu da janela da meia-noite (00h–06h)");
+    revertMidnightCardTemps(state, state.ai, "o relógio saiu da janela da meia-noite (00h–06h)");
   }
   if (wasBuff && !isMoonForceActive(state)) {
-    revertMoonForce(state, state.player, "o relógio marcou 03h no fim da rodada");
-    revertMoonForce(state, state.ai, "o relógio marcou 03h no fim da rodada");
+    revertMoonForce(state, state.player, "o relógio marcou 06h no fim da rodada");
+    revertMoonForce(state, state.ai, "o relógio marcou 06h no fim da rodada");
   }
   if (isMoonForceActive(state)) {
-    const label = "o relógio marcou 00h — a meia-noite chegou (dura das 00h às 03h)";
+    const label = "o relógio marcou 00h — a meia-noite chegou (dura das 00h às 06h)";
     if (state.player.race === "werewolf") applyMidnightPassive(state, state.player, label);
     if (state.ai.race === "werewolf") applyMidnightPassive(state, state.ai, label);
   }

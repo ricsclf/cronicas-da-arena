@@ -195,12 +195,12 @@ export type GameEvent =
       counter: boolean;
     }
   /** Feitiço conjurado: efeito visível na tela (não só log). */
-  | { type: "spellCast"; side: "player" | "enemy"; name: string }
+  | { type: "spellCast"; side: "player" | "enemy"; name: string; cardId?: string }
   /** Grito de Guerra ativado pelo capanga uid. */
   | { type: "battlecry"; uid: number; name: string }
   /** Poder de herói / habilidade com alvo resolvida. */
   | { type: "ability"; side: "player" | "enemy"; uid: number | null; name: string }
-  | { type: "summon"; side: "player" | "enemy"; uid: number; name: string }
+  | { type: "summon"; side: "player" | "enemy"; uid: number; name: string; cardId?: string }
   /** Estrutura anã: kind diz qual figura/animação; activation=true só na
       ativação de verdade (laser da Torre, brasas da Forja) — reparo,
       Fundação Sólida e Terremoto usam structAct sem activation. */

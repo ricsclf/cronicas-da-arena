@@ -6,9 +6,10 @@ import { tutorialCoachStep } from "../../src/services/tutorialCoach";
 import { createSeededRng } from "./legacy-harness";
 
 describe("balanceamento Ricardo 2026-12-18", () => {
-  it("meia-noite só 00h (dura das 00h às 03h, um turno)", () => {
+  it("meia-noite 00h e 03h (dura das 00h às 06h, dois turnos — Ricardo, 2026-12-19)", () => {
     expect(isMidnightHour(0)).toBe(true);
-    expect(isMidnightHour(3)).toBe(false);
+    expect(isMidnightHour(3)).toBe(true);
+    expect(isMidnightHour(6)).toBe(false);
     expect(isMidnightHour(21)).toBe(false);
   });
   it("passiva humana +3 de dia, 0 à noite", () => {
@@ -35,6 +36,6 @@ describe("balanceamento Ricardo 2026-12-18", () => {
     const s2 = tutorialCoachStep({ phase: 1, aiThinking: false, attackPhase: false, boardEmpty: false, hour: 9, playerTurns: 2, playerBoard: 1, enemyBoard: 1, handIds: ["es1", "e4"] });
     expect(s2.highlightCardId).toBe("es1");
     const s4 = tutorialCoachStep({ phase: 4, aiThinking: false, attackPhase: false, boardEmpty: false, hour: 0, handIds: ["w3"] });
-    expect(s4.message).toContain("00h às 03h");
+    expect(s4.message).toContain("00h às 06h");
   });
 });

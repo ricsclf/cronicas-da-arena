@@ -56,6 +56,7 @@ describe("P2.2 PvP Realtime Sync", () => {
       { mode: "pvp", faction: "elf", heroId: "sylvaris", roomCode: "AB23" },
       {
         pvpRole: "host",
+        aiDelayMs: 0,
         opponentRace: "human",
         opponentHeroId: "aldric",
         rng: () => 0.2,
@@ -76,6 +77,7 @@ describe("P2.2 PvP Realtime Sync", () => {
       { mode: "pvp", faction: "human", heroId: "aldric", roomCode: "AB23" },
       {
         pvpRole: "guest",
+        aiDelayMs: 0,
         initialWireState: v1,
         rng: () => 0.4,
         onPublishPvpState: (wire) => {

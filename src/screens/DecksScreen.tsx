@@ -202,12 +202,12 @@ export function DecksScreen() {
         {tab === "deck" ? (
           deckCards.length === 0 ? (
             <p style={{ margin: 0, fontSize: "0.9rem", opacity: 0.85 }}>
-              Nenhuma carta no Deck {editingSlot + 1} ainda. Vá em Todas as Cartas e clique para colocar.
+              Nenhuma carta no Deck {editingSlot + 1} ainda. Vá em Todas as Cartas, clique para ler ampliada e colocar.
             </p>
           ) : (
             <div>
               <p style={{ margin: "0 0 8px", fontSize: "0.9rem", opacity: 0.85 }}>
-                Cartas usadas no Deck {editingSlot + 1} de {raceLabel} — clique numa carta para tirar.
+                Cartas usadas no Deck {editingSlot + 1} de {raceLabel} — clique numa carta para ler o grito de guerra/passiva ampliado e decidir tirar.
               </p>
               <div className="g5c-grid-cards">
                 {deckCards.map((card) => (
@@ -216,7 +216,7 @@ export function DecksScreen() {
                     card={card}
                     owned
                     inDeck
-                    onClick={() => toggleCard(card.id)}
+                    onClick={() => setInspected(card)}
                     onInspect={() => setInspected(card)}
                   />
                 ))}
@@ -226,7 +226,7 @@ export function DecksScreen() {
         ) : (
           <>
             <p style={{ margin: 0, fontSize: "0.9rem", opacity: 0.85 }}>
-              Todas as cartas da raça estão disponíveis: carta com selo ✓ No deck já está no Deck {editingSlot + 1}; clique para tirar ou colocar (8 capangas + 4 feitiços).
+              Todas as cartas da raça estão disponíveis: carta com selo ✓ No deck já está no Deck {editingSlot + 1}; clique para ler o grito de guerra/passiva ampliado e decidir colocar ou tirar (8 capangas + 4 feitiços).
             </p>
             {(["minion", "spell"] as const).map((kind) => (
               <div key={kind}>
@@ -240,7 +240,7 @@ export function DecksScreen() {
                       card={card}
                       owned
                       inDeck={selectedSet.has(card.id)}
-                      onClick={() => toggleCard(card.id)}
+                      onClick={() => setInspected(card)}
                       onInspect={() => setInspected(card)}
                     />
                   ))}
@@ -250,7 +250,24 @@ export function DecksScreen() {
           </>
         )}
       </div>
-      <CardInspectModal card={inspected} onClose={() => setInspected(null)} />
+      <CardInspectModal
+        card={inspected}
+        onClose={() => setInspected(null)}
+        action={
+          inspected
+            ? {
+                label: selectedSet.has(inspected.id) ? "Tirar do deck" : "Colocar no deck",
+                hint: selectedSet.has(inspected.id)
+                  ? `Já está no Deck ${editingSlot + 1}.`
+                  : `Ainda não está no Deck ${editingSlot + 1}.`,
+                onConfirm: () => {
+                  toggleCard(inspected.id);
+                  setInspected(null);
+                },
+              }
+            : null
+        }
+      />
     </section>
   );
 }

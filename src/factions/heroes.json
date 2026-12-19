@@ -37,7 +37,7 @@
       "id": "fenris",
       "img": "/assets/extracted/heroes/fenris.webp",
       "name": "Fenris, o Alfa",
-      "passive": "À meia-noite, orcs aliados em campo ganham +3/+3/+3 temporário — dura das 00h às 03h.",
+      "passive": "À meia-noite, orcs aliados em campo ganham +3/+3/+3 temporário — dura das 00h às 06h.",
       "power": "advanceMoon",
       "powerCost": 1,
       "powerName": "Apressar a Lua — 1 de elixir",
@@ -70,11 +70,11 @@
       "id": "luna",
       "img": "/assets/extracted/heroes/luna.webp",
       "name": "Luna, a Vigia",
-      "passive": "À meia-noite, orcs aliados em campo ganham +3/+3/+3 temporário — dura das 00h às 03h.",
+      "passive": "À meia-noite, orcs aliados em campo ganham +3/+3/+3 temporário — dura das 00h às 06h.",
       "power": "lunaAmbush",
       "powerCost": 2,
       "powerName": "Emboscada Lunar — 2 de elixir",
-      "powerText": "Dá Investida a um capanga aliado à escolha, sem limite de custo. À meia-noite, ele também ganha +3 de ATK — dura das 00h às 03h.",
+      "powerText": "Dá Investida a um capanga aliado à escolha, sem limite de custo. À meia-noite, ele também ganha +3 de ATK — dura das 00h às 06h.",
       "race": "werewolf"
     },
     "noctis": {

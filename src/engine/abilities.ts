@@ -519,7 +519,7 @@ function executePendingTargetInternal(
       break;
     }
     case "wildBite": {
-      const wDmg = isMidnightWindow(state) ? 4 : 2;
+      const wDmg = isMidnightWindow(state) ? 5 : 3; // Golpe Brutal (Ricardo, 2026-12-19)
       state._spellDmg = true;
       emitLog(state, `Mordida Selvagem: rasga ${target.name} — ${wDmg} de dano.`);
       damageMinion(state, foe, target, wDmg, "Mordida Selvagem");
@@ -807,7 +807,7 @@ export function resolveBattlecry(
         m.maxHp += 2;
         m.tempMidnightPlus = { atk: 2, def: 2, hp: 2 };
         state.events.push({ type: "statBuff", uid: m.uid, text: "+2/+2/+2" });
-        emitLog(state, "Grito de Guerra do Filho da Meia-Noite: +2/+2/+2, dura das 00h às 03h.");
+        emitLog(state, "Grito de Guerra do Filho da Meia-Noite: +2/+2/+2, dura das 00h às 06h.");
       } else {
         emitLog(state, "Grito de Guerra do Filhote da Meia-Noite: fora da janela da meia-noite.");
       }
@@ -1303,7 +1303,7 @@ export function resolveBattlecry(
       const othersY = p.board.filter((x) => x !== m && x.race === "werewolf");
       for (const x of othersY) {
         x.def += amtY;
-        // +2 DEF base é permanente; o extra de meia-noite (+2) dura das 00h às 03h.
+        // +2 DEF base é permanente; o extra de meia-noite (+2) dura das 00h às 06h.
         if (amtY > 2) x.tempMidnightDef = (x.tempMidnightDef ?? 0) + (amtY - 2);
         state.events.push({ type: "statBuff", uid: x.uid, text: `+${amtY} DEF` });
       }
@@ -1783,7 +1783,7 @@ export function resolveSpell(
     }
     case "wildBite": {
       if (!spellAffectable(foe).length) break;
-      const wDmg = isMidnightWindow(state) ? 4 : 2;
+      const wDmg = isMidnightWindow(state) ? 5 : 3; // Golpe Brutal (Ricardo, 2026-12-19)
       armOrAutoTarget(
         state,
         p,
@@ -2029,7 +2029,7 @@ function useHeroPowerInternal(
     });
     emitLog(
       state,
-      `${capitalize(sideName(state, p))} ativou Emboscada Lunar em ${ally!.name}${midnightBonus ? " (+3 ATK, dura das 00h às 03h)" : ""}.`
+      `${capitalize(sideName(state, p))} ativou Emboscada Lunar em ${ally!.name}${midnightBonus ? " (+3 ATK, dura das 00h às 06h)" : ""}.`
     );
     return true;
   }

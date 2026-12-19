@@ -269,7 +269,7 @@ export function playCard(
     const m = createMinionFromCard(state, card);
     p.board.push(m);
     state.lastSummonedUid = m.uid;
-    state.events.push({ type: "summon", side: uiSide(side), uid: m.uid, name: m.name });
+    state.events.push({ type: "summon", side: uiSide(side), uid: m.uid, name: m.name, cardId: card.id });
     emitLog(
       state,
       `${capitalize(sideName(state, p))} invocou ${m.name} (ATK ${m.atk} · DEF ${m.def} · Vida ${m.hp}).`
@@ -292,7 +292,7 @@ export function playCard(
   } else {
     emitLog(state, `${capitalize(sideName(state, p))} lançou o feitiço ${card.name}.`);
     // Efeito visível do feitiço na tela (burst + selo), não só o log.
-    state.events.push({ type: "spellCast", side: uiSide(side), name: card.name });
+    state.events.push({ type: "spellCast", side: uiSide(side), name: card.name, cardId: card.id });
     resolveSpell(state, p, foe, card, explicitTargetUid, opts);
   }
 

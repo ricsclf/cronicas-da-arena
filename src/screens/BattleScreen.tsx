@@ -5,6 +5,7 @@ import { canAfford, heroOf, isMidnightWindow, midnightNextTurnWarning, padHour, 
 import type { CardDef } from "@factions/types";
 import { editorialService } from "@editorial/service";
 import { ArenaStage25D } from "@components/ArenaStage25D";
+import { ArcaneCard } from "@components/ArcaneCard";
 import { Button } from "@components/Button";
 import { CardInspectModal } from "@components/CardInspectModal";
 import { Modal } from "@components/Modal";
@@ -256,7 +257,7 @@ export function BattleScreen() {
     playerHero.power === "draculaDrain" ||
     playerHero.power === "lunaAmbush";
 
-  const isPlayerTurn = battle.phase === "player" && !state.over;
+  const isPlayerTurn = battle.phase === "player" && !state.over && !battle.animating;
   const inAttackPhase = isPlayerTurn && battle.turnPhase === "attacks";
   const midnightOn = isMidnightWindow(state);
   // Orc em campo às 21h: aviso visível e persistente da meia-noite.
@@ -414,8 +415,18 @@ export function BattleScreen() {
           </div>
           <div className="g5c-enemy-stats">
             <span title="Elixir do adversário">◆ {state.ai.elixir}</span>
-            <span title="Cartas na mão do adversário">▥ {state.ai.hand.length}</span>
-            <span title="Cartas no deck do adversário">▤ {state.ai.deck.length}</span>
+            {/* Mão do oponente virada: só a quantidade (Ricardo, 2026-12-19) */}
+            <span className="g5c-enemy-hand-backs" data-testid="enemy-hand-backs" title={`Cartas na mão do adversário: ${state.ai.hand.length}`} aria-label={`Mão do adversário: ${state.ai.hand.length} cartas viradas`}>
+              {Array.from({ length: Math.min(state.ai.hand.length, 8) }, (_, i) => (
+                <span key={i} className="g5c-card-back g5c-card-back--hand" aria-hidden="true">✧</span>
+              ))}
+              <strong>{state.ai.hand.length}</strong>
+            </span>
+            {/* Deck do oponente virado pra ele: só a quantidade */}
+            <span className="g5c-enemy-deck" data-testid="enemy-deck" title={`Cartas no deck do adversário: ${state.ai.deck.length}`} aria-label={`Deck do adversário: ${state.ai.deck.length} cartas`}>
+              <span className="g5c-card-back g5c-card-back--deck" aria-hidden="true">✧</span>
+              <strong>{state.ai.deck.length}</strong>
+            </span>
           </div>
         </div>
 
@@ -657,6 +668,9 @@ export function BattleScreen() {
                   <span className="g5c-card-cost">{card.cost}</span>
                 </div>
                 <div className="g5c-hand-card-name" title="Ver detalhes" onClick={(e) => { e.stopPropagation(); setHandPreview({ index: idx, cardId: card.id }); }}>{presented.name}</div>
+                {(presented.text || card.text) && (
+                  <div className="g5c-hand-card-effect">{presented.text || card.text}</div>
+                )}
                 <div className="g5c-hand-card-foot">
                   <span>
                     {card.kind === "minion"
@@ -704,6 +718,13 @@ export function BattleScreen() {
           </button>
         </div>
       </footer>
+
+      {battle.opponentReveal && (
+        <div className="g5c-opponent-reveal" data-testid="opponent-reveal" role="status" aria-label={`Oponente jogou ${battle.opponentReveal.card.name}`}>
+          <span className="g5c-opponent-reveal-label">Oponente jogou</span>
+          <ArcaneCard key={battle.opponentReveal.key} card={battle.opponentReveal.card} variant="tile" showEffect />
+        </div>
+      )}
 
       <CardInspectModal card={inspectedCard} onClose={() => setInspectedCard(null)} />
 

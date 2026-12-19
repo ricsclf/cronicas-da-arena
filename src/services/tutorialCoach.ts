@@ -1,7 +1,7 @@
 // Tutorial roteirizado (Ricardo, 2026-12-18): mensagens aprovadas por fase,
 // carta certa marcada na mão (highlightCardId). Balanceamento novo incluído:
 // grito humano +3 de dia/sem bônus à noite; eterianos -6 de dia/+2 à noite;
-// buff de meia-noite dos orcs dura das 00h às 03h, um turno.
+// buff de meia-noite dos orcs dura das 00h às 06h, dois turnos.
 export interface TutorialCoachInput {
   phase?: 1 | 2 | 3 | 4 | 5;
   aiThinking: boolean;
@@ -88,12 +88,12 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
         return { message: "Está de dia: seu herói perde 6 de Vida por rodada. Segure até a noite, quando os Eterianos recuperam 2 por rodada e ficam perigosos.", highlightCardId: has("vs2") ? "vs2" : undefined };
       return { message: "Está de noite... é agora que os Eterianos ficam perigosos e recuperam Vida. Use a carta marcada ou encerre para atacar.", highlightCardId: has("vs2") ? "vs2" : undefined };
     }
-    case 4: // Orcs: meia-noite 00h-03h
+    case 4: // Orcs: meia-noite 00h-06h
       if (input.attackPhase)
         return {
           message:
             input.hour === 0
-              ? "Meia-noite! Todos os Orcs ganham +3 de ATK, DEF e Vida — dura das 00h às 03h, um turno só. Ataque com tudo enquanto o buff dura!"
+              ? "Meia-noite! Todos os Orcs ganham +3 de ATK, DEF e Vida — dura das 00h às 06h, dois turnos. Ataque com tudo enquanto o buff dura!"
               : "Fase de ataques: selecione quem ataca e depois o alvo. Vença zerando a Vida do herói inimigo.",
         };
       if (input.hour === 21 && mine === 0)
@@ -105,7 +105,7 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
       if (input.hour === 0)
         return {
           message:
-            "Meia-noite! Todos os Orcs ganham +3 de ATK, DEF e Vida — dura das 00h às 03h. Jogue a carta marcada e ataque com tudo!",
+            "Meia-noite! Todos os Orcs ganham +3 de ATK, DEF e Vida — dura das 00h às 06h. Jogue a carta marcada e ataque com tudo!",
           highlightCardId: has("w2") ? "w2" : has("w3") ? "w3" : undefined,
         };
       if (!input.heroPowerUsed && input.hour === 21 && mine >= 1 && (input.elixir ?? 0) >= 1)
