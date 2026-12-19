@@ -124,10 +124,22 @@ export interface PlayerProgress {
   lastPvpEnd: string;
 }
 
-export interface CustomDeckMapValue {
+export interface DeckSlotValue {
   minions: Record<string, 0 | 1>;
   spells: Record<string, 0 | 1>;
 }
+
+/**
+ * 3 slots de deck por raça (Ricardo, 2026-12-19). O topo (minions/spells)
+ * espelha o slot ativo para clientes antigos/nuvem continuarem lendo o deck
+ * em uso; `slots` é a fonte da verdade quando presente.
+ */
+export interface CustomDeckMapValue extends DeckSlotValue {
+  slots?: (DeckSlotValue | null)[];
+  activeSlot?: number;
+}
+
+export const DECK_SLOTS_PER_RACE = 3;
 
 export type CustomDecksMap = Partial<Record<FactionId, CustomDeckMapValue>>;
 
@@ -433,7 +445,7 @@ export function validateDeckSelection(race: FactionId, cardIds: string[], owned:
   return { valid: true, minions, spells };
 }
 
-function customDeckValueToIds(race: FactionId, val: CustomDeckMapValue): string[] {
+function customDeckValueToIds(race: FactionId, val: DeckSlotValue): string[] {
   const out: string[] = [];
   CARDS_BY_FACTION[race].forEach((c) => {
     if (c.kind === "minion" && val.minions[c.id]) out.push(c.id);
@@ -442,7 +454,7 @@ function customDeckValueToIds(race: FactionId, val: CustomDeckMapValue): string[
   return out;
 }
 
-function idsToCustomDeckValue(race: FactionId, cardIds: string[]): CustomDeckMapValue {
+function idsToCustomDeckValue(race: FactionId, cardIds: string[]): DeckSlotValue {
   const set = new Set(cardIds);
   const minions: Record<string, 0 | 1> = {};
   const spells: Record<string, 0 | 1> = {};
@@ -451,6 +463,56 @@ function idsToCustomDeckValue(race: FactionId, cardIds: string[]): CustomDeckMap
     else spells[c.id] = set.has(c.id) ? 1 : 0;
   });
   return { minions, spells };
+}
+
+export function clampDeckSlot(slot: number | undefined): number {
+  if (slot === undefined || Number.isNaN(slot)) return 0;
+  return Math.min(DECK_SLOTS_PER_RACE - 1, Math.max(0, Math.floor(slot)));
+}
+
+function extractSlotValue(raw: unknown): DeckSlotValue | null {
+  if (!raw || typeof raw !== "object") return null;
+  const obj = raw as Partial<DeckSlotValue>;
+  const hasMinions = !!obj.minions && typeof obj.minions === "object";
+  const hasSpells = !!obj.spells && typeof obj.spells === "object";
+  if (!hasMinions && !hasSpells) return null;
+  return {
+    minions: hasMinions ? { ...obj.minions } : {},
+    spells: hasSpells ? { ...obj.spells } : {},
+  };
+}
+
+function finalizeDeckValue(
+  slots: (DeckSlotValue | null)[],
+  activeSlot: number,
+): CustomDeckMapValue | null {
+  const norm = [0, 1, 2].map((i) => slots[i] ?? null);
+  if (norm.every((slot) => !slot)) return null;
+  let active = clampDeckSlot(activeSlot);
+  if (!norm[active]) active = norm.findIndex(Boolean);
+  const mirror = norm[active]!;
+  return {
+    minions: { ...mirror.minions },
+    spells: { ...mirror.spells },
+    slots: norm,
+    activeSlot: active,
+  };
+}
+
+/** Migra o formato antigo (1 deck por raça) para o slot 1 dos 3 slots. */
+function normalizeDeckValue(raw: unknown): CustomDeckMapValue | null {
+  if (!raw || typeof raw !== "object") return null;
+  const obj = raw as Partial<CustomDeckMapValue>;
+  const slots = Array.isArray(obj.slots)
+    ? [0, 1, 2].map((i) => extractSlotValue(obj.slots![i]))
+    : [extractSlotValue(obj), null, null];
+  return finalizeDeckValue(slots, clampDeckSlot(obj.activeSlot));
+}
+
+function deckSlotsOf(val: CustomDeckMapValue | undefined): (DeckSlotValue | null)[] {
+  if (!val) return [null, null, null];
+  if (Array.isArray(val.slots)) return [0, 1, 2].map((i) => val.slots![i] ?? null);
+  return [{ minions: val.minions, spells: val.spells }, null, null];
 }
 
 function defaultStorage(): StorageLike | null {
@@ -488,8 +550,14 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
     try {
       const raw = storage.getItem(DECKS_KEY);
       if (!raw) return {};
-      const parsed = JSON.parse(raw) as CustomDecksMap;
-      return parsed && typeof parsed === "object" ? parsed : {};
+      const parsed = JSON.parse(raw) as Record<string, unknown>;
+      if (!parsed || typeof parsed !== "object") return {};
+      const out: CustomDecksMap = {};
+      RACE_ORDER.forEach((race) => {
+        const normalized = normalizeDeckValue(parsed[race]);
+        if (normalized) out[race] = normalized;
+      });
+      return out;
     } catch {
       return {};
     }
@@ -505,12 +573,15 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
     (Object.keys(customDecks) as FactionId[]).forEach((race) => {
       const val = customDecks[race];
       if (!val) return;
-      const ids = customDeckValueToIds(race, val);
-      const check = validateDeckSelection(race, ids, prog.owned);
-      if (!check.valid) {
-        delete customDecks[race];
-        changed = true;
-      }
+      const slots = deckSlotsOf(val).map((slot) => {
+        if (!slot) return null;
+        const ids = customDeckValueToIds(race, slot);
+        return validateDeckSelection(race, ids, prog.owned).valid ? slot : null;
+      });
+      const finalized = finalizeDeckValue(slots, clampDeckSlot(val.activeSlot));
+      if (JSON.stringify(finalized) !== JSON.stringify(val)) changed = true;
+      if (finalized) customDecks[race] = finalized;
+      else delete customDecks[race];
     });
     if (changed && storage) {
       try {
@@ -644,14 +715,46 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
       return CARDS_BY_FACTION[race].filter((c) => Boolean(prog.owned[c.id])).length;
     },
 
+    /** Deck em batalha: o slot ativo da raça (ou o padrão, sem slot salvo). */
     getDeckIds(race: FactionId): string[] {
       const custom = customDecks[race];
       if (!custom) return defaultDeckIds(race);
-      const ids = customDeckValueToIds(race, custom);
+      const slot = deckSlotsOf(custom)[clampDeckSlot(custom.activeSlot)];
+      if (!slot) return defaultDeckIds(race);
+      const ids = customDeckValueToIds(race, slot);
       return validateDeckSelection(race, ids, prog.owned).valid ? ids : defaultDeckIds(race);
     },
 
-    saveDeck(race: FactionId, cardIds: string[]): { ok: boolean; error?: string } {
+    getDeckSlots(race: FactionId): { activeSlot: number; slots: (string[] | null)[] } {
+      const custom = customDecks[race];
+      const slots = deckSlotsOf(custom).map((slot) => {
+        if (!slot) return null;
+        const ids = customDeckValueToIds(race, slot);
+        return validateDeckSelection(race, ids, prog.owned).valid ? ids : null;
+      });
+      return { activeSlot: clampDeckSlot(custom?.activeSlot), slots };
+    },
+
+    /** Ativa um slot salvo como deck em uso e devolve as cartas dele. */
+    selectDeckSlot(race: FactionId, slot: number): { ok: boolean; ids: string[] | null; error?: string } {
+      if (!isRaceUnlocked(race)) {
+        return { ok: false, ids: null, error: `Desbloqueie os ${editorialService.getFactionLabel(race)} no tutorial primeiro.` };
+      }
+      const idx = clampDeckSlot(slot);
+      const slots = deckSlotsOf(customDecks[race]);
+      const value = slots[idx];
+      if (!value) return { ok: false, ids: null, error: `Deck ${idx + 1} ainda está vazio.` };
+      const ids = customDeckValueToIds(race, value);
+      if (!validateDeckSelection(race, ids, prog.owned).valid) {
+        return { ok: false, ids: null, error: `Deck ${idx + 1} inválido.` };
+      }
+      customDecks[race] = finalizeDeckValue(slots, idx)!;
+      persistDecks();
+      emit();
+      return { ok: true, ids };
+    },
+
+    saveDeck(race: FactionId, cardIds: string[], slot?: number): { ok: boolean; error?: string } {
       if (!isRaceUnlocked(race)) {
         return { ok: false, error: `Desbloqueie os ${editorialService.getFactionLabel(race)} no tutorial primeiro.` };
       }
@@ -659,14 +762,25 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
       if (!validation.valid) {
         return { ok: false, error: validation.error };
       }
-      customDecks[race] = idsToCustomDeckValue(race, cardIds);
+      const idx = clampDeckSlot(slot ?? customDecks[race]?.activeSlot);
+      const slots = deckSlotsOf(customDecks[race]);
+      slots[idx] = idsToCustomDeckValue(race, cardIds);
+      customDecks[race] = finalizeDeckValue(slots, idx)!;
       persistDecks();
       emit();
       return { ok: true };
     },
 
-    resetDeckToDefault(race: FactionId): string[] {
-      delete customDecks[race];
+    resetDeckToDefault(race: FactionId, slot?: number): string[] {
+      if (slot === undefined) {
+        delete customDecks[race];
+      } else {
+        const slots = deckSlotsOf(customDecks[race]);
+        slots[clampDeckSlot(slot)] = null;
+        const finalized = finalizeDeckValue(slots, clampDeckSlot(customDecks[race]?.activeSlot));
+        if (finalized) customDecks[race] = finalized;
+        else delete customDecks[race];
+      }
       persistDecks();
       emit();
       return defaultDeckIds(race);
@@ -980,17 +1094,15 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
       if (remoteDecks && typeof remoteDecks === "object") {
         const rawMap = remoteDecks as Record<string, unknown>;
         RACE_ORDER.forEach((race) => {
-          const val = rawMap[race];
-          if (!val || typeof val !== "object") return;
-          const obj = val as Partial<CustomDeckMapValue>;
-          const normalized: CustomDeckMapValue = {
-            minions: obj.minions && typeof obj.minions === "object" ? { ...obj.minions } : {},
-            spells: obj.spells && typeof obj.spells === "object" ? { ...obj.spells } : {},
-          };
-          const ids = customDeckValueToIds(race, normalized);
-          if (validateDeckSelection(race, ids, prog.owned).valid) {
-            nextDecks[race] = normalized;
-          }
+          const normalized = normalizeDeckValue(rawMap[race]);
+          if (!normalized) return;
+          const slots = deckSlotsOf(normalized).map((slot) => {
+            if (!slot) return null;
+            const ids = customDeckValueToIds(race, slot);
+            return validateDeckSelection(race, ids, prog.owned).valid ? slot : null;
+          });
+          const finalized = finalizeDeckValue(slots, clampDeckSlot(normalized.activeSlot));
+          if (finalized) nextDecks[race] = finalized;
         });
       }
       customDecks = nextDecks;
