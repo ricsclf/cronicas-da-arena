@@ -42,7 +42,7 @@ export interface ClockPeriodNarrative {
 }
 
 export interface TutorialPhaseDef {
-  n: 1 | 2 | 3 | 4;
+  n: 1 | 2 | 3 | 4 | 5;
   race: FactionId;
   org: string;
   title: string;

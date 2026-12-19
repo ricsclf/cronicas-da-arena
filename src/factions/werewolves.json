@@ -348,5 +348,25 @@
     "race": "werewolf",
     "spell": "healAllies",
     "text": "Cure 8 de Vida de todos os capangas aliados."
+  },
+  {
+    "artPath": "/assets/extracted/cards/art-ws8.webp",
+    "cost": 5,
+    "id": "ws11",
+    "kind": "spell",
+    "name": "Presa Perfurante",
+    "race": "werewolf",
+    "spell": "piercingSingle",
+    "text": "Cause 5 de dano a um capanga inimigo, ignorando DEF e escudos."
+  },
+  {
+    "artPath": "/assets/extracted/cards/art-ws2.webp",
+    "cost": 5,
+    "id": "ws12",
+    "kind": "spell",
+    "name": "Garras do Clã",
+    "race": "werewolf",
+    "spell": "piercingAoe",
+    "text": "Cause 3 de dano a todos os capangas inimigos, ignorando DEF e escudos."
   }
 ]

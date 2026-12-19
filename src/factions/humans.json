@@ -348,5 +348,25 @@
     "race": "human",
     "spell": "healAllies",
     "text": "Cure 7 de Vida de todos os capangas aliados."
+  },
+  {
+    "artPath": "/assets/extracted/cards/art-hs3.webp",
+    "cost": 4,
+    "id": "hs11",
+    "kind": "spell",
+    "name": "Lança da Coroa",
+    "race": "human",
+    "spell": "piercingSingle",
+    "text": "Cause 5 de dano a um capanga inimigo, ignorando DEF e escudos."
+  },
+  {
+    "artPath": "/assets/extracted/cards/art-hs9.webp",
+    "cost": 5,
+    "id": "hs12",
+    "kind": "spell",
+    "name": "Saraivada da Coroa",
+    "race": "human",
+    "spell": "piercingAoe",
+    "text": "Cause 3 de dano a todos os capangas inimigos, ignorando DEF e escudos."
   }
 ]

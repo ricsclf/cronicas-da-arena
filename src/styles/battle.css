@@ -818,3 +818,37 @@
   font-size: 0.62rem;
   letter-spacing: 0.02em;
 }
+
+/* Lista 2026-12-19 (Ricardo): estrutura física no campo, cristais de
+   durabilidade, círculo do tutorial, DEF/Vida caindo, ataque mais lento. */
+.g5c-structure-card {
+  width: clamp(96px, 10vw, 126px);
+  align-self: center;
+  text-align: center;
+  border: 2px solid rgba(215, 164, 72, 0.85);
+  background: linear-gradient(180deg, rgba(38, 30, 18, 0.96), rgba(12, 16, 28, 0.98));
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.68), inset 0 0 14px rgba(215, 164, 72, 0.18);
+}
+.g5c-structure-art { border-radius: var(--r-sm); overflow: hidden; background: #070d18; }
+.g5c-structure-art img { width: 100%; height: clamp(48px, 7dvh, 72px); object-fit: cover; display: block; }
+.g5c-structure-name { color: var(--gold-highlight); font-size: 0.72rem; line-height: 1.15; }
+.g5c-structure-crystals { display: inline-flex; align-items: center; justify-content: center; gap: 3px; font-size: 1rem; }
+.g5c-structure-crystals small { font-size: 0.7rem; color: rgba(230, 215, 180, 0.85); margin-left: 2px; }
+.g5c-crystal.is-full { color: #ffd75e; text-shadow: 0 0 8px rgba(255, 215, 94, 0.9); }
+.g5c-crystal.is-empty { color: rgba(185, 200, 220, 0.35); }
+.is-tutorial-circled {
+  outline: 3px solid #ffd75e;
+  outline-offset: 4px;
+  border-radius: 999px;
+  box-shadow: 0 0 22px rgba(255, 215, 94, 0.9);
+  animation: g5c-circle-pulse 0.8s ease-in-out infinite alternate;
+}
+@keyframes g5c-circle-pulse { from { outline-offset: 2px; } to { outline-offset: 7px; } }
+.g5c-stat-pill.is-dropping { animation: g5c-stat-drop 0.9s ease-in-out; }
+@keyframes g5c-stat-drop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.45); background: rgba(122, 31, 43, 0.95); color: #ffe3e6; }
+  100% { transform: scale(1); }
+}
+.g5c-battle-shell .g5c-unit.is-attacking { animation-duration: 0.95s; }
+.g5c-battle-shell .g5c-unit.is-countering { animation-duration: 0.9s; }

@@ -5,9 +5,9 @@ import { CARDS_BY_ID, CARDS_BY_FACTION } from "../../src/factions/index";
 const EXPECTED: Record<string, number> = { hs10: 7, es10: 8, ws10: 8, vs10: 5, ds10: 8 };
 
 describe("feitiço de cura em área custo 2 por raça (Ricardo, 2026-12-19)", () => {
-  it("pool de cada raça tem 10 feitiços e a cura segue o mult. suporte", () => {
+  it("pool de cada raça tem 12 feitiços e a cura segue o mult. suporte", () => {
     for (const cards of Object.values(CARDS_BY_FACTION)) {
-      expect(cards.filter((c) => c.kind === "spell")).toHaveLength(10);
+      expect(cards.filter((c) => c.kind === "spell")).toHaveLength(12);
     }
     for (const [id, heal] of Object.entries(EXPECTED)) {
       const c = CARDS_BY_ID[id];

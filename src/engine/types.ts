@@ -158,7 +158,8 @@ export type PendingTargetAction =
   | "snipe4"
   | "charm"
   | "draculaDrain"
-  | "vampSacrifice";
+  | "vampSacrifice"
+  | "piercingShot";
 
 export interface PendingTarget {
   kind: "bc" | "spell" | "power";
@@ -221,7 +222,7 @@ export interface GameState {
   turnPhase: TurnPhase;
   difficulty: DifficultyId;
   tutorial: boolean;
-  tutorialPhase?: 1 | 2 | 3 | 4;
+  tutorialPhase?: 1 | 2 | 3 | 4 | 5;
   pvp: boolean;
   midnightWarnedDay: number;
   pendingTarget: PendingTarget | null;
@@ -249,7 +250,7 @@ export interface CreateGameOptions {
   aiDeckIds?: string[];
   difficulty?: DifficultyId;
   startingHour?: number;
-  tutorialPhase?: 1 | 2 | 3 | 4;
+  tutorialPhase?: 1 | 2 | 3 | 4 | 5;
   pvp?: boolean;
   rng?: Rng;
 }

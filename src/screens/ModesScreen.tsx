@@ -109,7 +109,7 @@ export function ModesScreen() {
           <div>
             <p className="g5c-kicker">Desbloqueio de Povos</p>
             <h2 className="g5c-modal-title" style={{ fontSize: "1.15rem" }}>
-              Tutorial em 4 Fases
+              Tutorial em 5 Fases
             </h2>
           </div>
           <img

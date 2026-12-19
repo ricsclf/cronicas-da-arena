@@ -69,13 +69,13 @@ function findObsoleteTerms(text: string): string[] {
 }
 
 describe("P2.7 Camada Editorial Centralizada (Eterianos & Orcs)", () => {
-  it("preserva 140 cartas únicas, 56 migradas e 10 heróis com atributos e custos idênticos ao motor", () => {
+  it("preserva 150 cartas únicas, 60 migradas e 10 heróis com atributos e custos idênticos ao motor", () => {
     const ed = createEditorialService({ storage: new MemoryStorage(), initialVersion: "canon-v2" });
     const all = ed.getAllCards();
 
-    expect(all).toHaveLength(140);
-    expect(new Set(all.map((c) => c.id)).size).toBe(140);
-    expect(Object.keys(CARD_EDITORIAL_BY_ID)).toHaveLength(56);
+    expect(all).toHaveLength(150);
+    expect(new Set(all.map((c) => c.id)).size).toBe(150);
+    expect(Object.keys(CARD_EDITORIAL_BY_ID)).toHaveLength(60);
     expect(FACTION_LABELS.vampire).toBe("Eterianos");
     expect(FACTION_LABELS.werewolf).toBe("Orcs");
 
@@ -103,7 +103,7 @@ describe("P2.7 Camada Editorial Centralizada (Eterianos & Orcs)", () => {
       ...CARDS_BY_FACTION.vampire.map((c) => c.id),
       ...CARDS_BY_FACTION.werewolf.map((c) => c.id),
     ];
-    expect(expectedMigratedIds).toHaveLength(56);
+    expect(expectedMigratedIds).toHaveLength(60);
     for (const id of expectedMigratedIds) {
       expect(CARD_EDITORIAL_BY_ID[id]).toBeTruthy();
     }

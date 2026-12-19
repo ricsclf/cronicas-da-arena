@@ -76,6 +76,11 @@ export function aiCardPriority(state: GameState, c: CardDef, ai: PlayerState, me
     const foeHitN = spellAffectable(me).length;
     const allyHitN = spellAffectable(ai).length;
     if (c.spell === "swapGain") score = 100;
+    if (c.spell === "quickRepair") score = 100;
+    if (c.spell === "piercingSingle")
+      score = spellAffectable(me).some((t) => t.hp <= 5) ? 57 : foeHitN ? 34 : 4;
+    if (c.spell === "piercingAoe")
+      score = foeHitN >= 2 ? 59 : foeHitN === 1 ? 28 : 4;
     if (c.spell === "aoeMinions5") score = foeHitN >= 2 ? 60 : 5;
     if (c.spell === "aoeAll5") score = foeHitN >= 1 ? 55 : 20;
     if (c.spell === "healAllies") {

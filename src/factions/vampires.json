@@ -347,5 +347,25 @@
     "race": "vampire",
     "spell": "healAllies",
     "text": "Cure 5 de Vida de todos os capangas aliados."
+  },
+  {
+    "artPath": "/assets/extracted/cards/art-vs7.webp",
+    "cost": 4,
+    "id": "vs11",
+    "kind": "spell",
+    "name": "Lâmina Etérea",
+    "race": "vampire",
+    "spell": "piercingSingle",
+    "text": "Cause 5 de dano a um capanga inimigo, ignorando DEF e escudos."
+  },
+  {
+    "artPath": "/assets/extracted/cards/art-vs6.webp",
+    "cost": 4,
+    "id": "vs12",
+    "kind": "spell",
+    "name": "Estilhaços Etéreos",
+    "race": "vampire",
+    "spell": "piercingAoe",
+    "text": "Cause 3 de dano a todos os capangas inimigos, ignorando DEF e escudos."
   }
 ]

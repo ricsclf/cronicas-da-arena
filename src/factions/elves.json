@@ -346,5 +346,25 @@
     "race": "elf",
     "spell": "healAllies",
     "text": "Cure 8 de Vida de todos os capangas aliados."
+  },
+  {
+    "artPath": "/assets/extracted/cards/art-es8.webp",
+    "cost": 5,
+    "id": "es11",
+    "kind": "spell",
+    "name": "Flecha Perfurante",
+    "race": "elf",
+    "spell": "piercingSingle",
+    "text": "Cause 5 de dano a um capanga inimigo, ignorando DEF e escudos."
+  },
+  {
+    "artPath": "/assets/extracted/cards/art-es3.webp",
+    "cost": 4,
+    "id": "es12",
+    "kind": "spell",
+    "name": "Chuva de Flechas Perfurantes",
+    "race": "elf",
+    "spell": "piercingAoe",
+    "text": "Cause 3 de dano a todos os capangas inimigos, ignorando DEF e escudos."
   }
 ]

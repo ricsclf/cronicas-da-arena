@@ -456,6 +456,13 @@ function executePendingTargetInternal(
       emitLog(state, `Grito de Guerra da Anciã do Luar: ${elName} foi eliminado sob a luz da lua.`);
       break;
     }
+    case "piercingShot":
+      state._spellDmg = true;
+      emitLog(state, `${pt.label}: 5 de dano perfurante em ${target.name}, ignorando DEF e escudos.`);
+      damageMinion(state, foe, target, 5, pt.label, { piercing: true });
+      sweepDeaths(state, foe, pt.label);
+      state._spellDmg = false;
+      break;
     case "thornWebShot":
       state._spellDmg = true;
       emitLog(state, `Teia de Espinhos: os espinhos rasgam ${target.name} — 4 de dano.`);
@@ -1473,6 +1480,45 @@ export function resolveSpell(
       drawCard(state, p, false, rng);
       const c = drawCard(state, p, false, rng);
       emitLog(state, `+1 elixir e compra: ${c ? c.name : "fadiga"}.`);
+      break;
+    }
+    case "quickRepair": {
+      // Reparo Rápido (Ricardo, 2026-12-19): +1 elixir e compra só 1 carta
+      // (exceção à regra de compra +1 dos cantrips custo 0).
+      p.elixir += 1;
+      const c = drawCard(state, p, false, rng);
+      emitLog(state, `Reparo Rápido: +1 elixir e compra 1 carta${c ? ` (${c.name})` : " (fadiga)"}.`);
+      break;
+    }
+    case "piercingSingle":
+      // Perfurante single (Ricardo, 2026-12-19): 5 de dano ignorando DEF/escudos,
+      // custo com +1 pelo perfurar — H4 E5 O5 Et4 A5. Imunidade a feitiços vale.
+      if (!spellAffectable(foe).length) break;
+      armOrAutoTarget(
+        state,
+        p,
+        {
+          kind: "spell",
+          action: "piercingShot",
+          uid: null,
+          side: "enemy",
+          label: card.name,
+          ownerSide: p.side,
+          logMsg: `${card.name}: escolha um capanga INIMIGO para sofrer 5 de dano perfurante, ignorando DEF e escudos.`,
+          hint: `${card.name}: clique num capanga INIMIGO.`,
+        },
+        () => aiPickDamageTarget(foe, 5, false, true),
+        explicitTargetUid,
+        opts
+      );
+      break;
+    case "piercingAoe": {
+      // Perfurante em área: 3 de dano em todos os capangas inimigos,
+      // ignorando DEF/escudos — H5 E4 O5 Et4 A6. Imunes a feitiços poupados.
+      const hit = spellAffectable(foe);
+      for (const t of hit.slice()) damageMinion(state, foe, t, 3, card.name, { piercing: true });
+      sweepDeaths(state, foe, card.name);
+      emitLog(state, `${card.name}: 3 de dano perfurante em todos os capangas inimigos, ignorando DEF e escudos.`);
       break;
     }
     case "healAllies": {

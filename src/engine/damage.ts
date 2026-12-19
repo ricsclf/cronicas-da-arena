@@ -181,12 +181,21 @@ export function damageMinion(
   owner: PlayerState,
   m: MinionInstance,
   raw: number,
-  sourceLabel: string
+  sourceLabel: string,
+  opts: { piercing?: boolean } = {}
 ): number {
   if (raw > 0 && state._spellDmg && isSpellImmune(owner, m)) {
     state.events.push({ type: "dmgMinion", uid: m.uid, amount: 0, blocked: raw });
     emitLog(state, `${m.name} é imune a feitiços: ${sourceLabel} não afeta ele.`);
     return 0;
+  }
+  // Perfurante (Ricardo, 2026-12-19): ignora DEF e escudos, mas NÃO a
+  // imunidade a feitiços (Guardião Antimagia continua imune acima).
+  if (raw > 0 && opts.piercing) {
+    m.hp -= raw;
+    state.events.push({ type: "dmgMinion", uid: m.uid, amount: raw, blocked: 0 });
+    emitLog(state, `${sourceLabel} causa ${raw} de dano perfurante em ${m.name} direto na Vida, ignorando DEF (${m.def}) e escudos.`);
+    return raw;
   }
   if (raw > 0 && m.shieldNext) {
     m.shieldNext = false;

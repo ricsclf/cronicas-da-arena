@@ -51,7 +51,7 @@ import type {
   Side,
 } from "./types";
 
-function tutorialPreset(phase: 1 | 2 | 3 | 4) {
+function tutorialPreset(phase: 1 | 2 | 3 | 4 | 5) {
   if (phase === 1) {
     return {
       aiRace: "human" as const,
@@ -79,6 +79,15 @@ function tutorialPreset(phase: 1 | 2 | 3 | 4) {
       pDeck: ["v1", "v1", "v1", "v2", "v2", "v3", "v3", "v5", "vs1", "vs1", "vs2", "vs2"],
       aDeck: ["h1", "h1", "h1", "h1", "h2", "h2", "h2", "h2", "h1", "h2", "h1", "h2"],
       hour: 12,
+    };
+  }
+  if (phase === 5) {
+    return {
+      aiRace: "human" as const,
+      aiHp: 10,
+      pDeck: ["d1", "d4", "d6", "ds1", "d8", "d2", "d3", "d5", "d7", "d1", "d4", "d6"],
+      aDeck: ["h1", "h1", "h2", "h2", "h1", "h2", "h1", "h2", "h1", "h2", "h1", "h2"],
+      hour: 6,
     };
   }
   return {
@@ -177,15 +186,22 @@ export function createGame(options: CreateGameOptions): GameState {
   if (tutPhase && tutPhase > 1) {
     const hand = (ids: string[]) => ids.map((id) => cloneCard(CARDS_BY_ID[id]));
     if (tutPhase === 2) {
-      // Barato em campo primeiro; Arauto depois, com elixir, no mesmo
-      // turno de outro capanga barato (Investida) — Ricardo, 2026-12-19.
-      state.player.hand = hand(["h1", "h2", "h1", "h3", "h5"]);
-      state.player.deck = hand(["h6", "h1", "h2", "h5", "h6", "h2", "h1"]);
+      // Sequência do Ricardo (2026-12-19): carta custo 1 → Soldado
+      // Veterano → Capitão da Guarda (grito visível, no lugar do Arauto).
+      state.player.hand = hand(["h1", "h2", "h5", "h6", "h1"]);
+      state.player.deck = hand(["h6", "h1", "h2", "h5", "h3", "h2", "h1"]);
       state.ai.hand = hand(["e1", "e1", "e2", "e2", "e1"]);
       state.ai.deck = hand(["e2", "e1", "e2", "e1", "e2", "e1", "e2"]);
     } else if (tutPhase === 3) {
       state.player.hand = hand(["v1", "v3", "vs2", "v2", "vs1"]);
       state.player.deck = hand(["v1", "v3", "v2", "vs2", "v1", "v3", "v2"]);
+      state.ai.hand = hand(["h1", "h1", "h2", "h2", "h1"]);
+      state.ai.deck = hand(["h2", "h1", "h2", "h1", "h2", "h1", "h2"]);
+    } else if (tutPhase === 5) {
+      // Anões: custo 1 → custo 2 → poder da Brunhilda (Forja Ancestral,
+      // estrutura em campo) → Reparo Rápido/Ferreiro de Runas.
+      state.player.hand = hand(["d1", "d4", "ds1", "d6", "d8"]);
+      state.player.deck = hand(["d2", "d3", "d5", "d7", "d1", "d4", "d6"]);
       state.ai.hand = hand(["h1", "h1", "h2", "h2", "h1"]);
       state.ai.deck = hand(["h2", "h1", "h2", "h1", "h2", "h1", "h2"]);
     } else {
