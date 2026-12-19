@@ -338,5 +338,15 @@
     "race": "human",
     "spell": "royalDecree",
     "text": "Destrói todos os capangas inimigos com 4 ou menos de ATK."
+  },
+  {
+    "artPath": "/assets/extracted/cards/art-hs2.webp",
+    "cost": 2,
+    "id": "hs10",
+    "kind": "spell",
+    "name": "Prece Restauradora",
+    "race": "human",
+    "spell": "healAllies",
+    "text": "Cure 7 de Vida de todos os capangas aliados."
   }
 ]

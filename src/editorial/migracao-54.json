@@ -974,6 +974,42 @@
       "art": "ws9",
       "path": "public/assets/extracted/cards/art-ws9.webp",
       "status": "Revisar original"
+    },
+    {
+      "id": "vs10",
+      "old": "Refluxo Etérico",
+      "name": "Refluxo Etérico",
+      "people": "Eterianos",
+      "lore": "civ-eterianos",
+      "affinity": "Lunar",
+      "institution": null,
+      "era": null,
+      "role": "Cura",
+      "type": "Feitiço",
+      "cost": 2,
+      "stats": "",
+      "text": "Cure 5 de Vida de todos os capangas aliados.",
+      "art": "vs10",
+      "path": "public/assets/extracted/cards/art-vs3.webp",
+      "status": "Aprovada"
+    },
+    {
+      "id": "ws10",
+      "old": "Unguento do Clã",
+      "name": "Unguento do Clã",
+      "people": "Orcs",
+      "lore": "civ-orcs",
+      "affinity": "Noite profunda",
+      "institution": null,
+      "era": null,
+      "role": "Cura",
+      "type": "Feitiço",
+      "cost": 2,
+      "stats": "",
+      "text": "Cure 8 de Vida de todos os capangas aliados.",
+      "art": "ws10",
+      "path": "public/assets/extracted/cards/art-ws5.webp",
+      "status": "Aprovada"
     }
   ]
 }

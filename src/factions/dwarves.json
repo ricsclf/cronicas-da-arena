@@ -343,5 +343,15 @@
     "race": "dwarf",
     "spell": "masterpiece",
     "text": "Restaure toda a durabilidade da sua estrutura e ative o efeito dela 2 vezes agora."
+  },
+  {
+    "artPath": "/assets/extracted/cards/art-ds7.webp",
+    "cost": 2,
+    "id": "ds10",
+    "kind": "spell",
+    "name": "Bálsamo da Montanha",
+    "race": "dwarf",
+    "spell": "healAllies",
+    "text": "Cure 8 de Vida de todos os capangas aliados."
   }
 ]

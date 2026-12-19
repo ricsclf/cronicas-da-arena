@@ -51,7 +51,7 @@ export function AccountScreen() {
           <Badge tone={acct.mode === "authenticated" ? "gold" : "lunar"}>
             {acct.mode === "authenticated" ? "Conectado (Firebase)" : "Visitante Local"}
           </Badge>
-          <ResourceIndicator icon="🃏" label="Cartas" value={`${progressionService.ownedTotal()}/135`} />
+          <ResourceIndicator icon="🃏" label="Cartas" value={`${progressionService.ownedTotal()}/140`} />
         </div>
       </div>
 

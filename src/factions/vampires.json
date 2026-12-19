@@ -337,5 +337,15 @@
     "race": "vampire",
     "spell": "totalEclipse",
     "text": "O próximo round é às 18h (noite)."
+  },
+  {
+    "artPath": "/assets/extracted/cards/art-vs3.webp",
+    "cost": 2,
+    "id": "vs10",
+    "kind": "spell",
+    "name": "Refluxo Etérico",
+    "race": "vampire",
+    "spell": "healAllies",
+    "text": "Cure 5 de Vida de todos os capangas aliados."
   }
 ]
