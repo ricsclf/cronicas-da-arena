@@ -50,19 +50,21 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
       if (pt === 2 && has("h2"))
         return { message: "Agora jogue o Soldado Veterano marcado, ele custa 2 de elixir. Deixe ele em campo: no próximo turno o grito do Capitão vai fortalecer quem já estiver aqui.", highlightCardId: "h2" };
       if (pt === 2)
-        return { message: "Aperte Encerrar turno. No próximo turno você terá 3 de elixir para o Capitão da Guarda." };
+        return { message: "Aperte Encerrar turno. O Capitão da Guarda custa 4 de elixir: no turno 4 você joga ele." };
       if (pt === 3 && has("h5"))
+        return { message: "Aperte Encerrar turno. No próximo turno você terá 4 de elixir para o Capitão da Guarda." };
+      if (pt === 4 && has("h5"))
         return { message: "Agora jogue o Capitão da Guarda marcado: o grito dele acontece na hora que ele entra e dá +2 de DEF aos outros aliados — de dia, a passiva humana soma +3, então são +5 de DEF no total.", highlightCardId: "h5" };
-      if (pt === 3 && (input.playerBoardIds ?? []).includes("h5"))
+      if (pt === 4 && (input.playerBoardIds ?? []).includes("h5"))
         return {
           message: "Viu o grito do Capitão? Seus outros capangas ganharam DEF na hora.",
           followUp: { message: "Aperte Encerrar turno para entrar na fase de ataques com a DEF extra do grito." },
         };
-      if (pt === 3)
+      if (pt === 4)
         return { message: "Aperte Encerrar turno para entrar na fase de ataques." };
       if (!input.heroPowerUsed && (input.elixir ?? 0) >= 3)
         return { message: "Habilidade do herói: Aldric tem Eco de Guerra, custa 3 de elixir e reativa os gritos de guerra dos aliados em campo. Clique no seu herói e ative o poder!" };
-      if (foes >= 2 && has("h6"))
+      if (foes >= 2 && has("h6") && (input.elixir ?? 99) >= 6)
         return { message: "O adversário jogou capangas fracos. Use o grito de dano em área da carta marcada para enfraquecer todos de uma vez.", highlightCardId: "h6" };
       return { message: "Parabéns! Grito de guerra é a arma dos Humanos — use na hora certa. Termine a partida!" };
     }
@@ -75,7 +77,9 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
       if (pt <= 1)
         return { message: "Aperte Encerrar turno e veja o relógio avançar 3 horas." };
       if (pt === 2 && has("v3"))
-        return { message: "De dia, os Eterianos sofrem: o herói perde 6 de Vida por rodada. À noite, recupera 2 por rodada. Jogue a carta marcada para se curar.", highlightCardId: "v3" };
+        return { message: "De dia, os Eterianos sofrem: o herói perde 6 de Vida por rodada. À noite, recupera 2 por rodada. Aperte Encerrar turno: no próximo você terá 3 de elixir para a carta de cura." };
+      if (pt === 3 && has("v3"))
+        return { message: "Agora jogue a carta marcada para se curar.", highlightCardId: "v3" };
       if (pt === 2)
         return { message: "Quando um capanga aliado morre, o herói Eteriano recupera Vida pelo custo dele — sacrifício também é estratégia! Aperte Encerrar turno." };
       if (!input.heroPowerUsed && mine >= 2)
@@ -102,7 +106,7 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
         return {
           message:
             "Meia-noite! Todos os Orcs ganham +3 de ATK, DEF e Vida — dura das 00h às 03h. Jogue a carta marcada e ataque com tudo!",
-          highlightCardId: has("w3") ? "w3" : has("w6") ? "w6" : undefined,
+          highlightCardId: has("w2") ? "w2" : has("w3") ? "w3" : undefined,
         };
       if (!input.heroPowerUsed && input.hour === 21 && mine >= 1 && (input.elixir ?? 0) >= 1)
         return { message: "Habilidade do herói: Korgath tem Apressar a Noite, custa 1 de elixir e avança o relógio em +3h. Clique no seu herói e ative para trazer a meia-noite!" };
@@ -130,7 +134,7 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
         return { message: `A ${input.structureName ?? "estrutura"} entrou no campo junto dos capangas: os cristais cheios são a durabilidade restante e os vazios, a já gasta. Aperte Encerrar turno — ela ativa antes dos ataques e gasta 1 cristal.` };
       if (has("ds1"))
         return { message: "Use o Reparo Rápido marcado: ele dá +1 de elixir e compra 1 carta.", highlightCardId: "ds1" };
-      if (has("d6") && (input.elixir ?? 0) >= 3)
+      if (has("d6") && (input.elixir ?? 0) >= 5)
         return { message: "Jogue o Ferreiro de Runas marcado: o grito dele aumenta em +2 o efeito da próxima ativação da sua estrutura.", highlightCardId: "d6" };
       return { message: "Parabéns! Estrutura em campo, cristais de durabilidade e poder do herói — você dominou os Anões. Termine a partida!" };
     }
@@ -152,16 +156,16 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
         };
       if (pt <= 1)
         return { message: "Muito bem! Agora aperte Encerrar turno para o adversário jogar." };
-      if (pt === 2 && has("es1") && has("e10"))
+      if (pt === 2 && has("es1") && has("e4"))
         return {
           message:
             "Oh não! O adversário jogou um capanga poderoso! Use o feitiço marcado para ganhar +1 de elixir e conseguir jogar um capanga ainda mais poderoso.",
           highlightCardId: "es1",
         };
-      if (pt === 2 && has("e10"))
+      if (pt === 2 && has("e4"))
         return {
           message: "Muito bem! Agora jogue o capanga marcado e aperte Encerrar turno.",
-          highlightCardId: "e10",
+          highlightCardId: "e4",
         };
       if (pt === 2)
         return { message: "Aperte Encerrar turno para entrar na fase de ataques." };

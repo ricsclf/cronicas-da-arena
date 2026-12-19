@@ -1,0 +1,169 @@
+import { describe, expect, it } from "vitest";
+import { createGame, playCard } from "@engine/index";
+import { CARDS_BY_ID } from "../../src/factions/index";
+
+// Modelo novo de custo (Ricardo, 2026-12-19): custo = atributos precificados
+// pela raça + (feitiço equivalente - 1) por efeito do grito/passiva, teto;
+// corpo vale custo - efeito. Valores conferidos carta por carta contra a
+// planilha "card game" (aba balanceamento). Capangas e cantrips compram
+// só 1 carta. Usurpadora/Tecelão: corpo valendo 2 + extra 7 = custo 9.
+const ESPERADO: Record<string, [number, number, number, number]> = {
+  h1: [1, 2, 2, 1], // Recruta da Milícia,
+  h13: [2, 1, 4, 1], // Batedor de Fronteira,
+  h2: [2, 3, 4, 3], // Soldado Veterano,
+  h3: [6, 4, 4, 2], // Arauto de Guerra,
+  h15: [3, 4, 2, 3], // Clériga da Aurora,
+  h4: [5, 2, 8, 5], // Guardião Provocador,
+  h5: [4, 5, 8, 7], // Capitão da Guarda,
+  h12: [7, 3, 4, 7], // Escudeiro Jurado,
+  h16: [5, 5, 4, 5], // Arqueiro de Elite,
+  h6: [6, 4, 4, 6], // Campeão Justiceiro,
+  h14: [6, 3, 5, 8], // Cavaleiro do Julgamento,
+  h17: [8, 4, 4, 6], // Ferreiro de Guerra,
+  h7: [8, 12, 2, 3], // Lâmina Relâmpago,
+  h11: [5, 5, 4, 13], // Capitão de Assalto,
+  h18: [7, 5, 5, 7], // Anjo da Guarda,
+  h8: [7, 5, 5, 6], // Colosso da Fronteira,
+  h10: [7, 6, 12, 16], // Guardião da Muralha,
+  h9: [8, 3, 2, 4], // Cronista da Batalha,
+  e1: [1, 3, 1, 1], // Batedor da Floresta,
+  e13: [2, 4, 3, 3], // Broto Espinhoso,
+  e2: [2, 6, 2, 2], // Sentinela Élfica,
+  e3: [5, 4, 3, 3], // Ladino do Crepúsculo,
+  e14: [4, 7, 4, 4], // Dançarina das Folhas,
+  e15: [3, 8, 1, 5], // Espião da Floresta,
+  e4: [4, 7, 4, 4], // Oráculo do Luto,
+  e5: [8, 6, 2, 10], // Mártir Arcano,
+  e10: [5, 7, 7, 3], // Sentinela de Carvalho,
+  e16: [5, 8, 6, 2], // Caçador do Alvorecer,
+  e12: [6, 9, 8, 8], // Titã da Floresta,
+  e17: [7, 7, 9, 5], // Ancião da Nascente,
+  e9: [8, 9, 3, 7], // Sentinela do Juízo,
+  e6: [9, 6, 2, 2], // Tecelão de Elixir,
+  e7: [6, 11, 7, 7], // Druida da Nascente,
+  e11: [7, 12, 4, 5], // Guardião Antimagia,
+  e18: [8, 11, 7, 7], // Senhor da Tempestade Verde,
+  e8: [8, 6, 2, 2], // Avatar da Devastação,
+  w1: [1, 2, 2, 1], // Jovem da Estacada,
+  w13: [2, 5, 3, 2], // Aprendiz do Clã,
+  w2: [2, 4, 2, 3], // Vigia da Estacada,
+  w3: [5, 5, 2, 2], // Filho da Meia-Noite,
+  w14: [3, 7, 3, 4], // Rastreador das Trilhas,
+  w4: [4, 7, 3, 4], // Assaltante do Luar,
+  w9: [8, 1, 8, 1], // Falso Desertor,
+  w12: [3, 7, 3, 4], // Arauto do Ocaso,
+  w15: [4, 9, 3, 6], // Chamador de Guerra,
+  w5: [5, 7, 3, 4], // Herdeiro do Rito,
+  w16: [7, 8, 6, 2], // Arqueira da Lua,
+  w6: [9, 10, 7, 7], // Bruto do Clã,
+  w7: [9, 10, 7, 7], // Matriarca do Clã,
+  w10: [8, 3, 4, 3], // Anciã do Clã,
+  w17: [6, 10, 9, 9], // Protetor do Clã,
+  w11: [7, 6, 6, 6], // Convocadora do Clã,
+  w8: [7, 6, 7, 3], // Chefe da Meia-Noite,
+  w18: [6, 7, 7, 9], // Veterano Ancestral,
+  v1: [1, 2, 0, 2], // Iniciado do Véu,
+  v13: [4, 2, 0, 7], // Dreno Lunar,
+  v2: [6, 4, 2, 2], // Invocador de Ecos,
+  v3: [3, 4, 3, 7], // Curandeiro do Luar,
+  v4: [5, 3, 4, 8], // Repartidor de Essência,
+  v15: [8, 3, 2, 4], // Caçador do Crepúsculo,
+  v6: [6, 8, 1, 4], // Dardo Etérico,
+  v11: [6, 6, 3, 9], // Devorador de Ecos,
+  v14: [6, 5, 9, 5], // Coletor de Essências,
+  v16: [4, 5, 2, 6], // Arquivista Lunar,
+  v5: [8, 4, 0, 4], // Executor do Eclipse,
+  v7: [6, 7, 4, 7], // Arquiteto de Ecos,
+  v10: [5, 8, 8, 8], // Guardião de Lápis-Lazúli,
+  v12: [7, 8, 4, 8], // Reflexo do Véu,
+  v17: [8, 6, 8, 6], // Drenadora Ancestral,
+  v18: [7, 10, 6, 6], // Cavaleiro do Véu,
+  v8: [8, 3, 2, 4], // Soberano do Véu,
+  v9: [9, 4, 0, 4], // Usurpadora de Vontades,
+  d1: [1, 2, 2, 1], // Aprendiz de Forja,
+  d2: [2, 2, 4, 1], // Sentinela da Mina,
+  d3: [3, 3, 3, 3], // Mineiro Veterano,
+  d4: [2, 4, 7, 1], // Guerreiro do Clã,
+  d6: [5, 4, 5, 5], // Ferreiro de Runas,
+  d5: [4, 4, 6, 3], // Guarda do Portão,
+  d9: [8, 4, 5, 5], // Demolidor,
+  d10: [6, 8, 12, 6], // Engenheiro de Campo,
+  d7: [8, 4, 8, 4], // Artilheiro Anão,
+  d8: [4, 6, 7, 6], // Martelador,
+  d11: [5, 4, 6, 8], // Clérigo da Pedra,
+  d12: [6, 4, 11, 9], // Mestre de Obras,
+  d13: [6, 6, 8, 9], // Capitão da Guarda Real,
+  d14: [7, 8, 6, 8], // Construtor de Balistas,
+  d15: [7, 5, 10, 7], // Guardião do Cofre,
+  d16: [6, 4, 13, 9], // Runeiro Ancião,
+  d17: [7, 4, 10, 5], // Colosso de Granito,
+  d18: [7, 6, 10, 10], // Rei da Montanha,
+};
+
+describe("modelo novo de custo (2026-12-19)", () => {
+  it("os 90 capangas batem com a planilha (custo/ATK/DEF/VIDA)", () => {
+    expect(Object.keys(ESPERADO)).toHaveLength(90);
+    for (const [id, [cost, atk, def, hp]] of Object.entries(ESPERADO)) {
+      const c = CARDS_BY_ID[id];
+      expect([c.cost, c.atk, c.def, c.hp], `${id} ${c.name}`).toEqual([cost, atk, def, hp]);
+      expect(c.cost, `${id} custo jogável`).toBeLessThanOrEqual(9);
+    }
+  });
+
+  it("extremos custo 9: Usurpadora 4/0/4 e Tecelão 6/2/2 (corpo vale 2)", () => {
+    expect([CARDS_BY_ID.v9.cost, CARDS_BY_ID.v9.atk, CARDS_BY_ID.v9.def, CARDS_BY_ID.v9.hp]).toEqual([9, 4, 0, 4]);
+    expect([CARDS_BY_ID.e6.cost, CARDS_BY_ID.e6.atk, CARDS_BY_ID.e6.def, CARDS_BY_ID.e6.hp]).toEqual([9, 6, 2, 2]);
+    expect([CARDS_BY_ID.h5.cost, CARDS_BY_ID.h5.atk, CARDS_BY_ID.h5.def, CARDS_BY_ID.h5.hp]).toEqual([4, 5, 8, 7]); // Capitão da Guarda
+    expect([CARDS_BY_ID.h3.cost, CARDS_BY_ID.h3.atk, CARDS_BY_ID.h3.def, CARDS_BY_ID.h3.hp]).toEqual([6, 4, 4, 2]); // Arauto de Guerra
+    expect([CARDS_BY_ID.h4.cost, CARDS_BY_ID.h4.atk, CARDS_BY_ID.h4.def, CARDS_BY_ID.h4.hp]).toEqual([5, 2, 8, 5]); // Guardião Provocador
+    expect(CARDS_BY_ID.h6.cost).toBe(6); // Campeão Justiceiro
+  });
+
+  it("cantrips custo 0: +1 elixir e compra só 1 carta", () => {
+    for (const id of ["hs1", "es1", "ws1", "vs1", "ds1"]) {
+      const c = CARDS_BY_ID[id];
+      expect(c.cost, id).toBe(0);
+      expect(c.text, id).toContain("compre 1 carta");
+      const st = createGame({ playerRace: "human", aiRace: "elf" });
+      st.player.elixir = 0;
+      st.player.hand = [{ ...c }];
+      expect(playCard(st, "player", 0), id).toBe(true);
+      expect(st.player.elixir, id).toBe(1);
+      expect(st.player.hand, id).toHaveLength(1);
+    }
+  });
+
+  it("capangas de compra compram só 1 carta", () => {
+    // Arquivista Lunar e Veterano Ancestral: grito compra 1.
+    for (const id of ["v16", "w18"]) {
+      const st = createGame({ playerRace: "human", aiRace: "elf" });
+      st.player.elixir = 99;
+      st.player.hand = [{ ...CARDS_BY_ID[id] }];
+      expect(playCard(st, "player", 0), id).toBe(true);
+      expect(st.player.hand, id).toHaveLength(1);
+      expect(CARDS_BY_ID[id].text, id).toContain("compre 1 carta");
+    }
+    // Batedor de Fronteira: com menos cartas na mão, compra 1.
+    const stB = createGame({ playerRace: "human", aiRace: "elf" });
+    stB.player.elixir = 99;
+    stB.player.hand = [{ ...CARDS_BY_ID.h13 }];
+    stB.ai.hand = [{ ...CARDS_BY_ID.e1 }, { ...CARDS_BY_ID.e1 }];
+    expect(playCard(stB, "player", 0)).toBe(true);
+    expect(stB.player.hand).toHaveLength(1);
+    // Mineiro Veterano: com estrutura, compra 1.
+    const stM = createGame({ playerRace: "dwarf", aiRace: "human" });
+    stM.player.elixir = 99;
+    stM.player.hand = [{ ...CARDS_BY_ID.d3 }];
+    stM.player.structure = { name: "Torre Rúnica", durability: 3, maxDurability: 3 } as never;
+    expect(playCard(stM, "player", 0)).toBe(true);
+    expect(stM.player.hand).toHaveLength(1);
+    // Caçador do Crepúsculo: à noite, compra 1 (e destrói ATK <= 3 se houver).
+    const stC = createGame({ playerRace: "vampire", aiRace: "human" });
+    stC.hour = 21;
+    stC.player.elixir = 99;
+    stC.player.hand = [{ ...CARDS_BY_ID.v15 }];
+    stC.ai.board = [];
+    expect(playCard(stC, "player", 0)).toBe(true);
+    expect(stC.player.hand).toHaveLength(1);
+  });
+});

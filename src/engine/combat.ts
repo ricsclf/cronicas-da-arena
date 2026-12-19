@@ -57,8 +57,10 @@ function tutorialPreset(phase: 1 | 2 | 3 | 4 | 5) {
       aiRace: "human" as const,
       aiHp: 10,
       // Roteiro determinístico (Ricardo, 2026-12-19): mão inicial sai do
-      // fim do deck — jogador [e1, es1, e10, es3, e2], IA [h4, h1, h1, h1, h2].
-      pDeck: ["e2", "e2", "e2", "e2", "e2", "e2", "e2", "e2", "es3", "e10", "es1", "e1"],
+      // fim do deck — jogador [e1, es1, e4, es3, e2], IA [h4, h1, h1, h1, h2].
+      // Modelo novo (2026-12-19): e10 subiu pra custo 5 e não cabe no
+      // turno 2 (3 de elixir +1 do cantrip); e4 custa 4 e mantém a lição.
+      pDeck: ["e2", "e2", "e2", "e2", "e2", "e2", "e2", "e2", "es3", "e4", "es1", "e1"],
       aDeck: ["h2", "h2", "h2", "h2", "h2", "h2", "h2", "h2", "h2", "h1", "h1", "h1", "h4"],
       hour: 6,
     };
@@ -176,9 +178,9 @@ export function createGame(options: CreateGameOptions): GameState {
   drawOpeningHand(state, state.ai, 5, rng);
   if (tutPhase === 1) {
     // Mão roteirizada exata (a compra inicial normal só pega custo <= 3 e
-    // nunca entregaria e10/es3): cada lição com a carta certa na mão.
+    // nunca entregaria e4/es3): cada lição com a carta certa na mão.
     const hand = (ids: string[]) => ids.map((id) => cloneCard(CARDS_BY_ID[id]));
-    state.player.hand = hand(["e1", "es1", "e10", "es3", "e2"]);
+    state.player.hand = hand(["e1", "es1", "e4", "es3", "e2"]);
     state.player.deck = hand(["e2", "e2", "e2", "e2", "e2", "e2", "e2"]);
     state.ai.hand = hand(["h5", "h1", "h1", "h1", "h2"]);
     state.ai.deck = hand(["h2", "h2", "h2", "h2", "h2", "h2", "h2"]);
@@ -219,7 +221,7 @@ export function createGame(options: CreateGameOptions): GameState {
   for (const p of [state.player, state.ai]) {
     if (p.race === "vampire" && isDaytime(state.hour)) vampireSunLoss(state, p);
   }
-  if (tutPhase === 1) state.ai.elixir = 3; // roteiro: IA joga o capanga poderoso (h5, custo 3) no 1º turno
+  if (tutPhase === 1) state.ai.elixir = 4; // roteiro: IA joga o capanga poderoso (h5, custo 4 no modelo novo) no 1º turno
   state.ai.skipNextElixirGrant = true;
   state.ai.sunPaidOpening = true;
 

@@ -9,9 +9,9 @@ function minion(uid: number, atk: number, hp: number, extra: Record<string, unkn
 }
 
 describe("pacote 2026-12-19 (Ricardo)", () => {
-  it("Campeão Justiceiro: custo 4, corpo 4/4/6, grito 3 em área (teto custo-1)", () => {
+  it("Campeão Justiceiro: custo 6, corpo 4/4/6, grito 3 em área (modelo novo 2026-12-19)", () => {
     const c = CARDS_BY_ID.h6;
-    expect([c.cost, c.atk, c.def, c.hp]).toEqual([4, 4, 4, 6]);
+    expect([c.cost, c.atk, c.def, c.hp]).toEqual([6, 4, 4, 6]);
     expect(c.text).toContain("3 de dano");
     const st = createGame({ playerRace: "human", aiRace: "elf" });
     st.hour = 21; // noite: sem bônus da passiva humana
@@ -46,7 +46,10 @@ describe("pacote 2026-12-19 (Ricardo)", () => {
     expect(coach().highlightCardId).toBe("h2");
     expect(coach().message).toContain("Soldado Veterano");
     play("h2"); endTurn(st, "player"); startTurn(st, "ai"); runAiTurn(st);
-    expect(st.player.elixir).toBeGreaterThanOrEqual(3);
+    // Modelo novo: Capitão custa 4 — turno 3 só espera, joga no turno 4.
+    expect(coach().message).toContain("4 de elixir para o Capitão");
+    endTurn(st, "player"); startTurn(st, "ai"); runAiTurn(st);
+    expect(st.player.elixir).toBeGreaterThanOrEqual(4);
     expect(coach().highlightCardId).toBe("h5");
     expect(coach().message).toContain("Capitão da Guarda");
     const defBefore = st.player.board.map((m) => m.def);
