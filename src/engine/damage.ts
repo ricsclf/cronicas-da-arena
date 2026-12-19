@@ -119,6 +119,7 @@ export function painMirrorCheck(state: GameState, p: PlayerState, amount: number
 }
 
 export function loseHeroLife(state: GameState, p: PlayerState, amount: number, sourceLabel: string): void {
+  if (amount <= 0) return; // dano nunca cura (Ricardo, 2026-12-19)
   p.hp -= amount;
   state.events.push({ type: "dmgHero", side: uiSide(p.side), amount });
   emitLog(
@@ -135,6 +136,7 @@ export function damageHero(
   sourceLabel: string,
   kind?: "attack" | "spell" | "power" | "self"
 ): number {
+  raw = Math.max(0, raw); // dano negativo (ATK debuffado) nunca cura o herói
   if (raw > 0 && p.shield > 0 && (kind === "attack" || kind === "spell")) {
     const absorbed = Math.min(p.shield, raw);
     p.shield -= absorbed;
@@ -184,6 +186,7 @@ export function damageMinion(
   sourceLabel: string,
   opts: { piercing?: boolean } = {}
 ): number {
+  raw = Math.max(0, raw); // dano negativo nunca soma DEF/Vida no alvo
   if (raw > 0 && state._spellDmg && isSpellImmune(owner, m)) {
     state.events.push({ type: "dmgMinion", uid: m.uid, amount: 0, blocked: raw });
     emitLog(state, `${m.name} é imune a feitiços: ${sourceLabel} não afeta ele.`);

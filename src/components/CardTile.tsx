@@ -25,6 +25,7 @@ export function CardTile({ card, owned, inDeck = false, onClick, onInspect, acti
       tabIndex={0}
       className={`g5c-card-tile is-arcane-wrapper ${!owned ? "is-locked" : ""} ${inDeck ? "is-in-deck" : ""}`.trim()}
       data-card-id={card.id}
+      data-in-deck={inDeck ? "1" : undefined}
       onClick={onClick}
       onContextMenu={(e) => {
         const inspectTarget = onInspect ?? onClick;
@@ -40,7 +41,7 @@ export function CardTile({ card, owned, inDeck = false, onClick, onInspect, acti
       }}
       title={`${presented.name} — ${rarityMeta.name}`}
     >
-      {inDeck && <span className="g5c-card-in-deck-pill">No deck</span>}
+      {inDeck && <span className="g5c-card-in-deck-pill">✓ No deck</span>}
       {onInspect && (
         <button
           type="button"
