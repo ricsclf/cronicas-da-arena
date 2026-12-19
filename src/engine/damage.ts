@@ -69,7 +69,7 @@ export function effectiveAttackDamage(attacker: MinionInstance, defender: Minion
 }
 
 export function humanBcBonus(hour: number): number {
-  return isDaytime(hour) ? 2 : 1;
+  return isDaytime(hour) ? 3 : 0; // passiva humana: +3 de dia, sem bônus à noite (2026-12-18)
 }
 
 export function bcScale(state: GameState, p: PlayerState, base: number): number {
@@ -153,13 +153,19 @@ export function damageHero(
 }
 
 export function vampireSunLoss(state: GameState, p: PlayerState): void {
-  p.hp -= 5;
-  state.events.push({ type: "sunHero", side: uiSide(p.side), amount: 5 });
+  p.hp -= 6;
+  state.events.push({ type: "sunHero", side: uiSide(p.side), amount: 6 });
   emitLog(
     state,
-    `☀️ O sol das ${padHour(state.hour)} queima o herói vampiro de ${sideName(state, p)}: ele perde 5 de vida (${Math.max(0, p.hp)} restante) — o escudo não protege contra o sol.`
+    `☀️ O sol das ${padHour(state.hour)} queima o herói eteriano de ${sideName(state, p)}: ele perde 6 de vida (${Math.max(0, p.hp)} restante) — o escudo não protege contra o sol.`
   );
-  painMirrorCheck(state, p, 5);
+  painMirrorCheck(state, p, 6);
+}
+
+/** Eterianos à noite: curam 2 por rodada (Ricardo, 2026-12-18). */
+export function vampireNightHeal(state: GameState, p: PlayerState): void {
+  emitLog(state, `🌙 A noite restaura o herói eteriano de ${sideName(state, p)}: +2 de vida.`);
+  healHero(state, p, 2);
 }
 
 export function healHero(state: GameState, p: PlayerState, amount: number): void {

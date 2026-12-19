@@ -29,13 +29,13 @@
     "bc": "midnightPlus",
     "cost": 2,
     "def": 2,
-    "detail": "O +2/+2/+2 é permanente ao ser jogado entre 00h e 05:59 (não some às 03h).",
+    "detail": "O +2/+2/+2 dura das 00h às 03h.",
     "hp": 2,
     "id": "w3",
     "kind": "minion",
     "name": "Filhote da Meia-Noite",
     "race": "werewolf",
-    "text": "Meia-Noite: ganha +2/+2/+2 permanente."
+    "text": "Meia-Noite: ganha +2/+2/+2 — dura das 00h às 03h."
   },
   {
     "artPath": "/assets/extracted/cards/art-w4.webp",
@@ -90,7 +90,7 @@
     "kind": "minion",
     "name": "Matriarca do Uivo",
     "race": "werewolf",
-    "text": "Meia-Noite: todos os seus lobos em campo (inclusive ela) atacam 2× por turno, até às 06h."
+    "text": "Meia-Noite: todos os seus orcs em campo (inclusive ela) atacam 2× por turno — dura das 00h às 03h."
   },
   {
     "artPath": "/assets/extracted/cards/art-w8.webp",
@@ -98,13 +98,13 @@
     "bc": "midnightDoubleStats",
     "cost": 6,
     "def": 6,
-    "detail": "Quando o relógio sair de 00h–05:59, os stats dobrados voltam ao normal.",
+    "detail": "Quando o relógio sair de 00h–03h, os stats dobrados voltam ao normal.",
     "hp": 4,
     "id": "w8",
     "kind": "minion",
     "name": "Alfa da Meia-Noite",
     "race": "werewolf",
-    "text": "Meia-Noite: dobra o ATK, a DEF e a Vida de todos os seus lobos em campo (inclusive ele), até às 06h."
+    "text": "Meia-Noite: dobra o ATK, a DEF e a Vida de todos os seus orcs em campo (inclusive ele) — dura das 00h às 03h."
   },
   {
     "artPath": "/assets/extracted/cards/art-w9.webp",
@@ -208,7 +208,7 @@
     "bc": "fullMoonHuntress",
     "cost": 4,
     "def": 4,
-    "detail": "Ao jogar, você clica no capanga inimigo atingido. À meia-noite (00h–05:59) são 8 de dano; fora dela, 6.",
+    "detail": "Ao jogar, você clica no capanga inimigo atingido. À meia-noite (00h–03h) são 8 de dano; fora dela, 6.",
     "hp": 3,
     "id": "w16",
     "kind": "minion",
@@ -277,7 +277,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ws4.webp",
     "cost": 1,
-    "detail": "Se entrar na meia-noite (00h–05:59), os efeitos dos Lobisomens despertam na hora; a meia-noite dura até às 06h, sem acumular.",
+    "detail": "Se entrar na meia-noite (00h–03h), os efeitos dos Orcs despertam na hora; dura das 00h às 03h, sem acumular.",
     "id": "ws4",
     "kind": "spell",
     "name": "Corrida da Lua",

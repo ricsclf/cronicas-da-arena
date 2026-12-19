@@ -75,8 +75,8 @@ const EXACT_PHRASE_PAIRS: ReadonlyArray<readonly [string, string]> = [
     "A meia-noite se aproxima! Às 00h os orcs ficam mais fortes.",
   ],
   [
-    "⚠ 21h! No próximo turno será MEIA-NOITE (00h) — janela dos Lobisomens: 00h–05:59!",
-    "⚠ 21h! No próximo turno será MEIA-NOITE (00h) — janela dos Orcs: 00h–05:59!",
+    "⚠ 21h! No próximo turno será MEIA-NOITE (00h) — janela dos Lobisomens: 00h–03h!",
+    "⚠ 21h! No próximo turno será MEIA-NOITE (00h) — janela dos Orcs: 00h–03h!",
   ],
   ["e os bônus dos Lobisomens despertam.", "e os bônus dos Orcs despertam."],
   ["A passiva dos Lobisomens fortalece a alcateia", "A passiva dos Orcs fortalece o clã"],

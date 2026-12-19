@@ -789,8 +789,9 @@ export function resolveBattlecry(
         m.def += 2;
         m.hp += 2;
         m.maxHp += 2;
+        m.tempMidnightPlus = { atk: 2, def: 2, hp: 2 };
         state.events.push({ type: "statBuff", uid: m.uid, text: "+2/+2/+2" });
-        emitLog(state, "Grito de Guerra do Filhote da Meia-Noite: +2/+2/+2 permanentes.");
+        emitLog(state, "Grito de Guerra do Filho da Meia-Noite: +2/+2/+2, dura das 00h às 03h.");
       } else {
         emitLog(state, "Grito de Guerra do Filhote da Meia-Noite: fora da janela da meia-noite.");
       }
@@ -1274,7 +1275,7 @@ export function resolveBattlecry(
       const othersY = p.board.filter((x) => x !== m && x.race === "werewolf");
       for (const x of othersY) {
         x.def += amtY;
-        // +2 DEF base é permanente; o extra de meia-noite (+2) expira às 06h.
+        // +2 DEF base é permanente; o extra de meia-noite (+2) dura das 00h às 03h.
         if (amtY > 2) x.tempMidnightDef = (x.tempMidnightDef ?? 0) + (amtY - 2);
         state.events.push({ type: "statBuff", uid: x.uid, text: `+${amtY} DEF` });
       }
@@ -1944,7 +1945,7 @@ function useHeroPowerInternal(
     });
     emitLog(
       state,
-      `${capitalize(sideName(state, p))} ativou Emboscada Lunar em ${ally!.name}${midnightBonus ? " (+3 ATK até às 06h)" : ""}.`
+      `${capitalize(sideName(state, p))} ativou Emboscada Lunar em ${ally!.name}${midnightBonus ? " (+3 ATK, dura das 00h às 03h)" : ""}.`
     );
     return true;
   }

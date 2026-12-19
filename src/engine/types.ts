@@ -74,6 +74,7 @@ export interface MinionInstance {
   lunarAmbushDay?: number;
   lunarAmbushAtk?: number;
   tempMidnightDef?: number;
+  tempMidnightPlus?: { atk: number; def: number; hp: number };
 }
 
 export interface StructureState {

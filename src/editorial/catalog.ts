@@ -44,7 +44,7 @@ const CARD_DETAIL_OVERRIDES: Record<string, string> = {
   vs7: "Cause 1 de dano a um capanga inimigo e cure seu herói em 3.",
   vs8: "Sacrifique um aliado e compre 2 cartas.",
   vs9: "O próximo round será às 18h, noite.",
-  w3: "À meia-noite, ganhe +2/+2/+2 permanentes.",
+  w3: "À meia-noite, ganhe +2/+2/+2 — dura das 00h às 03h.",
   w5: "Sacrifique um orc aliado para herdar seu ATK e DEF; à meia-noite, herde o dobro.",
   w6: "Cause 6 de dano a todos os capangas inimigos; à meia-noite, 8.",
   w7: "À meia-noite, seus aliados ganham ataque duplo.",
@@ -160,7 +160,7 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
     crownArtSrc: "/previa/art/race-human.webp",
     badgeSrc: "/previa/art/race-human.webp",
     passiveTitle: "Disciplina da Legião",
-    passiveText: "Gritos de Guerra numéricos ganham +2 de dia e +1 à noite.",
+    passiveText: "Gritos de Guerra numéricos ganham +3 de dia; à noite, sem bônus.",
     fragName: "Fragmentos Humanos",
     unlockPhase: 1,
     artStatus: "Aprovada",
@@ -207,7 +207,7 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
     badgeSrc: "/previa/scenarios/scenario-vampire.webp",
     passiveTitle: "Ressonância Lunar & Desgaste Solar",
     passiveText:
-      "Aliado morto cura você pelo custo dele; de dia (06h–17:59), o desgaste solar causa 5 de dano no início do turno; à noite, o sol não queima.",
+      "Aliado morto cura você pelo custo dele; de dia (06h–17:59), o desgaste solar causa 6 de dano por rodada; à noite, recupera 2 de vida por rodada.",
     fragName: "Fragmentos Eterianos",
     unlockPhase: 2,
     artStatus: "Cenário provisório",
@@ -231,7 +231,7 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
     crownArtSrc: "/previa/scenarios/scenario-werewolf.webp",
     badgeSrc: "/previa/scenarios/scenario-werewolf.webp",
     passiveTitle: "Vigor da Noite Profunda",
-    passiveText: "À meia-noite, orcs aliados em campo ganham +3/+3/+3 temporário — até às 06h.",
+    passiveText: "À meia-noite, orcs aliados em campo ganham +3/+3/+3 temporário — dura das 00h às 03h.",
     fragName: "Fragmentos Orcs",
     unlockPhase: 3,
     artStatus: "Cenário provisório",
@@ -266,9 +266,9 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
 };
 
 const ETERIAN_PASSIVE_CANON =
-  "Aliado morto cura você pelo custo dele; de dia (06h–17:59), perde 5 de vida pelo desgaste solar no início do turno; à noite, o sol não queima.";
+  "Aliado morto cura você pelo custo dele; de dia (06h–17:59), perde 6 de vida pelo desgaste solar por rodada; à noite, recupera 2 de vida por rodada.";
 const ORC_PASSIVE_CANON =
-  "À meia-noite, orcs aliados em campo ganham +3/+3/+3 temporário — o bônus dura pelas rodadas das 00h e das 03h, até às 06h.";
+  "À meia-noite, orcs aliados em campo ganham +3/+3/+3 temporário — dura das 00h às 03h.";
 
 export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
   aldric: {
@@ -278,7 +278,7 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     legacyName: "Comandante Aldric",
     name: "Comandante Aldric",
     org: "Legião da Coroa",
-    passive: "Gritos de Guerra numéricos ganham +2 de dia e +1 à noite.",
+    passive: "Gritos de Guerra numéricos ganham +3 de dia; à noite, sem bônus.",
     powerName: "Eco de Guerra — 3 de elixir",
     powerText: "Reativa os Gritos de Guerra de todos os seus aliados em campo.",
     fullBodySrc: "/previa/heroes-full/aldric.webp",
@@ -303,7 +303,7 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     legacyName: "Inquisidora Helena",
     name: "Inquisidora Helena",
     org: "Conselho Solar",
-    passive: "Gritos de Guerra numéricos ganham +2 de dia e +1 à noite.",
+    passive: "Gritos de Guerra numéricos ganham +3 de dia; à noite, sem bônus.",
     powerName: "Veto de Guerra — 2 de elixir",
     powerText:
       "Bloqueia os Gritos de Guerra do oponente no próximo turno dele: os capangas dele entram em campo, mas os Gritos de Guerra não disparam.",
@@ -443,7 +443,7 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     passive: ORC_PASSIVE_CANON,
     powerName: "Emboscada da Noite — 2 de elixir",
     powerText:
-      "Dá Investida a um capanga aliado à escolha, sem limite de custo. Às 00h e 03h, ele também ganha +3 de ATK até às 06h.",
+      "Dá Investida a um capanga aliado à escolha, sem limite de custo. À meia-noite, ele também ganha +3 de ATK — dura das 00h às 03h.",
     fullBodySrc: "/assets/editorial/hero-luna.webp",
     thumbSrc: "/assets/editorial/hero-luna.webp",
     portraitSrc: "/assets/editorial/hero-luna.webp",
@@ -564,10 +564,10 @@ export const EDITORIAL_CLOCK_PERIODS: readonly EditorialClockPeriod[] = [
     hour: 0,
     label: "00H · MEIA-NOITE",
     shortLabel: "00h Meia-Noite",
-    phase: "Janela da Meia-Noite (00h–05:59)",
+    phase: "Janela da Meia-Noite (00h–03h)",
     isDay: false,
     ruleNote:
-      "Noite Profunda (00h–05:59): a resposta física etérica dos clãs Orcs em campo desperta (+3/+3/+3 temporário às 00h e às 03h até às 06h).",
+      "Noite Profunda (00h–03h): a resposta física etérica dos clãs Orcs em campo desperta (+3/+3/+3 temporário, dura das 00h às 03h).",
   },
 ];
 
@@ -614,7 +614,7 @@ export const EDITORIAL_TUTORIAL_PHASES: readonly EditorialTutorialPhase[] = [
     race: "werewolf",
     org: "Clãs da Noite Profunda · Terras Livres",
     title: "Orcs — A meia-noite",
-    focus: "Às 21h na fronteira: uso de Apressar a Noite e preparação para a janela da meia-noite (00h–05:59).",
+    focus: "Às 21h na fronteira: uso de Apressar a Noite e preparação para a janela da meia-noite (00h–03h).",
     statusLabel: "Fase 4 · Noite Profunda",
     rewardSummary: "Desbloqueia Ferrolume (Anões) + 10 invocações grátis anãs + 100 ouro",
   },
@@ -625,7 +625,7 @@ export const EDITORIAL_KEYWORDS_PATCH: Record<string, string> = {
     "Nos capangas, a DEF absorve o dano antes da Vida e se consome ao absorver — não regenera sozinha. Exemplo: capanga com DEF 2 e Vida 4 que sofre 5 de dano fica com DEF 0 e Vida 1.",
   Escudo:
     "Absorve dano de capangas e feitiços antes da vida do herói — inclusive o dano auto-infligido da Ruptura de Contenção.",
-  "Meia-Noite": "A meia-noite dos Orcs dura das 00h às 06h (rodadas das 00h e das 03h), sem acumular.",
+  "Meia-Noite": "A meia-noite dos Orcs dura das 00h às 03h, um turno, sem acumular.",
   Sacrifício: "Elimina um aliado em campo; em Eterianos, cura seu herói pelo custo dele.",
 };
 
@@ -702,7 +702,7 @@ export const EDITORIAL_TRADITIONS: readonly EditorialTraditionEntry[] = [
     canonId: "mag-ressonancia-cosmica",
     title: "Ressonância Cósmica",
     category: "Ciclo & Relógio 24h",
-    summary: "Base editorial para a alternância entre Dia (06h–17:59), Noite (18h–05:59) e Meia-Noite (00h–05:59) compartilhada na Arena.",
+    summary: "Base editorial para a alternância entre Dia (06h–17:59), Noite (18h–05:59) e Meia-Noite (00h–03h) compartilhada na Arena.",
   },
   {
     id: "cosmognosia",

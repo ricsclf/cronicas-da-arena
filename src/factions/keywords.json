@@ -7,8 +7,8 @@
   "Grito de Guerra": "Efeito dispara assim que o capanga entra em campo.",
   "Imunidade a Feitiços": "Nenhum feitiço afeta este capanga — nem dano, nem debuff, nem eliminação, nem qualquer outro efeito. Só grito de guerra e poder de herói o afetam.",
   "Investida": "Pode atacar no mesmo turno em que entra em campo.",
-  "Meia-Noite": "A meia-noite dos Lobisomens dura das 00h às 06h (rodadas das 00h e das 03h), sem acumular.",
-  "Passiva Humana": "Números em roxo vêm da passiva humana nos Gritos de Guerra: +2 de dia e +1 à noite.",
+  "Meia-Noite": "A meia-noite dos Orcs dura das 00h às 03h, um turno, sem acumular.",
+  "Passiva Humana": "Números em roxo vêm da passiva humana nos Gritos de Guerra: +3 de dia; à noite, sem bônus.",
   "Provocação": "Inimigos precisam atacar este capanga antes dos outros aliados.",
   "Sacrifício": "Elimina um aliado em campo; em Vampiros, cura seu herói pelo custo dele."
 }
