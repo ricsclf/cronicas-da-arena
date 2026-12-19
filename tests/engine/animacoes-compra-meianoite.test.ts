@@ -18,20 +18,20 @@ describe("Compra +1 e buff de meia-noite", () => {
     expect(st.player.hand.length).toBe(before - 1 + 5);
   });
 
-  it("Filho da Meia-Noite é 3/2/2 e o +2/+2/+2 dura das 00h às 03h", () => {
+  it("Filho da Meia-Noite é 5/2/2 e o +2/+2/+2 dura das 00h às 03h (modelo novo 2026-12-19)", () => {
     const rng = createSeededRng(7);
     const st = createGame({ playerRace: "werewolf", aiRace: "human", rng });
     st.hour = 0;
     st.player.elixir = 99;
     st.player.hand = [{ ...CARDS_BY_ID.w3 }];
-    expect(CARDS_BY_ID.w3.atk).toBe(3);
+    expect(CARDS_BY_ID.w3.atk).toBe(5);
     playCard(st, "player", 0, undefined, { rng, autoPickTargets: true });
     const m = st.player.board[0];
     const atkMidnight = m.atk;
     advanceClock(st); // 00h -> 03h: janela fecha
     expect(st.hour).toBe(3);
-    // Passiva da raça (+3) e grito (+2) saem: volta ao corpo 3.
-    expect(m.atk).toBe(3);
+    // Passiva da raça (+3) e grito (+2) saem: volta ao corpo 5.
+    expect(m.atk).toBe(5);
     expect(atkMidnight).toBeGreaterThan(m.atk);
   });
 

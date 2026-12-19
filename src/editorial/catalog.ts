@@ -34,7 +34,7 @@ const CARD_DETAIL_OVERRIDES: Record<string, string> = {
   v11: "Sacrifique seus outros aliados e herde o ATK, a DEF e a Vida atuais de cada um.",
   v12: "Passiva: todo dano que seu herói sofrer, o herói inimigo sofre igual.",
   v14: "Passiva: sempre que um aliado morrer, ganhe +1 de ATK.",
-  v15: "Destrua um capanga inimigo de ATK 3 ou menos; à noite, compre 2 cartas.",
+  v15: "Destrua um capanga inimigo de ATK 3 ou menos; à noite, compre 1 carta.",
   v17: "Roube 5 de vida do herói inimigo.",
   v18: "Ao morrer, invoque um Servo do Véu 3/1/1 no lugar dele.",
   vs2: "Cause 3 de dano a todos os capangas e aos dois heróis.",

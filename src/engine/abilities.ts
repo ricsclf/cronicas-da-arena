@@ -1036,7 +1036,7 @@ export function resolveBattlecry(
       break;
     case "frontierScout":
       if (p.hand.length < foe.hand.length) {
-        drawCard(state, p, false, rng);
+        // Modelo novo (Ricardo, 2026-12-19): capanga compra só 1 carta.
         const cB = drawCard(state, p, false, rng);
         emitLog(state, `Batedor de Fronteira: comprou ${cB ? cB.name : "fadiga"}.`);
       } else {
@@ -1197,9 +1197,9 @@ export function resolveBattlecry(
       break;
     case "nightReaper": {
       if (!isDaytime(state.hour)) {
+        // Modelo novo (Ricardo, 2026-12-19): capanga compra só 1 carta.
         drawCard(state, p, false, rng);
-        drawCard(state, p, false, rng);
-        emitLog(state, `Ceifador da Noite (${padHour(state.hour)}): comprou 2 cartas.`);
+        emitLog(state, `Ceifador da Noite (${padHour(state.hour)}): comprou 1 carta.`);
       }
       const eligR = foe.board.filter((x) => x.hp > 0 && x.atk <= 3);
       if (!eligR.length) {
@@ -1226,8 +1226,9 @@ export function resolveBattlecry(
       break;
     }
     case "plagueBaron": {
+      // Modelo novo (Ricardo, 2026-12-19): capanga compra só 1 carta.
       let gotB = 0;
-      for (let iB = 0; iB < 3; iB++) {
+      for (let iB = 0; iB < 1; iB++) {
         if (drawCard(state, p, false, rng)) gotB++;
         if (state.over) break;
       }
@@ -1310,7 +1311,8 @@ export function resolveBattlecry(
       break;
     }
     case "ancestralWolf": {
-      const wantA = isMidnightWindow(state) ? 5 : 4;
+      // Modelo novo (Ricardo, 2026-12-19): capanga compra só 1 carta.
+      const wantA = 1;
       let gotA = 0;
       for (let iA = 0; iA < wantA; iA++) {
         if (drawCard(state, p, false, rng)) gotA++;
@@ -1331,7 +1333,7 @@ export function resolveBattlecry(
         emitLog(state, "Mineiro Veterano: nenhuma estrutura em campo.");
         break;
       }
-      drawCard(state, p, false, rng);
+      // Modelo novo (Ricardo, 2026-12-19): capanga compra só 1 carta.
       drawCard(state, p, false, rng);
       break;
     case "structBonusDmg":
@@ -1476,8 +1478,8 @@ export function resolveSpell(
   const rng = opts.rng ?? Math.random;
   switch (card.spell) {
     case "swapGain": {
+      // Modelo novo (Ricardo, 2026-12-19): cantrip custo 0 compra só 1 carta.
       p.elixir += 1;
-      drawCard(state, p, false, rng);
       const c = drawCard(state, p, false, rng);
       emitLog(state, `+1 elixir e compra: ${c ? c.name : "fadiga"}.`);
       break;

@@ -38,7 +38,7 @@ describe("tutorial fase 1 roteirizado", () => {
     };
 
     // Turno 1: elixir + carta custo 1 marcada
-    expect(st.player.hand.map((c) => c.id)).toEqual(["e1", "es1", "e10", "es3", "e2"]);
+    expect(st.player.hand.map((c) => c.id)).toEqual(["e1", "es1", "e4", "es3", "e2"]);
     expect(coach().message).toContain("contagem de elixir");
     expect(coach().highlightCardId).toBe("e1");
     play("e1");
@@ -55,22 +55,22 @@ describe("tutorial fase 1 roteirizado", () => {
     const elixirAntes = st.player.elixir;
     play("es1");
     expect(st.player.elixir).toBe(elixirAntes + 1);
-    expect(coach().highlightCardId).toBe("e10");
-    play("e10");
+    expect(coach().highlightCardId).toBe("e4");
+    play("e4");
 
-    // Fase de ataques: e1 (turno anterior) pronto, e10 (nesta rodada) não
+    // Fase de ataques: e1 (turno anterior) pronto, e4 (nesta rodada) não
     startAttackPhase(st, "player");
     expect(coach(true).message).toContain("borda dourada");
     const e1 = st.player.board.find((m) => m.defId === "e1")!;
-    const e10 = st.player.board.find((m) => m.defId === "e10")!;
+    const e10 = st.player.board.find((m) => m.defId === "e4")!;
     expect(e1.canAttack).toBe(true);
     expect(e10.canAttack).toBe(false);
-    const h4 = st.ai.board[0]; // Capitão da Guarda 4/3/6
+    const h4 = st.ai.board[0]; // Capitão da Guarda 5/8/7 (modelo novo)
     expect(performAttack(st, "player", e1.uid, { type: "minion", minionUid: h4.uid })).toBe(true);
     // ATK 3 não zerou DEF+Vida; contra-ataque matou o fraco
-    expect(h4.def).toBe(0); // ATK 3 do Batedor só zerou a DEF 3 (escudo)
-    expect(h4.hp).toBe(6);
-    expect(st.player.board.map((m) => m.defId)).toEqual(["e10"]);
+    expect(h4.def).toBe(5); // ATK 3 do Batedor só tirou 3 da DEF 8 (escudo)
+    expect(h4.hp).toBe(7);
+    expect(st.player.board.map((m) => m.defId)).toEqual(["e4"]);
     resolveAttackPhase(st, "player");
     endTurn(st, "player");
     startTurn(st, "ai");

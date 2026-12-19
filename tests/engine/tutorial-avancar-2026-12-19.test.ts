@@ -5,18 +5,18 @@ import { CARDS_BY_ID } from "../../src/factions/index";
 
 describe("tutorial Avançar + perfurante área +1 (Ricardo, 2026-12-19)", () => {
   it("humanos: 'Viu o grito' nunca antes do Capitão, só depois de jogar", () => {
-    const base = { phase: 2 as const, aiThinking: false, boardEmpty: false, hour: 9, playerBoard: 2, enemyBoard: 1, elixir: 3, heroPowerUsed: false };
+    const base = { phase: 2 as const, aiThinking: false, boardEmpty: false, hour: 15, playerBoard: 2, enemyBoard: 1, elixir: 4, heroPowerUsed: false };
     // Fases de ataque dos turnos 1 e 2 (antes do Capitão): sem a mensagem.
     for (const pt of [1, 2, 3]) {
       const step = tutorialCoachStep({ ...base, attackPhase: true, playerTurns: pt, handIds: ["h5"], playerBoardIds: ["h1", "h2"] });
       expect(step.message).not.toContain("Viu o grito");
     }
-    // Turno 3 ainda com o Capitão na mão: pede pra jogar, sem "Viu".
-    const before = tutorialCoachStep({ ...base, attackPhase: false, playerTurns: 3, handIds: ["h5"], playerBoardIds: ["h1", "h2"] });
+    // Turno 4 ainda com o Capitão na mão (custo 4, modelo novo): pede pra jogar, sem "Viu".
+    const before = tutorialCoachStep({ ...base, attackPhase: false, playerTurns: 4, handIds: ["h5"], playerBoardIds: ["h1", "h2"] });
     expect(before.message).toContain("jogue o Capitão da Guarda");
     expect(before.message).not.toContain("Viu o grito");
     // Depois de jogar (Capitão em campo): aí sim, com Encerrar no Avançar.
-    const after = tutorialCoachStep({ ...base, attackPhase: false, playerTurns: 3, handIds: [], playerBoardIds: ["h1", "h2", "h5"] });
+    const after = tutorialCoachStep({ ...base, attackPhase: false, playerTurns: 4, handIds: [], playerBoardIds: ["h1", "h2", "h5"] });
     expect(after.message).toContain("Viu o grito do Capitão");
     expect(after.followUp?.message).toContain("Encerrar turno");
   });
