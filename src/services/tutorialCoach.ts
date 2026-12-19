@@ -13,6 +13,7 @@ export interface TutorialCoachInput {
   playerBoard?: number;
   enemyBoard?: number;
   handIds?: string[];
+  playerBoardIds?: string[];
   elixir?: number;
   heroPowerUsed?: boolean;
   hasStructure?: boolean;
@@ -25,6 +26,8 @@ export interface TutorialCoachStep {
   highlightCardId?: string;
   /** Circula um elemento da tela só nesta mensagem; na próxima, apaga. */
   highlightTarget?: "elixir" | "clock";
+  /** Segunda mensagem da mesma etapa: só aparece ao apertar Avançar. */
+  followUp?: TutorialCoachStep;
 }
 
 export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep {
@@ -39,7 +42,7 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
     case 2: { // Humanos: custo 1 → Soldado Veterano → Capitão da Guarda (grito)
       const pt = input.playerTurns ?? turn;
       if (input.attackPhase)
-        return { message: pt <= 3 ? "Viu o grito do Capitão? Seus outros capangas ganharam DEF na hora. Agora ataque: selecione quem ataca e depois o alvo." : "Agora ataque com seus capangas e termine o serviço. Vença zerando a Vida do herói inimigo." };
+        return { message: "Agora ataque com seus capangas: selecione quem ataca e depois o alvo. Vença zerando a Vida do herói inimigo." };
       if (pt <= 1 && mine === 0)
         return { message: "Agora você joga com os Humanos. A especialidade deles é o grito de guerra: um efeito que acontece na hora que o capanga entra em campo. Primeiro jogue a carta marcada, ela custa 1 de elixir.", highlightCardId: "h1" };
       if (pt <= 1)
@@ -50,8 +53,13 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
         return { message: "Aperte Encerrar turno. No próximo turno você terá 3 de elixir para o Capitão da Guarda." };
       if (pt === 3 && has("h5"))
         return { message: "Agora jogue o Capitão da Guarda marcado: o grito dele acontece na hora que ele entra e dá +2 de DEF aos outros aliados — de dia, a passiva humana soma +3, então são +5 de DEF no total.", highlightCardId: "h5" };
+      if (pt === 3 && (input.playerBoardIds ?? []).includes("h5"))
+        return {
+          message: "Viu o grito do Capitão? Seus outros capangas ganharam DEF na hora.",
+          followUp: { message: "Aperte Encerrar turno para entrar na fase de ataques com a DEF extra do grito." },
+        };
       if (pt === 3)
-        return { message: "Aperte Encerrar turno para entrar na fase de ataques com a DEF extra do grito." };
+        return { message: "Aperte Encerrar turno para entrar na fase de ataques." };
       if (!input.heroPowerUsed && (input.elixir ?? 0) >= 3)
         return { message: "Habilidade do herói: Aldric tem Eco de Guerra, custa 3 de elixir e reativa os gritos de guerra dos aliados em campo. Clique no seu herói e ative o poder!" };
       if (foes >= 2 && has("h6"))
@@ -160,8 +168,11 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
       if (pt === 3 && foes >= 3 && has("es3"))
         return {
           message:
-            "Viu? Seu capanga fraco morreu, pois o ATK dele não conseguiu reduzir a DEF inimiga e a Vida a zero: a DEF serve como um escudo extra antes de tirar a Vida, então o capanga forte inimigo contra-atacou e reduziu a Vida dele a 0. Uau, o adversário jogou vários capangas fracos! Use o feitiço marcado para matar todos eles de uma vez.",
-          highlightCardId: "es3",
+            "Viu? Seu capanga fraco morreu, pois o ATK dele não conseguiu reduzir a DEF inimiga e a Vida a zero: a DEF serve como um escudo extra antes de tirar a Vida, então o capanga forte inimigo contra-atacou e reduziu a Vida dele a 0.",
+          followUp: {
+            message: "Uau, o adversário jogou vários capangas fracos! Use o feitiço marcado para matar todos eles de uma vez.",
+            highlightCardId: "es3",
+          },
         };
       if (!input.heroPowerUsed && (input.elixir ?? 0) >= 3)
         return { message: "Habilidade do herói: Sylvaris tem Visão da Floresta, custa 3 de elixir e você compra 2 cartas. Clique na sua heroína e ative o poder!" };

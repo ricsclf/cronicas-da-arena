@@ -37,7 +37,7 @@ describe("pacote 2026-12-19 (Ricardo)", () => {
 
   it("tutorial 2: custo 1 → Soldado Veterano → Capitão da Guarda (grito)", () => {
     const st = createGame({ playerRace: "human", tutorialPhase: 2 });
-    const coach = (attackPhase = false) => tutorialCoachStep({ phase: 2, aiThinking: false, attackPhase, boardEmpty: st.player.board.length === 0, hour: st.hour, playerTurns: st.player.turnsTaken, playerBoard: st.player.board.length, enemyBoard: st.ai.board.length, handIds: st.player.hand.map((c) => c.id), elixir: st.player.elixir, heroPowerUsed: st.player.heroPowerUsed });
+    const coach = (attackPhase = false) => tutorialCoachStep({ phase: 2, aiThinking: false, attackPhase, boardEmpty: st.player.board.length === 0, hour: st.hour, playerTurns: st.player.turnsTaken, playerBoard: st.player.board.length, enemyBoard: st.ai.board.length, handIds: st.player.hand.map((c) => c.id), playerBoardIds: st.player.board.map((m) => m.defId), elixir: st.player.elixir, heroPowerUsed: st.player.heroPowerUsed });
     const play = (id: string) => { const i = st.player.hand.findIndex((c) => c.id === id); expect(i).toBeGreaterThanOrEqual(0); expect(playCard(st, "player", i)).toBe(true); };
     expect(st.player.hand.map((c) => c.id)).toEqual(["h1", "h2", "h5", "h6", "h1"]);
     expect(coach().highlightCardId).toBe("h1");
@@ -54,8 +54,10 @@ describe("pacote 2026-12-19 (Ricardo)", () => {
     // Grito de dia: +2 base +3 passiva humana = +5 DEF nos outros aliados.
     const others = st.player.board.filter((m) => m.defId !== "h5");
     others.forEach((m, i) => expect(m.def).toBe(defBefore[i] + 5));
+    expect(coach().message).toContain("Viu o grito do Capitão");
+    expect(coach().followUp?.message).toContain("Encerrar turno");
     startAttackPhase(st, "player");
-    expect(coach(true).message).toContain("grito do Capitão");
+    expect(coach(true).message).not.toContain("Viu o grito");
   });
 
   it("tutorial 3 começa pelo relógio; cada fase ensina o poder do herói", () => {

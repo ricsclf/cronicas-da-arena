@@ -85,11 +85,11 @@ describe("lista 2026-12-19 (Ricardo)", () => {
 
   it("feitiços perfurantes: nomes, custos por raça, pool/deck/gacha", () => {
     const expected: Record<string, [string, number, string]> = {
-      hs11: ["Lança da Coroa", 4, "piercingSingle"], hs12: ["Saraivada da Coroa", 5, "piercingAoe"],
-      es11: ["Flecha Perfurante", 5, "piercingSingle"], es12: ["Chuva de Flechas Perfurantes", 4, "piercingAoe"],
-      ws11: ["Presa Perfurante", 5, "piercingSingle"], ws12: ["Garras do Clã", 5, "piercingAoe"],
-      vs11: ["Lâmina Etérea", 4, "piercingSingle"], vs12: ["Estilhaços Etéreos", 4, "piercingAoe"],
-      ds11: ["Projétil Rúnico", 5, "piercingSingle"], ds12: ["Saraivada Rúnica", 6, "piercingAoe"],
+      hs11: ["Lança da Coroa", 4, "piercingSingle"], hs12: ["Saraivada da Coroa", 6, "piercingAoe"],
+      es11: ["Flecha Perfurante", 5, "piercingSingle"], es12: ["Chuva de Flechas Perfurantes", 5, "piercingAoe"],
+      ws11: ["Presa Perfurante", 5, "piercingSingle"], ws12: ["Garras do Clã", 6, "piercingAoe"],
+      vs11: ["Lâmina Etérea", 4, "piercingSingle"], vs12: ["Estilhaços Etéreos", 5, "piercingAoe"],
+      ds11: ["Projétil Rúnico", 5, "piercingSingle"], ds12: ["Saraivada Rúnica", 7, "piercingAoe"],
     };
     for (const [id, [name, cost, spell]] of Object.entries(expected)) {
       const c = CARDS_BY_ID[id];

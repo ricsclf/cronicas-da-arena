@@ -158,6 +158,10 @@ export function BattleScreen() {
   // Carta da mão aberta em preview: clique NUNCA joga direto, só confirmação.
   const [handPreview, setHandPreview] = useState<{ index: number; cardId: string } | null>(null);
   const [heroPowerPreview, setHeroPowerPreview] = useState(false);
+  // Tutorial (Ricardo, 2026-12-19): cada etapa exige apertar Avançar.
+  const [tutorialAcked, setTutorialAcked] = useState<string | null>(null);
+  const [tutorialFollowUp, setTutorialFollowUp] = useState(false);
+  const [tutorialSeenKey, setTutorialSeenKey] = useState<string | null>(null);
   const clockRef = useRef<HTMLDivElement | null>(null);
 
   function inspectMinion(m: MinionInstance) {
@@ -286,6 +290,7 @@ export function BattleScreen() {
         playerBoard: state.player.board.length,
         enemyBoard: state.ai.board.length,
         handIds: state.player.hand.map((c) => c.id),
+        playerBoardIds: state.player.board.map((m) => m.defId),
         elixir: state.player.elixir,
         heroPowerUsed: state.player.heroPowerUsed,
         hasStructure: Boolean(state.player.structure),
@@ -294,9 +299,21 @@ export function BattleScreen() {
         structureMaxDurability: state.player.structure?.maxDurability,
       })
     : null;
-  const tutorialCoach = tutorialStep?.message ?? null;
-  const tutorialHighlightId = tutorialStep?.highlightCardId ?? null;
-  const tutorialHighlightTarget = tutorialStep?.highlightTarget ?? null;
+  const tutorialKey = tutorialStep ? `${state.tutorialPhase}:${tutorialStep.message}` : null;
+  if (tutorialKey !== tutorialSeenKey) {
+    setTutorialSeenKey(tutorialKey);
+    setTutorialFollowUp(false);
+    setTutorialAcked(null);
+  }
+  const tutorialDisplayed = tutorialFollowUp && tutorialStep?.followUp ? tutorialStep.followUp : tutorialStep;
+  const tutorialCoach = tutorialDisplayed && tutorialAcked !== tutorialDisplayed.message ? tutorialDisplayed.message : null;
+  const tutorialHighlightId = tutorialDisplayed?.highlightCardId ?? null;
+  const tutorialHighlightTarget = tutorialCoach ? tutorialDisplayed?.highlightTarget ?? null : null;
+  const advanceTutorial = () => {
+    if (!tutorialStep || !tutorialDisplayed) return;
+    if (!tutorialFollowUp && tutorialStep.followUp) setTutorialFollowUp(true);
+    else setTutorialAcked(tutorialDisplayed.message);
+  };
   const enemyHeroFx = battle.floatingFx.filter((f) => f.target === "enemy-hero");
   const playerHeroFx = battle.floatingFx.filter((f) => f.target === "player-hero");
 
@@ -432,8 +449,13 @@ export function BattleScreen() {
           </div>
         )}
         {(tutorialCoach || contextualPrompt) && (
-          <div className="g5c-battle-banner" role="status" style={{ pointerEvents: "none" }}>
+          <div className="g5c-battle-banner" role="status" style={{ pointerEvents: tutorialCoach ? "auto" : "none" }}>
             <span>{tutorialCoach ?? contextualPrompt}</span>
+            {tutorialCoach && (
+              <Button size="sm" onClick={advanceTutorial} data-testid="tutorial-advance">
+                Avançar
+              </Button>
+            )}
             {(battle.selectedAttackerUid !== null || battle.heroPowerTargeting) && (
               <Button size="sm" variant="ghost" onClick={() => battleController.cancelSelection()}>
                 Cancelar

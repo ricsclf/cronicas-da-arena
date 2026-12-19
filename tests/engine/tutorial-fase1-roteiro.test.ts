@@ -81,7 +81,9 @@ describe("tutorial fase 1 roteirizado", () => {
     expect(st.player.turnsTaken).toBe(3);
     expect(coach().message).toContain("DEF serve como um escudo");
     expect(coach().message).toContain("contra-atacou");
-    expect(coach().highlightCardId).toBe("es3");
+    expect(coach().message).not.toContain("vários capangas fracos");
+    expect(coach().followUp?.message).toContain("vários capangas fracos");
+    expect(coach().followUp?.highlightCardId).toBe("es3");
     expect(st.player.elixir).toBeGreaterThanOrEqual(5);
     play("es3");
     expect(st.ai.board.filter((m) => m.defId === "h1")).toHaveLength(0);

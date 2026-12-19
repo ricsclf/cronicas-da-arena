@@ -359,7 +359,7 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-es3.webp",
-    "cost": 4,
+    "cost": 5,
     "id": "es12",
     "kind": "spell",
     "name": "Chuva de Flechas Perfurantes",

@@ -361,7 +361,7 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-ws2.webp",
-    "cost": 5,
+    "cost": 6,
     "id": "ws12",
     "kind": "spell",
     "name": "Garras do Clã",
