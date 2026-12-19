@@ -253,8 +253,8 @@
 }
 
 .g5c-unit.can-attack {
-  border-color: #6ce09d;
-  box-shadow: 0 0 14px rgba(88, 200, 138, 0.36);
+  border: 3px solid #ffd75e;
+  box-shadow: 0 0 18px rgba(255, 215, 94, 0.85);
 }
 
 .g5c-unit.is-selected {

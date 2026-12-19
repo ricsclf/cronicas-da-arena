@@ -9,6 +9,7 @@ export interface TutorialCoachInput {
   boardEmpty: boolean;
   hour: number;
   turnCount?: number;
+  playerTurns?: number;
   playerBoard?: number;
   enemyBoard?: number;
   handIds?: string[];
@@ -93,44 +94,47 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
           highlightCardId: "ws4",
         };
       return { message: "Parabéns! Você completou o tutorial. Agora é com você, comandante!" };
-    default: // Fase 1 Elfos: básico
+    default: { // Fase 1 Elfos: roteiro do Ricardo (2026-12-19), carta marcada em cada passo
+      const pt = input.playerTurns ?? turn;
       if (input.attackPhase)
         return {
           message:
-            turn <= 2
-              ? "Fase de ataques: capanga jogado neste turno ainda não ataca, mas o do turno anterior já pode. Selecione quem ataca e depois o alvo. Vença zerando a Vida do herói inimigo."
-              : "Selecione quem ataca e depois o alvo. Vença zerando a Vida do herói inimigo.",
+            pt <= 2
+              ? "Fase de ataques: capanga jogado nesta rodada ainda não pode atacar, mas o do turno anterior já pode — ele está com a borda dourada. Selecione o Batedor e depois o capanga poderoso inimigo."
+              : "Fase de ataques: capanga com borda dourada pode atacar. Selecione quem ataca e depois o alvo. Vença zerando a Vida do herói inimigo.",
         };
-      if (turn <= 1 && mine === 0)
+      if (pt <= 1 && mine === 0)
         return {
           message:
-            "Olá! Nesse tutorial você aprende o básico: jogar cartas, como elas interagem e a contagem de elixir. Aqui fica seu elixir: você joga cartas até o valor que tem, e ele aumenta a cada turno. Jogue a carta marcada — ela custa 1.",
+            "Olá! Nesse tutorial vou te ensinar o básico do jogo: jogar as cartas, como elas interagem e a contagem de elixir. Aqui é onde fica seu elixir: você pode jogar as cartas de acordo com o elixir que tem, e ele aumenta a cada turno. Jogue a carta marcada, pois ela custa 1 de elixir.",
           highlightCardId: "e1",
         };
-      if (turn <= 1)
-        return { message: "Muito bem! Agora aperte Encerrar turno e deixe o adversário jogar." };
-      if (turn === 2 && foes > 0 && has("es1"))
+      if (pt <= 1)
+        return { message: "Muito bem! Agora aperte Encerrar turno para o adversário jogar." };
+      if (pt === 2 && has("es1") && has("e10"))
         return {
           message:
-            "Oh não, ele jogou um capanga poderoso! Use o feitiço marcado para ganhar +1 de elixir e jogar um capanga ainda mais forte.",
+            "Oh não! O adversário jogou um capanga poderoso! Use o feitiço marcado para ganhar +1 de elixir e conseguir jogar um capanga ainda mais poderoso.",
           highlightCardId: "es1",
         };
-      if (turn === 2)
+      if (pt === 2 && has("e10"))
         return {
-          message: "Jogue seu capanga mais forte e aperte Encerrar turno para atacar.",
-          highlightCardId: has("e2") ? "e2" : undefined,
+          message: "Muito bem! Agora jogue o capanga marcado e aperte Encerrar turno.",
+          highlightCardId: "e10",
         };
-      if (turn === 3 && mine === 0)
+      if (pt === 2)
+        return { message: "Aperte Encerrar turno para entrar na fase de ataques." };
+      if (pt === 3 && foes >= 3 && has("es3"))
         return {
           message:
-            "Viu? Seu capanga fraco morreu: o ATK dele não zerou a DEF e a Vida do inimigo. A DEF é um escudo antes da Vida — como o inimigo sobreviveu, ele contra-atacou e zerou a Vida do seu. Passe o turno.",
-        };
-      if (foes >= 2 && has("es3"))
-        return {
-          message: "Uau, ele jogou vários capangas fracos! Use o feitiço de dano em área marcado para matar todos de uma vez.",
+            "Viu? Seu capanga fraco morreu, pois o ATK dele não conseguiu reduzir a DEF inimiga e a Vida a zero: a DEF serve como um escudo extra antes de tirar a Vida, então o capanga forte inimigo contra-atacou e reduziu a Vida dele a 0. Uau, o adversário jogou vários capangas fracos! Use o feitiço marcado para matar todos eles de uma vez.",
           highlightCardId: "es3",
         };
-      return { message: "Parabéns! Você já sabe o básico — termine a partida sozinho!" };
+      return {
+        message:
+          "Parabéns! Agora você já está pronto para terminar essa partida sozinho. Vença zerando a Vida do herói inimigo!",
+      };
+    }
   }
 }
 

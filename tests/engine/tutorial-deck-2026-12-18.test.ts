@@ -8,8 +8,8 @@ const base = { aiThinking: false, attackPhase: false, boardEmpty: true, hour: 6 
 describe("tutorial por fase (Ricardo, 2026-12-18)", () => {
   it("elfos explicam elixir, ATK/DEF/VIDA e como vencer", () => {
     expect(tutorialCoachMessage({ ...base, phase: 1 })).toContain("elixir");
-    expect(tutorialCoachMessage({ ...base, phase: 1, turnCount: 3, playerBoard: 0 })).toContain("DEF é um escudo antes da Vida");
-    expect(tutorialCoachMessage({ ...base, phase: 1, attackPhase: true })).toContain("zerando a Vida do herói");
+    expect(tutorialCoachMessage({ ...base, phase: 1, playerTurns: 3, playerBoard: 1, enemyBoard: 4, handIds: ["es3"] })).toContain("DEF serve como um escudo");
+    expect(tutorialCoachMessage({ ...base, phase: 1, attackPhase: true, playerTurns: 4 })).toContain("zerando a Vida do herói");
   });
   it("humanos introduzem grito de guerra", () => {
     expect(tutorialCoachMessage({ ...base, phase: 2 })).toContain("grito de guerra");

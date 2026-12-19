@@ -434,6 +434,34 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
   const diff = gameDifficulty(state);
   emitLog(state, `— Turno da IA (${raceName(ai.race)}) · Dia ${state.day}, ${padHour(state.hour)} —`);
 
+  // Tutorial fase 1 roteirizado (Ricardo, 2026-12-19): 1º turno o capanga
+  // poderoso (h4); depois do contra-ataque, vários capangas fracos (h1×3)
+  // para a lição do feitiço em área. Sem ataques da IA nesses dois turnos.
+  if (state.tutorialPhase === 1 && ai.turnsTaken <= 2) {
+    const play = (id: string) => {
+      const i = ai.hand.findIndex((c) => c.id === id);
+      if (i >= 0 && playCard(state, "ai", i, undefined, execOpts)) actions.push({ kind: "play", detail: id });
+    };
+    if (ai.board.length === 0) {
+      play("h4");
+    } else if (ai.hand.some((c) => c.id === "h1")) {
+      ai.elixir = Math.max(ai.elixir, 3);
+      play("h1"); play("h1"); play("h1");
+      for (const m of ai.board) m.canAttack = false; // segura o ataque: cena da lição
+    }
+    if (state.over) return actions;
+    startAttackPhase(state, "ai", execOpts);
+    resolveAttackPhase(state, "ai", execOpts);
+    if (state.over) return actions;
+    endTurn(state, "ai");
+    actions.push({ kind: "endTurn", detail: "ai" });
+    if (state.over) return actions;
+    startTurn(state, "player", execOpts);
+    actions.push({ kind: "startPlayerTurn", detail: `${state.day}:${padHour(state.hour)}` });
+    emitLog(state, `— Seu turno · Dia ${state.day}, ${padHour(state.hour)} —`);
+    return actions;
+  }
+
   const tryPower = (label: string) => {
     try {
       if (useHeroPower(state, ai, undefined, execOpts)) {
