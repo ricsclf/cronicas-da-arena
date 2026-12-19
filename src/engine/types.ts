@@ -138,6 +138,7 @@ export interface PlayerState {
 
 export type PendingTargetAction =
   | "archerShot"
+  | "smithShot"
   | "leafBounce"
   | "dawnShot"
   | "chronicleBlast"

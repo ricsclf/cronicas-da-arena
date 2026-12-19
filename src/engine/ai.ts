@@ -443,7 +443,7 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
       if (i >= 0 && playCard(state, "ai", i, undefined, execOpts)) actions.push({ kind: "play", detail: id });
     };
     if (ai.board.length === 0) {
-      play("h4");
+      play("h5");
     } else if (ai.hand.some((c) => c.id === "h1")) {
       ai.elixir = Math.max(ai.elixir, 3);
       play("h1"); play("h1"); play("h1");

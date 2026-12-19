@@ -1,0 +1,73 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { createGame, endTurn, playCard, resolveAttackPhase, runAiTurn, startAttackPhase, startTurn } from "@engine/index";
+import { CARDS_BY_ID } from "../../src/factions/index";
+import { tutorialCoachStep } from "../../src/services/tutorialCoach";
+
+function minion(uid: number, atk: number, hp: number, extra: Record<string, unknown> = {}) {
+  return { uid, defId: "e1", name: `Capanga ${uid}`, race: "elf" as const, cost: 1, atk, def: 0, hp, maxHp: hp, baseAtk: atk, baseDef: 0, baseHp: hp, isSoul: false, taunt: false, counter: false, spellImmune: false, shieldNext: false, painMirror: false, generator: false, infiltratorTurns: 0, angelGuard: false, feedsOnDeath: false, deathSummon: null, oracleWatch: false, titanWard: false, structKeeper: false, structRepairEnd: false, tempTurn: null, canAttack: true, playedTurnStamp: 0, deathGain: false, deathWatchTurn: 0, diesAtEndOfTurn: false, isAlpha: false, doubleAttack: false, usedExtraAttack: false, tempDouble: null, lastMidnightDay: 0, moonBuffed: false, tempMoon: null, ...extra };
+}
+
+describe("pacote 2026-12-19 (Ricardo)", () => {
+  it("Campeão Justiceiro: custo 4, corpo 4/4/6, grito 3 em área (teto custo-1)", () => {
+    const c = CARDS_BY_ID.h6;
+    expect([c.cost, c.atk, c.def, c.hp]).toEqual([4, 4, 4, 6]);
+    expect(c.text).toContain("3 de dano");
+    const st = createGame({ playerRace: "human", aiRace: "elf" });
+    st.hour = 21; // noite: sem bônus da passiva humana
+    st.player.elixir = 99;
+    st.player.hand = [{ ...c }];
+    st.ai.board.push(minion(901, 1, 20) as never);
+    expect(playCard(st, "player", 0)).toBe(true);
+    expect(st.ai.board[0].hp).toBe(17);
+  });
+
+  it("ataques automáticos sequenciais 4x2: 1º no 1º, 2º no 2º, resto no herói", () => {
+    const st = createGame({ playerRace: "elf", aiRace: "human" });
+    st.player.board = [minion(1, 5, 20), minion(2, 5, 20), minion(3, 4, 20), minion(4, 4, 20)] as never;
+    st.ai.board = [minion(11, 0, 5), minion(12, 0, 5)] as never;
+    const hp = st.ai.hp;
+    startAttackPhase(st, "player");
+    resolveAttackPhase(st, "player");
+    expect(st.ai.board).toHaveLength(0);
+    expect(st.ai.hp).toBe(hp - 8);
+    const attacks = st.events.filter((e) => e.type === "attack" && !e.counter);
+    expect(attacks.map((e) => (e as { targetUid: number | null }).targetUid)).toEqual([11, 12, null, null]);
+  });
+
+  it("tutorial 2: barato em campo primeiro, Arauto depois com elixir e Investida", () => {
+    const st = createGame({ playerRace: "human", tutorialPhase: 2 });
+    const coach = (attackPhase = false) => tutorialCoachStep({ phase: 2, aiThinking: false, attackPhase, boardEmpty: st.player.board.length === 0, hour: st.hour, playerTurns: st.player.turnsTaken, playerBoard: st.player.board.length, enemyBoard: st.ai.board.length, handIds: st.player.hand.map((c) => c.id), elixir: st.player.elixir, heroPowerUsed: st.player.heroPowerUsed });
+    const play = (id: string) => { const i = st.player.hand.findIndex((c) => c.id === id); expect(i).toBeGreaterThanOrEqual(0); expect(playCard(st, "player", i)).toBe(true); };
+    expect(st.player.hand.map((c) => c.id)).toEqual(["h1", "h2", "h1", "h3", "h5"]);
+    expect(coach().highlightCardId).toBe("h1");
+    play("h1"); endTurn(st, "player"); startTurn(st, "ai"); runAiTurn(st);
+    expect(coach().highlightCardId).toBe("h2");
+    play("h2"); endTurn(st, "player"); startTurn(st, "ai"); runAiTurn(st);
+    expect(st.player.elixir).toBeGreaterThanOrEqual(3);
+    expect(coach().highlightCardId).toBe("h1");
+    play("h1");
+    expect(coach().highlightCardId).toBe("h3");
+    play("h3");
+    const cheap = st.player.board.filter((m) => m.defId === "h1").at(-1)!;
+    expect(cheap.canAttack).toBe(true); // Investida do Arauto
+    startAttackPhase(st, "player");
+    expect(coach(true).message).toContain("Investida");
+  });
+
+  it("tutorial 3 começa pelo relógio; cada fase ensina o poder do herói", () => {
+    const base = { aiThinking: false, attackPhase: false, boardEmpty: true, hour: 12, playerTurns: 1, playerBoard: 0, enemyBoard: 0, handIds: ["v1"], elixir: 3, heroPowerUsed: false };
+    expect(tutorialCoachStep({ ...base, phase: 3 }).message).toContain("relógio");
+    expect(tutorialCoachStep({ ...base, phase: 3 }).message).toContain("3 horas");
+    expect(tutorialCoachStep({ ...base, phase: 1, playerTurns: 4, boardEmpty: false, playerBoard: 1, handIds: [] }).message).toContain("Visão da Floresta");
+    expect(tutorialCoachStep({ ...base, phase: 2, playerTurns: 4, boardEmpty: false, playerBoard: 2, handIds: [] }).message).toContain("Eco de Guerra");
+    expect(tutorialCoachStep({ ...base, phase: 3, playerTurns: 3, boardEmpty: false, playerBoard: 2, handIds: [] }).message).toContain("Ruptura de Essência");
+    expect(tutorialCoachStep({ ...base, phase: 4, hour: 21, playerTurns: 2, boardEmpty: false, playerBoard: 1, handIds: [], elixir: 2 }).message).toContain("Apressar a Noite");
+  });
+
+  it("sem histórico à esquerda na tela de batalha", () => {
+    const src = readFileSync("src/screens/BattleScreen.tsx", "utf8");
+    expect(src).not.toContain("g5c-history");
+    expect(src).not.toContain("Histórico de jogadas");
+  });
+});

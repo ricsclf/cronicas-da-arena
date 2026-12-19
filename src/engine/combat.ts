@@ -93,7 +93,7 @@ function tutorialPreset(phase: 1 | 2 | 3 | 4) {
 export function createGame(options: CreateGameOptions): GameState {
   // Fase 1 do tutorial é roteirizada: rng fixo = embaralhamento identidade,
   // mão e compras sempre as mesmas, na ordem do preset.
-  const rng = options.tutorialPhase === 1 ? () => 0.999999 : options.rng ?? Math.random;
+  const rng = options.tutorialPhase ? () => 0.999999 : options.rng ?? Math.random;
   const tutPhase = options.tutorialPhase;
   const preset = tutPhase ? tutorialPreset(tutPhase) : null;
   const aiRace = preset ? preset.aiRace : options.aiRace ?? otherRace(options.playerRace, rng);
@@ -171,8 +171,29 @@ export function createGame(options: CreateGameOptions): GameState {
     const hand = (ids: string[]) => ids.map((id) => cloneCard(CARDS_BY_ID[id]));
     state.player.hand = hand(["e1", "es1", "e10", "es3", "e2"]);
     state.player.deck = hand(["e2", "e2", "e2", "e2", "e2", "e2", "e2"]);
-    state.ai.hand = hand(["h4", "h1", "h1", "h1", "h2"]);
+    state.ai.hand = hand(["h5", "h1", "h1", "h1", "h2"]);
     state.ai.deck = hand(["h2", "h2", "h2", "h2", "h2", "h2", "h2"]);
+  }
+  if (tutPhase && tutPhase > 1) {
+    const hand = (ids: string[]) => ids.map((id) => cloneCard(CARDS_BY_ID[id]));
+    if (tutPhase === 2) {
+      // Barato em campo primeiro; Arauto depois, com elixir, no mesmo
+      // turno de outro capanga barato (Investida) — Ricardo, 2026-12-19.
+      state.player.hand = hand(["h1", "h2", "h1", "h3", "h5"]);
+      state.player.deck = hand(["h6", "h1", "h2", "h5", "h6", "h2", "h1"]);
+      state.ai.hand = hand(["e1", "e1", "e2", "e2", "e1"]);
+      state.ai.deck = hand(["e2", "e1", "e2", "e1", "e2", "e1", "e2"]);
+    } else if (tutPhase === 3) {
+      state.player.hand = hand(["v1", "v3", "vs2", "v2", "vs1"]);
+      state.player.deck = hand(["v1", "v3", "v2", "vs2", "v1", "v3", "v2"]);
+      state.ai.hand = hand(["h1", "h1", "h2", "h2", "h1"]);
+      state.ai.deck = hand(["h2", "h1", "h2", "h1", "h2", "h1", "h2"]);
+    } else {
+      state.player.hand = hand(["w1", "w2", "ws4", "w3", "w6"]);
+      state.player.deck = hand(["w1", "w2", "w4", "ws4", "w3", "w6", "w2"]);
+      state.ai.hand = hand(["h1", "h1", "h2", "h2", "h1"]);
+      state.ai.deck = hand(["h2", "h1", "h2", "h1", "h2", "h1", "h2"]);
+    }
   }
   state.started = true;
 
@@ -182,7 +203,7 @@ export function createGame(options: CreateGameOptions): GameState {
   for (const p of [state.player, state.ai]) {
     if (p.race === "vampire" && isDaytime(state.hour)) vampireSunLoss(state, p);
   }
-  if (tutPhase === 1) state.ai.elixir = 3; // roteiro: IA joga o capanga poderoso (h4, custo 3) no 1º turno
+  if (tutPhase === 1) state.ai.elixir = 3; // roteiro: IA joga o capanga poderoso (h5, custo 3) no 1º turno
   state.ai.skipNextElixirGrant = true;
   state.ai.sunPaidOpening = true;
 
@@ -505,7 +526,10 @@ export function resolveAttackPhase(state: GameState, side: Side, opts: EngineOpt
     } else {
       const taunts = foe.board.filter((t) => t.taunt);
       const pool = taunts.length ? taunts : foe.board;
-      target = { type: "minion", minionUid: pool[Math.floor(rng() * pool.length)].uid };
+      // Automático sequencial (Ricardo, 2026-12-19): um por um, sempre o
+      // primeiro inimigo válido (Provocação primeiro); morto o primeiro,
+      // o próximo atacante vai no seguinte; sem inimigos, herói.
+      target = { type: "minion", minionUid: pool[0].uid };
     }
     const attacked = performAttack(state, side, m.uid, target);
     if (attacked) {

@@ -379,7 +379,7 @@
 .g5c-toast-host {
   position: fixed;
   right: 20px;
-  bottom: 20px;
+  top: 20px;
   z-index: var(--z-toast);
   display: flex;
   flex-direction: column;
