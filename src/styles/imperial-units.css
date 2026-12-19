@@ -50,7 +50,7 @@
 }
 .g5c-unit-inspect { top: 4px; right: 4px; width: 21px; height: 21px; }
 .g5c-unit.is-selected { transform: translateY(-5px); }
-.g5c-unit.can-attack { border-color: #73e6f3; }
+.g5c-unit.can-attack { border: 3px solid #ffd75e; box-shadow: 0 0 18px rgba(255,215,94,.85); }
 .g5c-lane-wrap:has(.g5c-unit:first-child) .g5c-unit-art { box-shadow: inset 0 0 18px #55d9ed20, 0 2px 8px #000b; }
 
 @media (max-width: 700px) {

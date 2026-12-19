@@ -1,4 +1,4 @@
-import { DIFFICULTIES } from "@factions/index";
+import { CARDS_BY_ID, DIFFICULTIES } from "@factions/index";
 import {
   advanceClock,
   applyMidnightBuffToMinion,
@@ -20,6 +20,7 @@ import {
 import {
   MAX_BOARD_MINIONS,
   checkGameOver,
+  cloneCard,
   createMinionFromCard,
   damageHero,
   damageMinion,
@@ -55,8 +56,10 @@ function tutorialPreset(phase: 1 | 2 | 3 | 4) {
     return {
       aiRace: "human" as const,
       aiHp: 10,
-      pDeck: ["e1", "e1", "e1", "e1", "e2", "e2", "e2", "e2", "es1", "es1", "es3", "es3"],
-      aDeck: ["h1", "h1", "h1", "h1", "h2", "h2", "h2", "h2", "h1", "h2", "h1", "h2"],
+      // Roteiro determinístico (Ricardo, 2026-12-19): mão inicial sai do
+      // fim do deck — jogador [e1, es1, e10, es3, e2], IA [h4, h1, h1, h1, h2].
+      pDeck: ["e2", "e2", "e2", "e2", "e2", "e2", "e2", "e2", "es3", "e10", "es1", "e1"],
+      aDeck: ["h2", "h2", "h2", "h2", "h2", "h2", "h2", "h2", "h2", "h1", "h1", "h1", "h4"],
       hour: 6,
     };
   }
@@ -88,7 +91,9 @@ function tutorialPreset(phase: 1 | 2 | 3 | 4) {
 }
 
 export function createGame(options: CreateGameOptions): GameState {
-  const rng = options.rng ?? Math.random;
+  // Fase 1 do tutorial é roteirizada: rng fixo = embaralhamento identidade,
+  // mão e compras sempre as mesmas, na ordem do preset.
+  const rng = options.tutorialPhase === 1 ? () => 0.999999 : options.rng ?? Math.random;
   const tutPhase = options.tutorialPhase;
   const preset = tutPhase ? tutorialPreset(tutPhase) : null;
   const aiRace = preset ? preset.aiRace : options.aiRace ?? otherRace(options.playerRace, rng);
@@ -160,6 +165,15 @@ export function createGame(options: CreateGameOptions): GameState {
 
   drawOpeningHand(state, state.player, 5, rng);
   drawOpeningHand(state, state.ai, 5, rng);
+  if (tutPhase === 1) {
+    // Mão roteirizada exata (a compra inicial normal só pega custo <= 3 e
+    // nunca entregaria e10/es3): cada lição com a carta certa na mão.
+    const hand = (ids: string[]) => ids.map((id) => cloneCard(CARDS_BY_ID[id]));
+    state.player.hand = hand(["e1", "es1", "e10", "es3", "e2"]);
+    state.player.deck = hand(["e2", "e2", "e2", "e2", "e2", "e2", "e2"]);
+    state.ai.hand = hand(["h4", "h1", "h1", "h1", "h2"]);
+    state.ai.deck = hand(["h2", "h2", "h2", "h2", "h2", "h2", "h2"]);
+  }
   state.started = true;
 
   grantTurnElixir(state, state.player, true);
@@ -168,6 +182,7 @@ export function createGame(options: CreateGameOptions): GameState {
   for (const p of [state.player, state.ai]) {
     if (p.race === "vampire" && isDaytime(state.hour)) vampireSunLoss(state, p);
   }
+  if (tutPhase === 1) state.ai.elixir = 3; // roteiro: IA joga o capanga poderoso (h4, custo 3) no 1º turno
   state.ai.skipNextElixirGrant = true;
   state.ai.sunPaidOpening = true;
 
@@ -434,6 +449,12 @@ export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}
   drawCard(state, p, false, rng);
   if (state.over) return;
   grantTurnElixir(state, p, false);
+  // Roteiro fase 1: no 3º turno o jogador precisa pagar a Ira da Floresta
+  // (custo 5) para a lição de dano em área acontecer na hora certa.
+  if (state.tutorialPhase === 1 && side === "player" && p.turnsTaken === 3 && p.elixir < 5) {
+    p.elixir = 5;
+    emitLog(state, "Tutorial: seu elixir foi ajustado para 5 para a lição do feitiço em área.");
+  }
 }
 
 /**

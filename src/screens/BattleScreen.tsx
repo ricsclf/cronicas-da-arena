@@ -31,6 +31,7 @@ function UnitCard({
   isTargetable,
   fxItems,
   animKind,
+  attackPhase,
   onClick,
   onInspect,
 }: {
@@ -40,6 +41,7 @@ function UnitCard({
   isTargetable: boolean;
   fxItems: FloatingFxItem[];
   animKind?: UnitAnimationItem["kind"] | null;
+  attackPhase?: boolean;
   onClick: () => void;
   onInspect: () => void;
 }) {
@@ -57,7 +59,7 @@ function UnitCard({
       data-anim={animKind ?? undefined}
       className={[
         "g5c-unit",
-        side === "ally" && minion.canAttack ? "can-attack" : "",
+        side === "ally" && attackPhase && minion.canAttack ? "can-attack" : "",
         isSelected ? "is-selected" : "",
         isTargetable ? "is-targetable" : "",
         minion.taunt ? "is-taunt" : "",
@@ -248,6 +250,7 @@ export function BattleScreen() {
         boardEmpty: state.player.board.length === 0,
         hour: state.hour,
         turnCount: state.turnCount,
+        playerTurns: state.player.turnsTaken,
         playerBoard: state.player.board.length,
         enemyBoard: state.ai.board.length,
         handIds: state.player.hand.map((c) => c.id),
@@ -371,7 +374,7 @@ export function BattleScreen() {
                         (bypassActive || enemyTaunts.length === 0 || m.taunt))),
                 );
                 return (
-                  <UnitCard
+                  <UnitCard attackPhase={inAttackPhase}
                     key={m.uid}
                     minion={m}
                     side="enemy"
@@ -424,7 +427,7 @@ export function BattleScreen() {
                         (playerHero.power === "sacrifice" || playerHero.power === "lunaAmbush"))),
                 );
                 return (
-                  <UnitCard
+                  <UnitCard attackPhase={inAttackPhase}
                     key={m.uid}
                     minion={m}
                     side="ally"
