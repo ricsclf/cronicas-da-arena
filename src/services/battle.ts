@@ -22,6 +22,7 @@ import {
   type TurnPhase,
 } from "@engine/index";
 import type { CardDef, FactionId } from "@factions/types";
+import type { StructureKind } from "@engine/types";
 import { editorialService } from "@editorial/service";
 import type { ArenaVfxBurstKind } from "@animations/arenaVfx";
 import type { MergedMatchView } from "@multiplayer/authoritativeClient";
@@ -47,6 +48,16 @@ export interface UnitAnimationItem {
   uid: number;
   kind: "attack" | "counter" | "battlecry" | "ability";
   side: "ally" | "enemy";
+}
+
+/** Animação da estrutura anã (Ricardo, 2026-12-19): invocação e ativação
+    têm figura própria por tipo — Torre Rúnica (Thorgar) ≠ Forja
+    Ancestral (Brunhilda) ≠ Balista. owner = lado dono da estrutura. */
+export interface StructureFxItem {
+  id: number;
+  kind: StructureKind;
+  owner: "ally" | "enemy";
+  phase: "summon" | "activate";
 }
 
 export interface FloatingFxItem {
@@ -78,6 +89,7 @@ export interface BattleSnapshot {
   combatLog: string[];
   floatingFx: FloatingFxItem[];
   unitAnimations: UnitAnimationItem[];
+  structureFx: StructureFxItem[];
   burstNonce: number;
   burstKind: ArenaVfxBurstKind;
   result: GameResult | null;
@@ -150,6 +162,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   let combatLog: string[] = [];
   let floatingFx: FloatingFxItem[] = [];
   let unitAnimations: UnitAnimationItem[] = [];
+  let structureFx: StructureFxItem[] = [];
   let burstNonce = 0;
   let burstKind: ArenaVfxBurstKind = "clock";
   let result: GameResult | null = null;
@@ -182,6 +195,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       combatLog: [...combatLog],
       floatingFx: [...floatingFx],
       unitAnimations: [...unitAnimations],
+      structureFx: [...structureFx],
       burstNonce,
       burstKind,
       result,
@@ -259,6 +273,25 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       floatingFx = floatingFx.filter((f) => f.id !== id);
       emit();
     }, delay + 1250);
+    fxTimers.add(handle);
+  }
+
+  function pushStructureFx(item: Omit<StructureFxItem, "id">) {
+    const id = fxIdCounter++;
+    const delay = nextFxDelay();
+    const show = () => {
+      structureFx = [...structureFx.slice(-3), { ...item, id }];
+      emit();
+    };
+    if (delay > 0) {
+      const h = setTimeout(() => { fxTimers.delete(h); show(); }, delay);
+      fxTimers.add(h);
+    } else show();
+    const handle = setTimeout(() => {
+      fxTimers.delete(handle);
+      structureFx = structureFx.filter((f) => f.id !== id);
+      emit();
+    }, delay + 1600);
     fxTimers.add(handle);
   }
 
@@ -436,9 +469,19 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           pushFx({ target: "minion", uid: ev.uid, text: ev.text, tone: "buff" });
           break;
         case "structSummon":
+          audio.playCue("power");
+          triggerBurst("power");
+          pushStructureFx({ kind: ev.kind, owner: ev.side === "player" ? "ally" : "enemy", phase: "summon" });
+          pushFx({ target: "arena", text: `${ev.name}: ${ev.text}`, tone: "info" });
+          break;
         case "structAct":
           audio.playCue("power");
           triggerBurst("power");
+          // Só a ativação de verdade anima a estrutura (laser da Torre,
+          // brasas da Forja); reparo/fundação/terremoto não disparam.
+          if (ev.activation) {
+            pushStructureFx({ kind: ev.kind, owner: ev.side === "player" ? "ally" : "enemy", phase: "activate" });
+          }
           pushFx({ target: "arena", text: `${ev.name}: ${ev.text}`, tone: "info" });
           break;
         case "structGone":
@@ -857,6 +900,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       combatLog = [];
       floatingFx = [];
       unitAnimations = [];
+      structureFx = [];
       result = null;
       rewardsSummary = [];
       recordedResult = false;
@@ -1331,6 +1375,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       combatLog = [];
       floatingFx = [];
       unitAnimations = [];
+      structureFx = [];
       result = null;
       rewardsSummary = [];
       recordedResult = false;
@@ -1386,6 +1431,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       combatLog = [];
       floatingFx = [];
       unitAnimations = [];
+      structureFx = [];
       result = null;
       rewardsSummary = [];
       recordedResult = false;

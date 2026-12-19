@@ -50,6 +50,7 @@ export function summonStructure(
   state.events.push({
     type: "structSummon",
     side: uiSide(p.side),
+    kind,
     name: def.name,
     text: `🏗 ${def.name} erguida!`,
   });
@@ -79,6 +80,7 @@ export function restoreStructure(
     state.events.push({
       type: "structAct",
       side: uiSide(p.side),
+      kind: st.kind,
       name: st.name,
       text: `🔧 +${real} de durabilidade`,
     });
@@ -102,6 +104,7 @@ export function destroyStructure(state: GameState, p: PlayerState, sourceLabel: 
   state.events.push({
     type: "structGone",
     side: uiSide(p.side),
+    kind: st.kind,
     name: st.name,
     text: `💥 ${st.name} caiu`,
   });
@@ -128,8 +131,10 @@ export function activateStructure(
   state.events.push({
     type: "structAct",
     side: uiSide(p.side),
+    kind: st.kind,
     name: st.name,
     text: `⚙ ${st.name} ativou!`,
+    activation: true,
   });
   emitLog(
     state,
@@ -220,6 +225,7 @@ export function structureMasterpiece(
   state.events.push({
     type: "structAct",
     side: uiSide(p.side),
+    kind: st.kind,
     name: st.name,
     text: "🔧 Durabilidade cheia",
   });
