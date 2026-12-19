@@ -338,5 +338,15 @@
     "race": "werewolf",
     "spell": "bloodMoon",
     "text": "Cause 8 de dano a um capanga inimigo à escolha; à meia-noite, 11 de dano."
+  },
+  {
+    "artPath": "/assets/extracted/cards/art-ws5.webp",
+    "cost": 2,
+    "id": "ws10",
+    "kind": "spell",
+    "name": "Unguento do Clã",
+    "race": "werewolf",
+    "spell": "healAllies",
+    "text": "Cure 8 de Vida de todos os capangas aliados."
   }
 ]

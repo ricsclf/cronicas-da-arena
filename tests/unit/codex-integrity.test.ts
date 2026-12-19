@@ -85,9 +85,11 @@ describe("Integridade canônica, Codex de Asterian e inventário 135", () => {
     }
 
     const rawIds = new Set(ALL_CARDS.map((c) => c.id));
-    for (const id of rawIds) {
-      expect(invIds.has(id)).toBe(true);
+    // Inventário 135 é a base histórica; feitiços de cura de 2026-12-19 são novos.
+    for (const id of invIds) {
+      expect(rawIds.has(id)).toBe(true);
     }
+    expect(rawIds.size).toBe(140);
   });
 
   it("alinha Thorgar, Asterian, Solária e Culto aos Astros mantendo IDs internos", () => {

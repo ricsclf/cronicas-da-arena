@@ -1475,6 +1475,20 @@ export function resolveSpell(
       emitLog(state, `+1 elixir e compra: ${c ? c.name : "fadiga"}.`);
       break;
     }
+    case "healAllies": {
+      // Cura em área custo 2 (Ricardo, 2026-12-19): +Vida em área 0,35/ponto
+      // × 4 ÷ mult. suporte da raça → Humanos 7, Elfos/Orcs/Anões 8, Eterianos 5.
+      const healAmt = ({ hs10: 7, es10: 8, ws10: 8, vs10: 5, ds10: 8 } as Record<string, number>)[card.id] ?? 0;
+      for (const x of spellAffectable(p)) {
+        const healed = Math.min(healAmt, x.maxHp - x.hp);
+        if (healed > 0) {
+          x.hp += healed;
+          state.events.push({ type: "statBuff", uid: x.uid, text: `+${healed} Vida` });
+        }
+      }
+      emitLog(state, `${card.name}: cura ${healAmt} de Vida de todos os capangas aliados.`);
+      break;
+    }
     case "blessingHeal": {
       healHero(state, p, 5);
       drawCard(state, p, false, rng);

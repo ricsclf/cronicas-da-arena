@@ -21,13 +21,13 @@ const PUBLIC_DIR = path.join(ROOT, "public");
 const FACTIONS_DIR = path.join(ROOT, "src", "factions");
 
 describe("Catálogo e extração P0 (Guerra das Cinco Coroas)", () => {
-  it("contém todas as 5 facções com 27 cartas cada e IDs únicos", () => {
+  it("contém todas as 5 facções com 28 cartas cada e IDs únicos", () => {
     expect(FACTION_IDS).toEqual(["human", "elf", "vampire", "werewolf", "dwarf"]);
 
     const ids = new Set<string>();
     for (const faction of FACTION_IDS) {
       const cards = CARDS_BY_FACTION[faction];
-      expect(cards).toHaveLength(27);
+      expect(cards).toHaveLength(28);
       for (const card of cards) {
         expect(card.race).toBe(faction);
         expect(card.id).toBeTruthy();
@@ -37,7 +37,7 @@ describe("Catálogo e extração P0 (Guerra das Cinco Coroas)", () => {
         ids.add(card.id);
       }
     }
-    expect(ALL_CARDS).toHaveLength(135);
+    expect(ALL_CARDS).toHaveLength(140);
   });
 
   it("contém os 10 heróis (2 por facção) com herói básico e secundário válidos", () => {

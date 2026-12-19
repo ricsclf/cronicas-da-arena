@@ -336,5 +336,15 @@
     "race": "elf",
     "spell": "moonBlessing",
     "text": "Dá +3 de ATK e +3 de Vida a todos os capangas aliados; se for dia, +4 de ATK e +4 de Vida."
+  },
+  {
+    "artPath": "/assets/extracted/cards/art-es7.webp",
+    "cost": 2,
+    "id": "es10",
+    "kind": "spell",
+    "name": "Orvalho Restaurador",
+    "race": "elf",
+    "spell": "healAllies",
+    "text": "Cure 8 de Vida de todos os capangas aliados."
   }
 ]

@@ -47,11 +47,11 @@ export const RARITY_INFO: Record<ItemRarity, { name: string; chance: number; dup
 };
 
 export const CARD_RARITY: Record<string, CardRarity> = {
-  e1: "comum", e2: "comum", e10: "comum", e13: "comum", es1: "comum", es5: "comum", es6: "comum", es7: "comum",
-  h1: "comum", h2: "comum", h4: "comum", h13: "comum", hs1: "comum", hs4: "comum", hs5: "comum", hs8: "comum",
-  v1: "comum", v3: "comum", v10: "comum", v13: "comum", vs1: "comum", vs3: "comum", vs5: "comum", vs7: "comum",
-  w1: "comum", w2: "comum", w13: "comum", w15: "comum", ws1: "comum", ws4: "comum", ws5: "comum", ws7: "comum",
-  d1: "comum", d2: "comum", d3: "comum", d4: "comum", d5: "comum", d8: "comum", ds1: "comum", ds2: "comum",
+  e1: "comum", e2: "comum", e10: "comum", e13: "comum", es1: "comum", es10: "comum", es5: "comum", es6: "comum", es7: "comum",
+  h1: "comum", h2: "comum", h4: "comum", h13: "comum", hs1: "comum", hs10: "comum", hs4: "comum", hs5: "comum", hs8: "comum",
+  v1: "comum", v3: "comum", v10: "comum", v13: "comum", vs1: "comum", vs10: "comum", vs3: "comum", vs5: "comum", vs7: "comum",
+  w1: "comum", w2: "comum", w13: "comum", w15: "comum", ws1: "comum", ws10: "comum", ws4: "comum", ws5: "comum", ws7: "comum",
+  d1: "comum", d2: "comum", d3: "comum", d4: "comum", d5: "comum", d8: "comum", ds1: "comum", ds10: "comum", ds2: "comum",
 
   e3: "incomum", e5: "incomum", e7: "incomum", e15: "incomum", e16: "incomum", e17: "incomum", es2: "incomum", es8: "incomum",
   h3: "incomum", h14: "incomum", h15: "incomum", h16: "incomum", h17: "incomum", hs2: "incomum", hs3: "incomum", hs7: "incomum",
