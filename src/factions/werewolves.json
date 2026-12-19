@@ -29,13 +29,13 @@
     "bc": "midnightPlus",
     "cost": 5,
     "def": 2,
-    "detail": "O +2/+2/+2 dura das 00h às 03h.",
+    "detail": "O +2/+2/+2 dura das 00h às 06h.",
     "hp": 2,
     "id": "w3",
     "kind": "minion",
     "name": "Filhote da Meia-Noite",
     "race": "werewolf",
-    "text": "Meia-Noite: ganha +2/+2/+2 — dura das 00h às 03h."
+    "text": "Meia-Noite: ganha +2/+2/+2 — dura das 00h às 06h."
   },
   {
     "artPath": "/assets/extracted/cards/art-w4.webp",
@@ -90,7 +90,7 @@
     "kind": "minion",
     "name": "Matriarca do Uivo",
     "race": "werewolf",
-    "text": "Meia-Noite: todos os seus orcs em campo (inclusive ela) atacam 2× por turno — dura das 00h às 03h."
+    "text": "Meia-Noite: todos os seus orcs em campo (inclusive ela) atacam 2× por turno — dura das 00h às 06h."
   },
   {
     "artPath": "/assets/extracted/cards/art-w8.webp",
@@ -98,13 +98,13 @@
     "bc": "midnightDoubleStats",
     "cost": 7,
     "def": 7,
-    "detail": "Quando o relógio sair de 00h–03h, os stats dobrados voltam ao normal.",
+    "detail": "Quando o relógio sair de 00h–06h, os stats dobrados voltam ao normal.",
     "hp": 3,
     "id": "w8",
     "kind": "minion",
     "name": "Alfa da Meia-Noite",
     "race": "werewolf",
-    "text": "Meia-Noite: dobra o ATK, a DEF e a Vida de todos os seus orcs em campo (inclusive ele) — dura das 00h às 03h."
+    "text": "Meia-Noite: dobra o ATK, a DEF e a Vida de todos os seus orcs em campo (inclusive ele) — dura das 00h às 06h."
   },
   {
     "artPath": "/assets/extracted/cards/art-w9.webp",
@@ -208,7 +208,7 @@
     "bc": "fullMoonHuntress",
     "cost": 7,
     "def": 6,
-    "detail": "Ao jogar, você clica no capanga inimigo atingido. À meia-noite (00h–03h) são 8 de dano; fora dela, 6.",
+    "detail": "Ao jogar, você clica no capanga inimigo atingido. À meia-noite (00h–06h) são 8 de dano; fora dela, 6.",
     "hp": 2,
     "id": "w16",
     "kind": "minion",
@@ -277,7 +277,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ws4.webp",
     "cost": 1,
-    "detail": "Se entrar na meia-noite (00h–03h), os efeitos dos Orcs despertam na hora; dura das 00h às 03h, sem acumular.",
+    "detail": "Se entrar na meia-noite (00h–06h), os efeitos dos Orcs despertam na hora; dura das 00h às 06h, sem acumular.",
     "id": "ws4",
     "kind": "spell",
     "name": "Corrida da Lua",
@@ -319,14 +319,14 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-ws8.webp",
-    "cost": 2,
+    "cost": 3,
     "detail": "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 5 de dano; fora dela, 3.",
     "id": "ws8",
     "kind": "spell",
     "name": "Mordida Selvagem",
     "race": "werewolf",
     "spell": "wildBite",
-    "text": "Cause 2 de dano a um capanga inimigo; à meia-noite, 4 de dano."
+    "text": "Cause 3 de dano a um capanga inimigo; à meia-noite, 5 de dano."
   },
   {
     "artPath": "/assets/extracted/cards/art-ws9.webp",

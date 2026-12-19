@@ -74,7 +74,7 @@ export function ArcaneCard({
   variant = "tile",
   layers,
   actionLabel,
-  showEffect = variant !== "tile",
+  showEffect = true, // grito/passiva visível na carta antes de clicar (Ricardo, 2026-12-19)
   extraFooter,
 }: ArcaneCardProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");

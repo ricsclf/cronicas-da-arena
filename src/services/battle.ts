@@ -92,6 +92,10 @@ export interface BattleSnapshot {
   structureFx: StructureFxItem[];
   burstNonce: number;
   burstKind: ArenaVfxBurstKind;
+  /** Carta jogada pelo oponente, mostrada ~1s antes do efeito (Ricardo, 2026-12-19). */
+  opponentReveal: { card: CardDef; key: number } | null;
+  /** Reproduzindo animações uma por uma: entrada travada até terminar. */
+  animating: boolean;
   result: GameResult | null;
   rewardsSummary: string[];
   stats: BattleMatchStats;
@@ -165,6 +169,13 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   let structureFx: StructureFxItem[] = [];
   let burstNonce = 0;
   let burstKind: ArenaVfxBurstKind = "clock";
+  // Reprodução passo a passo (Ricardo, 2026-12-19): o estado exibido é o
+  // snapshot de cada evento, um por um — nada de turno inteiro instantâneo
+  // com o campo final vazio e a vida já caída sem ver o que aconteceu.
+  let displayState: GameState | null = null;
+  let opponentReveal: { card: CardDef; key: number } | null = null;
+  let animating = false;
+  let pendingGameOver: GameResult | null = null;
   let result: GameResult | null = null;
   let rewardsSummary: string[] = [];
   let recordedResult = false;
@@ -185,7 +196,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     return {
       revision,
       matchInfo,
-      state,
+      state: displayState ?? state,
       phase,
       turnPhase: state?.turnPhase === "attacks" ? "attacks" : "main",
       paused,
@@ -198,6 +209,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       structureFx: [...structureFx],
       burstNonce,
       burstKind,
+      opponentReveal,
+      animating,
       result,
       rewardsSummary: [...rewardsSummary],
       stats: { ...stats },
@@ -233,7 +246,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   }
 
   let fxStagger = 0;
+  let fxImmediate = false;
   function nextFxDelay(): number {
+    if (fxImmediate) return 0;
     const delay = fxStagger;
     fxStagger = Math.min(fxStagger + 350, 4200);
     return delay;
@@ -241,7 +256,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   function pushUnitAnim(item: Omit<UnitAnimationItem, "id">) {
     const id = fxIdCounter++;
     // Ataque/contra-ataque aparecem na hora; o resto entra na sequência.
-    const delay = item.kind === "attack" || item.kind === "counter" ? 0 : nextFxDelay();
+    const delay = fxImmediate ? 0 : item.kind === "attack" || item.kind === "counter" ? 0 : nextFxDelay();
     const show = () => {
       unitAnimations = [...unitAnimations.slice(-11), { ...item, id }];
       emit();
@@ -329,9 +344,11 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     audio.playCue(res === "win" ? "victory" : "defeat");
   }
 
-  function processEvents(events: GameEvent[]) {
+  function processEvents(events: GameEvent[], opts: { instant?: boolean; deferGameOver?: boolean } = {}) {
     if (!state) return;
     fxStagger = 0;
+    const prevImmediate = fxImmediate;
+    if (opts.instant) fxImmediate = true;
     let playedAttackCue = false;
     let playedHealCue = false;
     let playedSpellCue = false;
@@ -501,7 +518,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           appendLog(editorialService.translateCombatText("🌕 Meia-noite no próximo turno! Às 00h os Orcs ficam mais fortes."));
           break;
         case "gameOver":
-          finalizeGameOver(ev.result);
+          if (opts.deferGameOver) pendingGameOver = ev.result;
+          else finalizeGameOver(ev.result);
           break;
         case "death":
           triggerBurst("attack");
@@ -517,8 +535,107 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           : state.ai.hp <= 0
             ? "win"
             : "lose";
-      finalizeGameOver(fallbackRes);
+      if (opts.deferGameOver) pendingGameOver = fallbackRes;
+      else finalizeGameOver(fallbackRes);
     }
+    fxImmediate = prevImmediate;
+  }
+
+  interface PlaybackStep { ev: GameEvent; snap: GameState }
+
+  function cloneForDisplay(st: GameState): GameState {
+    return structuredClone({ ...st, events: [] });
+  }
+
+  /** Executa a ação gravando um snapshot do estado a cada evento. */
+  function recordSteps<T>(fn: () => T): { result: T; steps: PlaybackStep[]; initial: GameState } {
+    const steps: PlaybackStep[] = [];
+    const initial = cloneForDisplay(state!);
+    const eventsArr = state!.events;
+    const origPush = eventsArr.push.bind(eventsArr);
+    eventsArr.push = (...evs: GameEvent[]) => {
+      const r = origPush(...evs);
+      for (const ev of evs) steps.push({ ev, snap: cloneForDisplay(state!) });
+      return r;
+    };
+    try {
+      const result = fn();
+      return { result, steps, initial };
+    } finally {
+      eventsArr.push = origPush;
+    }
+  }
+
+  function stepDelayMs(ev: GameEvent): number {
+    switch (ev.type) {
+      case "log": case "toast": case "midnightWarning": return 0;
+      case "spellCast": case "summon": return ev.side === "enemy" ? 1000 : 450;
+      case "attack": return 750;
+      case "dmgMinion": case "dmgHero": case "sunHero": case "healHero": case "death": return 380;
+      case "battlecry": case "ability": case "structSummon": case "structAct": case "structGone": return 600;
+      case "clock": return 450;
+      default: return 300;
+    }
+  }
+
+  /**
+   * Reproduz os eventos um por um sobre os snapshots: carta do oponente
+   * aparece ~1s antes do efeito, cada ataque anima sozinho e a vida cai
+   * no passo do dano. Com aiDelayMs=0 (testes) aplica tudo na hora.
+   */
+  function playSteps(steps: PlaybackStep[], initial: GameState, done: () => void) {
+    if (!steps.length || aiDelayMs <= 0) {
+      processEvents(steps.map((x) => x.ev));
+      done();
+      return;
+    }
+    animating = true;
+    displayState = initial;
+    let i = 0;
+    const finish = () => {
+      displayState = null;
+      opponentReveal = null;
+      animating = false;
+      if (pendingGameOver) {
+        const res = pendingGameOver;
+        pendingGameOver = null;
+        finalizeGameOver(res);
+      }
+      emit();
+      done();
+    };
+    const next = () => {
+      while (i < steps.length) {
+        const { ev, snap } = steps[i];
+        i += 1;
+        displayState = snap;
+        if ((ev.type === "spellCast" || ev.type === "summon") && ev.side === "enemy" && ev.cardId) {
+          const presented = editorialService.getCardPresentation(ev.cardId);
+          opponentReveal = presented ? { card: presented, key: fxIdCounter++ } : null;
+        } else if (ev.type !== "log" && ev.type !== "toast") {
+          opponentReveal = null;
+        }
+        processEvents([ev], { instant: true, deferGameOver: i < steps.length });
+        emit();
+        const delay = stepDelayMs(ev);
+        if (delay > 0) {
+          const h = setTimeout(() => { fxTimers.delete(h); next(); }, delay);
+          fxTimers.add(h);
+          return;
+        }
+      }
+      finish();
+    };
+    next();
+  }
+
+  /** Roda a ação, drena os eventos e reproduz um por um; done no fim. */
+  function runWithPlayback<T>(fn: () => T, done: (result: T) => void, onRecorded?: (result: T) => void): T {
+    const { result, steps, initial } = recordSteps(fn);
+    if (state) drainEvents(state);
+    onRecorded?.(result);
+    playSteps(steps, initial, () => done(result));
+    return result;
   }
 
   function publishPvpSnapshot(awaitingStart: PvpRole | null, lastAction: PvpWireAction | null = null) {
@@ -544,49 +661,38 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       return;
     }
     aiPendingWhilePaused = false;
+    phase = "ai-thinking";
     // Inicia o turno da IA (compra, elixir do turno, reset de poder/ataques).
     // Sem isto a IA ficava com o elixir de abertura para sempre e parava de
-    // jogar capangas depois do primeiro turno.
-    try {
-      startTurn(state, "ai", { rng, autoPickTargets: true });
-    } catch (err) {
-      // Mesmo se o início do turno falhar, a IA ainda tenta jogar com o
-      // que tem — abortar aqui fazia ela só apanhar sem jogar capanga.
-      console.error("Início do turno da IA falhou; tentando jogar mesmo assim.", err);
-    }
-    try {
-      if (!state.over) runAiTurn(state, { rng, autoPickTargets: true });
-    } catch (err) {
-      console.error("Turno da IA falhou; devolvendo o turno ao jogador.", err);
-      // Recuperação: garante que o turno volta de verdade pro jogador
-      // (relógio avança, compra e elixir acontecem), sem repetir a falha.
-      try {
-        if (!state.over && state.activeSide !== "player") {
-          endTurn(state, "ai");
-          if (!state.over) startTurn(state, "player", { rng, autoPickTargets: false });
+    // jogar capangas depois do primeiro turno. Tudo gravado e reproduzido
+    // um evento por vez: carta revelada, ataques um por um, vida caindo
+    // no passo certo (Ricardo, 2026-12-19).
+    runWithPlayback(
+      () => {
+        try {
+          startTurn(state!, "ai", { rng, autoPickTargets: true });
+        } catch (err) {
+          console.error("Início do turno da IA falhou; tentando jogar mesmo assim.", err);
         }
-      } catch {
-        // último recurso: fase do jogador abaixo destrava a partida
-      }
-    }
-    const events = drainEvents(state);
-    processEvents(events);
-    if (!state.over) {
-      // Jogador vê as animações do adversário em sequência antes de jogar.
-      const waitMs = aiDelayMs === 0 ? 0 : Math.min(fxStagger + 500, 4700);
-      if (waitMs > 500) {
-        phase = "ai-thinking";
+        try {
+          if (!state!.over) runAiTurn(state!, { rng, autoPickTargets: true });
+        } catch (err) {
+          console.error("Turno da IA falhou; devolvendo o turno ao jogador.", err);
+          try {
+            if (!state!.over && state!.activeSide !== "player") {
+              endTurn(state!, "ai");
+              if (!state!.over) startTurn(state!, "player", { rng, autoPickTargets: false });
+            }
+          } catch {
+            // último recurso: fase do jogador abaixo destrava a partida
+          }
+        }
+      },
+      () => {
+        if (state && !state.over) phase = "player";
         emit();
-        const h = setTimeout(() => {
-          fxTimers.delete(h);
-          if (state && !state.over && phase === "ai-thinking") { phase = "player"; emit(); }
-        }, waitMs);
-        fxTimers.add(h);
-        return;
-      }
-      phase = "player";
-    }
-    emit();
+      },
+    );
   }
 
   function makeHiddenCard(race: FactionId, index: number): CardDef {
@@ -826,39 +932,45 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
    * de ataque e pelo passe automático ao encerrar sem prontos.
    */
   function concludeAttacksAndPass(): boolean {
-    if (!state || state.over || phase !== "player") return false;
+    if (!state || state.over || phase !== "player" || animating) return false;
     selectedAttackerUid = null;
     heroPowerTargeting = false;
-    resolveAttackPhase(state, "player", { rng });
-    endTurn(state, "player");
     audio.playCue("turnPass");
-    processEvents(drainEvents(state));
-
-    if (state.over) {
-      if (state.pvp) publishPvpSnapshot(null, { kind: "endTurn", detail: "over" });
-      emit();
-      return true;
-    }
-
-    if (state.pvp && pvpRole) {
-      const nextRole = otherPvpRole(pvpRole);
-      state.activeSide = "ai";
-      phase = "remote-waiting";
-      publishPvpSnapshot(nextRole, { kind: "endTurn", detail: nextRole });
-      emit();
-      return true;
-    }
-
     phase = "ai-thinking";
-    emit();
-    if (aiDelayMs <= 0) {
-      executeAiTurnNow();
-    } else {
-      aiTimer = setTimeout(() => {
-        aiTimer = null;
-        executeAiTurnNow();
-      }, aiDelayMs);
-    }
+    // Ataques automáticos um por um na tela (Ricardo, 2026-12-19), só
+    // depois o turno passa de verdade pra IA/PvP.
+    runWithPlayback(
+      () => {
+        resolveAttackPhase(state!, "player", { rng });
+        endTurn(state!, "player");
+      },
+      () => {
+        if (!state) return;
+        if (state.over) {
+          if (state.pvp) publishPvpSnapshot(null, { kind: "endTurn", detail: "over" });
+          emit();
+          return;
+        }
+        if (state.pvp && pvpRole) {
+          const nextRole = otherPvpRole(pvpRole);
+          state.activeSide = "ai";
+          phase = "remote-waiting";
+          publishPvpSnapshot(nextRole, { kind: "endTurn", detail: nextRole });
+          emit();
+          return;
+        }
+        phase = "ai-thinking";
+        emit();
+        if (aiDelayMs <= 0) {
+          executeAiTurnNow();
+        } else {
+          aiTimer = setTimeout(() => {
+            aiTimer = null;
+            executeAiTurnNow();
+          }, aiDelayMs);
+        }
+      },
+    );
     return true;
   }
 
@@ -901,6 +1013,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       floatingFx = [];
       unitAnimations = [];
       structureFx = [];
+      displayState = null;
+      opponentReveal = null;
+      animating = false;
+      pendingGameOver = null;
       result = null;
       rewardsSummary = [];
       recordedResult = false;
@@ -972,6 +1088,18 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       audio.setAmbience(hourToAmbiencePeriod(state.hour), state.player.race);
 
       fxStagger = 0;
+      if (wire.lastAction && (wire.lastAction.kind === "spell" || wire.lastAction.kind === "play") && wire.lastAction.detail) {
+        const presented = editorialService.getCardPresentation(wire.lastAction.detail);
+        if (presented) {
+          opponentReveal = { card: presented, key: fxIdCounter++ };
+          const revealKey = opponentReveal.key;
+          const h = setTimeout(() => {
+            fxTimers.delete(h);
+            if (opponentReveal?.key === revealKey) { opponentReveal = null; emit(); }
+          }, 1000);
+          fxTimers.add(h);
+        }
+      }
       if (wire.lastAction) {
         const kind = wire.lastAction.kind;
         if (kind === "attack") { triggerBurst("attack"); pushFx({ target: "arena", text: "⚔ Ataque!", tone: "damage" }); }
@@ -1005,7 +1133,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     },
 
     playHandCard(handIndex: number): boolean {
-      if (!state || state.over || phase !== "player") return false;
+      if (!state || state.over || phase !== "player" || animating) return false;
       if (state.turnPhase === "attacks") {
         toast.show("Fase de ataque: cartas travadas. Escolha os alvos ou passe o turno.", "warn");
         return false;
@@ -1045,23 +1173,25 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       selectedAttackerUid = null;
       heroPowerTargeting = false;
 
-      const ok = playCard(state, "player", handIndex, undefined, { rng, autoPickTargets: false });
+      const ok = runWithPlayback(
+        () => playCard(state!, "player", handIndex, undefined, { rng, autoPickTargets: false }),
+        () => emit(),
+        (played) => {
+          if (played) {
+            if (card.kind === "minion") stats.minionsPlayed += 1;
+            else stats.spellsPlayed += 1;
+          }
+          if (played && state && !state.pendingTarget && state.pvp) {
+            publishPvpSnapshot(null, { kind: card.kind === "spell" ? "spell" : "play", detail: card.id });
+          }
+        },
+      );
       if (!ok) return false;
-
-      if (card.kind === "minion") stats.minionsPlayed += 1;
-      else stats.spellsPlayed += 1; // fx do feitiço vem do evento spellCast
-
-      const events = drainEvents(state);
-      processEvents(events);
-      if (!state.pendingTarget && state.pvp) {
-        publishPvpSnapshot(null, { kind: card.kind === "spell" ? "spell" : "play", detail: card.id });
-      }
-      emit();
       return true;
     },
 
     triggerHeroPower(): boolean {
-      if (!state || state.over || phase !== "player") return false;
+      if (!state || state.over || phase !== "player" || animating) return false;
       if (state.turnPhase === "attacks") {
         toast.show("Fase de ataque: poder de herói travado.", "warn");
         return false;
@@ -1127,20 +1257,17 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         return dispatchAuthoritativeIntent({ type: "useHeroPower" });
       }
 
-      const ok = useHeroPower(state, state.player, undefined, { rng, autoPickTargets: false });
+      const ok = runWithPlayback(
+        () => useHeroPower(state!, state!.player, undefined, { rng, autoPickTargets: false }),
+        () => emit(),
+        (used) => { if (used) stats.powersUsed += 1; if (used && state?.pvp) publishPvpSnapshot(null, { kind: "power", detail: hero.power }); },
+      );
       if (!ok) return false;
-      stats.powersUsed += 1; // fx do poder vem do evento ability
-      const events = drainEvents(state);
-      processEvents(events);
-      if (state.pvp) {
-        publishPvpSnapshot(null, { kind: "power", detail: hero.power });
-      }
-      emit();
       return true;
     },
 
     selectTargetMinion(side: "ally" | "enemy", uid: number): boolean {
-      if (!state || state.over || phase !== "player") return false;
+      if (!state || state.over || phase !== "player" || animating) return false;
 
       if (state.pendingTarget) {
         const pt = state.pendingTarget;
@@ -1157,15 +1284,15 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         if (sendIntentCb) {
           return dispatchAuthoritativeIntent({ type: "selectTarget", side, uid });
         }
-        const ok = executePendingTarget(state, uid, { rng, autoPickTargets: false });
-        if (ok) {
-          const events = drainEvents(state);
-          processEvents(events);
-          if (state.pvp && !state.pendingTarget) {
-            publishPvpSnapshot(null, { kind: pt.kind, detail: pt.action });
-          }
-          emit();
-        }
+        const ok = runWithPlayback(
+          () => executePendingTarget(state!, uid, { rng, autoPickTargets: false }),
+          () => emit(),
+          (doneOk) => {
+            if (doneOk && state?.pvp && !state.pendingTarget) {
+              publishPvpSnapshot(null, { kind: pt.kind, detail: pt.action });
+            }
+          },
+        );
         return ok;
       }
 
@@ -1183,19 +1310,16 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           heroPowerTargeting = false;
           return dispatchAuthoritativeIntent({ type: "useHeroPower", targetUid: uid });
         }
-        const ok = useHeroPower(state, state.player, uid, { rng, autoPickTargets: false });
+        heroPowerTargeting = false;
+        const ok = runWithPlayback(
+          () => useHeroPower(state!, state!.player, uid, { rng, autoPickTargets: false }),
+          () => emit(),
+          (used) => { if (used) stats.powersUsed += 1; if (used && state?.pvp) publishPvpSnapshot(null, { kind: "power", detail: hero.power }); },
+        );
         if (!ok) {
           toast.show("Alvo inválido para o poder de herói.", "warn");
           return false;
         }
-        heroPowerTargeting = false;
-        stats.powersUsed += 1; // fx do poder vem do evento ability
-        const events = drainEvents(state);
-        processEvents(events);
-        if (state.pvp) {
-          publishPvpSnapshot(null, { kind: "power", detail: hero.power });
-        }
-        emit();
         return true;
       }
 
@@ -1209,19 +1333,16 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
             target: { type: "minion", minionUid: uid },
           });
         }
-        const ok = performAttack(state, "player", selectedAttackerUid, {
-          type: "minion",
-          minionUid: uid,
-        });
+        const attackerUid = selectedAttackerUid;
         selectedAttackerUid = null;
-        if (ok) {
-          const events = drainEvents(state);
-          processEvents(events);
-          if (state.pvp) {
-            publishPvpSnapshot(null, { kind: "attack", detail: `minion:${uid}` });
-          }
-          emit();
-        } else {
+        const ok = runWithPlayback(
+          () => performAttack(state!, "player", attackerUid, { type: "minion", minionUid: uid }),
+          () => emit(),
+          (attacked) => {
+            if (attacked && state?.pvp) publishPvpSnapshot(null, { kind: "attack", detail: `minion:${uid}` });
+          },
+        );
+        if (!ok) {
           toast.show("Este ataque não pôde ser concluído.", "warn");
           emit();
         }
@@ -1252,7 +1373,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     },
 
     attackEnemyHero(): boolean {
-      if (!state || state.over || phase !== "player" || selectedAttackerUid === null) return false;
+      if (!state || state.over || phase !== "player" || animating || selectedAttackerUid === null) return false;
       if (state.turnPhase !== "attacks") return false;
       if (state.pendingTarget || heroPowerTargeting) return false;
 
@@ -1266,16 +1387,16 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         });
       }
 
-      const ok = performAttack(state, "player", selectedAttackerUid, { type: "hero" });
+      const attackerUid = selectedAttackerUid;
       selectedAttackerUid = null;
-      if (ok) {
-        const events = drainEvents(state);
-        processEvents(events);
-        if (state.pvp) {
-          publishPvpSnapshot(null, { kind: "attack", detail: "hero" });
-        }
-        emit();
-      } else {
+      const ok = runWithPlayback(
+        () => performAttack(state!, "player", attackerUid, { type: "hero" }),
+        () => emit(),
+        (attacked) => {
+          if (attacked && state?.pvp) publishPvpSnapshot(null, { kind: "attack", detail: "hero" });
+        },
+      );
+      if (!ok) {
         toast.show(
           "Não dá para atacar o herói agora — capangas defensores (Provocação) precisam cair primeiro.",
           "warn",
@@ -1304,7 +1425,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
      *    passa o turno para a IA/PvP.
      */
     passTurn(): boolean {
-      if (!state || state.over || phase !== "player") return false;
+      if (!state || state.over || phase !== "player" || animating) return false;
       if (state.pendingTarget) {
         toast.show("Escolha o alvo do efeito antes de passar o turno.", "warn");
         return false;
@@ -1317,26 +1438,31 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           // Servidor autoritativo: sem prontos, ele mesmo passa o turno.
           return dispatchAuthoritativeIntent({ type: "startAttackPhase" });
         }
-        startAttackPhase(state, "player", { rng });
         audio.playCue("click");
-        processEvents(drainEvents(state));
-        if (state.over) {
-          if (state.pvp) publishPvpSnapshot(null, { kind: "endTurn", detail: "over" });
-          emit();
-          return true;
-        }
-        if (!hasReadyAttacker(state, "player")) {
-          toast.show("Sem capangas prontos para atacar: turno passado.", "info");
-          return concludeAttacksAndPass();
-        }
-        if (state.pvp) {
-          publishPvpSnapshot(null, { kind: "attackPhase", detail: pvpRole ?? "player" });
-        }
-        toast.show(
-          "Fase de ataque: clique num capanga pronto e depois no alvo. Passar turno ataca com os restantes.",
-          "info",
+        runWithPlayback(
+          () => startAttackPhase(state!, "player", { rng }),
+          () => {
+            if (!state) return;
+            if (state.over) {
+              if (state.pvp) publishPvpSnapshot(null, { kind: "endTurn", detail: "over" });
+              emit();
+              return;
+            }
+            if (!hasReadyAttacker(state, "player")) {
+              toast.show("Sem capangas prontos para atacar: turno passado.", "info");
+              concludeAttacksAndPass();
+              return;
+            }
+            if (state.pvp) {
+              publishPvpSnapshot(null, { kind: "attackPhase", detail: pvpRole ?? "player" });
+            }
+            toast.show(
+              "Fase de ataque: clique num capanga pronto e depois no alvo. Passar turno ataca com os restantes.",
+              "info",
+            );
+            emit();
+          },
         );
-        emit();
         return true;
       }
 
@@ -1432,6 +1558,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       floatingFx = [];
       unitAnimations = [];
       structureFx = [];
+      displayState = null;
+      opponentReveal = null;
+      animating = false;
+      pendingGameOver = null;
       result = null;
       rewardsSummary = [];
       recordedResult = false;

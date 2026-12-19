@@ -169,13 +169,17 @@ describe("Motor Puro TS (Regras e Cobertura Estrutural)", () => {
     expect(st.day).toBe(2);
     expect(st.player.board[0].atk).toBe(baseAtk + 3);
 
-    // Avança +3h (03h): janela 00h–03h fecha, bônus cai (um turno só)
+    // Avança +3h (03h): janela 00h–06h segue aberta (2º turno), bônus fica
     advanceGameClock(st, 3, "Teste");
     expect(st.hour).toBe(3);
+    expect(st.player.board[0].atk).toBe(baseAtk + 3);
+    // 03h -> 06h: janela fecha, bônus cai
+    advanceGameClock(st, 3, "Teste");
+    expect(st.hour).toBe(6);
     expect(st.player.board[0].atk).toBe(baseAtk);
   });
 
-  it("Matriarca/Alfa já em campo ativam na janela 00h–03h e expiram ao sair", () => {
+  it("Matriarca/Alfa já em campo ativam na janela 00h–06h e expiram ao sair", () => {
     const rng = createSeededRng(44);
     const st = createGame({ playerRace: "werewolf", aiRace: "human", startingHour: 21, rng });
     st.player.hand = [{ ...CARDS_BY_ID.w1 }, { ...CARDS_BY_ID.w7 }, { ...CARDS_BY_ID.w8 }];
@@ -196,9 +200,16 @@ describe("Motor Puro TS (Regras e Cobertura Estrutural)", () => {
       expect(m.def).toBe((bases[i].def + 3) * 2);
       expect(m.hp).toBe((bases[i].hp + 3) * 2);
     }
-    // 00h -> 03h: janela fecha (um turno só), efeitos expiram por completo
+    // 00h -> 03h: janela segue aberta (2º turno), sem dobrar de novo
     advanceGameClock(st, 3, "Teste");
     expect(st.hour).toBe(3);
+    for (const [i, m] of st.player.board.entries()) {
+      expect(m.doubleAttack).toBe(true);
+      expect(m.atk).toBe((bases[i].atk + 3) * 2);
+    }
+    // 03h -> 06h: janela fecha, efeitos expiram por completo
+    advanceGameClock(st, 3, "Teste");
+    expect(st.hour).toBe(6);
     for (const [i, m] of st.player.board.entries()) {
       expect(m.doubleAttack).toBe(false);
       expect(m.tempDouble).toBeNull();

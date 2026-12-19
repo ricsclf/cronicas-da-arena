@@ -538,7 +538,7 @@
       "type": "Capanga",
       "cost": 5,
       "stats": "5/2/2",
-      "text": "Meia-Noite: ganha +2/+2/+2 — dura das 00h às 03h.",
+      "text": "Meia-Noite: ganha +2/+2/+2 — dura das 00h às 06h.",
       "art": "temp-w3",
       "path": "public/assets/editorial/card-w3-v3.webp",
       "status": "Aprovada"
@@ -610,7 +610,7 @@
       "type": "Capanga",
       "cost": 9,
       "stats": "10/7/7",
-      "text": "Meia-Noite: todos os seus orcs em campo (inclusive ela) atacam 2× por turno — dura das 00h às 03h.",
+      "text": "Meia-Noite: todos os seus orcs em campo (inclusive ela) atacam 2× por turno — dura das 00h às 06h.",
       "art": "temp-w7",
       "path": "public/assets/editorial/card-w7-v3.webp",
       "status": "Aprovada"
@@ -628,7 +628,7 @@
       "type": "Capanga",
       "cost": 7,
       "stats": "6/7/3",
-      "text": "Meia-Noite: dobra o ATK, a DEF e a Vida de todos os seus orcs em campo (inclusive ele) — dura das 00h às 03h.",
+      "text": "Meia-Noite: dobra o ATK, a DEF e a Vida de todos os seus orcs em campo (inclusive ele) — dura das 00h às 06h.",
       "art": "temp-w8",
       "path": "public/assets/editorial/card-w8-v3.webp",
       "status": "Aprovada"

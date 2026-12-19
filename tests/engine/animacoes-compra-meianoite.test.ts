@@ -5,7 +5,7 @@ import { advanceClock } from "@engine/clock";
 import { createSeededRng } from "./legacy-harness";
 
 // Ricardo, 2026-12-17: compra ignora a primeira carta (+1 no mesmo custo);
-// buff de meia-noite dura das 00h às 03h (2026-12-18), inclusive o Filho.
+// buff de meia-noite dura das 00h às 06h, dois turnos (Ricardo, 2026-12-19), inclusive o Filho.
 describe("Compra +1 e buff de meia-noite", () => {
   it("Mobilização Total compra 5; Tratado compra 3", () => {
     const rng = createSeededRng(7);
@@ -18,7 +18,7 @@ describe("Compra +1 e buff de meia-noite", () => {
     expect(st.player.hand.length).toBe(before - 1 + 5);
   });
 
-  it("Filho da Meia-Noite é 5/2/2 e o +2/+2/+2 dura das 00h às 03h (modelo novo 2026-12-19)", () => {
+  it("Filho da Meia-Noite é 5/2/2 e o +2/+2/+2 dura das 00h às 06h (dois turnos)", () => {
     const rng = createSeededRng(7);
     const st = createGame({ playerRace: "werewolf", aiRace: "human", rng });
     st.hour = 0;
@@ -28,14 +28,17 @@ describe("Compra +1 e buff de meia-noite", () => {
     playCard(st, "player", 0, undefined, { rng, autoPickTargets: true });
     const m = st.player.board[0];
     const atkMidnight = m.atk;
-    advanceClock(st); // 00h -> 03h: janela fecha
+    advanceClock(st); // 00h -> 03h: janela segue aberta (2º turno)
     expect(st.hour).toBe(3);
+    expect(m.atk).toBe(atkMidnight);
+    advanceClock(st); // 03h -> 06h: janela fecha
+    expect(st.hour).toBe(6);
     // Passiva da raça (+3) e grito (+2) saem: volta ao corpo 5.
     expect(m.atk).toBe(5);
     expect(atkMidnight).toBeGreaterThan(m.atk);
   });
 
-  it("Protetor do Clã: extra de meia-noite (+2 DEF) dura das 00h às 03h, base fica", () => {
+  it("Protetor do Clã: extra de meia-noite (+2 DEF) dura das 00h às 06h, base fica", () => {
     const rng = createSeededRng(7);
     const st = createGame({ playerRace: "werewolf", aiRace: "human", rng });
     st.hour = 0;
@@ -46,8 +49,11 @@ describe("Compra +1 e buff de meia-noite", () => {
     const defBefore = ally.def;
     playCard(st, "player", 0, undefined, { rng, autoPickTargets: true });
     expect(ally.def).toBe(defBefore + 4);
-    advanceClock(st); // 00h -> 03h
+    advanceClock(st); // 00h -> 03h: segue na janela
     expect(st.hour).toBe(3);
+    expect(ally.def).toBe(defBefore + 4);
+    advanceClock(st); // 03h -> 06h: janela fecha
+    expect(st.hour).toBe(6);
     expect(ally.def).toBe(defBefore + 2 - 3); // base permanente fica; extra meia-noite e passiva da raça saem
   });
 });
