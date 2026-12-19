@@ -17,12 +17,13 @@
     "bc": "summonUndead",
     "cost": 6,
     "def": 2,
+    "detail": "Grito de Guerra: invoca um Eco 3/1/1.",
     "hp": 2,
     "id": "v2",
     "kind": "minion",
     "name": "Necromante Menor",
     "race": "vampire",
-    "text": "Grito de Guerra: invoca um Morto-Vivo 3/1/1."
+    "text": "Grito de Guerra: invoca um Eco 3/1/1."
   },
   {
     "artPath": "/assets/extracted/cards/art-v3.webp",
@@ -30,6 +31,7 @@
     "bc": "healHero3",
     "cost": 3,
     "def": 3,
+    "detail": "Grito de Guerra: cura seu herói em 3 de vida.",
     "hp": 7,
     "id": "v3",
     "kind": "minion",
@@ -43,7 +45,7 @@
     "bc": "inheritSacrifice",
     "cost": 5,
     "def": 4,
-    "detail": "Mais fraco = menor soma de ATK + DEF + Vida. Exemplo: aliado sacrificado com ATK 3 e DEF 2 → um aliado sorteado ganha +3 de ATK e um aliado sorteado ganha +2 de DEF. A Vida do sacrificado não é transferida. Sem outro aliado em campo, nada acontece.",
+    "detail": "Sacrifique seu aliado mais fraco: o ATK dele vai para um aliado sorteado e a DEF para outro sorteado.",
     "hp": 8,
     "id": "v4",
     "kind": "minion",
@@ -57,13 +59,13 @@
     "bc": "confessorExecute",
     "cost": 8,
     "def": 0,
-    "detail": "Ao jogar, você clica no capanga inimigo elegível. Sem alvo de custo 3 ou menos, nada acontece.",
+    "detail": "Grito de Guerra: elimina um capanga inimigo de custo 3 ou menos e cura seu herói pelo custo dele.",
     "hp": 4,
     "id": "v5",
     "kind": "minion",
     "name": "Confessor Carmesim",
     "race": "vampire",
-    "text": "Grito de Guerra: elimina 1 capanga inimigo de custo 3 ou menos e cura seu herói pelo custo dele."
+    "text": "Grito de Guerra: elimina um capanga inimigo de custo 3 ou menos e cura seu herói pelo custo dele."
   },
   {
     "artPath": "/assets/extracted/cards/art-v6.webp",
@@ -71,6 +73,7 @@
     "bc": "hasteSelf",
     "cost": 6,
     "def": 1,
+    "detail": "Grito de Guerra: Investida.",
     "hp": 4,
     "id": "v6",
     "kind": "minion",
@@ -84,7 +87,7 @@
     "bc": "mummify",
     "cost": 6,
     "def": 4,
-    "detail": "A morte deles ativa a passiva vampírica (cura pelo custo) e as Almas mantêm os bônus acumulados.",
+    "detail": "Grito de Guerra: sacrifique seus outros aliados e traga-os de volta como Ecos com os atributos atuais.",
     "hp": 7,
     "id": "v7",
     "kind": "minion",
@@ -98,6 +101,7 @@
     "bc": "eliminateCheap",
     "cost": 8,
     "def": 2,
+    "detail": "Grito de Guerra: elimina todos os capangas inimigos de custo 5 ou menos.",
     "hp": 4,
     "id": "v8",
     "kind": "minion",
@@ -111,7 +115,7 @@
     "bc": "charm",
     "cost": 9,
     "def": 0,
-    "detail": "Ao jogar, você clica no capanga inimigo que muda de lado. Se o seu campo estiver cheio (4 capangas), ele morre em vez de trocar de lado — e o seu herói se cura pelo custo dele.",
+    "detail": "Grito de Guerra: um capanga inimigo vira seu aliado.",
     "hp": 4,
     "id": "v9",
     "kind": "minion",
@@ -137,20 +141,20 @@
     "bc": "devourAllAllies",
     "cost": 6,
     "def": 3,
-    "detail": "Ele soma o ATK, a DEF e a Vida atuais de cada aliado sacrificado. As mortes alimentam a passiva vampírica normalmente.",
+    "detail": "Grito de Guerra: sacrifique seus outros aliados e some o ATK, a DEF e a Vida atuais de cada um aos seus.",
     "hp": 9,
     "id": "v11",
     "kind": "minion",
     "name": "Glutão da Cripta",
     "race": "vampire",
-    "text": "Grito de Guerra: sacrifica todos os outros aliados e soma o ATK, a DEF e a Vida atual de cada um aos seus."
+    "text": "Grito de Guerra: sacrifique seus outros aliados e some o ATK, a DEF e a Vida atuais de cada um aos seus."
   },
   {
     "artPath": "/assets/extracted/cards/art-v12.webp",
     "atk": 8,
     "cost": 7,
     "def": 4,
-    "detail": "É uma característica passiva: vale continuamente enquanto ele estiver vivo em campo — não é Grito de Guerra. Vale para TODO o dano que o herói vampiro sofrer, de qualquer fonte: ataques, feitiços, poderes de herói, fadiga e até o dano do sol dos vampiros. O dano espelhado é direto: não passa por escudo nem por capangas, e não dispara outro espelho (sem recursão).",
+    "detail": "Passiva: todo dano que seu herói sofrer, o herói inimigo sofre igual.",
     "hp": 8,
     "id": "v12",
     "kind": "minion",
@@ -165,6 +169,7 @@
     "bc": "bloodBat",
     "cost": 4,
     "def": 0,
+    "detail": "Grito de Guerra: causa 3 de dano ao herói inimigo e cura seu herói em 2.",
     "hp": 7,
     "id": "v13",
     "kind": "minion",
@@ -177,14 +182,14 @@
     "atk": 5,
     "cost": 6,
     "def": 9,
-    "detail": "É uma característica passiva: vale enquanto ele estiver vivo em campo, a cada aliado que cai.",
+    "detail": "Passiva: sempre que um aliado morrer, ganhe +1 de ATK permanente.",
     "feedsOnDeath": true,
     "hp": 5,
     "id": "v14",
     "kind": "minion",
     "name": "Carniçal Faminto",
     "race": "vampire",
-    "text": "Passiva: sempre que um capanga aliado morre, ganha +1 de ATK permanente."
+    "text": "Passiva: sempre que um aliado morrer, ganhe +1 de ATK permanente."
   },
   {
     "artPath": "/assets/extracted/cards/art-v15.webp",
@@ -192,13 +197,13 @@
     "bc": "nightReaper",
     "cost": 8,
     "def": 2,
-    "detail": "Você clica no capanga inimigo elegível (ATK 3 ou menos). Noite é das 18h às 05:59 — à noite, a compra de 1 carta acontece junto.",
+    "detail": "Grito de Guerra: destrói um capanga inimigo com 3 ou menos de ATK; à noite, compre 1 carta.",
     "hp": 4,
     "id": "v15",
     "kind": "minion",
     "name": "Ceifador da Noite",
     "race": "vampire",
-    "text": "Grito de Guerra: destrói um capanga inimigo com 3 ou menos de ATK; se for noite, compre 1 carta também."
+    "text": "Grito de Guerra: destrói um capanga inimigo com 3 ou menos de ATK; à noite, compre 1 carta."
   },
   {
     "artPath": "/assets/extracted/cards/art-v16.webp",
@@ -206,6 +211,7 @@
     "bc": "plagueBaron",
     "cost": 4,
     "def": 2,
+    "detail": "Grito de Guerra: compre 1 carta.",
     "hp": 6,
     "id": "v16",
     "kind": "minion",
@@ -219,13 +225,13 @@
     "bc": "elderVampiress",
     "cost": 8,
     "def": 8,
-    "detail": "O herói inimigo perde 5 de vida (dano direto) e o seu herói recupera 5.",
+    "detail": "Grito de Guerra: causa 5 de dano ao herói inimigo e cura seu herói em 5.",
     "hp": 6,
     "id": "v17",
     "kind": "minion",
     "name": "Vampira Anciã",
     "race": "vampire",
-    "text": "Grito de Guerra: causa 5 de dano direto ao herói inimigo e cura seu herói em 5."
+    "text": "Grito de Guerra: causa 5 de dano ao herói inimigo e cura seu herói em 5."
   },
   {
     "artPath": "/assets/extracted/cards/art-v18.webp",
@@ -233,17 +239,18 @@
     "cost": 7,
     "deathSummon": "v1",
     "def": 6,
-    "detail": "O Servo do Véu (ATK 3 · DEF 1 · Vida 1) entra em campo no lugar dele, se houver espaço (máximo de 4 capangas).",
+    "detail": "Passiva: ao morrer, invoca um Servo do Véu 3/1/1.",
     "hp": 6,
     "id": "v18",
     "kind": "minion",
     "name": "Cavaleiro do Caos",
     "race": "vampire",
-    "text": "Quando morre, invoca um Servo do Véu."
+    "text": "Passiva: ao morrer, invoca um Servo do Véu 3/1/1."
   },
   {
     "artPath": "/assets/extracted/cards/art-vs1.webp",
     "cost": 0,
+    "detail": "Ganhe +1 de elixir e compre 1 carta.",
     "id": "vs1",
     "kind": "spell",
     "name": "Pacto Rápido",
@@ -254,13 +261,13 @@
   {
     "artPath": "/assets/extracted/cards/art-vs2.webp",
     "cost": 3,
-    "detail": "São 3 de dano em cada capanga inimigo, 3 no herói inimigo e 3 no seu herói.",
+    "detail": "Cause 3 de dano ao seu herói, a todos os capangas inimigos e ao herói inimigo.",
     "id": "vs2",
     "kind": "spell",
     "name": "Nova de Sangue",
     "race": "vampire",
     "spell": "bloodNova",
-    "text": "Cause 3 de dano ao seu herói e 3 em todos os inimigos."
+    "text": "Cause 3 de dano ao seu herói, a todos os capangas inimigos e ao herói inimigo."
   },
   {
     "artPath": "/assets/extracted/cards/art-vs3.webp",
@@ -271,22 +278,23 @@
     "name": "Escudo Carmesim",
     "race": "vampire",
     "spell": "crimsonWard",
-    "text": "Adicione um escudo de 6 ao seu herói."
+    "text": "Seu herói ganha 6 de escudo."
   },
   {
     "artPath": "/assets/extracted/cards/art-vs4.webp",
     "cost": 9,
+    "detail": "Destrua todos os capangas; a soma dos custos dos seus aliados vira dano ao herói inimigo.",
     "id": "vs4",
     "kind": "spell",
     "name": "Sacrifício Final",
     "race": "vampire",
     "spell": "finalSacrifice",
-    "text": "Destrua todos os capangas; o custo total dos seus aliados vira dano ao herói inimigo.",
-    "detail": "Capangas imunes a feitiços não são sacrificados nem destruídos e não entram na soma. Exemplo: sacrificou capangas de custo 2 e 3 → 5 de dano no herói inimigo."
+    "text": "Destrua todos os capangas; a soma dos custos dos seus aliados vira dano ao herói inimigo."
   },
   {
     "artPath": "/assets/extracted/cards/art-vs5.webp",
     "cost": 2,
+    "detail": "Seus capangas aliados ganham +3 de ATK permanente.",
     "id": "vs5",
     "kind": "spell",
     "name": "Sede de Guerra",
@@ -297,18 +305,18 @@
   {
     "artPath": "/assets/extracted/cards/art-vs6.webp",
     "cost": 6,
-    "detail": "São 4 de dano em cada capanga inimigo e 4 no herói inimigo. A cura é igual ao dano que entrou na Vida deles (dano bloqueado não conta) e não passa da vida máxima do seu herói.",
+    "detail": "Cause 4 de dano a todos os capangas inimigos e ao herói inimigo e cure seu herói em até 5 pelo dano causado.",
     "id": "vs6",
     "kind": "spell",
     "name": "Colheita de Sangue",
     "race": "vampire",
     "spell": "drainNova",
-    "text": "Cause 4 de dano em todos os inimigos e cure seu herói em até 5 pelo dano total causado."
+    "text": "Cause 4 de dano a todos os capangas inimigos e ao herói inimigo e cure seu herói em até 5 pelo dano causado."
   },
   {
     "artPath": "/assets/extracted/cards/art-vs7.webp",
     "cost": 2,
-    "detail": "Ao lançar, você clica no capanga inimigo que sofre 1 de dano. A cura de 3 acontece junto.",
+    "detail": "Cause 1 de dano a um capanga inimigo e cure seu herói em 3.",
     "id": "vs7",
     "kind": "spell",
     "name": "Mordida Vampírica",
@@ -319,7 +327,7 @@
   {
     "artPath": "/assets/extracted/cards/art-vs8.webp",
     "cost": 2,
-    "detail": "Ao lançar, você clica no capanga aliado que será sacrificado.",
+    "detail": "Sacrifique um capanga aliado: compre 2 cartas.",
     "id": "vs8",
     "kind": "spell",
     "name": "Pacto de Sangue",
@@ -330,17 +338,18 @@
   {
     "artPath": "/assets/extracted/cards/art-vs9.webp",
     "cost": 6,
-    "detail": "Quando a rodada atual fechar, o relógio pula direto para as 18:00 em vez de avançar só 3h — a noite cai de uma vez.",
+    "detail": "A próxima rodada começa às 18h.",
     "id": "vs9",
     "kind": "spell",
     "name": "Eclipse Total",
     "race": "vampire",
     "spell": "totalEclipse",
-    "text": "O próximo round é às 18h (noite)."
+    "text": "A próxima rodada começa às 18h."
   },
   {
     "artPath": "/assets/extracted/cards/art-vs3.webp",
     "cost": 2,
+    "detail": "Cure 5 de Vida de todos os capangas aliados.",
     "id": "vs10",
     "kind": "spell",
     "name": "Refluxo Etérico",
@@ -351,6 +360,7 @@
   {
     "artPath": "/assets/extracted/cards/art-vs7.webp",
     "cost": 4,
+    "detail": "Cause 5 de dano a um capanga inimigo, ignorando DEF e escudos.",
     "id": "vs11",
     "kind": "spell",
     "name": "Lâmina Etérea",
@@ -361,6 +371,7 @@
   {
     "artPath": "/assets/extracted/cards/art-vs6.webp",
     "cost": 5,
+    "detail": "Cause 3 de dano a todos os capangas inimigos, ignorando DEF e escudos.",
     "id": "vs12",
     "kind": "spell",
     "name": "Estilhaços Etéreos",

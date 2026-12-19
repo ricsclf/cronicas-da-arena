@@ -29,13 +29,13 @@
     "bc": "midnightPlus",
     "cost": 5,
     "def": 2,
-    "detail": "O +2/+2/+2 dura das 00h às 06h.",
+    "detail": "Meia-Noite: ganha +2/+2/+2, das 00h às 06h.",
     "hp": 2,
     "id": "w3",
     "kind": "minion",
     "name": "Filhote da Meia-Noite",
     "race": "werewolf",
-    "text": "Meia-Noite: ganha +2/+2/+2 — dura das 00h às 06h."
+    "text": "Meia-Noite: ganha +2/+2/+2, das 00h às 06h."
   },
   {
     "artPath": "/assets/extracted/cards/art-w4.webp",
@@ -43,6 +43,7 @@
     "bc": "midnightHaste",
     "cost": 4,
     "def": 3,
+    "detail": "Meia-Noite: ganha Investida.",
     "hp": 4,
     "id": "w4",
     "kind": "minion",
@@ -56,7 +57,7 @@
     "bc": "guardianAlpha",
     "cost": 5,
     "def": 3,
-    "detail": "Ao jogar, clique no lobo aliado sacrificado. Exemplo: lobo com ATK 5 e DEF 2 → você ganha +5 de ATK e +2 de DEF; à meia-noite, +10 e +4. O bônus de meia-noite do sacrificado não conta na herança. O ganho é permanente.",
+    "detail": "Sacrifique um orc aliado para herdar seu ATK e DEF; à meia-noite, herde o dobro.",
     "hp": 4,
     "id": "w5",
     "kind": "minion",
@@ -70,7 +71,7 @@
     "bc": "bruteRoar",
     "cost": 9,
     "def": 7,
-    "detail": "Dispara sempre que ele entra em campo — inclusive quando a Convocadora do Clã o invoca à meia-noite. À meia-noite são 6 de dano em cada capanga inimigo; fora dela, 4.",
+    "detail": "Grito de Guerra: causa 4 de dano a todos os capangas inimigos; à meia-noite, 6 de dano.",
     "hp": 7,
     "id": "w6",
     "kind": "minion",
@@ -84,13 +85,13 @@
     "bc": "midnightDoubleAttack",
     "cost": 9,
     "def": 7,
-    "detail": "Bônus temporário: dura enquanto o relógio estiver entre 00h e 05:59.",
+    "detail": "Meia-Noite: orcs aliados atacam 2× por turno, das 00h às 06h.",
     "hp": 7,
     "id": "w7",
     "kind": "minion",
     "name": "Matriarca do Uivo",
     "race": "werewolf",
-    "text": "Meia-Noite: todos os seus orcs em campo (inclusive ela) atacam 2× por turno — dura das 00h às 06h."
+    "text": "Meia-Noite: orcs aliados atacam 2× por turno, das 00h às 06h."
   },
   {
     "artPath": "/assets/extracted/cards/art-w8.webp",
@@ -98,13 +99,13 @@
     "bc": "midnightDoubleStats",
     "cost": 7,
     "def": 7,
-    "detail": "Quando o relógio sair de 00h–06h, os stats dobrados voltam ao normal.",
+    "detail": "Meia-Noite: dobra o ATK, a DEF e a Vida dos orcs aliados, das 00h às 06h.",
     "hp": 3,
     "id": "w8",
     "kind": "minion",
     "name": "Alfa da Meia-Noite",
     "race": "werewolf",
-    "text": "Meia-Noite: dobra o ATK, a DEF e a Vida de todos os seus orcs em campo (inclusive ele) — dura das 00h às 06h."
+    "text": "Meia-Noite: dobra o ATK, a DEF e a Vida dos orcs aliados, das 00h às 06h."
   },
   {
     "artPath": "/assets/extracted/cards/art-w9.webp",
@@ -112,13 +113,13 @@
     "bc": "infiltrate",
     "cost": 8,
     "def": 8,
-    "detail": "Ele só pode ser jogado no lado oposto — nunca do lado de quem jogou. Se o campo inimigo estiver cheio (4 capangas), ele não pode ser jogado. Enquanto infiltrado, ele luta PELO oponente (ataca os seus capangas).",
+    "detail": "Grito de Guerra: infiltra-se no campo inimigo por 2 rodadas; ao fim, mata todos os capangas daquele lado e a si mesmo.",
     "hp": 1,
     "id": "w9",
     "kind": "minion",
     "name": "Lobo em Pele de Cordeiro",
     "race": "werewolf",
-    "text": "Grito de Guerra: infiltra-se no lado inimigo por 2 rodadas; ao fim, mata todos os capangas daquele lado e a si mesmo."
+    "text": "Grito de Guerra: infiltra-se no campo inimigo por 2 rodadas; ao fim, mata todos os capangas daquele lado e a si mesmo."
   },
   {
     "artPath": "/assets/extracted/cards/art-w10.webp",
@@ -126,7 +127,7 @@
     "bc": "elderEliminate",
     "cost": 8,
     "def": 4,
-    "detail": "Ao jogar, você clica no capanga inimigo eliminado.",
+    "detail": "Grito de Guerra: elimina 1 capanga inimigo à escolha.",
     "hp": 3,
     "id": "w10",
     "kind": "minion",
@@ -139,14 +140,14 @@
     "atk": 6,
     "cost": 7,
     "def": 6,
-    "detail": "É uma característica passiva: vale continuamente enquanto ela estiver viva em campo — não é Grito de Guerra (não dispara só ao entrar, não é vetada pela Inquisidora Helena e não é reativada pelo Eco de Guerra). A invocação só acontece se houver espaço no campo (máximo de 4 capangas).",
+    "detail": "Passiva: no começo do seu turno, invoque um Vigia 4/2/3; à meia-noite, um Bruto 10/7/7.",
     "generator": true,
     "hp": 6,
     "id": "w11",
     "kind": "minion",
     "name": "Convocadora da Alcateia",
     "race": "werewolf",
-    "text": "Passiva: no começo do seu turno, invoque um Vigia 4/2/3; à meia-noite, um Bruto 10/7/7 que causa 4 de dano em área (6 à meia-noite)."
+    "text": "Passiva: no começo do seu turno, invoque um Vigia 4/2/3; à meia-noite, um Bruto 10/7/7."
   },
   {
     "artPath": "/assets/extracted/cards/art-w12.webp",
@@ -154,6 +155,7 @@
     "bc": "advanceClock6",
     "cost": 3,
     "def": 3,
+    "detail": "Grito de Guerra: avança o relógio em +6h.",
     "hp": 4,
     "id": "w12",
     "kind": "minion",
@@ -167,12 +169,13 @@
     "bc": "hungryCub",
     "cost": 2,
     "def": 3,
+    "detail": "Grito de Guerra: se você tem outro orc em campo, ganha +1 de ATK e +1 de Vida permanente.",
     "hp": 2,
     "id": "w13",
     "kind": "minion",
     "name": "Filhote Faminto",
     "race": "werewolf",
-    "text": "Grito de Guerra: se você tem outro lobo em campo, ganha +1 de ATK e +1 de Vida permanente."
+    "text": "Grito de Guerra: se você tem outro orc em campo, ganha +1 de ATK e +1 de Vida permanente."
   },
   {
     "artPath": "/assets/extracted/cards/art-w14.webp",
@@ -180,13 +183,13 @@
     "bc": "packTracker",
     "cost": 3,
     "def": 3,
-    "detail": "Remove 2 da DEF atual do capanga inimigo com maior DEF (mínimo 0).",
+    "detail": "Grito de Guerra: o capanga inimigo com maior DEF perde 2 de DEF.",
     "hp": 4,
     "id": "w14",
     "kind": "minion",
     "name": "Rastreador da Alcateia",
     "race": "werewolf",
-    "text": "Grito de Guerra: o capanga inimigo com maior DEF perde 2 de DEF (mínimo 0)."
+    "text": "Grito de Guerra: o capanga inimigo com maior DEF perde 2 de DEF."
   },
   {
     "artPath": "/assets/extracted/cards/art-w15.webp",
@@ -194,13 +197,13 @@
     "bc": "huntHowler",
     "cost": 4,
     "def": 3,
-    "detail": "O bônus de +2 de ATK é permanente.",
+    "detail": "Grito de Guerra: orcs aliados ganham +2 de ATK permanente.",
     "hp": 6,
     "id": "w15",
     "kind": "minion",
     "name": "Uivador da Caça",
     "race": "werewolf",
-    "text": "Grito de Guerra: todos os seus lobos em campo (inclusive ele) ganham +2 de ATK permanente."
+    "text": "Grito de Guerra: orcs aliados ganham +2 de ATK permanente."
   },
   {
     "artPath": "/assets/extracted/cards/art-w16.webp",
@@ -208,13 +211,13 @@
     "bc": "fullMoonHuntress",
     "cost": 7,
     "def": 6,
-    "detail": "Ao jogar, você clica no capanga inimigo atingido. À meia-noite (00h–06h) são 8 de dano; fora dela, 6.",
+    "detail": "Grito de Guerra: causa 6 de dano a um capanga inimigo à escolha; à meia-noite, 8 de dano.",
     "hp": 2,
     "id": "w16",
     "kind": "minion",
     "name": "Caçadora da Lua Cheia",
     "race": "werewolf",
-    "text": "Grito de Guerra: causa 6 de dano a um capanga inimigo; à meia-noite, 8 de dano."
+    "text": "Grito de Guerra: causa 6 de dano a um capanga inimigo à escolha; à meia-noite, 8 de dano."
   },
   {
     "artPath": "/assets/extracted/cards/art-w17.webp",
@@ -222,13 +225,13 @@
     "bc": "youngAlpha",
     "cost": 6,
     "def": 9,
-    "detail": "Ele NÃO tem Provocação. O bônus de DEF é permanente e vale só para os outros lobos — ele mesmo não recebe.",
+    "detail": "Grito de Guerra: os outros orcs aliados ganham +2 de DEF permanente; à meia-noite, +2 de DEF extra até às 06h.",
     "hp": 9,
     "id": "w17",
     "kind": "minion",
     "name": "Lobo Alfa Jovem",
     "race": "werewolf",
-    "text": "Grito de Guerra: os outros lobos aliados ganham +2 de DEF (escudo) permanente; à meia-noite, +4 de DEF."
+    "text": "Grito de Guerra: os outros orcs aliados ganham +2 de DEF permanente; à meia-noite, +2 de DEF extra até às 06h."
   },
   {
     "artPath": "/assets/extracted/cards/art-w18.webp",
@@ -236,6 +239,7 @@
     "bc": "ancestralWolf",
     "cost": 6,
     "def": 7,
+    "detail": "Grito de Guerra: compre 1 carta.",
     "hp": 9,
     "id": "w18",
     "kind": "minion",
@@ -246,6 +250,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ws1.webp",
     "cost": 0,
+    "detail": "Ganhe +1 de elixir e compre 1 carta.",
     "id": "ws1",
     "kind": "spell",
     "name": "Instinto Selvagem",
@@ -256,6 +261,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ws2.webp",
     "cost": 8,
+    "detail": "Cause 6 de dano em todos os capangas inimigos (9 à Meia-Noite).",
     "id": "ws2",
     "kind": "spell",
     "name": "Fúria do Luar",
@@ -266,18 +272,18 @@
   {
     "artPath": "/assets/extracted/cards/art-ws3.webp",
     "cost": 3,
-    "detail": "Vale só para os ataques desta rodada: os capangas inimigos não defendem o herói. Provocação também é ignorada nesta rodada.",
+    "detail": "Nesta rodada, seus capangas atacam o herói inimigo diretamente.",
     "id": "ws3",
     "kind": "spell",
     "name": "Uivo de Caçada",
     "race": "werewolf",
     "spell": "huntHowl",
-    "text": "Nesta rodada, seus capangas ignoram os capangas inimigos e podem atacar o herói inimigo diretamente."
+    "text": "Nesta rodada, seus capangas atacam o herói inimigo diretamente."
   },
   {
     "artPath": "/assets/extracted/cards/art-ws4.webp",
     "cost": 1,
-    "detail": "Se entrar na meia-noite (00h–06h), os efeitos dos Orcs despertam na hora; dura das 00h às 06h, sem acumular.",
+    "detail": "Avança o relógio em +6h.",
     "id": "ws4",
     "kind": "spell",
     "name": "Corrida da Lua",
@@ -288,7 +294,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ws5.webp",
     "cost": 2,
-    "detail": "O bônus dura só neste turno e some no fim dele.",
+    "detail": "Seus capangas aliados ganham +6 de ATK neste turno.",
     "id": "ws5",
     "kind": "spell",
     "name": "Uivo de Guerra",
@@ -299,17 +305,18 @@
   {
     "artPath": "/assets/extracted/cards/art-ws6.webp",
     "cost": 5,
-    "detail": "Quando seus capangas atacarem nesta rodada, os capangas inimigos atingidos não revidam. Capanga imune a feitiços revida normalmente.",
+    "detail": "Capangas inimigos não contra-atacam nesta rodada.",
     "id": "ws6",
     "kind": "spell",
     "name": "Escudo do Luar",
     "race": "werewolf",
     "spell": "moonWard",
-    "text": "Os capangas inimigos não contra-atacam nesta rodada."
+    "text": "Capangas inimigos não contra-atacam nesta rodada."
   },
   {
     "artPath": "/assets/extracted/cards/art-ws7.webp",
     "cost": 3,
+    "detail": "Compre 3 cartas; à meia-noite, compre 4.",
     "id": "ws7",
     "kind": "spell",
     "name": "Faro de Sangue",
@@ -320,7 +327,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ws8.webp",
     "cost": 3,
-    "detail": "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 5 de dano; fora dela, 3.",
+    "detail": "Cause 3 de dano a um capanga inimigo; à meia-noite, 5 de dano.",
     "id": "ws8",
     "kind": "spell",
     "name": "Mordida Selvagem",
@@ -331,7 +338,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ws9.webp",
     "cost": 6,
-    "detail": "Ao lançar, você clica no capanga inimigo atingido. À meia-noite são 11 de dano; fora dela, 8.",
+    "detail": "Cause 8 de dano a um capanga inimigo à escolha; à meia-noite, 11 de dano.",
     "id": "ws9",
     "kind": "spell",
     "name": "Lua de Sangue",
@@ -342,6 +349,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ws5.webp",
     "cost": 2,
+    "detail": "Cure 8 de Vida de todos os capangas aliados.",
     "id": "ws10",
     "kind": "spell",
     "name": "Unguento do Clã",
@@ -352,6 +360,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ws8.webp",
     "cost": 5,
+    "detail": "Cause 5 de dano a um capanga inimigo, ignorando DEF e escudos.",
     "id": "ws11",
     "kind": "spell",
     "name": "Presa Perfurante",
@@ -362,6 +371,7 @@
   {
     "artPath": "/assets/extracted/cards/art-ws2.webp",
     "cost": 6,
+    "detail": "Cause 3 de dano a todos os capangas inimigos, ignorando DEF e escudos.",
     "id": "ws12",
     "kind": "spell",
     "name": "Garras do Clã",

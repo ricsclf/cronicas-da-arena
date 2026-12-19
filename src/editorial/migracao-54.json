@@ -34,7 +34,7 @@
       "type": "Capanga",
       "cost": 6,
       "stats": "4/2/2",
-      "text": "Grito de Guerra: invoca um Eco Astral 3/1/1.",
+      "text": "Grito de Guerra: invoca um Eco 3/1/1.",
       "art": "eteriano-v2",
       "path": "public/assets/editorial/card-v2-v3.webp",
       "status": "Aprovada"
@@ -70,7 +70,7 @@
       "type": "Capanga",
       "cost": 5,
       "stats": "3/4/8",
-      "text": "Grito de Guerra: sacrifica seu aliado mais fraco. O ATK dele vai inteiro para 1 aliado sorteado e a DEF dele, inteira, para 1 aliado sorteado (pode ser o mesmo; o Repartidor entra no sorteio).",
+      "text": "Grito de Guerra: sacrifique seu aliado mais fraco; o ATK dele vai para um aliado sorteado e a DEF para outro sorteado.",
       "art": "eteriano-v4",
       "path": "public/assets/editorial/card-v4-v3.webp",
       "status": "Aprovada"
@@ -88,7 +88,7 @@
       "type": "Capanga",
       "cost": 8,
       "stats": "4/0/4",
-      "text": "Grito de Guerra: elimina 1 capanga inimigo de custo 3 ou menos e cura seu herói pelo custo dele.",
+      "text": "Grito de Guerra: elimina um capanga inimigo de custo 3 ou menos e cura seu herói pelo custo dele.",
       "art": "eteriano-v5",
       "path": "public/assets/editorial/card-v5-v3.webp",
       "status": "Aprovada"
@@ -124,7 +124,7 @@
       "type": "Capanga",
       "cost": 6,
       "stats": "7/4/7",
-      "text": "Grito de Guerra: sacrifica seus outros aliados e os traz de volta como Ecos, mantendo o ATK, a DEF e a Vida atuais de cada um.",
+      "text": "Grito de Guerra: sacrifique seus outros aliados e traga-os de volta como Ecos com os atributos atuais.",
       "art": "eteriano-v7",
       "path": "public/assets/editorial/card-v7-v3.webp",
       "status": "Aprovada"
@@ -196,7 +196,7 @@
       "type": "Capanga",
       "cost": 6,
       "stats": "6/3/9",
-      "text": "Grito de Guerra: sacrifica todos os outros aliados e soma o ATK, a DEF e a Vida atual de cada um aos seus.",
+      "text": "Grito de Guerra: sacrifique seus outros aliados e some o ATK, a DEF e a Vida atuais de cada um aos seus.",
       "art": "eteriano-v11",
       "path": "public/assets/editorial/card-v11-v3.webp",
       "status": "Aprovada"
@@ -214,7 +214,7 @@
       "type": "Capanga",
       "cost": 7,
       "stats": "8/4/8",
-      "text": "Passiva: enquanto ele estiver em campo, TODO o dano que o herói eteriano sofrer, o herói inimigo também sofre — sem exceção.",
+      "text": "Passiva: todo dano que seu herói sofrer, o herói inimigo sofre igual.",
       "art": "eteriano-v12",
       "path": "public/assets/editorial/card-v12-v3.webp",
       "status": "Aprovada"
@@ -250,7 +250,7 @@
       "type": "Capanga",
       "cost": 6,
       "stats": "5/9/5",
-      "text": "Passiva: sempre que um capanga aliado morre, ganha +1 de ATK permanente.",
+      "text": "Passiva: sempre que um aliado morrer, ganhe +1 de ATK permanente.",
       "art": "eteriano-v14",
       "path": "public/assets/editorial/card-v14-v3.webp",
       "status": "Aprovada"
@@ -268,7 +268,7 @@
       "type": "Capanga",
       "cost": 8,
       "stats": "3/2/4",
-      "text": "Grito de Guerra: destrói um capanga inimigo com 3 ou menos de ATK; se for noite, compre 1 carta também.",
+      "text": "Grito de Guerra: destrói um capanga inimigo com 3 ou menos de ATK; à noite, compre 1 carta.",
       "art": "eteriano-v15",
       "path": "public/assets/editorial/card-v15-v3.webp",
       "status": "Aprovada"
@@ -304,7 +304,7 @@
       "type": "Capanga",
       "cost": 8,
       "stats": "6/8/6",
-      "text": "Grito de Guerra: causa 5 de dano direto ao herói inimigo e cura seu herói em 5.",
+      "text": "Grito de Guerra: causa 5 de dano ao herói inimigo e cura seu herói em 5.",
       "art": "eteriano-v17",
       "path": "public/assets/editorial/card-v17-v3.webp",
       "status": "Aprovada"
@@ -322,7 +322,7 @@
       "type": "Capanga",
       "cost": 7,
       "stats": "10/6/6",
-      "text": "Quando morre, invoca um Servo do Véu (ATK 3 · DEF 1 · Vida 1).",
+      "text": "Passiva: ao morrer, invoca um Servo do Véu 3/1/1.",
       "art": "eteriano-v18",
       "path": "public/assets/editorial/card-v18-v3.webp",
       "status": "Aprovada"
@@ -358,7 +358,7 @@
       "type": "Feitiço",
       "cost": 3,
       "stats": "",
-      "text": "Cause 3 de dano ao seu herói e 3 em todos os inimigos.",
+      "text": "Cause 3 de dano ao seu herói, a todos os capangas inimigos e ao herói inimigo.",
       "art": "eteriano-vs2",
       "path": "public/assets/editorial/card-vs2.webp",
       "status": "Aprovada"
@@ -376,7 +376,7 @@
       "type": "Feitiço",
       "cost": 2,
       "stats": "",
-      "text": "Adicione um escudo de 6 ao seu herói.",
+      "text": "Seu herói ganha 6 de escudo.",
       "art": "eteriano-vs3",
       "path": "public/assets/editorial/card-vs3.webp",
       "status": "Aprovada"
@@ -394,7 +394,7 @@
       "type": "Feitiço",
       "cost": 9,
       "stats": "",
-      "text": "Sacrifique todos os seus capangas e destrua todos os capangas inimigos. O herói inimigo sofre dano igual à soma dos custos dos seus capangas sacrificados.",
+      "text": "Destrua todos os capangas; a soma dos custos dos seus aliados vira dano ao herói inimigo.",
       "art": "eteriano-vs4",
       "path": "public/assets/editorial/card-vs4-eteriano.webp",
       "status": "Aprovada"
@@ -430,7 +430,7 @@
       "type": "Feitiço",
       "cost": 6,
       "stats": "",
-      "text": "Cause 4 de dano em todos os inimigos e cure seu herói em até 5 pelo dano total causado.",
+      "text": "Cause 4 de dano a todos os capangas inimigos e ao herói inimigo e cure seu herói em até 5 pelo dano causado.",
       "art": "eteriano-vs6",
       "path": "public/assets/editorial/card-vs6-eteriano.webp",
       "status": "Aprovada"
@@ -484,7 +484,7 @@
       "type": "Feitiço",
       "cost": 6,
       "stats": "",
-      "text": "A próxima rodada começa às 18h (noite).",
+      "text": "A próxima rodada começa às 18h.",
       "art": "eteriano-vs9",
       "path": "public/assets/editorial/card-vs9-eteriano.webp",
       "status": "Aprovada"
@@ -538,7 +538,7 @@
       "type": "Capanga",
       "cost": 5,
       "stats": "5/2/2",
-      "text": "Meia-Noite: ganha +2/+2/+2 — dura das 00h às 06h.",
+      "text": "Meia-Noite: ganha +2/+2/+2, das 00h às 06h.",
       "art": "temp-w3",
       "path": "public/assets/editorial/card-w3-v3.webp",
       "status": "Aprovada"
@@ -574,7 +574,7 @@
       "type": "Capanga",
       "cost": 5,
       "stats": "7/3/4",
-      "text": "Grito de Guerra: sacrifica outro orc aliado à sua escolha e ganha o ATK e a DEF dele (o dobro à meia-noite). A Vida dele não é herdada.",
+      "text": "Grito de Guerra: sacrifique um orc aliado para herdar seu ATK e DEF; à meia-noite, herde o dobro.",
       "art": "temp-w5",
       "path": "public/assets/editorial/card-w5-v3.webp",
       "status": "Aprovada"
@@ -610,7 +610,7 @@
       "type": "Capanga",
       "cost": 9,
       "stats": "10/7/7",
-      "text": "Meia-Noite: todos os seus orcs em campo (inclusive ela) atacam 2× por turno — dura das 00h às 06h.",
+      "text": "Meia-Noite: orcs aliados atacam 2× por turno, das 00h às 06h.",
       "art": "temp-w7",
       "path": "public/assets/editorial/card-w7-v3.webp",
       "status": "Aprovada"
@@ -628,7 +628,7 @@
       "type": "Capanga",
       "cost": 7,
       "stats": "6/7/3",
-      "text": "Meia-Noite: dobra o ATK, a DEF e a Vida de todos os seus orcs em campo (inclusive ele) — dura das 00h às 06h.",
+      "text": "Meia-Noite: dobra o ATK, a DEF e a Vida dos orcs aliados, das 00h às 06h.",
       "art": "temp-w8",
       "path": "public/assets/editorial/card-w8-v3.webp",
       "status": "Aprovada"
@@ -646,7 +646,7 @@
       "type": "Capanga",
       "cost": 8,
       "stats": "1/8/1",
-      "text": "Grito de Guerra: entra no campo do oponente e luta por ele por 2 rodadas. Ao fim das 2 rodadas, mata todos os capangas daquele lado e a si mesmo.",
+      "text": "Grito de Guerra: infiltra-se no campo inimigo por 2 rodadas; ao fim, mata todos os capangas daquele lado e a si mesmo.",
       "art": "temp-w9",
       "path": "public/assets/editorial/card-w9-v3.webp",
       "status": "Aprovada"
@@ -682,7 +682,7 @@
       "type": "Capanga",
       "cost": 7,
       "stats": "6/6/6",
-      "text": "Passiva: no começo de cada turno seu, invoque 1 Vigia da Estacada (ATK 4 · DEF 2 · Vida 3); à meia-noite, 1 Bruto do Clã (ATK 10 · DEF 7 · Vida 7), que causa 4 de dano a todos os capangas inimigos ao entrar (6 à meia-noite).",
+      "text": "Passiva: no começo do seu turno, invoque um Vigia 4/2/3; à meia-noite, um Bruto 10/7/7.",
       "art": "temp-w11",
       "path": "public/assets/editorial/card-w11-v3.webp",
       "status": "Aprovada"
@@ -736,7 +736,7 @@
       "type": "Capanga",
       "cost": 3,
       "stats": "7/3/4",
-      "text": "Grito de Guerra: o capanga inimigo com maior DEF perde 2 de DEF (mínimo 0).",
+      "text": "Grito de Guerra: o capanga inimigo com maior DEF perde 2 de DEF.",
       "art": "temp-w14",
       "path": "public/assets/editorial/card-w14-v3.webp",
       "status": "Aprovada"
@@ -754,7 +754,7 @@
       "type": "Capanga",
       "cost": 4,
       "stats": "9/3/6",
-      "text": "Grito de Guerra: todos os seus orcs em campo (inclusive ele) ganham +2 de ATK permanente.",
+      "text": "Grito de Guerra: orcs aliados ganham +2 de ATK permanente.",
       "art": "temp-w15",
       "path": "public/assets/editorial/card-w15-v3.webp",
       "status": "Aprovada"
@@ -772,7 +772,7 @@
       "type": "Capanga",
       "cost": 7,
       "stats": "8/6/2",
-      "text": "Grito de Guerra: causa 6 de dano a um capanga inimigo; à meia-noite, 8 de dano.",
+      "text": "Grito de Guerra: causa 6 de dano a um capanga inimigo à escolha; à meia-noite, 8 de dano.",
       "art": "temp-w16",
       "path": "public/assets/editorial/card-w16-v3.webp",
       "status": "Aprovada"
@@ -790,7 +790,7 @@
       "type": "Capanga",
       "cost": 6,
       "stats": "10/9/9",
-      "text": "Grito de Guerra: os outros orcs aliados ganham +2 de DEF (escudo) permanente; à meia-noite, +4 de DEF.",
+      "text": "Grito de Guerra: os outros orcs aliados ganham +2 de DEF permanente; à meia-noite, +2 de DEF extra até às 06h.",
       "art": "temp-w17",
       "path": "public/assets/editorial/card-w17-v3.webp",
       "status": "Aprovada"
@@ -862,7 +862,7 @@
       "type": "Feitiço",
       "cost": 3,
       "stats": "",
-      "text": "Nesta rodada, seus capangas ignoram os capangas inimigos e podem atacar o herói inimigo diretamente.",
+      "text": "Nesta rodada, seus capangas atacam o herói inimigo diretamente.",
       "art": "ws3",
       "path": "public/assets/extracted/cards/art-ws3.webp",
       "status": "Revisar original"
@@ -916,7 +916,7 @@
       "type": "Feitiço",
       "cost": 5,
       "stats": "",
-      "text": "Os capangas inimigos não contra-atacam nesta rodada.",
+      "text": "Capangas inimigos não contra-atacam nesta rodada.",
       "art": "ws6",
       "path": "public/assets/extracted/cards/art-ws6.webp",
       "status": "Revisar original"
@@ -952,7 +952,7 @@
       "type": "Feitiço",
       "cost": 2,
       "stats": "",
-      "text": "Cause 2 de dano a um capanga inimigo; à meia-noite, 4 de dano.",
+      "text": "Cause 3 de dano a um capanga inimigo; à meia-noite, 5 de dano.",
       "art": "ds8",
       "path": "public/assets/extracted/cards/art-ds8.webp",
       "status": "Arte emprestada"

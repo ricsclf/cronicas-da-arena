@@ -26,40 +26,12 @@ export function toPublicAssetUrl(rawPath: string): string {
 
 export const MIGRACAO_54_RECORDS: readonly Migracao54Record[] = migData.cards;
 
+// Descrições diretas (Ricardo, 2026-12-19): o detalhe exibido ao ampliar a
+// carta é a própria descrição curta — só o que a carta faz, sem dizer o que
+// ela não faz nem o óbvio. Só Repartidor/Herdeiro mantêm frase própria.
 const CARD_DETAIL_OVERRIDES: Record<string, string> = {
   v4: "Sacrifique seu aliado mais fraco: o ATK dele vai para um aliado sorteado e a DEF para outro sorteado.",
-  v5: "Elimine um capanga inimigo de custo 3 ou menos e cure seu herói pelo custo dele.",
-  v7: "Sacrifique seus outros aliados e traga-os de volta como Ecos com os atributos atuais.",
-  v9: "Roube um capanga inimigo para o seu lado; com o campo cheio, ele morre e cura seu herói pelo custo dele.",
-  v11: "Sacrifique seus outros aliados e herde o ATK, a DEF e a Vida atuais de cada um.",
-  v12: "Passiva: todo dano que seu herói sofrer, o herói inimigo sofre igual.",
-  v14: "Passiva: sempre que um aliado morrer, ganhe +1 de ATK.",
-  v15: "Destrua um capanga inimigo de ATK 3 ou menos; à noite, compre 1 carta.",
-  v17: "Roube 5 de vida do herói inimigo.",
-  v18: "Ao morrer, invoque um Servo do Véu 3/1/1 no lugar dele.",
-  vs2: "Cause 3 de dano a todos os capangas e aos dois heróis.",
-  vs3: "Seu herói ganha 6 de escudo.",
-  vs4: "Destrua todos os capangas; o custo total dos seus aliados vira dano ao herói inimigo.",
-  vs6: "Cause 4 de dano a todos os capangas inimigos e cure até 5 pelo dano causado.",
-  vs7: "Cause 1 de dano a um capanga inimigo e cure seu herói em 3.",
-  vs8: "Sacrifique um aliado e compre 2 cartas.",
-  vs9: "O próximo round será às 18h, noite.",
-  w3: "À meia-noite, ganhe +2/+2/+2 — dura das 00h às 06h.",
   w5: "Sacrifique um orc aliado para herdar seu ATK e DEF; à meia-noite, herde o dobro.",
-  w6: "Cause 4 de dano a todos os capangas inimigos; à meia-noite, 6.",
-  w7: "À meia-noite, seus aliados ganham ataque duplo.",
-  w8: "À meia-noite, dobre ATK, DEF e Vida dos seus aliados.",
-  w9: "Infiltra-se no lado inimigo por 2 rodadas; ao fim, mata todos os capangas daquele lado e a si mesmo.",
-  w10: "Elimine um capanga inimigo.",
-  w11: "Passiva: no começo do seu turno, invoque um Vigia; à meia-noite, um Bruto.",
-  w14: "O capanga inimigo com maior DEF perde 2 de DEF.",
-  w15: "Todos os orcs aliados ganham +2 de ATK permanentes.",
-  w16: "Cause 6 de dano a um capanga inimigo; à meia-noite, 8.",
-  w17: "Outros orcs aliados ganham +2 de DEF; à meia-noite, +4.",
-  ws4: "Avance o relógio em 6h.",
-  ws6: "Nesta rodada, capangas inimigos não contra-atacam.",
-  ws8: "Cause 3 de dano a um capanga inimigo; à meia-noite, 5.",
-  ws9: "Cause 8 de dano a um capanga inimigo; à meia-noite, 11.",
 };
 
 export const BASE_FACTION_ENCYCLOPEDIA: Record<FactionId, EncyclopediaRef> = {
@@ -306,7 +278,7 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     passive: "Gritos de Guerra numéricos ganham +3 de dia; à noite, sem bônus.",
     powerName: "Veto de Guerra — 2 de elixir",
     powerText:
-      "Bloqueia os Gritos de Guerra do oponente no próximo turno dele: os capangas dele entram em campo, mas os Gritos de Guerra não disparam.",
+      "Bloqueia os Gritos de Guerra do oponente no próximo turno dele.",
     fullBodySrc: "/previa/heroes-full/helena.webp",
     thumbSrc: "/previa/art/hero-helena.webp",
     portraitSrc: "/assets/extracted/heroes/helena.webp",
@@ -349,7 +321,7 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     passive: "+1 de elixir extra por rodada, só de dia.",
     powerName: "Rajada da Reserva — mínimo 3 de elixir",
     powerText:
-      "Gasta todo o seu elixir (mínimo 3) e causa dano igual ao elixir gasto a todos os capangas inimigos. Exemplo: gastou 5 de elixir → 5 de dano em cada um.",
+      "Gasta todo o seu elixir (mínimo 3): causa dano igual ao elixir gasto a todos os capangas inimigos.",
     fullBodySrc: "/previa/heroes-full/kaelith.webp",
     thumbSrc: "/previa/art/hero-kaelith.webp",
     portraitSrc: "/assets/extracted/heroes/kaelith.webp",
@@ -443,7 +415,7 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     passive: ORC_PASSIVE_CANON,
     powerName: "Emboscada da Noite — 2 de elixir",
     powerText:
-      "Dá Investida a um capanga aliado à escolha, sem limite de custo. À meia-noite, ele também ganha +3 de ATK — dura das 00h às 06h.",
+      "Dá Investida a um capanga aliado à escolha; à meia-noite, ele ganha +3 de ATK até às 06h.",
     fullBodySrc: "/assets/editorial/hero-luna.webp",
     thumbSrc: "/assets/editorial/hero-luna.webp",
     portraitSrc: "/assets/editorial/hero-luna.webp",
@@ -468,10 +440,10 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     name: "Thorgar, Guardião das Runas",
     org: "Guilda das Nove Forjas · Cidadelas de Ferrolume",
     passive:
-      "Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Ela ativa ao apertar Passar turno consumindo 1 de durabilidade — sempre antes de qualquer capanga atacar.",
+      "Estrutura em espaço exclusivo em campo, ativada ao passar o turno por 1 de durabilidade.",
     powerName: "Torre Rúnica — 3 de elixir",
     powerText:
-      "Invoca a Torre Rúnica (durabilidade 3): ao apertar Passar turno, antes de qualquer capanga atacar, ela causa 2 de dano a todos os capangas inimigos, consumindo 1 de durabilidade. Nova estrutura substitui a anterior.",
+      "Invoca a Torre Rúnica (durabilidade 3): ao passar o turno, causa 2 de dano a todos os capangas inimigos por 1 de durabilidade.",
     fullBodySrc: "/previa/heroes-full/thorgar.webp",
     thumbSrc: "/previa/art/race-dwarf.webp",
     portraitSrc: "/assets/extracted/heroes/thorgar.webp",
@@ -495,10 +467,10 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     name: "Brunhilda, a Mestra da Forja",
     org: "Guilda das Nove Forjas",
     passive:
-      "Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Ela ativa ao apertar Passar turno consumindo 1 de durabilidade — sempre antes de qualquer capanga atacar.",
+      "Estrutura em espaço exclusivo em campo, ativada ao passar o turno por 1 de durabilidade.",
     powerName: "Forja Ancestral — 3 de elixir",
     powerText:
-      "Invoca a Forja Ancestral (durabilidade 3): ao apertar Passar turno, antes de qualquer capanga atacar, sua heroína ganha +2 de escudo e os capangas inimigos perdem 1 de ATK permanente (mínimo 0), consumindo 1 de durabilidade. Nova estrutura substitui a anterior.",
+      "Invoca a Forja Ancestral (durabilidade 3): ao passar o turno, sua heroína ganha +2 de escudo e os capangas inimigos perdem 1 de ATK permanente, por 1 de durabilidade.",
     fullBodySrc: "/previa/heroes-full/brunhilda.webp",
     thumbSrc: "/previa/art/hero-brunhilda.webp",
     portraitSrc: "/assets/extracted/heroes/brunhilda.webp",

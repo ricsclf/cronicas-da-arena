@@ -126,6 +126,11 @@ export function createFirebaseService() {
 
       const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(FIREBASE_CONFIG);
       authInstance = authMod.getAuth(app);
+      // Sessão salva no aparelho (Ricardo, 2026-12-19): persistência local
+      // explícita antes de qualquer login, pra atualizar a página sem relogar.
+      if (typeof authMod.setPersistence === "function" && authMod.browserLocalPersistence) {
+        await authMod.setPersistence(authInstance, authMod.browserLocalPersistence).catch(() => {});
+      }
       dbInstance = dbMod.getDatabase(app);
 
       const authTarget = resolveEmulatorHostPort("VITE_FIREBASE_AUTH_EMULATOR_HOST", "authEmulator", 9099);

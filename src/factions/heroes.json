@@ -15,11 +15,11 @@
       "id": "brunhilda",
       "img": "/assets/extracted/heroes/brunhilda.webp",
       "name": "Brunhilda, a Mestra da Forja",
-      "passive": "Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Ela ativa ao apertar Passar turno consumindo 1 de durabilidade — sempre antes de qualquer capanga atacar.",
+      "passive": "Estrutura em espaço exclusivo em campo, ativada ao passar o turno por 1 de durabilidade.",
       "power": "summonForge",
       "powerCost": 3,
       "powerName": "Forja Ancestral — 3 de elixir",
-      "powerText": "Invoca a Forja Ancestral (durabilidade 3): ao apertar Passar turno, antes de qualquer capanga atacar, sua heroína ganha +2 de escudo e os capangas inimigos perdem 1 de ATK permanente (mínimo 0), consumindo 1 de durabilidade. Nova estrutura substitui a anterior.",
+      "powerText": "Invoca a Forja Ancestral (durabilidade 3): ao passar o turno, sua heroína ganha +2 de escudo e os capangas inimigos perdem 1 de ATK permanente, por 1 de durabilidade.",
       "race": "dwarf"
     },
     "dracula": {
@@ -52,7 +52,7 @@
       "power": "vetoBC",
       "powerCost": 2,
       "powerName": "Veto de Guerra — 2 de elixir",
-      "powerText": "Bloqueia os Gritos de Guerra do oponente no próximo turno dele: os capangas dele entram em campo, mas os Gritos de Guerra não disparam.",
+      "powerText": "Bloqueia os Gritos de Guerra do oponente no próximo turno dele.",
       "race": "human"
     },
     "kaelith": {
@@ -63,7 +63,7 @@
       "power": "elfBlast",
       "powerCost": 3,
       "powerName": "Rajada da Reserva — mínimo 3 de elixir",
-      "powerText": "Gasta todo o seu elixir (mínimo 3) e causa dano igual ao elixir gasto a todos os capangas inimigos. Exemplo: gastou 5 de elixir → 5 de dano em cada um.",
+      "powerText": "Gasta todo o seu elixir (mínimo 3): causa dano igual ao elixir gasto a todos os capangas inimigos.",
       "race": "elf"
     },
     "luna": {
@@ -74,7 +74,7 @@
       "power": "lunaAmbush",
       "powerCost": 2,
       "powerName": "Emboscada Lunar — 2 de elixir",
-      "powerText": "Dá Investida a um capanga aliado à escolha, sem limite de custo. À meia-noite, ele também ganha +3 de ATK — dura das 00h às 06h.",
+      "powerText": "Dá Investida a um capanga aliado à escolha; à meia-noite, ele ganha +3 de ATK até às 06h.",
       "race": "werewolf"
     },
     "noctis": {
@@ -103,11 +103,11 @@
       "id": "thorgar",
       "img": "/assets/extracted/heroes/thorgar.webp",
       "name": "Thorgar, o Engenheiro Real",
-      "passive": "Engenharia Ancestral: você tem um espaço exclusivo em campo para uma estrutura, invocada pelo poder de herói. Ela ativa ao apertar Passar turno consumindo 1 de durabilidade — sempre antes de qualquer capanga atacar.",
+      "passive": "Estrutura em espaço exclusivo em campo, ativada ao passar o turno por 1 de durabilidade.",
       "power": "summonTower",
       "powerCost": 3,
       "powerName": "Torre Rúnica — 3 de elixir",
-      "powerText": "Invoca a Torre Rúnica (durabilidade 3): ao apertar Passar turno, antes de qualquer capanga atacar, ela causa 2 de dano a todos os capangas inimigos, consumindo 1 de durabilidade. Nova estrutura substitui a anterior.",
+      "powerText": "Invoca a Torre Rúnica (durabilidade 3): ao passar o turno, causa 2 de dano a todos os capangas inimigos por 1 de durabilidade.",
       "race": "dwarf"
     }
   },

@@ -81,7 +81,7 @@ export function CardInspectModal({ card, onClose, action }: CardInspectModalProp
           <ArcaneCard card={presented} variant="inspect" showEffect={false} />
 
           <p className="g5c-modal-copy" style={{ margin: 0 }}>
-            {presented.detail || presented.text || "Carta tática sem texto adicional."}
+            {presented.detail || presented.text || "Sem habilidade."}
           </p>
 
           {audit && (
