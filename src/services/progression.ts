@@ -13,6 +13,7 @@ import { editorialService } from "@editorial/service";
 
 export const PROG_KEY = "cronicas-da-arena-progresso-v1";
 export const DECKS_KEY = "cronicas-da-arena-decks-v1";
+export const DECKS_META_KEY = "cronicas-da-arena-decks-meta-v1";
 
 export type CardRarity = "comum" | "incomum" | "rara" | "epica" | "lendaria";
 export type ItemRarity = CardRarity | "heroica";
@@ -503,9 +504,12 @@ function finalizeDeckValue(
 function normalizeDeckValue(raw: unknown): CustomDeckMapValue | null {
   if (!raw || typeof raw !== "object") return null;
   const obj = raw as Partial<CustomDeckMapValue>;
-  const slots = Array.isArray(obj.slots)
-    ? [0, 1, 2].map((i) => extractSlotValue(obj.slots![i]))
-    : [extractSlotValue(obj), null, null];
+  // Firebase RTDB devolve arrays com buracos (null) como objeto {0:..., 2:...}.
+  const rawSlots = obj.slots as unknown;
+  const slots =
+    Array.isArray(rawSlots) || (rawSlots && typeof rawSlots === "object")
+      ? [0, 1, 2].map((i) => extractSlotValue((rawSlots as Record<number, unknown>)[i]))
+      : [extractSlotValue(obj), null, null];
   return finalizeDeckValue(slots, clampDeckSlot(obj.activeSlot));
 }
 
@@ -526,6 +530,8 @@ function defaultStorage(): StorageLike | null {
 export interface ProgressionSnapshot {
   prog: PlayerProgress;
   customDecks: CustomDecksMap;
+  /** Última edição local/nuvem dos decks (ms). Decide quem vence no sync. */
+  decksUpdatedAt: number;
   lastReveal: GachaRevealItem[];
 }
 
@@ -563,8 +569,20 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
     }
   }
 
+  function loadDecksUpdatedAt(): number {
+    if (!storage) return 0;
+    try {
+      const raw = storage.getItem(DECKS_META_KEY);
+      const parsed = raw ? (JSON.parse(raw) as { updatedAt?: unknown }) : null;
+      return typeof parsed?.updatedAt === "number" ? parsed.updatedAt : 0;
+    } catch {
+      return 0;
+    }
+  }
+
   let prog = loadProg();
   let customDecks = loadDecks();
+  let decksUpdatedAt = loadDecksUpdatedAt();
   let lastReveal: GachaRevealItem[] = [];
   const listeners = new Set<() => void>();
 
@@ -607,12 +625,19 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
     if (!storage) return;
     try {
       storage.setItem(DECKS_KEY, JSON.stringify(customDecks));
+      storage.setItem(DECKS_META_KEY, JSON.stringify({ updatedAt: decksUpdatedAt }));
     } catch {
       // ignore
     }
   }
 
-  let snapshot: ProgressionSnapshot = { prog, customDecks, lastReveal };
+  /** Edição feita neste aparelho: carimba para vencer a nuvem antiga no sync. */
+  function touchDecks() {
+    decksUpdatedAt = Math.max(nowFn().getTime(), decksUpdatedAt + 1);
+    persistDecks();
+  }
+
+  let snapshot: ProgressionSnapshot = { prog, customDecks, decksUpdatedAt, lastReveal };
 
   function emit() {
     snapshot = {
@@ -633,6 +658,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
         stats: { ...prog.stats },
       },
       customDecks: { ...customDecks },
+      decksUpdatedAt,
       lastReveal: [...lastReveal],
     };
     listeners.forEach((cb) => {
@@ -749,7 +775,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
         return { ok: false, ids: null, error: `Deck ${idx + 1} inválido.` };
       }
       customDecks[race] = finalizeDeckValue(slots, idx)!;
-      persistDecks();
+      touchDecks();
       emit();
       return { ok: true, ids };
     },
@@ -766,7 +792,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
       const slots = deckSlotsOf(customDecks[race]);
       slots[idx] = idsToCustomDeckValue(race, cardIds);
       customDecks[race] = finalizeDeckValue(slots, idx)!;
-      persistDecks();
+      touchDecks();
       emit();
       return { ok: true };
     },
@@ -781,7 +807,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
         if (finalized) customDecks[race] = finalized;
         else delete customDecks[race];
       }
-      persistDecks();
+      touchDecks();
       emit();
       return defaultDeckIds(race);
     },
@@ -1089,7 +1115,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
       return prog;
     },
 
-    applyCloudDecks(remoteDecks: unknown): CustomDecksMap {
+    applyCloudDecks(remoteDecks: unknown, remoteUpdatedAt = 0): CustomDecksMap {
       const nextDecks: CustomDecksMap = {};
       if (remoteDecks && typeof remoteDecks === "object") {
         const rawMap = remoteDecks as Record<string, unknown>;
@@ -1106,6 +1132,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
         });
       }
       customDecks = nextDecks;
+      decksUpdatedAt = remoteUpdatedAt;
       persistDecks();
       emit();
       return { ...customDecks };
@@ -1272,6 +1299,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
     resetProgress(): void {
       prog = progDefault(nowFn());
       customDecks = {};
+      decksUpdatedAt = nowFn().getTime();
       lastReveal = [];
       persistProg();
       persistDecks();
