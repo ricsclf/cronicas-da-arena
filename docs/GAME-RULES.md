@@ -93,3 +93,11 @@ Planilha "card game" (aba balanceamento) é o oficial; os 90 capangas do jogo ba
 
 ## Deck salvo não volta ao original (Ricardo, 2026-12-20)
 - Antes: logado, o deck salvo ficava só no aparelho (o autosync subia o progresso, mas não os decks) e, ao reiniciar, a nuvem antiga sobrescrevia o deck local — voltava ao original. Depois: o autosync sobe os decks junto, cada edição de deck ganha carimbo de tempo e, ao abrir, o deck mais novo vence (local ou nuvem); nuvem antiga sem carimbo não apaga deck local. Exemplo: salvar o Deck 1, fechar e reabrir o jogo logado mantém o Deck 1 salvo e em uso.
+
+## Pacote da tarde — Sentinela, Cântico, Bênção, Kaelith e nerf élfico (Ricardo, 2026-12-20)
+Planilha "card game" é o oficial; publicado junto com as artes do PV já na main (PRs #56/#57, só imagem/caminho de arte).
+- Sentinela da Mina (d2): antes custo 2, 0/1/1 ATK/DEF/VIDA, Provocação. Depois: custo 2, 3/3/1, sem Provocação; passiva: quando a estrutura aliada ativa, ganha +2 de DEF (cada ativação conta). Exemplo: Sentinela DEF 3 em campo, a Forja ativa na fase de ataque e ele vai a DEF 5; ativando de novo, DEF 7.
+- Cântico de Guerra (es6): antes custo 2, capangas aliados +4 ATK. Depois: custo 2, +3 ATK. Exemplo: Batedor 3 ATK vira 6 ATK.
+- Bênção da Lua (es9): antes custo 2, aliados +3 ATK/+3 Vida (de dia +4/+4). Depois: custo 3, +2/+2 (de dia +3/+3). Exemplo: à noite um capanga 3/0/1 vira 5/0/3; de dia vira 6/0/4.
+- Kaelith, Rajada da Reserva: antes gastava todo o elixir (mínimo 3) e causava dano igual ao gasto. Depois: dano = elixir gasto − 2. Exemplo: gastar 3 causa 1 de dano em todos os capangas inimigos; gastar 7 causa 5.
+- Nerf de elixir dos elfos (+1 de custo em geração/baixar elixir do adversário, teto 10, corpos mantidos): Ladino do Crepúsculo 5→6, Oráculo do Luto 4→5, Mártir Arcano 8→9, Ancião da Nascente 7→8, Tecelão de Elixir 9→10; Dádiva da Natureza 0→1, Dreno Futuro 5→6, Dádiva da Nascente 3→4. Silêncio Arcano custo 10 mantido (passaria de 10). Exemplo: Dádiva da Natureza agora custa 1 e devolve +1 de elixir e compra 1 (líquido 0). Tutorial fase 1 ajustado: a lição do turno 2 usa o Espião da Floresta (custo 3) no lugar do Oráculo (custo 5).

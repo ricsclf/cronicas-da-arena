@@ -656,7 +656,7 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
     heroOf(ai).power === "elfBlast" &&
     !ai.heroPowerUsed &&
     ai.elixir >= heroOf(ai).powerCost &&
-    me.board.filter((m) => m.shieldNext || ai.elixir > m.def).length >= 2
+    me.board.filter((m) => m.shieldNext || ai.elixir - 2 > m.def).length >= 2
   ) {
     tryPower("elfBlast");
     if (state.over) return actions;

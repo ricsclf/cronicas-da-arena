@@ -143,6 +143,15 @@ export function activateStructure(
     }${bonus ? ` com +${bonus} do Ferreiro de Runas` : ""}.`
   );
 
+  // Sentinela da Mina (Ricardo, 2026-12-20): +2 DEF a cada ativação da estrutura aliada.
+  for (const m of p.board) {
+    if (m.structDefGain && m.hp > 0) {
+      m.def += 2;
+      state.events.push({ type: "statBuff", uid: m.uid, text: "+2 DEF" });
+      emitLog(state, `Sentinela da Mina ganha +2 de DEF (total ${m.def}).`);
+    }
+  }
+
   if (st.kind === "tower") {
     const towerDmg = (2 + bonus) * mult;
     if (foe.board.length) {

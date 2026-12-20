@@ -156,16 +156,16 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
         };
       if (pt <= 1)
         return { message: "Muito bem! Agora aperte Encerrar turno para o adversário jogar." };
-      if (pt === 2 && has("es1") && has("e4"))
+      if (pt === 2 && has("es1") && has("e15"))
         return {
           message:
-            "Oh não! O adversário jogou um capanga poderoso! Use o feitiço marcado para ganhar +1 de elixir e conseguir jogar um capanga ainda mais poderoso.",
+            "Oh não! O adversário jogou um capanga poderoso! Use o feitiço marcado: ele devolve +1 de elixir e compra 1 carta.",
           highlightCardId: "es1",
         };
-      if (pt === 2 && has("e4"))
+      if (pt === 2 && has("e15"))
         return {
           message: "Muito bem! Agora jogue o capanga marcado e aperte Encerrar turno.",
-          highlightCardId: "e4",
+          highlightCardId: "e15",
         };
       if (pt === 2)
         return { message: "Aperte Encerrar turno para entrar na fase de ataques." };
