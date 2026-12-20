@@ -364,9 +364,9 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     passive: ETERIAN_PASSIVE_CANON,
     powerName: "Dominação — 9 de elixir",
     powerText: "Elimina um capanga inimigo e recupera vida igual ao custo dele.",
-    fullBodySrc: "/assets/editorial/hero-dracula.webp",
-    thumbSrc: "/assets/editorial/hero-dracula.webp",
-    portraitSrc: "/assets/editorial/hero-dracula.webp",
+    fullBodySrc: "/assets/editorial/hero-vesperion.webp",
+    thumbSrc: "/assets/editorial/hero-vesperion.webp",
+    portraitSrc: "/assets/editorial/hero-vesperion.webp",
     artStatus: "Aprovada",
     artNote: "Retrato Eteriano aprovado para Vesperion, Portador da Brecha.",
     encyclopedia: {
