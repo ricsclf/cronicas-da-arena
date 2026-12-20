@@ -4,19 +4,19 @@ import { CARDS_BY_ID } from "../../src/factions/index";
 
 // Ricardo, 2026-12-19: Provocação custa 1,5 (custo 1-5), 2 (6-7), 2,5 (8-9);
 // corpos refeitos na planilha mantendo o custo da carta. Avatar da
-// Devastação custo 9, corpo 6/2/2, grito mata todos os outros capangas
+// Devastação custo 9, corpo 6/1/2, grito mata todos os outros capangas
 // (inclusive aliados).
 const PROVOCACAO: Record<string, [number, number, number, number]> = {
-  h4: [5, 3, 10, 6], // Guardião Provocador
-  h14: [6, 4, 6, 9], // Cavaleiro do Julgamento
-  h18: [7, 5, 6, 8], // Anjo da Guarda
-  h8: [7, 5, 6, 6], // Colosso da Fronteira
-  e10: [5, 7, 9, 3], // Sentinela de Carvalho
-  e11: [7, 12, 4, 4], // Guardião Antimagia
-  d2: [2, 0, 2, 1], // Sentinela da Mina
-  d5: [4, 4, 6, 3], // Guarda do Portão (inalterado)
-  d15: [7, 5, 11, 7], // Guardião do Cofre
-  d17: [7, 6, 12, 6], // Colosso de Granito
+  h4: [5, 3, 6, 6], // Guardião Provocador
+  h14: [6, 4, 4, 7], // Cavaleiro do Julgamento
+  h18: [7, 5, 4, 7], // Anjo da Guarda
+  h8: [7, 5, 4, 6], // Colosso da Fronteira
+  e10: [5, 7, 6, 3], // Sentinela de Carvalho
+  e11: [7, 12, 2, 3], // Guardião Antimagia
+  d2: [2, 0, 1, 1], // Sentinela da Mina
+  d5: [4, 4, 4, 3], // Guarda do Portão
+  d15: [7, 4, 5, 4], // Guardião do Cofre
+  d17: [6, 4, 10, 5], // Colosso de Granito
 };
 
 function minion(uid: number) {
@@ -32,9 +32,9 @@ describe("Provocação por faixa + Avatar custo 9 (2026-12-19)", () => {
     }
   });
 
-  it("Avatar da Devastação: custo 9, 6/2/2, descrição direta", () => {
+  it("Avatar da Devastação: custo 9, 6/1/2, descrição direta", () => {
     const c = CARDS_BY_ID.e8;
-    expect([c.cost, c.atk, c.def, c.hp]).toEqual([9, 6, 2, 2]);
+    expect([c.cost, c.atk, c.def, c.hp]).toEqual([9, 6, 1, 2]);
     expect(c.text).toBe("Grito de Guerra: mata todos os outros capangas.");
     expect(c.detail).toBe(c.text);
   });

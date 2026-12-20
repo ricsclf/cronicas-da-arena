@@ -257,10 +257,7 @@ export function playCard(
   const card = p.hand[handIndex];
   if (!card || !canAfford(p, card)) return false;
 
-  if (card.bc === "infiltrate" && foe.board.length >= MAX_BOARD_MINIONS) return false;
-  // Com grito bloqueado (Veto), o infiltrado fica no próprio campo: respeita o limite.
-  if (card.bc === "infiltrate" && p.bcBlocked && p.board.length >= MAX_BOARD_MINIONS) return false;
-  if (card.kind === "minion" && card.bc !== "infiltrate" && p.board.length >= MAX_BOARD_MINIONS) return false;
+  if (card.kind === "minion" && p.board.length >= MAX_BOARD_MINIONS) return false;
 
   p.elixir -= card.cost;
   p.hand.splice(handIndex, 1);
@@ -568,19 +565,6 @@ export function endTurn(state: GameState, side: Side): void {
     restoreStructure(state, p, 1, "Guardião do Cofre (fim do turno)");
   }
   revertTempTurnBuffs(state, p);
-
-  for (const inf of p.board.filter((x) => x.infiltratorTurns > 0)) {
-    if (p.board.indexOf(inf) === -1) continue;
-    inf.infiltratorTurns -= 1;
-    if (inf.infiltratorTurns > 0) {
-      emitLog(state, `Lobo em Pele de Cordeiro infiltrado: faltam ${inf.infiltratorTurns} turno(s) para a traição.`);
-      continue;
-    }
-    const othersInf = p.board.filter((x) => x !== inf);
-    for (const x of othersInf.slice()) killMinion(state, p, x, "traído pelo Lobo em Pele de Cordeiro");
-    killMinion(state, p, inf, "o Lobo em Pele de Cordeiro cai na própria traição");
-    emitLog(state, "🐺 TRAIÇÃO DO LOBO EM PELE DE CORDEIRO: destruiu todo o lado infiltrado.");
-  }
 
   if (checkGameOver(state)) return;
 

@@ -36,10 +36,10 @@ describe("Textos e valores das cartas (2026-12-16)", () => {
     }
   });
 
-  it("Lâmina Relâmpago (h7) é 12 ATK / 2 DEF / 3 Vida (planilha, modelo novo 2026-12-19)", () => {
+  it("Lâmina Relâmpago (h7) é 15 ATK / 1 DEF / 4 Vida (planilha, pacote 2026-12-20)", () => {
     const lamina = CARDS_BY_ID.h7;
     expect(lamina.name).toBe("Lâmina Relâmpago");
-    expect([lamina.atk, lamina.def, lamina.hp]).toEqual([12, 2, 3]);
+    expect([lamina.atk, lamina.def, lamina.hp]).toEqual([15, 1, 4]);
   });
 
   it("Repartidor de Essência (v4) diz exatamente o que acontece, em uma frase", () => {

@@ -9,9 +9,9 @@ function minion(uid: number, atk: number, hp: number, extra: Record<string, unkn
 }
 
 describe("pacote 2026-12-19 (Ricardo)", () => {
-  it("Campeão Justiceiro: custo 6, corpo 4/4/6, grito 3 em área (modelo novo 2026-12-19)", () => {
+  it("Campeão Justiceiro: custo 6, corpo 4/2/6, grito 3 em área (modelo novo 2026-12-19)", () => {
     const c = CARDS_BY_ID.h6;
-    expect([c.cost, c.atk, c.def, c.hp]).toEqual([6, 4, 4, 6]);
+    expect([c.cost, c.atk, c.def, c.hp]).toEqual([6, 4, 2, 6]);
     expect(c.text).toContain("3 de dano");
     const st = createGame({ playerRace: "human", aiRace: "elf" });
     st.hour = 21; // noite: sem bônus da passiva humana

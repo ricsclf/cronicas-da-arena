@@ -56,6 +56,8 @@ export interface MinionInstance {
   deathSummon: string | null;
   oracleWatch: boolean;
   titanWard: boolean;
+  /** Falso Desertor (Ricardo, 2026-12-20): ao morrer, 4 de dano em todos os capangas inimigos. */
+  deathBlast?: boolean;
   structKeeper: boolean;
   structRepairEnd: boolean;
   tempTurn: TempTurnBuff[] | null;
