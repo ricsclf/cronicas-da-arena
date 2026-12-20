@@ -1675,10 +1675,10 @@ export function resolveSpell(
     case "forcedMarch": {
       const hit = spellAffectable(foe);
       for (const t of hit) {
-        t.atk = Math.max(0, t.atk - 3);
-        state.events.push({ type: "statBuff", uid: t.uid, text: "−3 ATK" });
+        t.atk = Math.max(0, t.atk - 2);
+        state.events.push({ type: "statBuff", uid: t.uid, text: "−2 ATK" });
       }
-      emitLog(state, "Marcha Forçada: capangas inimigos perdem 3 de ATK.");
+      emitLog(state, "Marcha Forçada: capangas inimigos perdem 2 de ATK.");
       break;
     }
     case "peaceTreaty":
@@ -1846,10 +1846,10 @@ export function resolveSpell(
       const wallHit = spellAffectable(foe);
       if (!wallHit.length) break;
       for (const t of wallHit) {
-        t.atk = Math.max(0, t.atk - 5);
+        t.atk = Math.max(0, t.atk - 3);
         state.events.push({ type: "statBuff", uid: t.uid, text: "−3 ATK" });
       }
-      emitLog(state, "Muralha de Pedra: capangas inimigos perdem 5 de ATK.");
+      emitLog(state, "Muralha de Pedra: capangas inimigos perdem 3 de ATK.");
       break;
     }
     case "solidFoundation":

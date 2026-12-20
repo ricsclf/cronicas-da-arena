@@ -18,7 +18,7 @@ describe("pacote 2026-12-20 (Ricardo)", () => {
     };
     expect(v("e15")).toEqual([3, 8, 0, 3]); // Espião da Floresta
     expect(v("h10")).toEqual([7, 6, 8, 14]); // Guardião da Muralha
-    expect(v("v5")).toEqual([8, 11, 0, 11]); // Executor do Eclipse (extra 2,5)
+    expect(v("v5")).toEqual([8, 12, 0, 12]); // Executor do Eclipse (extra 2 = limite 3 − 1)
     expect(v("v2")).toEqual([6, 10, 4, 5]); // Invocador de Ecos (extra 1,25)
   });
 

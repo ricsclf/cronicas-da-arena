@@ -119,15 +119,30 @@ export function painMirrorCheck(state: GameState, p: PlayerState, amount: number
   state._mirroring = false;
 }
 
-export function loseHeroLife(state: GameState, p: PlayerState, amount: number, sourceLabel: string): void {
-  if (amount <= 0) return; // dano nunca cura (Ricardo, 2026-12-19)
-  p.hp -= amount;
-  state.events.push({ type: "dmgHero", side: uiSide(p.side), amount });
+/** Escudo do herói defende QUALQUER dano ao herói (Ricardo, 2026-12-20),
+ * inclusive fadiga e dano do dia. Retorna o dano que passou do escudo. */
+export function absorbHeroShield(state: GameState, p: PlayerState, raw: number, sourceLabel: string): number {
+  if (raw <= 0 || p.shield <= 0) return Math.max(0, raw);
+  const absorbed = Math.min(p.shield, raw);
+  p.shield -= absorbed;
   emitLog(
     state,
-    `${sourceLabel} faz o herói de ${sideName(state, p)} perder ${amount} de vida (${Math.max(0, p.hp)} restante) — o escudo não protege contra isso.`
+    `O escudo do herói de ${sideName(state, p)} absorveu ${absorbed} de dano de ${sourceLabel} (escudo restante: ${p.shield}).`
   );
-  painMirrorCheck(state, p, amount);
+  return raw - absorbed;
+}
+
+export function loseHeroLife(state: GameState, p: PlayerState, amount: number, sourceLabel: string): void {
+  if (amount <= 0) return; // dano nunca cura (Ricardo, 2026-12-19)
+  const remaining = absorbHeroShield(state, p, amount, sourceLabel);
+  if (remaining <= 0) return;
+  p.hp -= remaining;
+  state.events.push({ type: "dmgHero", side: uiSide(p.side), amount: remaining });
+  emitLog(
+    state,
+    `${sourceLabel} faz o herói de ${sideName(state, p)} perder ${remaining} de vida (${Math.max(0, p.hp)} restante).`
+  );
+  painMirrorCheck(state, p, remaining);
 }
 
 export function damageHero(
@@ -138,16 +153,9 @@ export function damageHero(
   kind?: "attack" | "spell" | "power" | "self"
 ): number {
   raw = Math.max(0, raw); // dano negativo (ATK debuffado) nunca cura o herói
-  if (raw > 0 && p.shield > 0 && (kind === "attack" || kind === "spell")) {
-    const absorbed = Math.min(p.shield, raw);
-    p.shield -= absorbed;
-    raw -= absorbed;
-    emitLog(
-      state,
-      `O escudo do herói de ${sideName(state, p)} absorveu ${absorbed} de dano de ${sourceLabel} (escudo restante: ${p.shield}).`
-    );
-    if (raw <= 0) return 0;
-  }
+  void kind; // escudo defende qualquer dano ao herói, de qualquer fonte
+  raw = absorbHeroShield(state, p, raw, sourceLabel);
+  if (raw <= 0) return 0;
   p.hp -= raw;
   state.events.push({ type: "dmgHero", side: uiSide(p.side), amount: raw });
   emitLog(state, `${sourceLabel} causa ${raw} de dano ao herói de ${sideName(state, p)} (${Math.max(0, p.hp)} de vida restante).`);
@@ -156,13 +164,17 @@ export function damageHero(
 }
 
 export function vampireSunLoss(state: GameState, p: PlayerState): void {
-  p.hp -= 6;
-  state.events.push({ type: "sunHero", side: uiSide(p.side), amount: 6 });
+  // Reflexo do Véu espelha também o dano do dia (Ricardo, 2026-12-20);
+  // o escudo absorve antes, como em qualquer dano ao herói.
+  const remaining = absorbHeroShield(state, p, 6, "o sol");
+  if (remaining <= 0) return;
+  p.hp -= remaining;
+  state.events.push({ type: "sunHero", side: uiSide(p.side), amount: remaining });
   emitLog(
     state,
-    `☀️ O sol das ${padHour(state.hour)} queima o herói eteriano de ${sideName(state, p)}: ele perde 6 de vida (${Math.max(0, p.hp)} restante) — o escudo não protege contra o sol.`
+    `☀️ O sol das ${padHour(state.hour)} queima o herói eteriano de ${sideName(state, p)}: ele perde ${remaining} de vida (${Math.max(0, p.hp)} restante).`
   );
-  painMirrorCheck(state, p, 6);
+  painMirrorCheck(state, p, remaining);
 }
 
 /** Eterianos à noite: curam 2 por rodada (Ricardo, 2026-12-18). */
