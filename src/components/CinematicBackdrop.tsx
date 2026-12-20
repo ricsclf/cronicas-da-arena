@@ -1,4 +1,5 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { Ferrolume } from "./Ferrolume";
 import gsap from "gsap";
 import { editorialService } from "@editorial/service";
 import type { FactionId } from "@factions/types";
@@ -27,6 +28,7 @@ export function CinematicBackdrop({ faction, heroId, showHero, dimmed }: Cinemat
   const heroStageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
+  const movie = faction === "dwarf" && !showHero && !dimmed && quality === "high";
   const factionMeta = editorialService.getFactionNarrative(faction);
   const heroMeta = editorialService.getHeroNarrative(heroId);
   const showHeroPortraitStage =
@@ -73,7 +75,7 @@ export function CinematicBackdrop({ faction, heroId, showHero, dimmed }: Cinemat
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    if (quality === "off") {
+    if (movie || quality === "off") {
       const ctx = canvas.getContext("2d");
       ctx?.clearRect(0, 0, canvas.width, canvas.height);
       return;
@@ -135,7 +137,7 @@ export function CinematicBackdrop({ faction, heroId, showHero, dimmed }: Cinemat
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
     };
-  }, [faction, quality]);
+  }, [faction, quality, movie]);
 
   return (
     <>
@@ -146,6 +148,7 @@ export function CinematicBackdrop({ faction, heroId, showHero, dimmed }: Cinemat
           src={factionMeta.scenarioSrc}
           alt=""
         />
+        {movie && <Ferrolume />}
         <div className="g5c-backdrop-vignette" />
         <canvas ref={canvasRef} className="g5c-backdrop-canvas" />
       </div>
