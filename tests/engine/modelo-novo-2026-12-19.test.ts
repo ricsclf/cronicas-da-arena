@@ -13,17 +13,17 @@ const ESPERADO: Record<string, [number, number, number, number]> = {
   h2: [2, 3, 4, 3], // Soldado Veterano,
   h3: [6, 4, 4, 2], // Arauto de Guerra,
   h15: [3, 4, 2, 3], // Clériga da Aurora,
-  h4: [5, 2, 8, 5], // Guardião Provocador,
+  h4: [5, 3, 10, 6], // Guardião Provocador,
   h5: [4, 5, 8, 7], // Capitão da Guarda,
   h12: [7, 3, 4, 7], // Escudeiro Jurado,
   h16: [5, 5, 4, 5], // Arqueiro de Elite,
   h6: [6, 4, 4, 6], // Campeão Justiceiro,
-  h14: [6, 3, 5, 8], // Cavaleiro do Julgamento,
+  h14: [6, 4, 6, 9], // Cavaleiro do Julgamento,
   h17: [8, 4, 4, 6], // Ferreiro de Guerra,
   h7: [8, 12, 2, 3], // Lâmina Relâmpago,
   h11: [5, 5, 4, 13], // Capitão de Assalto,
-  h18: [7, 5, 5, 7], // Anjo da Guarda,
-  h8: [7, 5, 5, 6], // Colosso da Fronteira,
+  h18: [7, 5, 6, 8], // Anjo da Guarda,
+  h8: [7, 5, 6, 6], // Colosso da Fronteira,
   h10: [7, 6, 12, 16], // Guardião da Muralha,
   h9: [8, 3, 2, 4], // Cronista da Batalha,
   e1: [1, 3, 1, 1], // Batedor da Floresta,
@@ -34,16 +34,16 @@ const ESPERADO: Record<string, [number, number, number, number]> = {
   e15: [3, 8, 1, 5], // Espião da Floresta,
   e4: [4, 7, 4, 4], // Oráculo do Luto,
   e5: [8, 6, 2, 10], // Mártir Arcano,
-  e10: [5, 7, 7, 3], // Sentinela de Carvalho,
+  e10: [5, 7, 9, 3], // Sentinela de Carvalho,
   e16: [5, 8, 6, 2], // Caçador do Alvorecer,
   e12: [6, 9, 8, 8], // Titã da Floresta,
   e17: [7, 7, 9, 5], // Ancião da Nascente,
   e9: [8, 9, 3, 7], // Sentinela do Juízo,
   e6: [9, 6, 2, 2], // Tecelão de Elixir,
   e7: [6, 11, 7, 7], // Druida da Nascente,
-  e11: [7, 12, 4, 5], // Guardião Antimagia,
+  e11: [7, 12, 4, 4], // Guardião Antimagia,
   e18: [8, 11, 7, 7], // Senhor da Tempestade Verde,
-  e8: [8, 6, 2, 2], // Avatar da Devastação,
+  e8: [9, 6, 2, 2], // Avatar da Devastação,
   w1: [1, 2, 2, 1], // Jovem da Estacada,
   w13: [2, 5, 3, 2], // Aprendiz do Clã,
   w2: [2, 4, 2, 3], // Vigia da Estacada,
@@ -81,7 +81,7 @@ const ESPERADO: Record<string, [number, number, number, number]> = {
   v8: [8, 3, 2, 4], // Soberano do Véu,
   v9: [9, 4, 0, 4], // Usurpadora de Vontades,
   d1: [1, 2, 2, 1], // Aprendiz de Forja,
-  d2: [2, 2, 4, 1], // Sentinela da Mina,
+  d2: [2, 0, 2, 1], // Sentinela da Mina,
   d3: [3, 3, 3, 3], // Mineiro Veterano,
   d4: [2, 4, 7, 1], // Guerreiro do Clã,
   d6: [5, 4, 5, 5], // Ferreiro de Runas,
@@ -94,9 +94,9 @@ const ESPERADO: Record<string, [number, number, number, number]> = {
   d12: [6, 4, 11, 9], // Mestre de Obras,
   d13: [6, 6, 8, 9], // Capitão da Guarda Real,
   d14: [7, 8, 6, 8], // Construtor de Balistas,
-  d15: [7, 5, 10, 7], // Guardião do Cofre,
+  d15: [7, 5, 11, 7], // Guardião do Cofre,
   d16: [6, 4, 13, 9], // Runeiro Ancião,
-  d17: [7, 4, 10, 5], // Colosso de Granito,
+  d17: [7, 6, 12, 6], // Colosso de Granito,
   d18: [7, 6, 10, 10], // Rei da Montanha,
 };
 
@@ -115,7 +115,7 @@ describe("modelo novo de custo (2026-12-19)", () => {
     expect([CARDS_BY_ID.e6.cost, CARDS_BY_ID.e6.atk, CARDS_BY_ID.e6.def, CARDS_BY_ID.e6.hp]).toEqual([9, 6, 2, 2]);
     expect([CARDS_BY_ID.h5.cost, CARDS_BY_ID.h5.atk, CARDS_BY_ID.h5.def, CARDS_BY_ID.h5.hp]).toEqual([4, 5, 8, 7]); // Capitão da Guarda
     expect([CARDS_BY_ID.h3.cost, CARDS_BY_ID.h3.atk, CARDS_BY_ID.h3.def, CARDS_BY_ID.h3.hp]).toEqual([6, 4, 4, 2]); // Arauto de Guerra
-    expect([CARDS_BY_ID.h4.cost, CARDS_BY_ID.h4.atk, CARDS_BY_ID.h4.def, CARDS_BY_ID.h4.hp]).toEqual([5, 2, 8, 5]); // Guardião Provocador
+    expect([CARDS_BY_ID.h4.cost, CARDS_BY_ID.h4.atk, CARDS_BY_ID.h4.def, CARDS_BY_ID.h4.hp]).toEqual([5, 3, 10, 6]); // Guardião Provocador
     expect(CARDS_BY_ID.h6.cost).toBe(6); // Campeão Justiceiro
   });
 

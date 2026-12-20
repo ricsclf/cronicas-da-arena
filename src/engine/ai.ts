@@ -171,7 +171,7 @@ export function aiCardPriority(state: GameState, c: CardDef, ai: PlayerState, me
   if (c.oracleWatch) score = 42;
   if (c.titanWard) score = ai.board.length >= 1 ? 50 : 36;
   if (c.bc === "advanceClock6") score = (state.hour === 18 || state.hour === 21) && ai.board.length ? 60 : 20;
-  if (c.bc === "devastate") score = me.board.length >= 2 ? 70 : 12;
+  if (c.bc === "devastate") score = me.board.length >= 2 && ai.board.length <= 1 ? 70 : me.board.length >= 3 && ai.board.length <= 2 ? 52 : 12; // mata aliados também
   if (c.bc === "eliminateCheap") score = me.board.filter((t) => t.cost <= 4).length >= 2 ? 66 : 20;
   if (c.bc === "mummify") score = ai.board.length >= 2 ? 44 : 8;
   if (c.bc === "confessorExecute") score = confessorCandidates(me).length ? 50 : 16;
@@ -310,7 +310,7 @@ export function aiCardPriorityHard(state: GameState, c: CardDef, ai: PlayerState
 
   if (c.bc === "demolisher") s = ai.structure && ai.structure.durability >= 2 && me.board.length >= 2 ? 82 : s;
   if (c.bc === "mountainKing") s = ai.structure ? 76 : s;
-  if (c.bc === "devastate") s = me.board.length >= 2 ? (nearMid ? 96 : 79) : 14;
+  if (c.bc === "devastate") s = me.board.length >= 2 && ai.board.length <= 1 ? (nearMid ? 96 : 79) : me.board.length >= 3 && ai.board.length <= 2 ? 58 : 14; // mata aliados também
   if (c.bc === "eliminateCheap") {
     const cheapN = me.board.filter((t) => t.cost <= 4).length;
     const cheapThreat = nearMid && me.board.some((t) => t.cost <= 4 && isMidnightThreat(t));
@@ -418,7 +418,7 @@ export function aiCardHasNoValue(state: GameState, c: CardDef | null | undefined
   }
   if (c.spell === "blueprintDraw") return ai.hand.length >= 8;
   if (c.bc === "demolisher" && (!ai.structure || me.board.length === 0)) return true;
-  if (c.bc === "devastate") return me.board.length === 0;
+  if (c.bc === "devastate") return me.board.length === 0 || ai.board.length > me.board.length;
   if (
     (c.spell === "drainNext2" || c.spell === "zeroNext") &&
     ai.board.length < me.board.length &&
