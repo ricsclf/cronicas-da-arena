@@ -1205,8 +1205,15 @@
 
 /* Grito/passiva visível na mão antes de clicar (Ricardo, 2026-12-19) */
 .g5c-hand-card-effect {
-  font-size: 0.62rem;
-  line-height: 1.25;
-  color: rgba(230, 215, 180, 0.92);
-  overflow-wrap: anywhere;
+  flex: 0 0 auto;
+  padding: 2px 4px 3px;
+  font-size: 0.6rem;
+  line-height: 1.18;
+  color: #3a2915;
+  text-align: center;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }

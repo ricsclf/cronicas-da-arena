@@ -121,7 +121,14 @@
 .g5c-enemy-plate .g5c-enemy-stats{align-self:start}
 .g5c-battle-shell .g5c-clock-hud{height:6dvh;padding-inline:2vw}
 .g5c-clock-hud .imperial-dial{width:min(8.5vw,13vh)}
-.g5c-battle-shell .g5c-hand-card{height:23dvh;flex-basis:min(9vw,16.5dvh)}
+.g5c-battle-shell .g5c-hand-card{height:23dvh;flex:1 1 0;min-width:82px;max-width:min(9.2vw,16.5dvh);overflow:hidden}
+.g5c-battle-shell .g5c-hand-strip{gap:4px;padding:24px 14px 10px;overflow-x:auto;overflow-y:hidden}
+.g5c-battle-shell .g5c-hand-card + .g5c-hand-card{margin-left:0}
+.g5c-battle-shell .g5c-hand-card-art{flex:1 1 42%;min-height:48px}
+.g5c-battle-shell .g5c-hand-card .g5c-hand-card-name{flex:0 0 auto;min-height:0;padding:3px 3px 2px;font:700 clamp(10.5px,.8vw,13.5px)/1.06 Georgia,serif;overflow-wrap:break-word;color:#271706}
+.g5c-battle-shell .g5c-hand-card .g5c-hand-card-effect{flex:0 0 auto;padding:2px 4px 3px;font:600 clamp(8.5px,.58vw,10px)/1.16 var(--font-ui,system-ui,sans-serif);color:#3a2915;text-align:center;background:linear-gradient(105deg,#dfbe87,#fff2cf 46%,#e4c599);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.g5c-battle-shell .g5c-hand-card .g5c-hand-card-foot{flex:0 0 auto;min-height:22px;padding:2px 4px;gap:3px;font-size:.66rem}
+.g5c-battle-shell .g5c-hand-card .g5c-hand-card-foot .g5c-inspect-btn{width:20px;height:20px;min-width:20px;min-height:20px;font-size:.65rem;flex:0 0 auto}
 .g5c-battle-dock{padding-bottom:1.7vh}
 .g5c-dock-turn,.g5c-dock-player{margin-bottom:2vh}
 .g5c-turn-btn{width:100%;min-height:7.5vh}
@@ -188,12 +195,17 @@
 .crest-banner[data-faction]{color:transparent;text-shadow:none;clip-path:none;background:var(--flag) center/100% 100% no-repeat;left:-39%;width:46%;height:103%;filter:drop-shadow(0 2px 2px #0009)}
 .crest-banner:before,.g5c-battle-shell .g5c-unit-stats:after{display:none}
 .g5c-battle-shell .g5c-unit[data-board-side]::before{width:124%;height:21%;bottom:-12%;left:-12%;background:transparent url('/assets/imperial/pedestal.webp') center/100% 100% no-repeat;box-shadow:none;border:0;border-radius:0;filter:drop-shadow(0 3px 3px #000c)}
-.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn{background:transparent url('/assets/imperial/turno.webp') center/100% 100% no-repeat;box-shadow:none;border:0;border-radius:0;filter:drop-shadow(0 3px 5px #000b);padding:0 11%;min-height:clamp(54px,7.6dvh,91px);font-size:clamp(14px,1.35vw,25px)}
+.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn{background:transparent url('/assets/imperial/turno.webp') center/100% 100% no-repeat;box-shadow:none;border:0;border-radius:0;filter:drop-shadow(0 3px 5px #000b);padding:8px 13%;min-height:clamp(58px,8dvh,86px);font-size:clamp(10.5px,.86vw,14px);line-height:1.16;letter-spacing:.04em;gap:6px;text-align:center;overflow:hidden}
+.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn span{display:inline-block;max-width:100%;overflow-wrap:break-word}
+.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn img{width:18px;height:18px;flex:0 0 auto}
 .g5c-battle-shell .g5c-turn-btn:disabled{opacity:.66}
 .g5c-battle-shell .g5c-turn-btn:enabled:hover{filter:brightness(1.2) drop-shadow(0 0 6px #feb44b88)}
 @media(max-width:1024px){
-.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn{width:100%;min-height:49px;font-size:12px;line-height:1.05;gap:3px}
+.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn{width:100%;min-height:49px;font-size:11px;line-height:1.08;gap:4px;padding:6px 10%}
 .g5c-turn-btn img{width:14px}
+.g5c-battle-shell .g5c-hand-card{overflow:hidden}
+.g5c-battle-shell .g5c-hand-card-art{flex:1 1 42%;min-height:42px}
+.g5c-battle-shell .g5c-hand-card .g5c-hand-card-effect{flex:0 0 auto;padding:1px 3px 2px;font-size:8.5px;line-height:1.12;color:#3a2915;text-align:center;background:linear-gradient(105deg,#dfbe87,#fff2cf 46%,#e4c599);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
 .hud-separator{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre}
 
