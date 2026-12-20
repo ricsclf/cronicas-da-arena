@@ -90,7 +90,7 @@ export function createNavigationService(deps: NavigationDeps = {}) {
   let state: NavigationSnapshot = {
     screen: initialScreen,
     history: [initialScreen],
-    selectedFaction: "human",
+    selectedFaction: "dwarf",
     selectedHeroByFaction: defaultHeroMap(),
     difficulty: "medio",
     activeMatch: null,
