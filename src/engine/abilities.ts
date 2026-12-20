@@ -1631,7 +1631,7 @@ export function resolveSpell(
     case "buffAllAtk1": {
       const hit = spellAffectable(p);
       if (!hit.length) break;
-      const buffAmt = card.id === "es6" ? 4 : 3;
+      const buffAmt = 3; // Cântico de Guerra +3 (Ricardo, 2026-12-20)
       for (const x of hit) {
         x.atk += buffAmt;
         state.events.push({ type: "statBuff", uid: x.uid, text: `+${buffAmt} ATK` });
@@ -1724,7 +1724,7 @@ export function resolveSpell(
     case "moonBlessing": {
       const hit = spellAffectable(p);
       if (!hit.length) break;
-      const amtB = isDaytime(state.hour) ? 4 : 3;
+      const amtB = isDaytime(state.hour) ? 3 : 2; // Bênção da Lua (Ricardo, 2026-12-20)
       for (const x of hit) {
         x.atk += amtB;
         x.hp += amtB;
@@ -1999,10 +1999,11 @@ function useHeroPowerInternal(
   if (HPW === "elfBlast") {
     if (p.elixir < hero.powerCost || !foe.board.length) return false;
     const spent = p.elixir;
+    const blastDmg = Math.max(0, spent - 2); // Kaelith: dano = elixir gasto - 2 (Ricardo, 2026-12-20)
     p.elixir = 0;
     p.heroPowerUsed = true;
-    emitLog(state, `${capitalize(sideName(state, p))} ativou Rajada da Reserva (${spent} de dano).`);
-    for (const t of foe.board.slice()) damageMinion(state, foe, t, spent, "Rajada da Reserva");
+    emitLog(state, `${capitalize(sideName(state, p))} ativou Rajada da Reserva (${blastDmg} de dano).`);
+    for (const t of foe.board.slice()) damageMinion(state, foe, t, blastDmg, "Rajada da Reserva");
     sweepDeaths(state, foe, "Rajada da Reserva");
     checkGameOver(state);
     return true;

@@ -15,17 +15,17 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-d2.webp",
-    "atk": 0,
+    "atk": 3,
     "cost": 2,
-    "def": 1,
-    "detail": "Provocação.",
+    "def": 3,
+    "detail": "Passiva: quando a estrutura aliada ativa, ganha +2 de DEF.",
     "hp": 1,
     "id": "d2",
     "kind": "minion",
     "name": "Sentinela da Mina",
     "race": "dwarf",
-    "taunt": true,
-    "text": "Provocação."
+    "text": "Passiva: quando a estrutura aliada ativa, ganha +2 de DEF.",
+    "structDefGain": true
   },
   {
     "artPath": "/assets/extracted/cards/art-d3.webp",

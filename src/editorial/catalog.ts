@@ -321,7 +321,7 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     passive: "+1 de elixir extra por rodada, só de dia.",
     powerName: "Rajada da Reserva — mínimo 3 de elixir",
     powerText:
-      "Gasta todo o seu elixir (mínimo 3): causa dano igual ao elixir gasto a todos os capangas inimigos.",
+      "Gasta todo o seu elixir (mínimo 3): causa dano igual ao elixir gasto menos 2 a todos os capangas inimigos.",
     fullBodySrc: "/previa/heroes-full/kaelith.webp",
     thumbSrc: "/previa/art/hero-kaelith.webp",
     portraitSrc: "/assets/extracted/heroes/kaelith.webp",

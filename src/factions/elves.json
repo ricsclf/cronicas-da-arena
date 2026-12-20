@@ -27,7 +27,7 @@
     "artPath": "/assets/extracted/cards/art-e3.webp",
     "atk": 4,
     "bc": "drain1",
-    "cost": 5,
+    "cost": 6,
     "def": 2,
     "detail": "Grito de Guerra: o oponente perde 4 de elixir no próximo turno dele.",
     "hp": 3,
@@ -40,7 +40,7 @@
   {
     "artPath": "/assets/extracted/cards/art-e4.webp",
     "atk": 7,
-    "cost": 4,
+    "cost": 5,
     "def": 2,
     "detail": "Passiva: quando um aliado morrer, o oponente perde 1 de elixir no próximo turno.",
     "hp": 3,
@@ -55,7 +55,7 @@
     "artPath": "/assets/extracted/cards/art-e5.webp",
     "atk": 6,
     "bc": "deathGain",
-    "cost": 8,
+    "cost": 9,
     "def": 1,
     "detail": "Passiva: ao morrer, ganhe +5 de elixir no seu próximo turno.",
     "hp": 10,
@@ -69,7 +69,7 @@
     "artPath": "/assets/extracted/cards/art-e6.webp",
     "atk": 6,
     "bc": "elixirWeave",
-    "cost": 9,
+    "cost": 10,
     "def": 1,
     "detail": "Grito de Guerra: o oponente perde 8 de elixir no próximo turno dele.",
     "hp": 2,
@@ -224,7 +224,7 @@
     "artPath": "/assets/extracted/cards/art-e17.webp",
     "atk": 7,
     "bc": "springElder",
-    "cost": 7,
+    "cost": 8,
     "def": 6,
     "detail": "Grito de Guerra: ganhe +2 de elixir por capanga aliado em campo no próximo turno.",
     "hp": 5,
@@ -250,7 +250,7 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-es1.webp",
-    "cost": 0,
+    "cost": 1,
     "detail": "Ganhe +1 de elixir e compre 1 carta.",
     "id": "es1",
     "kind": "spell",
@@ -261,7 +261,7 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-es2.webp",
-    "cost": 5,
+    "cost": 6,
     "detail": "Drena 5 de elixir do oponente no próximo turno dele.",
     "id": "es2",
     "kind": "spell",
@@ -294,7 +294,7 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-es5.webp",
-    "cost": 3,
+    "cost": 4,
     "detail": "Você ganha +3 de elixir no seu próximo turno.",
     "id": "es5",
     "kind": "spell",
@@ -306,13 +306,13 @@
   {
     "artPath": "/assets/extracted/cards/art-es6.webp",
     "cost": 2,
-    "detail": "Seus capangas aliados ganham +4 de ATK permanente.",
+    "detail": "Capangas aliados ganham +3 de ATK.",
     "id": "es6",
     "kind": "spell",
     "name": "Cântico de Guerra",
     "race": "elf",
     "spell": "buffAllAtk1",
-    "text": "Seus capangas aliados ganham +4 de ATK permanente."
+    "text": "Capangas aliados ganham +3 de ATK."
   },
   {
     "artPath": "/assets/extracted/cards/art-es7.webp",
@@ -338,14 +338,14 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-es9.webp",
-    "cost": 2,
-    "detail": "Capangas aliados ganham +3 de ATK e +3 de Vida; de dia, +4 de ATK e +4 de Vida.",
+    "cost": 3,
+    "detail": "Capangas aliados ganham +2 de ATK e +2 de Vida; de dia, +3 de ATK e +3 de Vida.",
     "id": "es9",
     "kind": "spell",
     "name": "Bênção da Lua",
     "race": "elf",
     "spell": "moonBlessing",
-    "text": "Capangas aliados ganham +3 de ATK e +3 de Vida; de dia, +4 de ATK e +4 de Vida."
+    "text": "Capangas aliados ganham +2 de ATK e +2 de Vida; de dia, +3 de ATK e +3 de Vida."
   },
   {
     "artPath": "/assets/extracted/cards/art-es7.webp",

@@ -59,6 +59,8 @@ export interface MinionInstance {
   /** Falso Desertor (Ricardo, 2026-12-20): ao morrer, 4 de dano em todos os capangas inimigos. */
   deathBlast?: boolean;
   structKeeper: boolean;
+  /** Sentinela da Mina (Ricardo, 2026-12-20): ganha +2 DEF quando a estrutura aliada ativa. */
+  structDefGain?: boolean;
   structRepairEnd: boolean;
   tempTurn: TempTurnBuff[] | null;
   canAttack: boolean;

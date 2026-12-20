@@ -63,7 +63,7 @@
       "power": "elfBlast",
       "powerCost": 3,
       "powerName": "Rajada da Reserva — mínimo 3 de elixir",
-      "powerText": "Gasta todo o seu elixir (mínimo 3): causa dano igual ao elixir gasto a todos os capangas inimigos.",
+      "powerText": "Gasta todo o seu elixir (mínimo 3): causa dano igual ao elixir gasto menos 2 a todos os capangas inimigos.",
       "race": "elf"
     },
     "luna": {

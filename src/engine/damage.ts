@@ -38,6 +38,7 @@ export function createMinionFromCard(state: GameState, card: CardDef): MinionIns
     titanWard: !!card.titanWard,
     deathBlast: !!card.deathBlast,
     structKeeper: !!card.structKeeper,
+    structDefGain: !!card.structDefGain,
     structRepairEnd: !!card.structRepairEnd,
     tempTurn: null,
     canAttack: false,

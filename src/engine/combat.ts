@@ -59,8 +59,9 @@ function tutorialPreset(phase: 1 | 2 | 3 | 4 | 5) {
       // Roteiro determinístico (Ricardo, 2026-12-19): mão inicial sai do
       // fim do deck — jogador [e1, es1, e4, es3, e2], IA [h4, h1, h1, h1, h2].
       // Modelo novo (2026-12-19): e10 subiu pra custo 5 e não cabe no
-      // turno 2 (3 de elixir +1 do cantrip); e4 custa 4 e mantém a lição.
-      pDeck: ["e2", "e2", "e2", "e2", "e2", "e2", "e2", "e2", "es3", "e4", "es1", "e1"],
+      // turno 2; nerf elixir élfico (2026-12-20): es1 custa 1 (líquido 0)
+      // e e4 subiu pra 5 — e15 (custo 3, 8/0/3) mantém a lição.
+      pDeck: ["e2", "e2", "e2", "e2", "e2", "e2", "e2", "e2", "es3", "e15", "es1", "e1"],
       aDeck: ["h2", "h2", "h2", "h2", "h2", "h2", "h2", "h2", "h2", "h1", "h1", "h1", "h4"],
       hour: 6,
     };
@@ -178,9 +179,9 @@ export function createGame(options: CreateGameOptions): GameState {
   drawOpeningHand(state, state.ai, 5, rng);
   if (tutPhase === 1) {
     // Mão roteirizada exata (a compra inicial normal só pega custo <= 3 e
-    // nunca entregaria e4/es3): cada lição com a carta certa na mão.
+    // nunca entregaria e15/es3): cada lição com a carta certa na mão.
     const hand = (ids: string[]) => ids.map((id) => cloneCard(CARDS_BY_ID[id]));
-    state.player.hand = hand(["e1", "es1", "e4", "es3", "e2"]);
+    state.player.hand = hand(["e1", "es1", "e15", "es3", "e2"]);
     state.player.deck = hand(["e2", "e2", "e2", "e2", "e2", "e2", "e2"]);
     state.ai.hand = hand(["h5", "h1", "h1", "h1", "h2"]);
     state.ai.deck = hand(["h2", "h2", "h2", "h2", "h2", "h2", "h2"]);

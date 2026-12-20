@@ -33,7 +33,7 @@ describe("balanceamento Ricardo 2026-12-18", () => {
     const s1 = tutorialCoachStep({ phase: 1, aiThinking: false, attackPhase: false, boardEmpty: true, hour: 6, turnCount: 1, handIds: ["e1"] });
     expect(s1.highlightCardId).toBe("e1");
     expect(s1.message).toContain("custa 1");
-    const s2 = tutorialCoachStep({ phase: 1, aiThinking: false, attackPhase: false, boardEmpty: false, hour: 9, playerTurns: 2, playerBoard: 1, enemyBoard: 1, handIds: ["es1", "e4"] });
+    const s2 = tutorialCoachStep({ phase: 1, aiThinking: false, attackPhase: false, boardEmpty: false, hour: 9, playerTurns: 2, playerBoard: 1, enemyBoard: 1, handIds: ["es1", "e15"] });
     expect(s2.highlightCardId).toBe("es1");
     const s4 = tutorialCoachStep({ phase: 4, aiThinking: false, attackPhase: false, boardEmpty: false, hour: 0, handIds: ["w3"] });
     expect(s4.message).toContain("00h às 06h");

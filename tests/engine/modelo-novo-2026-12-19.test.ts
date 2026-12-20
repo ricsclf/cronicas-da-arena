@@ -29,17 +29,17 @@ const ESPERADO: Record<string, [number, number, number, number]> = {
   e1: [1, 3, 0, 1], // Batedor da Floresta,
   e13: [2, 3, 0, 3], // Broto Espinhoso,
   e2: [2, 6, 1, 2], // Sentinela Élfica,
-  e3: [5, 4, 2, 3], // Ladino do Crepúsculo,
+  e3: [6, 4, 2, 3], // Ladino do Crepúsculo,
   e14: [4, 7, 2, 3], // Dançarina das Folhas,
   e15: [3, 8, 0, 3], // Espião da Floresta,
-  e4: [4, 7, 2, 3], // Oráculo do Luto,
-  e5: [8, 6, 1, 10], // Mártir Arcano,
+  e4: [5, 7, 2, 3], // Oráculo do Luto,
+  e5: [9, 6, 1, 10], // Mártir Arcano,
   e10: [5, 7, 6, 3], // Sentinela de Carvalho,
   e16: [5, 8, 4, 2], // Caçador do Alvorecer,
   e12: [6, 9, 5, 7], // Titã da Floresta,
-  e17: [7, 7, 6, 5], // Ancião da Nascente,
+  e17: [8, 7, 6, 5], // Ancião da Nascente,
   e9: [8, 9, 2, 7], // Sentinela do Juízo,
-  e6: [9, 6, 1, 2], // Tecelão de Elixir,
+  e6: [10, 6, 1, 2], // Tecelão de Elixir,
   e7: [6, 11, 4, 6], // Druida da Nascente,
   e11: [7, 12, 2, 3], // Guardião Antimagia,
   e18: [8, 11, 4, 7], // Senhor da Tempestade Verde,
@@ -81,7 +81,7 @@ const ESPERADO: Record<string, [number, number, number, number]> = {
   v8: [8, 6, 4, 7], // Soberano do Véu,
   v9: [9, 4, 0, 4], // Usurpadora de Vontades,
   d1: [1, 2, 1, 1], // Aprendiz de Forja,
-  d2: [2, 0, 1, 1], // Sentinela da Mina,
+  d2: [2, 3, 3, 1], // Sentinela da Mina,
   d3: [3, 3, 0, 3], // Mineiro Veterano,
   d4: [2, 4, 4, 1], // Guerreiro do Clã,
   d6: [5, 5, 4, 6], // Ferreiro de Runas,
@@ -106,13 +106,13 @@ describe("modelo novo de custo (2026-12-19)", () => {
     for (const [id, [cost, atk, def, hp]] of Object.entries(ESPERADO)) {
       const c = CARDS_BY_ID[id];
       expect([c.cost, c.atk, c.def, c.hp], `${id} ${c.name}`).toEqual([cost, atk, def, hp]);
-      expect(c.cost, `${id} custo jogável`).toBeLessThanOrEqual(9);
+      expect(c.cost, `${id} custo jogável`).toBeLessThanOrEqual(10); // Tecelão 10 no nerf élfico 2026-12-20
     }
   });
 
-  it("extremos custo 9: Usurpadora 4/0/4 e Tecelão 6/1/2 (corpo vale 2)", () => {
+  it("extremos: Usurpadora custo 9 4/0/4; Tecelão custo 10 6/1/2 (nerf élfico 2026-12-20)", () => {
     expect([CARDS_BY_ID.v9.cost, CARDS_BY_ID.v9.atk, CARDS_BY_ID.v9.def, CARDS_BY_ID.v9.hp]).toEqual([9, 4, 0, 4]);
-    expect([CARDS_BY_ID.e6.cost, CARDS_BY_ID.e6.atk, CARDS_BY_ID.e6.def, CARDS_BY_ID.e6.hp]).toEqual([9, 6, 1, 2]);
+    expect([CARDS_BY_ID.e6.cost, CARDS_BY_ID.e6.atk, CARDS_BY_ID.e6.def, CARDS_BY_ID.e6.hp]).toEqual([10, 6, 1, 2]);
     expect([CARDS_BY_ID.h5.cost, CARDS_BY_ID.h5.atk, CARDS_BY_ID.h5.def, CARDS_BY_ID.h5.hp]).toEqual([4, 4, 5, 6]); // Capitão da Guarda
     expect([CARDS_BY_ID.h3.cost, CARDS_BY_ID.h3.atk, CARDS_BY_ID.h3.def, CARDS_BY_ID.h3.hp]).toEqual([6, 4, 2, 2]); // Arauto de Guerra
     expect([CARDS_BY_ID.h4.cost, CARDS_BY_ID.h4.atk, CARDS_BY_ID.h4.def, CARDS_BY_ID.h4.hp]).toEqual([5, 3, 6, 6]); // Guardião Provocador
@@ -120,7 +120,7 @@ describe("modelo novo de custo (2026-12-19)", () => {
   });
 
   it("cantrips custo 0: +1 elixir e compra só 1 carta", () => {
-    for (const id of ["hs1", "es1", "ws1", "vs1", "ds1"]) {
+    for (const id of ["hs1", "ws1", "vs1", "ds1"]) { // es1 custa 1 no nerf élfico 2026-12-20
       const c = CARDS_BY_ID[id];
       expect(c.cost, id).toBe(0);
       expect(c.text, id).toContain("compre 1 carta");
