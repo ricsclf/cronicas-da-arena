@@ -319,13 +319,13 @@
   {
     "artPath": "/assets/extracted/cards/art-hs7.webp",
     "cost": 2,
-    "detail": "Todos os capangas inimigos perdem 3 de ATK permanente.",
+    "detail": "Todos os capangas inimigos perdem 2 de ATK permanente.",
     "id": "hs7",
     "kind": "spell",
     "name": "Marcha Forçada",
     "race": "human",
     "spell": "forcedMarch",
-    "text": "Todos os capangas inimigos perdem 3 de ATK permanente."
+    "text": "Todos os capangas inimigos perdem 2 de ATK permanente."
   },
   {
     "artPath": "/assets/extracted/cards/art-hs8.webp",

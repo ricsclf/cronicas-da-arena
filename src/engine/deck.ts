@@ -1,7 +1,7 @@
 import { CARDS_BY_FACTION, CARDS_BY_ID, FACTION_IDS, HEROES_BY_ID, ORIGINAL_HERO_BY_FACTION } from "@factions/index";
 import type { CardDef, FactionId } from "@factions/types";
-import { capitalize, emitLog, emitToast, isDaytime, sideName, uiSide } from "./clock";
-import { checkGameOver, cloneCard, painMirrorCheck } from "./damage";
+import { capitalize, emitLog, emitToast, isDaytime, sideName } from "./clock";
+import { checkGameOver, cloneCard, damageHero } from "./damage";
 import type { GameState, PlayerState, Rng, Side } from "./types";
 
 export const MAX_CARDS_RESCUED = 30;
@@ -123,13 +123,12 @@ export function reshuffleDeck(p: PlayerState, rng: Rng = Math.random): CardDef[]
 export function applyFatigue(state: GameState, p: PlayerState): null {
   p.fatigue = (p.fatigue || 0) + 1;
   const dmg = p.fatigue;
-  p.hp -= dmg;
-  state.events.push({ type: "dmgHero", side: uiSide(p.side), amount: dmg });
   emitLog(
     state,
-    `Fadiga! ${capitalize(sideName(state, p))} já resgatou ${MAX_CARDS_RESCUED} cartas e não pode comprar mais — toma ${dmg} de dano de fadiga (${Math.max(0, p.hp)} de vida restante).`
+    `Fadiga! ${capitalize(sideName(state, p))} já resgatou ${MAX_CARDS_RESCUED} cartas e não pode comprar mais.`
   );
-  painMirrorCheck(state, p, dmg);
+  // Escudo defende fadiga e Reflexo espelha o que passar (Ricardo, 2026-12-20).
+  damageHero(state, p, dmg, "Fadiga");
   if (!p.isAI) {
     emitToast(
       state,

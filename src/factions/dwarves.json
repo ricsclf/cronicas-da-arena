@@ -296,13 +296,13 @@
   {
     "artPath": "/assets/extracted/cards/art-ds5.webp",
     "cost": 2,
-    "detail": "Capangas inimigos perdem 5 de ATK permanente.",
+    "detail": "Capangas inimigos perdem 3 de ATK permanente.",
     "id": "ds5",
     "kind": "spell",
     "name": "Muralha de Pedra",
     "race": "dwarf",
     "spell": "stoneWall",
-    "text": "Capangas inimigos perdem 5 de ATK permanente."
+    "text": "Capangas inimigos perdem 3 de ATK permanente."
   },
   {
     "artPath": "/assets/extracted/cards/art-ds6.webp",
