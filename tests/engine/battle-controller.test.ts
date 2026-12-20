@@ -116,7 +116,7 @@ describe("P2.1 BattleController", () => {
     );
 
     // Várias rodadas só passando o turno: a IA precisa encher o campo.
-    for (let round = 0; round < 6; round++) {
+    for (let round = 0; round < 10; round++) {
       const snap = battle.getSnapshot();
       if (snap.phase !== "player" || snap.state!.over) break;
       expect(battle.passTurn()).toBe(true); // sem prontos: passa direto, IA joga

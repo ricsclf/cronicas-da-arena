@@ -68,7 +68,7 @@ describe("pacote 2026-12-19 (Ricardo)", () => {
     expect(tutorialCoachStep({ ...base, phase: 3 }).message).toContain("relógio");
     expect(tutorialCoachStep({ ...base, phase: 3 }).message).toContain("3 horas");
     expect(tutorialCoachStep({ ...base, phase: 1, playerTurns: 4, boardEmpty: false, playerBoard: 1, handIds: [] }).message).toContain("Visão da Floresta");
-    expect(tutorialCoachStep({ ...base, phase: 2, playerTurns: 4, boardEmpty: false, playerBoard: 2, handIds: [] }).message).toContain("Eco de Guerra");
+    expect(tutorialCoachStep({ ...base, phase: 2, playerTurns: 5, boardEmpty: false, playerBoard: 2, handIds: [] }).message).toContain("Eco de Guerra");
     expect(tutorialCoachStep({ ...base, phase: 3, playerTurns: 3, boardEmpty: false, playerBoard: 2, handIds: [] }).message).toContain("Ruptura de Essência");
     expect(tutorialCoachStep({ ...base, phase: 4, hour: 21, playerTurns: 2, boardEmpty: false, playerBoard: 1, handIds: [], elixir: 2 }).message).toContain("Apressar a Noite");
   });

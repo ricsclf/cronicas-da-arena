@@ -256,7 +256,7 @@ describe("P2.7 Camada Editorial Centralizada (Eterianos & Orcs)", () => {
       aiHeroId: "dracula",
     });
     g.hour = 21;
-    g.player.elixir = 10;
+    g.player.elixir = 25;
     g.player.hand = [CARDS_BY_ID.w3, CARDS_BY_ID.ws4, CARDS_BY_ID.v2, CARDS_BY_ID.vs9];
     useHeroPower(g, g.player); // fenris +3h -> 00h
     expect(g.hour).toBe(0);

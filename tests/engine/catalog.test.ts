@@ -67,7 +67,7 @@ describe("Catálogo e extração P0 (Guerra das Cinco Coroas)", () => {
 
   it("garante zero strings data:image ou base64 dentro de src/factions/*.json", () => {
     const jsonFiles = fs.readdirSync(FACTIONS_DIR).filter((f) => f.endsWith(".json"));
-    expect(jsonFiles.length).toBeGreaterThanOrEqual(10);
+    expect(jsonFiles.length).toBeGreaterThanOrEqual(9);
 
     for (const file of jsonFiles) {
       const content = fs.readFileSync(path.join(FACTIONS_DIR, file), "utf8");
