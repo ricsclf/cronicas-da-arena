@@ -1155,11 +1155,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         toast.show(`Elixir insuficiente: ${displayName} custa ${card.cost}.`, "warn");
         return false;
       }
-      if (card.bc === "infiltrate" && state.ai.board.length >= 4) {
-        toast.show("Campo adversário cheio (máximo 4 capangas).", "warn");
-        return false;
-      }
-      if (card.kind === "minion" && card.bc !== "infiltrate" && state.player.board.length >= 4) {
+      if (card.kind === "minion" && state.player.board.length >= 4) {
         toast.show("Seu campo está cheio (máximo 4 capangas).", "warn");
         return false;
       }

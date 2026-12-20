@@ -1004,14 +1004,23 @@ export function resolveBattlecry(
       emitLog(state, `Glutão da Cripta devorou ${othersV.length} aliado(s): +${sAtk} ATK, +${sDef} DEF, +${sHp} Vida.`);
       break;
     }
-    case "infiltrate":
-      if (p.board.indexOf(m) === -1 || foe.board.length >= MAX_BOARD_MINIONS) break;
-      p.board.splice(p.board.indexOf(m), 1);
-      m.infiltratorTurns = 2;
-      m.canAttack = false;
-      foe.board.push(m);
-      emitLog(state, "Lobo em Pele de Cordeiro infiltrou-se no campo inimigo por 2 rodadas.");
+    case "titanBuff": {
+      // Titã da Floresta (Ricardo, 2026-12-20): grito +3 ATK/+3 DEF nos
+      // outros aliados; a imunidade em área antiga saiu.
+      const othersTitan = p.board.filter((x) => x !== m && x.hp > 0);
+      for (const x of othersTitan) {
+        x.atk += 3;
+        x.def += 3;
+        state.events.push({ type: "statBuff", uid: x.uid, text: "+3 ATK · +3 DEF" });
+      }
+      emitLog(
+        state,
+        othersTitan.length
+          ? `Grito de Guerra do Titã da Floresta: +3 ATK e +3 DEF em ${othersTitan.length} outro(s) aliado(s).`
+          : "Grito de Guerra do Titã da Floresta: nenhum outro aliado em campo."
+      );
       break;
+    }
     case "elderEliminate":
       if (!foe.board.length) {
         emitLog(state, "Grito de Guerra da Anciã do Luar: nenhum capanga inimigo em campo.");

@@ -162,14 +162,14 @@ export function aiCardPriority(state: GameState, c: CardDef, ai: PlayerState, me
   if (c.bc === "charm") score = me.board.some((t) => t.cost >= 4) ? 60 : 26;
   if (c.bc === "devourAllAllies") score = ai.board.length >= 2 ? 46 : 12;
   if (c.bc === "chronicleBlast") score = me.board.length >= 2 ? 68 : me.board.length === 1 ? 52 : 24;
-  if (c.bc === "infiltrate") score = me.board.length <= 2 ? 40 : 24;
+  if (c.deathBlast) score = me.board.length >= 2 ? 52 : me.board.length === 1 ? 40 : 28;
   if (c.bc === "elderEliminate")
     score = me.board.some((t) => t.cost >= 4) ? 64 : me.board.length ? 46 : 22;
   if (c.bc === "bruteRoar")
     score = me.board.length >= 2 ? (inWin ? 66 : 58) : me.board.length === 1 ? 40 : 24;
   if (c.generator) score = 48;
   if (c.oracleWatch) score = 42;
-  if (c.titanWard) score = ai.board.length >= 1 ? 50 : 36;
+  if (c.bc === "titanBuff") score = ai.board.length >= 1 ? 50 : 36;
   if (c.bc === "advanceClock6") score = (state.hour === 18 || state.hour === 21) && ai.board.length ? 60 : 20;
   if (c.bc === "devastate") score = me.board.length >= 2 && ai.board.length <= 1 ? 70 : me.board.length >= 3 && ai.board.length <= 2 ? 52 : 12; // mata aliados também
   if (c.bc === "eliminateCheap") score = me.board.filter((t) => t.cost <= 4).length >= 2 ? 66 : 20;
@@ -522,9 +522,7 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
       .filter(
         (x) =>
           x.c.cost <= ai.elixir &&
-          !(x.c.bc === "infiltrate"
-            ? me.board.length >= MAX_BOARD_MINIONS
-            : x.c.kind === "minion" && ai.board.length >= MAX_BOARD_MINIONS) &&
+          !(x.c.kind === "minion" && ai.board.length >= MAX_BOARD_MINIONS) &&
           !skipped.includes(x.c)
       )
       .sort(
@@ -592,7 +590,7 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
     !(diff === "facil" && diffPlays >= 1)
   ) {
     const minionIdx = ai.hand.findIndex(
-      (c) => c.kind === "minion" && c.cost <= ai.elixir && c.bc !== "infiltrate"
+      (c) => c.kind === "minion" && c.cost <= ai.elixir
     );
     if (minionIdx >= 0) {
       try {

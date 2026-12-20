@@ -302,7 +302,7 @@ export function BattleScreen() {
     : null;
   const previewBoardFull =
     previewCard?.kind === "minion" &&
-    (previewCard.bc === "infiltrate" ? state.ai.board.length >= 4 : state.player.board.length >= 4);
+    state.player.board.length >= 4;
   const previewBlockReason = !previewCard
     ? null
     : state.over
@@ -634,7 +634,7 @@ export function BattleScreen() {
             const affordable = canAfford(state.player, card);
             const boardFull =
               card.kind === "minion" &&
-              (card.bc === "infiltrate" ? state.ai.board.length >= 4 : state.player.board.length >= 4);
+              state.player.board.length >= 4;
             const playable = isPlayerTurn && !inAttackPhase && affordable && !boardFull && !pt;
             return (
               <div

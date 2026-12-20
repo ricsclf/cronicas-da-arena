@@ -410,8 +410,7 @@ export function applyMatchIntent(
       if (!card || !canAfford(oriented.player, card)) {
         return false;
       }
-      if (card.bc === "infiltrate" && oriented.ai.board.length >= 4) return false;
-      if (card.kind === "minion" && card.bc !== "infiltrate" && oriented.player.board.length >= 4) {
+      if (card.kind === "minion" && oriented.player.board.length >= 4) {
         return false;
       }
       return playCard(oriented, "player", intent.handIndex, intent.targetUid, {

@@ -36,6 +36,7 @@ export function createMinionFromCard(state: GameState, card: CardDef): MinionIns
     deathSummon: typeof card.deathSummon === "string" ? card.deathSummon : null,
     oracleWatch: !!card.oracleWatch,
     titanWard: !!card.titanWard,
+    deathBlast: !!card.deathBlast,
     structKeeper: !!card.structKeeper,
     structRepairEnd: !!card.structRepairEnd,
     tempTurn: null,
@@ -286,6 +287,23 @@ export function killMinion(state: GameState, owner: PlayerState, m: MinionInstan
       );
     } else if (sumDef) {
       emitLog(state, `Cavaleiro do Caos caiu, mas o campo de ${sideName(state, owner)} está cheio.`);
+    }
+  }
+
+  // Falso Desertor (Ricardo, 2026-12-20): passiva ao morrer causa 4 de dano
+  // a todos os capangas inimigos (DEF-escudo absorve; não é feitiço, então
+  // imunidade a feitiços não poupa). Substitui a infiltração antiga.
+  if (m.deathBlast) {
+    const foe = foeOf(state, owner.side);
+    if (foe.board.length) {
+      emitLog(state, `Passiva do Falso Desertor: ao morrer, causa 4 de dano a todos os capangas inimigos.`);
+      const wasSpellDmg = state._spellDmg;
+      state._spellDmg = false;
+      for (const t of foe.board.slice()) {
+        damageMinion(state, foe, t, 4, "Passiva do Falso Desertor");
+      }
+      state._spellDmg = wasSpellDmg;
+      sweepDeaths(state, foe, "passiva do Falso Desertor");
     }
   }
 
