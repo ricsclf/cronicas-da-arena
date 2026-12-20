@@ -3,64 +3,81 @@ import { FACTION_IDS } from "@factions/index";
 import { editorialService } from "@editorial/service";
 import { navigationService } from "@services/navigation";
 
-const HOME_MENU_ITEMS = [
-  { id: "modes" as const, label: "Jogar", primary: true },
-  { id: "heroes" as const, label: "Heróis & Povos" },
-  { id: "decks" as const, label: "Decks" },
-  { id: "collection" as const, label: "Coleção" },
-  { id: "gacha" as const, label: "Invocações" },
-  { id: "pass" as const, label: "Passe de Batalha" },
-  { id: "rules" as const, label: "Regras & Códice" },
-  { id: "settings" as const, label: "Configurações" },
-];
-
+const links = [
+  ["modes","Jogar","M3 2l4 1 13 14-3 3L4 7zM15 20l5-5M18 18l4 4M14 9l6-6 2-1-1 5-5 5M9 14l-6 7M4 15l5 5"],
+  ["heroes","Heróis e povos","M4 17V10a8 8 0 0116 0v7l-5 4V11l5-2M4 9l5 2v10l-5-4M12 2v13"],
+  ["decks","Decks","M8 3h12v16H8zM6 6L2 7l3 15 11-1M14 7l3 4-3 4-3-4z"],
+  ["collection","Coleção","M3 3h7v8H3zM14 3h7v8h-7zM3 15h7v6H3zM14 15h7v6h-7z"],
+  ["gacha","Invocações","M12 2l5 7-5 12-5-12zM12 2v19M6 11L2 8l2 9 8 4 8-4 2-9-4 3"],
+  ["pass","Passe de batalha","M4 3h16v19l-8-5-8 5zM12 6l3 4-3 4-3-4z"],
+  ["rules","Regras e Códice","M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15M5 9l4 1M15 10l4-1M5 13l4 1M15 14l4-1"],
+] as const;
 export function HomeScreen() {
   useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
-  const nav = useSyncExternalStore(navigationService.subscribe, navigationService.getSnapshot);
-  const currentFaction = editorialService.getFactionNarrative(nav.selectedFaction);
-  const worldMeta = editorialService.getWorldMeta();
-
-  return (
-    <section className="g5c-home-layout" data-screen="home">
-      <div>
-        <p className="g5c-home-kicker">{worldMeta.kicker}</p>
-        <h1 className="g5c-home-title">{worldMeta.title}</h1>
-        <p className="g5c-home-sub">{currentFaction.quote}</p>
+  const {selectedFaction} = useSyncExternalStore(navigationService.subscribe, navigationService.getSnapshot);
+  const place = editorialService.getFactionNarrative(selectedFaction);
+  const step = (d:number) => navigationService.selectFaction(FACTION_IDS[(FACTION_IDS.indexOf(selectedFaction)+d+FACTION_IDS.length)%FACTION_IDS.length]);
+  return <section className="imperial-home" data-screen="home">
+    <style>{styles}</style>
+    <div className="imperial-menu">
+      <h1><img src="/assets/logo-the-fall-of-asterian.png" alt="The Fall of Asterian"/></h1>
+      <nav aria-label="Menu principal">{links.map(([id,name,path])=>
+        <button key={id} data-nav={id} onClick={()=>navigationService.navigate(id)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round"><path d={path}/></svg>{name}
+        </button>)}</nav>
+    </div>
+    <button className="imperial-settings" aria-label="Configurações" title="Configurações" data-nav="settings" onClick={()=>navigationService.navigate("settings")}>⚙︎</button>
+    <div className="imperial-place" role="group" aria-label="Alternar povo em destaque">
+      <button aria-label="Povo anterior" onClick={()=>step(-1)}>‹</button>
+      <div aria-live="polite"><strong>{place.name==="Anões"?"Ferrolume":place.name}</strong>
+        <em>{place.name==="Anões"?"Cidadelas das Nove Forjas":place.realm}</em>
+        {FACTION_IDS.map(id=><button key={id} data-home-faction={id} aria-label={editorialService.getFactionLabel(id)} aria-pressed={selectedFaction===id} onClick={()=>navigationService.selectFaction(id)}/>)}
       </div>
-
-      <nav className="g5c-ow-nav" aria-label="Menu principal">
-        {HOME_MENU_ITEMS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            data-nav={item.id}
-            className={`g5c-ow-item ${item.primary ? "is-primary" : ""}`.trim()}
-            onClick={() => navigationService.navigate(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </nav>
-
-      <div className="g5c-home-showcase-bar">
-        <span className="g5c-home-showcase-label">
-          Cenário em destaque: {currentFaction.name} · {currentFaction.realm}
-        </span>
-        <div className="g5c-row" role="group" aria-label="Alternar povo em destaque">
-          {FACTION_IDS.map((race) => (
-            <button
-              key={race}
-              type="button"
-              data-home-faction={race}
-              className={`g5c-pill-btn ${nav.selectedFaction === race ? "is-active" : ""}`.trim()}
-              aria-pressed={nav.selectedFaction === race}
-              onClick={() => navigationService.selectFaction(race)}
-            >
-              {editorialService.getFactionLabel(race)}
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+      <button aria-label="Próximo povo" onClick={()=>step(1)}>›</button>
+    </div>
+  </section>
 }
+
+const styles = `
+.g5c-shell:has(.imperial-home) .g5c-backdrop-vignette{background:linear-gradient(90deg,#040b16f5,#081325ba 22%,transparent 55%),linear-gradient(0deg,#030911bd,transparent 36%)}
+.g5c-shell:has(.imperial-home) .g5c-backdrop-scenario{filter:saturate(1.17) brightness(1.09)}
+.g5c-shell:has(.imperial-home) .g5c-topbar{position:absolute;right:0;justify-content:flex-end;padding:12px 66px 12px 12px;background:linear-gradient(270deg,#040b16dd,transparent);width:auto}
+.g5c-shell:has(.imperial-home) .g5c-top-left{display:none}
+.g5c-shell:has(.imperial-home) .g5c-top-right>*{background:none;border:0;border-radius:0;border-right:1px solid #dcb37270;color:#ffe6b5;text-shadow:0 2px 4px #000}
+.g5c-stage:has(.imperial-home){padding:0;position:relative;z-index:var(--z-ui)}
+.imperial-home{position:relative;display:flex;align-items:center;min-height:100dvh;padding:2vh 3vw;color:#ffe6b5}
+.imperial-menu{width:clamp(300px,30vw,530px)}
+.imperial-menu h1{margin:0 0 2vh}
+.imperial-menu img{display:block;width:100%;height:clamp(85px,22dvh,240px);object-fit:contain;object-position:left;filter:drop-shadow(0 5px 12px #000)}
+.imperial-home button{background:none;border:none;color:inherit;cursor:pointer}
+.imperial-menu button{position:relative;display:flex;align-items:center;gap:1.2em;width:100%;min-height:clamp(42px,8.5dvh,96px);padding:0 4%;font:600 clamp(15px,min(1.52vw,3dvh),29px) var(--font-display);letter-spacing:.065em;text-transform:uppercase;text-shadow:0 2px 6px #000;transition:transform .25s,color .25s}
+.imperial-menu button:after,.imperial-place strong:before{content:"";position:absolute;bottom:0;left:0;width:85%;height:1px;background:linear-gradient(90deg,transparent,#c49754ab,transparent)}
+.imperial-menu svg{width:1.28em;color:#efbd6e;flex:none}
+.imperial-menu button:first-child{font-size:clamp(26px,min(2.55vw,5dvh),50px);gap:.6em;min-height:clamp(52px,10dvh,116px)}
+.imperial-menu button:is(:first-child,:hover,:focus-visible){background:radial-gradient(ellipse at 37% 100%,#e693244a,transparent 68%);color:#fff4d8}
+.imperial-menu button:is(:first-child,:hover,:focus-visible):after{background:linear-gradient(90deg,transparent,#ffbc48,#fff4bd,#df8e28,transparent);box-shadow:0 1px 9px #fc9028}
+.imperial-menu button:is(:hover,:focus-visible){transform:translateX(6px)}
+.imperial-settings{position:absolute;right:13px;top:10px;font-size:26px;width:44px;height:44px;z-index:2}
+.imperial-place{position:absolute;right:3vw;bottom:3vh;display:flex;align-items:center;text-align:center;text-shadow:0 2px 6px black;background:radial-gradient(ellipse,#030b17c9,transparent 72%);padding:10px}
+.imperial-place strong{position:relative;display:block;font:600 20px var(--font-display);letter-spacing:.14em;text-transform:uppercase;padding-top:10px}
+.imperial-place strong:before{top:0;width:100%}
+.imperial-place em{display:block;font:italic 16px Georgia;margin:4px 0}
+.imperial-place>button{font:32px Georgia;width:44px;height:50px}
+.imperial-place [aria-pressed]{width:29px;height:32px}
+.imperial-place [aria-pressed]:after{content:"";display:inline-block;width:8px;height:8px;border:1px solid #dbaf6f;transform:rotate(45deg)}
+.imperial-place [aria-pressed=true]:after{background:#ffdc89;box-shadow:0 0 9px orange}
+@media(max-width:850px),(max-height:550px){
+.g5c-shell:has(.imperial-home) .g5c-topbar{position:relative;padding:5px 48px 5px 4px;background:#070e1bc9}
+.g5c-shell:has(.imperial-home) .g5c-top-right{gap:0;justify-content:center}
+.g5c-shell:has(.imperial-home) .g5c-top-right>*{font-size:11px;padding:6px}
+.imperial-home{position:static;min-height:auto;flex:1;flex-direction:column;justify-content:space-around;align-items:flex-start}
+.imperial-settings{top:0;right:2px}.g5c-shell:has(.imperial-home) .g5c-topbar{margin-right:46px;padding-right:0}.imperial-settings{top:-42px}
+.imperial-menu{width:min(94vw,345px);background:linear-gradient(90deg,#030b1766,transparent)}
+.imperial-menu img{height:15dvh;min-height:76px}
+.imperial-menu button{min-height:clamp(44px,7dvh,62px);font-size:16px}
+.imperial-place{position:static;align-self:center;padding:14px 0 0}
+.imperial-place strong{font-size:16px}
+.imperial-place em{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.imperial-menu button{transition:none}}
+`;
