@@ -870,10 +870,15 @@ export function resolveBattlecry(
       }
       break;
     case "devastate":
+      // Ricardo, 2026-12-19: mata TODOS os outros capangas, inclusive aliados
+      // (o Avatar fica; estruturas não são capangas e permanecem).
       for (const t of foe.board.slice()) {
         killMinion(state, foe, t, "devastação do Avatar");
       }
-      emitLog(state, "Grito de Guerra do Avatar: todos os capangas inimigos foram destruídos.");
+      for (const t of p.board.slice()) {
+        if (t.uid !== m.uid) killMinion(state, p, t, "devastação do Avatar");
+      }
+      emitLog(state, "Grito de Guerra do Avatar: todos os outros capangas foram destruídos.");
       break;
     case "chronicleBlast":
       if (!foe.board.length) {
