@@ -216,6 +216,7 @@ export function createFirebaseService() {
           config?: {
             heroes?: Record<FactionId, string>;
             decks?: unknown;
+            decksUpdatedAt?: unknown;
             audio?: Partial<AudioPrefs>;
           };
           criadoEm?: number;
@@ -226,8 +227,20 @@ export function createFirebaseService() {
           await syncProfileToCloud(user.uid, progressionService.getSnapshot().prog);
         }
         if (val.config && typeof val.config === "object") {
-          if (val.config.decks) {
-            progressionService.applyCloudDecks(val.config.decks);
+          // Deck mais novo vence: sem isso, a nuvem antiga apagava o deck
+          // salvo neste aparelho ao reiniciar (autosync não subia decks).
+          const cloudDecksAt =
+            typeof val.config.decksUpdatedAt === "number" ? val.config.decksUpdatedAt : 0;
+          const localSnap = progressionService.getSnapshot();
+          const localHasDecks = Object.keys(localSnap.customDecks).length > 0;
+          if (
+            (val.config.decks || cloudDecksAt > 0) &&
+            (!localHasDecks || cloudDecksAt > localSnap.decksUpdatedAt)
+          ) {
+            progressionService.applyCloudDecks(val.config.decks ?? {}, cloudDecksAt);
+          } else if (localHasDecks) {
+            // Local é o mais novo (ou nuvem sem carimbo): sobe em vez de apagar.
+            await syncProfileToCloud(user.uid, progressionService.getSnapshot().prog);
           }
           if (val.config.audio) {
             audioService.applyRemotePrefs(val.config.audio);
@@ -241,6 +254,8 @@ export function createFirebaseService() {
             });
             navigationService.applySelectedHeroes(validHeroes);
           }
+        } else if (Object.keys(progressionService.getSnapshot().customDecks).length > 0) {
+          await syncProfileToCloud(user.uid, progressionService.getSnapshot().prog);
         }
         emit({
           syncStatus: "synced",
@@ -264,6 +279,7 @@ export function createFirebaseService() {
           config: {
             heroes: navigationService.getSnapshot().selectedHeroByFaction,
             decks: progSnap.customDecks,
+            decksUpdatedAt: progSnap.decksUpdatedAt,
             audio: audioService.getSnapshot().prefs,
           },
           progresso: prog,
@@ -284,8 +300,12 @@ export function createFirebaseService() {
     emit({ syncStatus: "syncing" });
     try {
       const userRef = dbApi.ref(dbInstance, `users/${uid}`);
+      const deckSnap = progressionService.getSnapshot();
       await dbApi.update(userRef, {
         progresso: prog,
+        "config/decks":
+          Object.keys(deckSnap.customDecks).length > 0 ? deckSnap.customDecks : null,
+        "config/decksUpdatedAt": deckSnap.decksUpdatedAt,
         moedas: prog.gold,
         "colecao/totalCartas": Object.keys(prog.owned).length,
         "missoes/concluidas": prog.stats.missions,
@@ -400,7 +420,8 @@ export function createFirebaseService() {
       try {
         await dbApi.update(dbApi.ref(dbInstance, `users/${snapshot.user.uid}/config`), {
           heroes,
-          decks: customDecks,
+          decks: Object.keys(customDecks).length > 0 ? customDecks : null,
+          decksUpdatedAt: progressionService.getSnapshot().decksUpdatedAt,
           audio: audioPrefs,
         });
         const ok = await syncProfileToCloud(snapshot.user.uid, progressionService.getSnapshot().prog);
