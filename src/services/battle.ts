@@ -423,6 +423,15 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
               text: `✦ ${editorialService.translateCombatText(ev.name)}`,
               tone: "info",
             });
+            // Poder do herói inimigo também pulsa no herói dele, não só
+            // o selo no meio da arena (Ricardo, 2026-12-20).
+            if (ev.side === "enemy") {
+              pushFx({
+                target: "enemy-hero",
+                text: `✦ ${editorialService.translateCombatText(ev.name)}`,
+                tone: "info",
+              });
+            }
           }
           break;
         }
@@ -569,19 +578,24 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   function stepDelayMs(ev: GameEvent): number {
     switch (ev.type) {
       case "log": case "toast": case "midnightWarning": return 0;
-      case "spellCast": case "summon": return ev.side === "enemy" ? 1000 : 450;
-      case "attack": return 750;
-      case "dmgMinion": case "dmgHero": case "sunHero": case "healHero": case "death": return 380;
-      case "battlecry": case "ability": case "structSummon": case "structAct": case "structGone": return 600;
+      // Carta inimiga: a revelação (antes do efeito) já segurou ~1,1s;
+      // aqui é só o tempo do efeito em si na tela.
+      case "spellCast": case "summon": return ev.side === "enemy" ? 650 : 450;
+      case "attack": return 900;
+      case "dmgMinion": case "dmgHero": case "sunHero": case "healHero": case "death": return 450;
+      case "battlecry": case "ability": case "structSummon": case "structAct": case "structGone": return 700;
       case "clock": return 450;
-      default: return 300;
+      default: return 350;
     }
   }
 
   /**
    * Reproduz os eventos um por um sobre os snapshots: carta do oponente
-   * aparece ~1s antes do efeito, cada ataque anima sozinho e a vida cai
-   * no passo do dano. Com aiDelayMs=0 (testes) aplica tudo na hora.
+   * aparece ~1,1s ANTES do efeito (capanga ainda fora do campo, dano do
+   * feitiço ainda não aplicado — Ricardo, 2026-12-20: não estava vendo
+   * as animações do inimigo jogando), cada ataque anima sozinho e a
+   * vida cai no passo do dano. Com aiDelayMs=0 (testes) aplica tudo
+   * na hora.
    */
   function playSteps(steps: PlaybackStep[], initial: GameState, done: () => void) {
     if (!steps.length || aiDelayMs <= 0) {
@@ -592,6 +606,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     animating = true;
     displayState = initial;
     let i = 0;
+    let revealShownForStep = -1;
     const finish = () => {
       displayState = null;
       opponentReveal = null;
@@ -607,12 +622,27 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     const next = () => {
       while (i < steps.length) {
         const { ev, snap } = steps[i];
+        const isEnemyCard =
+          (ev.type === "spellCast" || ev.type === "summon") && ev.side === "enemy" && Boolean(ev.cardId);
+        if (isEnemyCard && revealShownForStep !== i) {
+          // Fase da revelação: mostra a carta sobre o estado ANTERIOR,
+          // sem aplicar o efeito ainda.
+          const presented = editorialService.getCardPresentation(
+            (ev as { cardId?: string }).cardId as string,
+          );
+          if (presented) {
+            revealShownForStep = i;
+            displayState = i === 0 ? initial : steps[i - 1].snap;
+            opponentReveal = { card: presented, key: fxIdCounter++ };
+            emit();
+            const h = setTimeout(() => { fxTimers.delete(h); next(); }, 1100);
+            fxTimers.add(h);
+            return;
+          }
+        }
         i += 1;
         displayState = snap;
-        if ((ev.type === "spellCast" || ev.type === "summon") && ev.side === "enemy" && ev.cardId) {
-          const presented = editorialService.getCardPresentation(ev.cardId);
-          opponentReveal = presented ? { card: presented, key: fxIdCounter++ } : null;
-        } else if (ev.type !== "log" && ev.type !== "toast") {
+        if (!isEnemyCard && ev.type !== "log" && ev.type !== "toast") {
           opponentReveal = null;
         }
         processEvents([ev], { instant: true, deferGameOver: i < steps.length });
@@ -851,6 +881,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
 
     const prevEnemyUids = new Set((state?.ai.board ?? []).map((m) => m.uid));
     const prevEnemyHp = new Map((state?.ai.board ?? []).map((m) => [m.uid, m.hp + m.def]));
+    const prevAllyHp = new Map((state?.player.board ?? []).map((m) => [m.uid, m.hp + m.def]));
+    const prevPlayerHeroHp = state?.player.hp ?? null;
     pvpRole = view.myRole;
     pvpVersion = view.v;
     pvpMatchId = view.matchNumber;
@@ -884,6 +916,14 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       } else if ((prevEnemyHp.get(m.uid) ?? 0) > m.hp + m.def) {
         pushFx({ target: "minion", uid: m.uid, text: `-${(prevEnemyHp.get(m.uid) ?? 0) - (m.hp + m.def)}`, tone: "damage" });
       }
+    }
+    for (const m of state.player.board) {
+      if ((prevAllyHp.get(m.uid) ?? 0) > m.hp + m.def) {
+        pushFx({ target: "minion", uid: m.uid, text: `-${(prevAllyHp.get(m.uid) ?? 0) - (m.hp + m.def)}`, tone: "damage" });
+      }
+    }
+    if (prevPlayerHeroHp !== null && state.player.hp < prevPlayerHeroHp) {
+      pushFx({ target: "player-hero", text: `-${prevPlayerHeroHp - state.player.hp}`, tone: "damage" });
     }
     if (lastAuthAudioHour !== view.hour) {
       lastAuthAudioHour = view.hour;
@@ -1078,6 +1118,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       pvpVersion = wire.v;
       pvpMatchId = wire.matchId;
 
+      const prevEnemyUids = new Set((state?.ai.board ?? []).map((m) => m.uid));
+      const prevAllyHp = new Map((state?.player.board ?? []).map((m) => [m.uid, m.hp + m.def]));
+      const prevEnemyHp = new Map((state?.ai.board ?? []).map((m) => [m.uid, m.hp + m.def]));
+      const prevPlayerHeroHp = state?.player.hp ?? null;
       const adopted = adoptPvpSnapshot(wire, pvpRole);
       state = adopted.state;
       combatLog = adopted.combatLog.map((line) => editorialService.translateCombatText(line));
@@ -1107,6 +1151,32 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         else if (kind === "battlecry") { triggerBurst("battlecry"); pushFx({ target: "arena", text: "📣 Grito de Guerra!", tone: "buff" }); }
         else if (kind === "power" || kind === "ability" || kind === "bc") { triggerBurst("power"); pushFx({ target: "arena", text: "✦ Habilidade!", tone: "info" }); }
         else if (kind === "play") triggerBurst("summon");
+        // Atacante inimigo avança na tela (antes só o selo "Ataque!"
+        // aparecia e o capanga ficava parado — Ricardo, 2026-12-20).
+        if (kind === "attack" && wire.lastAction.detail?.startsWith("minion:")) {
+          const attackerUid = Number(wire.lastAction.detail.slice("minion:".length));
+          if (Number.isFinite(attackerUid) && state.ai.board.some((m) => m.uid === attackerUid)) {
+            pushUnitAnim({ uid: attackerUid, kind: "attack", side: "enemy" });
+          }
+        }
+      }
+      // Jogada do oponente no PvP: capanga novo entra animado e o dano
+      // sofrido aparece nos meus capangas/herói (diff do snapshot).
+      for (const m of state.ai.board) {
+        if (!prevEnemyUids.has(m.uid)) {
+          pushUnitAnim({ uid: m.uid, kind: "battlecry", side: "enemy" });
+          pushFx({ target: "minion", uid: m.uid, text: "Invocado!", tone: "buff" });
+        } else if ((prevEnemyHp.get(m.uid) ?? 0) > m.hp + m.def) {
+          pushFx({ target: "minion", uid: m.uid, text: `-${(prevEnemyHp.get(m.uid) ?? 0) - (m.hp + m.def)}`, tone: "damage" });
+        }
+      }
+      for (const m of state.player.board) {
+        if ((prevAllyHp.get(m.uid) ?? 0) > m.hp + m.def) {
+          pushFx({ target: "minion", uid: m.uid, text: `-${(prevAllyHp.get(m.uid) ?? 0) - (m.hp + m.def)}`, tone: "damage" });
+        }
+      }
+      if (prevPlayerHeroHp !== null && state.player.hp < prevPlayerHeroHp) {
+        pushFx({ target: "player-hero", text: `-${prevPlayerHeroHp - state.player.hp}`, tone: "damage" });
       }
 
       if (adopted.shouldStartMyTurn && !state.over) {
