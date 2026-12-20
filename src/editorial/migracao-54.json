@@ -18,7 +18,7 @@
       "stats": "2/0/2",
       "text": "",
       "art": "eteriano-v1",
-      "path": "public/assets/editorial/card-v1-v3.webp",
+      "path": "public/assets/editorial/card-v1-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -36,7 +36,7 @@
       "stats": "4/2/2",
       "text": "Grito de Guerra: invoca um Eco 3/1/1.",
       "art": "eteriano-v2",
-      "path": "public/assets/editorial/card-v2-v3.webp",
+      "path": "public/assets/editorial/card-v2-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -54,7 +54,7 @@
       "stats": "4/3/7",
       "text": "Grito de Guerra: cura seu herói em 3 de vida.",
       "art": "eteriano-v3",
-      "path": "public/assets/editorial/card-v3-v3.webp",
+      "path": "public/assets/editorial/card-v3-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -72,7 +72,7 @@
       "stats": "3/4/8",
       "text": "Grito de Guerra: sacrifique seu aliado mais fraco; o ATK dele vai para um aliado sorteado e a DEF para outro sorteado.",
       "art": "eteriano-v4",
-      "path": "public/assets/editorial/card-v4-v3.webp",
+      "path": "public/assets/editorial/card-v4-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -90,7 +90,7 @@
       "stats": "4/0/4",
       "text": "Grito de Guerra: elimina um capanga inimigo de custo 3 ou menos e cura seu herói pelo custo dele.",
       "art": "eteriano-v5",
-      "path": "public/assets/editorial/card-v5-v3.webp",
+      "path": "public/assets/editorial/card-v5-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -108,7 +108,7 @@
       "stats": "8/1/4",
       "text": "Grito de Guerra: Investida.",
       "art": "eteriano-v6",
-      "path": "public/assets/editorial/card-v6-v3.webp",
+      "path": "public/assets/editorial/card-v6-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -144,7 +144,7 @@
       "stats": "3/2/4",
       "text": "Grito de Guerra: elimina todos os capangas inimigos de custo 5 ou menos.",
       "art": "eteriano-v8",
-      "path": "public/assets/editorial/card-v8-v3.webp",
+      "path": "public/assets/editorial/card-v8-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -162,7 +162,7 @@
       "stats": "4/0/4",
       "text": "Grito de Guerra: um capanga inimigo vira seu aliado.",
       "art": "eteriano-v9",
-      "path": "public/assets/editorial/card-v9-v3.webp",
+      "path": "public/assets/editorial/card-v9-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -180,7 +180,7 @@
       "stats": "8/8/8",
       "text": "",
       "art": "eteriano-v10",
-      "path": "public/assets/editorial/card-v10-v3.webp",
+      "path": "public/assets/editorial/card-v10-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -198,7 +198,7 @@
       "stats": "6/3/9",
       "text": "Grito de Guerra: sacrifique seus outros aliados e some o ATK, a DEF e a Vida atuais de cada um aos seus.",
       "art": "eteriano-v11",
-      "path": "public/assets/editorial/card-v11-v3.webp",
+      "path": "public/assets/editorial/card-v11-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -216,7 +216,7 @@
       "stats": "8/4/8",
       "text": "Passiva: todo dano que seu herói sofrer, o herói inimigo sofre igual.",
       "art": "eteriano-v12",
-      "path": "public/assets/editorial/card-v12-v3.webp",
+      "path": "public/assets/editorial/card-v12-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -234,7 +234,7 @@
       "stats": "2/0/7",
       "text": "Grito de Guerra: causa 3 de dano ao herói inimigo e cura seu herói em 2.",
       "art": "eteriano-v13",
-      "path": "public/assets/editorial/card-v13-v3.webp",
+      "path": "public/assets/editorial/card-v13-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -252,7 +252,7 @@
       "stats": "5/9/5",
       "text": "Passiva: sempre que um aliado morrer, ganhe +1 de ATK permanente.",
       "art": "eteriano-v14",
-      "path": "public/assets/editorial/card-v14-v3.webp",
+      "path": "public/assets/editorial/card-v14-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -270,7 +270,7 @@
       "stats": "3/2/4",
       "text": "Grito de Guerra: destrói um capanga inimigo com 3 ou menos de ATK; à noite, compre 1 carta.",
       "art": "eteriano-v15",
-      "path": "public/assets/editorial/card-v15-v3.webp",
+      "path": "public/assets/editorial/card-v15-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -288,7 +288,7 @@
       "stats": "5/2/6",
       "text": "Grito de Guerra: compre 1 carta.",
       "art": "eteriano-v16",
-      "path": "public/assets/editorial/card-v16-v3.webp",
+      "path": "public/assets/editorial/card-v16-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -306,7 +306,7 @@
       "stats": "6/8/6",
       "text": "Grito de Guerra: causa 5 de dano ao herói inimigo e cura seu herói em 5.",
       "art": "eteriano-v17",
-      "path": "public/assets/editorial/card-v17-v3.webp",
+      "path": "public/assets/editorial/card-v17-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -324,7 +324,7 @@
       "stats": "10/6/6",
       "text": "Passiva: ao morrer, invoca um Servo do Véu 3/1/1.",
       "art": "eteriano-v18",
-      "path": "public/assets/editorial/card-v18-v3.webp",
+      "path": "public/assets/editorial/card-v18-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -342,7 +342,7 @@
       "stats": "",
       "text": "Ganhe +1 de elixir e compre 1 carta.",
       "art": "eteriano-vs1",
-      "path": "public/assets/editorial/card-vs1.webp",
+      "path": "public/assets/editorial/card-vs1-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -360,7 +360,7 @@
       "stats": "",
       "text": "Cause 3 de dano ao seu herói, a todos os capangas inimigos e ao herói inimigo.",
       "art": "eteriano-vs2",
-      "path": "public/assets/editorial/card-vs2.webp",
+      "path": "public/assets/editorial/card-vs2-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -378,7 +378,7 @@
       "stats": "",
       "text": "Seu herói ganha 6 de escudo.",
       "art": "eteriano-vs3",
-      "path": "public/assets/editorial/card-vs3.webp",
+      "path": "public/assets/editorial/card-vs3-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -396,7 +396,7 @@
       "stats": "",
       "text": "Destrua todos os capangas; a soma dos custos dos seus aliados vira dano ao herói inimigo.",
       "art": "eteriano-vs4",
-      "path": "public/assets/editorial/card-vs4-eteriano.webp",
+      "path": "public/assets/editorial/card-vs4-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -414,7 +414,7 @@
       "stats": "",
       "text": "Seus capangas aliados ganham +3 de ATK permanente.",
       "art": "eteriano-vs5",
-      "path": "public/assets/editorial/card-vs5-eteriano.webp",
+      "path": "public/assets/editorial/card-vs5-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -432,7 +432,7 @@
       "stats": "",
       "text": "Cause 4 de dano a todos os capangas inimigos e ao herói inimigo e cure seu herói em até 5 pelo dano causado.",
       "art": "eteriano-vs6",
-      "path": "public/assets/editorial/card-vs6-eteriano.webp",
+      "path": "public/assets/editorial/card-vs6-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -450,7 +450,7 @@
       "stats": "",
       "text": "Cause 1 de dano a um capanga inimigo e cure seu herói em 3.",
       "art": "eteriano-vs7",
-      "path": "public/assets/editorial/card-vs7-eteriano.webp",
+      "path": "public/assets/editorial/card-vs7-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -468,7 +468,7 @@
       "stats": "",
       "text": "Sacrifique um capanga aliado: compre 2 cartas.",
       "art": "eteriano-vs8",
-      "path": "public/assets/editorial/card-vs8-eteriano.webp",
+      "path": "public/assets/editorial/card-vs8-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -486,7 +486,7 @@
       "stats": "",
       "text": "A próxima rodada começa às 18h.",
       "art": "eteriano-vs9",
-      "path": "public/assets/editorial/card-vs9-eteriano.webp",
+      "path": "public/assets/editorial/card-vs9-v4.webp",
       "status": "Aprovada"
     },
     {
