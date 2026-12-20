@@ -14,6 +14,17 @@ const FACTION_PARTICLE_COLORS: Record<FactionId, string> = {
   dwarf: "rgba(244, 168, 84, 0.76)",
 };
 
+// Página de Heróis (Paulo, 2026-12-20): uma arte integrada por povo,
+// com herói e cidade na mesma imagem, no lugar do cenário + retrato
+// recortado separados. Fora da página de Heróis o cenário segue o mesmo.
+const HEROES_PAGE_ART: Record<FactionId, string> = {
+  human: "/previa/scenarios/heroes-human.webp",
+  elf: "/previa/scenarios/heroes-elf.webp",
+  vampire: "/previa/scenarios/heroes-vampire.webp",
+  werewolf: "/previa/scenarios/heroes-werewolf.webp",
+  dwarf: "/previa/scenarios/heroes-dwarf.webp",
+};
+
 export interface CinematicBackdropProps {
   faction: FactionId;
   heroId: string;
@@ -31,8 +42,9 @@ export function CinematicBackdrop({ faction, heroId, showHero, dimmed }: Cinemat
   const movie = faction === "dwarf" && !showHero && !dimmed && quality === "high";
   const factionMeta = editorialService.getFactionNarrative(faction);
   const heroMeta = editorialService.getHeroNarrative(heroId);
+  const scenarioSrc = showHero ? HEROES_PAGE_ART[faction] : factionMeta.scenarioSrc;
   const showHeroPortraitStage =
-    showHero && heroMeta.fullBodySrc !== factionMeta.scenarioSrc;
+    showHero && heroMeta.fullBodySrc !== scenarioSrc && !HEROES_PAGE_ART[faction];
 
   // Parallax discreto por ponteiro (desativado em qualidade "off" ou "reduced")
   useEffect(() => {
@@ -145,7 +157,7 @@ export function CinematicBackdrop({ faction, heroId, showHero, dimmed }: Cinemat
         <img
           ref={scenarioRef}
           className="g5c-backdrop-scenario"
-          src={factionMeta.scenarioSrc}
+          src={scenarioSrc}
           alt=""
         />
         {movie && <Ferrolume />}
