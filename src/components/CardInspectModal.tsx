@@ -40,74 +40,73 @@ export function CardInspectModal({ card, onClose, action }: CardInspectModalProp
     : null;
 
   return (
-    <Modal open={Boolean(presented)} title={presented?.name ?? ""} onClose={onClose}>
+    <Modal open={Boolean(presented)} title={presented?.name ?? ""} onClose={onClose} className="is-card-inspect">
       {presented && (
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <div className="g5c-row">
-            <Badge tone="gold">{editorialService.getFactionLabel(presented.race)}</Badge>
-            <Badge tone="lunar">{RARITY_INFO[cardRarity(presented.id)].name}</Badge>
-            <Badge tone="gold">{presented.cost} Elixir</Badge>
-            {editorial?.role && <Badge tone="lunar">{editorial.role}</Badge>}
-            {editorial && editorial.artStatus !== "Aprovada" && (
-              <Badge tone="crimson">{editorial.artStatus}</Badge>
+        <div className="g5c-inspect-layout">
+          <div className="g5c-inspect-info">
+            <div className="g5c-row g5c-inspect-badges">
+              <Badge tone="gold">{editorialService.getFactionLabel(presented.race)}</Badge>
+              <Badge tone="lunar">{RARITY_INFO[cardRarity(presented.id)].name}</Badge>
+              <Badge tone="gold">{presented.cost} Elixir</Badge>
+              {editorial?.role && <Badge tone="lunar">{editorial.role}</Badge>}
+              {editorial && editorial.artStatus !== "Aprovada" && (
+                <Badge tone="crimson">{editorial.artStatus}</Badge>
+              )}
+            </div>
+
+            <p className="g5c-modal-copy g5c-inspect-copy">
+              {presented.detail || presented.text || "Sem habilidade."}
+            </p>
+
+            {audit && (
+              <div className="g5c-modal-detail g5c-inspect-taxonomy">
+                <strong>Taxonomia:</strong> {audit.taxonomy.speciesOrigin} ·{" "}
+                {audit.taxonomy.politicalFaction} ·{" "}
+                {audit.taxonomy.institution} ({audit.taxonomy.era})
+              </div>
+            )}
+
+            {editorial && (
+              <div className="g5c-row g5c-row--between g5c-inspect-meta">
+                <span>Afinidade: {editorial.encyclopedia.affinity}</span>
+                <a
+                  className="g5c-codex-link"
+                  href={editorialService.getCodexUrl(editorial.encyclopedia.canonId)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ler no Codex ↗
+                </a>
+              </div>
+            )}
+
+            {action && (
+              <div className="g5c-modal-actions g5c-inspect-actions">
+                {action.hint && (
+                  <p className="g5c-modal-copy g5c-inspect-hint">
+                    {action.hint}
+                  </p>
+                )}
+                <div className="g5c-inspect-action-btns">
+                  <Button variant="ghost" onClick={onClose} data-testid="inspect-cancel">
+                    Cancelar
+                  </Button>
+                  <Button
+                    variant="gold"
+                    disabled={action.disabled}
+                    onClick={action.onConfirm}
+                    data-testid="inspect-confirm-play"
+                  >
+                    {action.label}
+                  </Button>
+                </div>
+              </div>
             )}
           </div>
 
-          {/* Escolher/cancelar bem acima, sem precisar rolar o modal. */}
-          {action && (
-            <div className="g5c-modal-actions g5c-inspect-actions" style={{ flexDirection: "column", alignItems: "stretch", gap: 8 }}>
-              {action.hint && (
-                <p className="g5c-modal-copy" style={{ margin: 0, textAlign: "center" }}>
-                  {action.hint}
-                </p>
-              )}
-              <div style={{ display: "flex", gap: 8, justifyContent: "center" }}>
-                <Button variant="ghost" onClick={onClose} data-testid="inspect-cancel">
-                  Cancelar
-                </Button>
-                <Button
-                  variant="gold"
-                  disabled={action.disabled}
-                  onClick={action.onConfirm}
-                  data-testid="inspect-confirm-play"
-                >
-                  {action.label}
-                </Button>
-              </div>
-            </div>
-          )}
-
-
-          <ArcaneCard card={presented} variant="inspect" showEffect={false} />
-
-          <p className="g5c-modal-copy" style={{ margin: 0 }}>
-            {presented.detail || presented.text || "Sem habilidade."}
-          </p>
-
-          {audit && (
-            <div className="g5c-modal-detail" style={{ margin: 0, fontSize: "0.8rem" }}>
-              <strong>Taxonomia:</strong> {audit.taxonomy.speciesOrigin} ·{" "}
-              {audit.taxonomy.politicalFaction} ·{" "}
-              {audit.taxonomy.institution} ({audit.taxonomy.era})
-            </div>
-          )}
-
-          {editorial && (
-            <div
-              className="g5c-row g5c-row--between"
-              style={{ fontSize: "0.78rem", color: "rgba(230,215,180,0.78)" }}
-            >
-              <span>Afinidade: {editorial.encyclopedia.affinity}</span>
-              <a
-                className="g5c-codex-link"
-                href={editorialService.getCodexUrl(editorial.encyclopedia.canonId)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ler no Codex ↗
-              </a>
-            </div>
-          )}
+          <div className="g5c-inspect-art">
+            <ArcaneCard card={presented} variant="inspect" showEffect={false} />
+          </div>
         </div>
       )}
     </Modal>

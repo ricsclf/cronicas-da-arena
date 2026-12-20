@@ -204,10 +204,8 @@ test.describe("Nova Arquitetura v2 (React Nativa sem Iframe + P1.2 Audio + P1.3 
       if (playableCount > 0) {
         const logBeforeText = await page.locator('[data-testid="battle-log-toggle"]').innerText();
         const logBefore = Number(logBeforeText.match(/\d+/)?.[0] ?? 0);
-        // Clique abre o preview ampliado; só a confirmação joga a carta.
+        // Clique esquerdo numa carta jogável joga direto; ?/nome/clique-direito abrem o preview.
         await page.locator('[data-hand-card][data-playable="true"]').first().click();
-        await expect(page.getByTestId("inspect-confirm-play")).toBeVisible();
-        await page.getByTestId("inspect-confirm-play").click();
         await expect
           .poll(async () => {
             const txt = await page.locator('[data-testid="battle-log-toggle"]').innerText();

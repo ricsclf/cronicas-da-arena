@@ -66,7 +66,9 @@
 }
 
 .arcane-card--tile {
-  aspect-ratio: 2 / 3.15;
+  flex: 1 1 auto;
+  height: 100%;
+  aspect-ratio: 2 / 3.4;
   padding: 8px;
 }
 
@@ -331,6 +333,9 @@
 /* Compatibilidade com CardTile button wrapper existente */
 .g5c-card-tile.is-arcane-wrapper {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   padding: 0;
   border: none;
   background: transparent;
@@ -427,11 +432,223 @@
   line-height: 1.35;
 }
 
-/* Grito/passiva visível já no tile, antes de clicar (Ricardo, 2026-12-19) */
-.arcane-card--tile .arcane-layer--illustration { min-height: 96px; }
+/* Estrela cardinal sempre ancorada na divisória real entre arte e nome */
+.arcane-divider-star {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 4px;
+  font-size: 0.72rem;
+  line-height: 1;
+  color: #B48F4B;
+  background: var(--ac-parchment-mid, #ECE3D0);
+  pointer-events: none;
+}
+
+/* Alinhamento uniforme dos tiles na grade (Ricardo + Paulo) */
+.arcane-card--tile .arcane-layer--illustration {
+  flex: 1 1 0;
+  min-height: 108px;
+}
+.arcane-card--tile .arcane-layer--metadata {
+  flex: 0 0 auto;
+  min-height: 54px;
+  justify-content: center;
+}
+.arcane-card--tile .arcane-title-row {
+  min-height: 2.35em;
+}
+.arcane-card--tile .arcane-card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.arcane-card--tile .arcane-layer--attributes {
+  flex: 0 0 auto;
+}
 .arcane-card--tile .arcane-effect-box {
-  font-size: 0.66rem;
-  line-height: 1.22;
+  height: 3.9em;
+  font-size: 0.65rem;
+  line-height: 1.2;
   padding: 4px 5px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.arcane-card--tile .arcane-effect-box.is-empty {
+  border-top-color: transparent;
+}
+
+/* Modal horizontal de inspeção (desktop) e fullscreen sem scroll (mobile) */
+.g5c-modal-card.is-card-inspect {
+  width: min(760px, 94vw);
+  max-height: min(90dvh, 660px);
+  padding: 18px 22px;
+  overflow-y: auto;
+}
+
+.g5c-inspect-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+  grid-template-areas: "art info";
+  gap: 20px;
+  align-items: center;
+}
+
+.g5c-inspect-art {
+  grid-area: art;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.g5c-inspect-art .arcane-card--inspect {
+  max-width: 260px;
+  width: 100%;
+}
+
+.g5c-inspect-info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.g5c-inspect-copy {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.g5c-inspect-taxonomy {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.g5c-inspect-meta {
+  font-size: 0.78rem;
+  color: rgba(230, 215, 180, 0.78);
+}
+
+.g5c-inspect-actions {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.g5c-inspect-hint {
+  margin: 0;
+  text-align: left;
+  font-size: 0.84rem;
+  color: #ffc2c8;
+}
+
+.g5c-inspect-action-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .g5c-modal-backdrop:has(.is-card-inspect) {
+    padding: 0;
+  }
+
+  .g5c-modal-card.is-card-inspect {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    padding: 12px 14px max(12px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .g5c-modal-card.is-card-inspect .g5c-modal-head {
+    margin-bottom: 6px;
+    flex: 0 0 auto;
+  }
+
+  .g5c-modal-card.is-card-inspect .g5c-modal-title {
+    font-size: 1.05rem;
+  }
+
+  .g5c-inspect-layout {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .g5c-inspect-art {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .g5c-inspect-art .arcane-card--inspect {
+    height: 100%;
+    max-height: 44dvh;
+    width: auto;
+    max-width: min(220px, 60vw);
+    aspect-ratio: 2 / 3.15;
+    padding: 7px;
+  }
+
+  .g5c-inspect-art .arcane-card--inspect .arcane-layer--illustration {
+    min-height: 0;
+  }
+
+  .g5c-inspect-info {
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+
+  .g5c-inspect-badges {
+    gap: 4px;
+  }
+
+  .g5c-inspect-copy {
+    font-size: 0.84rem;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .g5c-inspect-taxonomy {
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .g5c-inspect-meta {
+    font-size: 0.72rem;
+  }
+
+  .g5c-inspect-hint {
+    text-align: center;
+    font-size: 0.76rem;
+  }
+
+  .g5c-inspect-action-btns {
+    justify-content: stretch;
+  }
+
+  .g5c-inspect-action-btns button {
+    flex: 1 1 0;
+  }
 }

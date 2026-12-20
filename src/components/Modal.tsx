@@ -7,10 +7,11 @@ export interface ModalProps {
   onClose?: () => void;
   ornate?: boolean;
   sigil?: string;
+  className?: string;
   children: ReactNode;
 }
 
-export function Modal({ open, title, onClose, ornate = false, sigil = "♔", children }: ModalProps) {
+export function Modal({ open, title, onClose, ornate = false, sigil = "♔", className = "", children }: ModalProps) {
   useEffect(() => {
     if (!open || !onClose) return;
     const onKey = (ev: KeyboardEvent) => {
@@ -36,7 +37,7 @@ export function Modal({ open, title, onClose, ornate = false, sigil = "♔", chi
         if (e.target === e.currentTarget) onClose?.();
       }}
     >
-      <div className={`g5c-modal-card ${ornate ? "is-ornate" : ""}`}>
+      <div className={`g5c-modal-card ${ornate ? "is-ornate" : ""} ${className}`.trim()}>
         {ornate ? (
           <>
             <div className="g5c-modal-sigil" aria-hidden="true">

@@ -134,6 +134,7 @@ export function ArcaneCard({
               stroke={`url(#g-${uid})`}
               strokeWidth="1.05"
             />
+            {/* Filete metálico interno sem relevo exagerado */}
             <rect
               x="7"
               y="7"
@@ -144,14 +145,6 @@ export function ArcaneCard({
               stroke={`url(#g-${uid})`}
               strokeOpacity="0.42"
               strokeWidth="0.75"
-            />
-            {/* Arco astronômico superior enquadrando a ilustração */}
-            <path
-              d="M 14 252 L 14 78 A 106 62 0 0 1 226 78 L 226 252"
-              fill="none"
-              stroke={`url(#g-${uid})`}
-              strokeOpacity="0.72"
-              strokeWidth="0.95"
             />
             {/* Geometria sacra nos 4 cantos (arcos + estrelas de 4 pontas) */}
             <g stroke={`url(#g-${uid})`} strokeWidth="0.8" fill="none" opacity="0.72">
@@ -166,12 +159,6 @@ export function ArcaneCard({
               <path d="M16 340 L17 343 L20 344 L17 345 L16 348 L15 345 L12 344 L15 343 Z" />
               <path d="M224 340 L225 343 L228 344 L225 345 L224 348 L223 345 L220 344 L223 343 Z" />
             </g>
-            {/* Estrela cardinal no divisor central (acima do nome) */}
-            <path
-              d="M120 247 L121.6 250.4 L125 252 L121.6 253.6 L120 257 L118.4 253.6 L115 252 L118.4 250.4 Z"
-              fill="#B48F4B"
-              opacity="0.9"
-            />
             {/* Estrela cardinal discreta no ápice inferior */}
             <path
               d="M120 347 L122 351 L126 353 L122 355 L120 359 L118 355 L114 353 L118 351 Z"
@@ -194,6 +181,7 @@ export function ArcaneCard({
       {/* Camada 4: Nome em Versalete, Origem/Facção e Marcador Geométrico de Raridade */}
       {vis.metadata && (
         <div className="arcane-layer arcane-layer--metadata" data-layer="metadata">
+          <span className="arcane-divider-star" aria-hidden="true">✦</span>
           <div className="arcane-title-row">
             <span
               className="arcane-rarity-gem"
@@ -241,7 +229,11 @@ export function ArcaneCard({
             </div>
           )}
 
-          {hasEffect && <div className="arcane-effect-box">{effectText}</div>}
+          {hasEffect ? (
+            <div className="arcane-effect-box">{effectText}</div>
+          ) : (
+            showEffect && variant === "tile" && <div className="arcane-effect-box is-empty" aria-hidden="true" />
+          )}
         </div>
       )}
     </div>

@@ -646,7 +646,13 @@ export function BattleScreen() {
                 className={`g5c-hand-card ${playable ? "is-playable" : "is-cant-afford"} ${tutorialHighlightId === card.id ? "is-tutorial-target" : ""}`.trim()}
                 role="button"
                 tabIndex={0}
-                onClick={() => setHandPreview({ index: idx, cardId: card.id })}
+                onClick={() => {
+                  if (playable) {
+                    battleController.playHandCard(idx);
+                  } else {
+                    setHandPreview({ index: idx, cardId: card.id });
+                  }
+                }}
                 onContextMenu={(e) => {
                   e.preventDefault();
                   setHandPreview({ index: idx, cardId: card.id });
@@ -655,10 +661,18 @@ export function BattleScreen() {
                   if (e.target !== e.currentTarget) return;
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    setHandPreview({ index: idx, cardId: card.id });
+                    if (playable) {
+                      battleController.playHandCard(idx);
+                    } else {
+                      setHandPreview({ index: idx, cardId: card.id });
+                    }
                   }
                 }}
-                title={`${presented.name} — Clique para ver a carta e confirmar`}
+                title={
+                  playable
+                    ? `${presented.name} — Clique para jogar · Botão direito ou ? para ver detalhes`
+                    : `${presented.name} — Clique para ver o motivo ou detalhes`
+                }
               >
                 <div className="g5c-hand-card-art">
                   <img
