@@ -1,0 +1,35 @@
+name: Melhoria
+description: Registrar um ajuste de gameplay ou visual para o próximo lote semanal.
+title: "[melhoria] "
+body:
+  - type: dropdown
+    id: fila
+    attributes:
+      label: Tipo / Fila
+      options:
+        - gameplay
+        - visual
+        - urgente
+    validations:
+      required: true
+  - type: textarea
+    id: mudanca
+    attributes:
+      label: O que mudar
+      placeholder: Descreva em 1–3 frases o ajuste desejado.
+    validations:
+      required: true
+  - type: textarea
+    id: referencia
+    attributes:
+      label: Print ou link (opcional)
+      placeholder: Arraste um print ou cole o link de referência.
+    validations:
+      required: false
+  - type: input
+    id: pronto
+    attributes:
+      label: Critério de pronto (opcional)
+      placeholder: Como saber que ficou certo?
+    validations:
+      required: false

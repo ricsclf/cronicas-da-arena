@@ -38,6 +38,13 @@ Instruções curtas e compartilhadas para **Codex, Claude Code, OpenCode e Antig
 - **Intermediário:** componentes React, serviços isolados e correções de bug localizadas.
 - **Avançado:** arquitetura, refatorações grandes no motor, multiplayer e bugs complexos.
 
+## Fluxo de Issues (Lotes Semanais)
+- **Fila única:** GitHub Issues com as labels `gameplay`, `visual` e `urgente`.
+- **Listar a fila:** `gh issue list --state open --label <gameplay|visual|urgente>`
+- **Cadência:** 2x por semana (1 lote por tema, chat novo por rodada) — `gameplay` (regras/motor/tutorial/IA) e `visual` (UI/CSS/cartas/assets).
+- **Via `urgente`:** somente para bug crítico que trava partida ou quebra produção (fura a fila semanal).
+- **Entrega:** 1 PR por lote, referenciando `Fixes #<id>` para cada Issue resolvida, e atualizar `STATE.md` ao encerrar.
+
 ## Invariantes (Não Quebrar)
 - **Balanceamento:** não alterar custos, atributos, efeitos ou regras do Ricardo sem aprovação explícita.
 - **IDs internos estáveis:** preservar `human`, `elf`, `vampire`, `werewolf`, `dwarf` e IDs de cartas (`h*`, `e*`, `v*`, `w*`, `d*`, `vs*`, `ws*`, etc.) para não quebrar contas, decks e multiplayer.

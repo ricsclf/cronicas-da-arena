@@ -1,0 +1,28 @@
+name: Bug
+description: Reportar um erro encontrado no jogo (normal ou urgente).
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: urgencia
+    attributes:
+      label: Urgência
+      options:
+        - fila normal
+        - urgente
+    validations:
+      required: true
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que aconteceu
+      placeholder: Descreva o problema de forma direta.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduzir
+    attributes:
+      label: Como reproduzir + print (opcional)
+      placeholder: Passos rápidos, tela/carta afetada e print (se tiver).
+    validations:
+      required: false
