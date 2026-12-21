@@ -12,6 +12,12 @@ import "./styles/imperial-hud.css";
 import "./styles/imperial-arena.css";
 import { App } from "./App";
 
+const splash = document.getElementById("eclipse");
+if (splash) {
+  splash.querySelector("progress")!.value = 2;
+  splash.querySelector("span")!.textContent = "Preparando cenário…";
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />
