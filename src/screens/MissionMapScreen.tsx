@@ -95,6 +95,14 @@ function MissionCard({
   );
 }
 
+const atlasPins: Record<MissionPlaceId, [number, number, string]> = {
+  verdemora: [20, 75, "Verdemora"],
+  santuarios: [80, 75, "Terras Etéreas"],
+  ferrolume: [38, 24, "Ferrolume"],
+  velaria: [42, 52, "Solária"],
+  "terras-livres": [80, 29, "Orcs"],
+};
+
 function MapPins({
   places,
   selectedId,
@@ -106,65 +114,13 @@ function MapPins({
 }) {
   return (
     <div className="g5c-mission-map">
-      <svg className="g5c-mission-map-art" viewBox="0 0 800 520" aria-hidden="true" focusable="false">
-        <defs>
-          <radialGradient id="g5c-map-sky" cx="50%" cy="46%" r="70%">
-            <stop offset="0%" stopColor="#16314a" />
-            <stop offset="55%" stopColor="#0c1c2f" />
-            <stop offset="100%" stopColor="#06101d" />
-          </radialGradient>
-          <radialGradient id="g5c-map-land-fill" cx="45%" cy="35%" r="80%">
-            <stop offset="0%" stopColor="rgba(63,112,106,0.32)" />
-            <stop offset="100%" stopColor="rgba(18,40,58,0.35)" />
-          </radialGradient>
-          <pattern id="g5c-map-stars" width="80" height="80" patternUnits="userSpaceOnUse">
-            <circle cx="14" cy="22" r="1.1" fill="rgba(234,210,150,0.32)" />
-            <circle cx="58" cy="61" r="0.9" fill="rgba(234,210,150,0.24)" />
-            <circle cx="70" cy="14" r="0.7" fill="rgba(234,210,150,0.22)" />
-          </pattern>
-        </defs>
-
-        <rect width="800" height="520" fill="url(#g5c-map-sky)" />
-        <rect width="800" height="520" fill="url(#g5c-map-stars)" />
-
-        {/* Astrolábio ao centro: mapa de missões é esquemático, não é geografia canônica. */}
-        <g opacity="0.55">
-          <circle cx="400" cy="260" r="246" fill="none" stroke="rgba(234,210,150,0.2)" strokeWidth="1" />
-          <circle cx="400" cy="260" r="212" fill="none" stroke="rgba(234,210,150,0.18)" strokeWidth="1" strokeDasharray="3 9" />
-          <circle cx="400" cy="260" r="163" fill="none" stroke="rgba(234,210,150,0.14)" strokeWidth="1" />
-          <path d="M400 14V506M154 260H646" stroke="rgba(234,210,150,0.12)" strokeWidth="1" />
-          <path d="M229 89L571 431M571 89L229 431" stroke="rgba(234,210,150,0.08)" strokeWidth="1" />
-          <image
-            href="/assets/imperial/astrolabio.webp"
-            x="292"
-            y="152"
-            width="216"
-            height="216"
-            opacity="0.4"
-            preserveAspectRatio="xMidYMid meet"
-          />
-        </g>
-
-        {/* Massas de terra estilizadas */}
-        <g fill="url(#g5c-map-land-fill)" stroke="rgba(234,210,150,0.3)" strokeWidth="1.2">
-          <path d="M56 78C98 18 232 8 302 52c34 28 28 86-12 114-44 30-140 34-192 12C58 154 38 112 56 78Z" />
-          <path d="M500 62c42-40 160-48 222-14 36 28 32 86-6 116-44 34-134 38-190 14-38-18-62-76-26-116Z" />
-          <path d="M116 322c54-58 190-74 290-78 144 2 256 38 284 98 24 56-10 126-64 150-98 24-370 22-464-2-62-34-92-114-46-168Z" />
-          <path d="M346 238c28-8 66-6 86 4 12 24 4 54-20 68-26-6-56-22-66-46-2-10 0-20 0-26Z" opacity="0.5" />
-        </g>
-
-        {/* Rotas ilustrativas entre os lugares */}
-        <g fill="none" stroke="rgba(234,210,150,0.45)" strokeWidth="1.6" strokeDasharray="3 8" strokeLinecap="round">
-          <path d="M208 94Q300 146 400 234" />
-          <path d="M592 94Q500 146 400 234" />
-          <path d="M400 234Q300 296 208 406" />
-          <path d="M400 234Q500 296 592 406" />
-          <path d="M208 406Q400 478 592 406" />
-        </g>
-
-      </svg>
+      <img className="g5c-mission-map-art" src="/assets/atlas-missoes.webp" alt="" draggable={false} />
+      <span className="atlas-mist" aria-hidden="true" />
+      <span className="atlas-embers" aria-hidden="true" />
+      <span className="atlas-tide" aria-hidden="true" />
 
       {places.map((place) => {
+        const [x, y, name] = atlasPins[place.id];
         const selected = selectedId === place.id;
         const complete = place.doneCount === place.missionCount;
         return (
@@ -172,9 +128,9 @@ function MapPins({
             key={place.id}
             type="button"
             className={`g5c-map-pin ${selected ? "is-selected" : ""} ${complete ? "is-complete" : ""}`.trim()}
-            style={{ left: `${place.x}%`, top: `${place.y}%` }}
+            style={{ left: `${x}%`, top: `${y}%` }}
             aria-pressed={selected}
-            aria-label={`${place.label}: ${place.doneCount} de ${place.missionCount} missões concluídas`}
+            aria-label={`${name === place.label ? name : name + " · " + place.label}: ${place.doneCount} de ${place.missionCount} missões concluídas`}
             data-testid={`mission-map-place-${place.id}`}
             data-place={place.id}
             onClick={() => onSelect(place.id)}
@@ -185,7 +141,7 @@ function MapPins({
             <span className="g5c-map-pin-count" aria-hidden="true">
               {complete ? "✓" : `${place.doneCount}/${place.missionCount}`}
             </span>
-            <span className="g5c-map-pin-label">{place.label}</span>
+            <span className="g5c-map-pin-label">{name}</span>
           </button>
         );
       })}
@@ -292,7 +248,7 @@ export function MissionMapScreen() {
         />
         <SummaryCard
           label="História"
-          hint={`${summary.storyTotal - summary.storyDone} fases restantes do tutorial`}
+          hint={summary.storyTotal - summary.storyDone === 1 ? "1 fase restante do tutorial" : `${summary.storyTotal - summary.storyDone} fases restantes do tutorial`}
           done={summary.storyDone}
           total={summary.storyTotal}
           accent="#f0b77d"
@@ -311,11 +267,15 @@ export function MissionMapScreen() {
             </span>
           </div>
 
-          <MapPins places={board} selectedId={selected.id} onSelect={setChosenPlace} />
+          <MapPins places={board} selectedId={selected.id} onSelect={(id) => {
+            setChosenPlace(id);
+            if (window.matchMedia("(max-width: 960px)").matches) {
+              document.querySelector(".g5c-mission-place")?.scrollIntoView({ block: "start" });
+            }
+          }} />
 
           <p className="g5c-missions-map-note">
-            Mapa esquemático: posições e rotas são ilustrativas, não fixam a geografia do mundo.
-            Diárias e semanais contam em qualquer arena; cada lugar reúne as missões ligadas à sua gente.
+            Diárias e semanais contam em qualquer arena.
           </p>
         </div>
 
@@ -326,7 +286,7 @@ export function MissionMapScreen() {
           data-place={selected.id}
         >
           <div className="g5c-mission-place-banner">
-            <img src={selected.scenarioSrc} alt="" />
+            <img key={selected.id} src={selected.scenarioSrc} alt="" />
             <div className="g5c-mission-place-veil" />
             <div className="g5c-mission-place-title">
               <p className="g5c-kicker">{selected.people}</p>

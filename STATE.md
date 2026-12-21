@@ -17,3 +17,5 @@
 3. Desacoplar `src/services/audio.ts` (1.731 linhas) e `src/services/battle.ts` (1.574 linhas) conforme necessidade.
 4. Migrar `tests/engine/legacy-harness.ts` / `tests/e2e/p0-baseline.spec.ts` para arquivar o `index.html` de 13 MB.
 5. Adicionar trilha MP3 exclusiva de Ferrolume (`dwarf`), se fornecida pelo Paulo.
+
+- Atlas de missões em design-paulo/atlas. Mapa responsivo ligado ao quadro de missões existente, sem mudanças de progressão.
