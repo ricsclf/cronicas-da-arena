@@ -448,3 +448,47 @@
     grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
   }
 }
+
+/* Mobile compacto (feedback de 20/12): a TopBar cabe em uma linha sem
+   esconder ações essenciais. Textos viram ícones com aria-label/title;
+   o Login Diário mantém o destaque dourado e o selo Resgatar. */
+.g5c-account-icon { display: none; }
+
+@media (max-width: 850px) {
+  .g5c-topbar {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  .g5c-top-left {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .g5c-top-right {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .g5c-topbar .g5c-brand-btn { display: none; }
+
+  .g5c-topbar .g5c-pill-btn,
+  .g5c-topbar .g5c-resource-pill {
+    min-height: 32px;
+    padding: 4px 8px;
+    gap: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .g5c-topbar-label { display: none; }
+  .g5c-account-icon { display: inline; }
+  .g5c-topbar .g5c-daily-cta { padding: 1px 4px; font-size: 0.58rem; }
+  .g5c-topbar .g5c-topbar-back { padding-inline: 9px; }
+}

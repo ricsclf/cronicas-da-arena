@@ -34,19 +34,27 @@ export function TopBar() {
         {nav.screen !== "home" && (
           <button
             type="button"
-            className="g5c-pill-btn"
+            className="g5c-pill-btn g5c-topbar-back"
             data-testid="topbar-back"
+            aria-label="Voltar"
             onClick={() => navigationService.goBack()}
           >
-            ← Voltar
+            <span aria-hidden="true">←</span>
+            <span className="g5c-topbar-label">Voltar</span>
           </button>
         )}
       </div>
 
       <div className="g5c-top-right">
-        <span className="g5c-resource-pill" data-testid="topbar-gold">
+        <span
+          className="g5c-resource-pill"
+          data-testid="topbar-gold"
+          title={`${progSnap.prog.gold} de ouro`}
+        >
           <span aria-hidden="true">🪙</span>
-          <span>{progSnap.prog.gold} Ouro</span>
+          <span>
+            {progSnap.prog.gold} <span className="g5c-topbar-label">Ouro</span>
+          </span>
         </span>
 
         {!inMatch && (
@@ -56,9 +64,10 @@ export function TopBar() {
             data-testid="topbar-missions"
             onClick={() => navigationService.navigate("missions")}
             title="Mapa de Missões"
+            aria-label="Abrir mapa de missões"
           >
             <span aria-hidden="true">🧭</span>
-            <span>Missões</span>
+            <span className="g5c-topbar-label">Missões</span>
           </button>
         )}
 
@@ -77,7 +86,7 @@ export function TopBar() {
             onClick={() => navigationService.navigate("daily")}
           >
             <span aria-hidden="true">🎁</span>
-            <span>Login Diário</span>
+            <span className="g5c-topbar-label">Login Diário</span>
             {canClaimDaily && <span className="g5c-daily-cta">Resgatar</span>}
           </button>
         )}
@@ -86,9 +95,12 @@ export function TopBar() {
           type="button"
           className="g5c-pill-btn"
           data-testid="topbar-account"
+          aria-label={`Conta: ${accountLabel}`}
+          title={`Conta: ${accountLabel}`}
           onClick={() => navigationService.navigate("account")}
         >
-          <span>{accountLabel}</span>
+          <span className="g5c-account-icon" aria-hidden="true">👤</span>
+          <span className="g5c-topbar-label">{accountLabel}</span>
         </button>
 
         <button
@@ -96,10 +108,12 @@ export function TopBar() {
           className="g5c-pill-btn"
           data-testid="topbar-mute"
           aria-pressed={audioSnap.prefs.muted}
+          aria-label={audioSnap.prefs.muted ? "Ativar áudio" : "Silenciar áudio"}
           onClick={() => audioService.toggleMute()}
           title={audioSnap.prefs.muted ? "Ativar áudio" : "Silenciar áudio"}
         >
-          <span>{audioSnap.prefs.muted ? "🔇 Mudo" : "🔊 Som"}</span>
+          <span aria-hidden="true">{audioSnap.prefs.muted ? "🔇" : "🔊"}</span>
+          <span className="g5c-topbar-label">{audioSnap.prefs.muted ? "Mudo" : "Som"}</span>
         </button>
 
         {inMatch && (
