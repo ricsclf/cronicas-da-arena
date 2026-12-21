@@ -102,7 +102,7 @@
 /* Layout mapa + detalhe */
 .g5c-missions-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+  grid-template-columns: minmax(0, 1.85fr) minmax(330px, 1fr);
   gap: 16px;
   align-items: start;
 }
@@ -142,7 +142,7 @@
 .g5c-mission-map {
   position: relative;
   width: 100%;
-  aspect-ratio: 800 / 520;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: var(--r-md);
   border: 1px solid rgba(197, 165, 98, 0.3);
@@ -160,8 +160,8 @@
 
 /* Pinos: o topo do botão é posicionado para que o medalhão fique centrado na coordenada. */
 .g5c-map-pin {
-  --g5c-pin-size: 64px;
-  --g5c-pin-width: 116px;
+  --g5c-pin-size: 44px;
+  --g5c-pin-width: 98px;
   position: absolute;
   z-index: 2;
   display: flex;
@@ -567,20 +567,6 @@
     line-height: 1.15;
   }
 
-  .g5c-map-pin[data-place="verdemora"],
-  .g5c-map-pin[data-place="santuarios"] {
-    top: 15%;
-  }
-
-  .g5c-map-pin[data-place="ferrolume"] {
-    top: 44%;
-  }
-
-  .g5c-map-pin[data-place="velaria"],
-  .g5c-map-pin[data-place="terras-livres"] {
-    top: 80%;
-  }
-
   .g5c-mission-place-banner {
     min-height: 140px;
   }
@@ -597,4 +583,48 @@
   .g5c-mission-summary-bar > span {
     transition: none;
   }
+}
+
+.g5c-mission-place { scroll-margin-top: 86px; }
+.g5c-map-pin-label { border-radius: 4px; border-color: #b99152; background: #061529; }
+.g5c-map-pin[data-place="santuarios"].is-selected { filter: drop-shadow(0 0 6px #bd76ff); }
+.g5c-mission-map > span { position: absolute; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-mist {
+    inset: -15%;
+    background: radial-gradient(ellipse at 20% 30%, #eefaffbb, transparent 42%),
+      radial-gradient(ellipse at 70% 60%, #c8def5bf, transparent 52%);
+    animation: atlas-clear 1.8s ease-out both;
+  }
+  .atlas-embers {
+    left: 81%; top: 5%; width: 12%; height: 15%;
+    background: radial-gradient(ellipse, #ff912277, transparent 65%);
+    animation: atlas-glimmer 1.7s ease-in-out alternate infinite;
+  }
+  .atlas-tide {
+    left: 50%; top: 44%; width: 11%; height: 7%;
+    background: repeating-linear-gradient(175deg, transparent 0 4px, #fff8cc88 5px, transparent 6px);
+    mask-image: radial-gradient(ellipse, black, transparent 70%);
+    animation: atlas-glimmer 3s ease-in-out alternate infinite;
+  }
+  .g5c-mission-place-banner img { animation: atlas-focus .65s ease-out; }
+}
+@keyframes atlas-focus { from { transform: scale(1.1); opacity: .45; } }
+@keyframes atlas-clear { to { transform: scale(1.6) translateY(-20%); opacity: 0; } }
+@keyframes atlas-glimmer { from { opacity: .12; } to { opacity: .85; transform: translateY(-8%); } }
+@media (max-width: 480px) {
+  .g5c-map-pin { --g5c-pin-size: 30px; --g5c-pin-width: 74px; }
+  .g5c-map-pin-label { font-size: 10px; padding: 3px; }
+  .g5c-map-pin-count { top: 0; }
+  .g5c-missions-map-panel { padding: 5px; }
+}
+
+@media (max-width: 600px) {
+  .g5c-missions .g5c-mission-summary { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; }
+  .g5c-missions .g5c-mission-summary-card { padding: 8px 5px; }
+  .g5c-missions .g5c-mission-summary-top { flex-direction: column; align-items: center; gap: 4px; }
+  .g5c-missions .g5c-mission-summary-label { font-size: 10px; letter-spacing: .03em; }
+  .g5c-missions .g5c-mission-summary-hint, .g5c-missions-intro,
+  .g5c-missions-map-head > div:first-child, .g5c-missions .g5c-screen-head .g5c-kicker { display: none; }
+  .g5c-missions-map-head { justify-content: center; margin: 4px; }
 }
