@@ -6,6 +6,8 @@
 - **Arena:** animação 2.5D `animateImperial` integrada em `src/components/ArenaStage25D.tsx`.
 - **Cartas e modais:** template `ArcaneCard` em pergaminho/tarô alinhado em grade; `CardInspectModal` horizontal no desktop e tela cheia sem scroll no mobile; jogada em **1 clique** na mão da batalha (`?`/nome/clique-direito para detalhes).
 - **Testes:** `npm run typecheck`, `npm run build` e `npm test` (Vitest) passando verdes após ajuste dos 3 testes defasados pelo rebalanceamento/tutorial de 19/12.
+- **Missões e mapa (#66, #67, #74):** rota `#/missions` (`src/screens/MissionMapScreen.tsx`) com os 5 lugares, pinos e detalhe; diárias, semanais e as 5 fases do tutorial (História) aparecem com progresso, recompensa e o que falta. A TopBar tem botão `Missões`; a Home tem atalho no menu e resumo (`src/services/missionBoard.ts`). O Login Diário fica dourado com selo "Resgatar" na TopBar enquanto houver recompensa (`data-claimable`).
+- **Testes novos:** `tests/engine/missions-map.test.ts` (quadro puro) e `tests/e2e/missoes-mapa.spec.ts` (destaque do login, Home → mapa, progresso salvo).
 - **Código morto removido:** `src/factions/visual-defs.json` (1.079 linhas sem imports).
 
 ## Dívida Técnica Mapeada (Próximas Sessões)

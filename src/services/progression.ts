@@ -181,6 +181,9 @@ export const ACHIEVEMENTS = [
   { id: "streak", label: "Vença 5 partidas seguidas", goal: 5 },
 ] as const;
 
+export const DAILY_MISSION_XP = 50;
+export const WEEKLY_MISSION_XP = 100;
+
 export const PASS_SEASON_DAYS = 49;
 
 export function cardRarity(card: Pick<CardDef, "id"> | string): CardRarity {
@@ -1271,7 +1274,7 @@ export function createProgressionService(deps: { storage?: StorageLike | null; n
         const data = prog[period];
         if (data.xpDone) return;
         const defs = period === "daily" ? DAILY_MISSIONS : WEEKLY_MISSIONS;
-        const xpEach = period === "daily" ? 50 : 100;
+        const xpEach = period === "daily" ? DAILY_MISSION_XP : WEEKLY_MISSION_XP;
         const getVal = (id: string) =>
           id === "races" ? Object.keys(data.counts.races || {}).length : data.counts[id] || 0;
 

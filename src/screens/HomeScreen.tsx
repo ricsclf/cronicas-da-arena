@@ -1,10 +1,13 @@
 import { useSyncExternalStore } from "react";
 import { FACTION_IDS } from "@factions/index";
 import { editorialService } from "@editorial/service";
+import { buildMissionBoard, summarizeMissionBoard } from "@services/missionBoard";
 import { navigationService } from "@services/navigation";
+import { progressionService } from "@services/progression";
 
 const links = [
   ["modes","Jogar","M3 2l4 1 13 14-3 3L4 7zM15 20l5-5M18 18l4 4M14 9l6-6 2-1-1 5-5 5M9 14l-6 7M4 15l5 5"],
+  ["missions","Missões","M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"],
   ["heroes","Heróis e povos","M4 17V10a8 8 0 0116 0v7l-5 4V11l5-2M4 9l5 2v10l-5-4M12 2v13"],
   ["decks","Decks","M8 3h12v16H8zM6 6L2 7l3 15 11-1M14 7l3 4-3 4-3-4z"],
   ["collection","Coleção","M3 3h7v8H3zM14 3h7v8h-7zM3 15h7v6H3zM14 15h7v6h-7z"],
@@ -16,6 +19,10 @@ export function HomeScreen() {
   useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const {selectedFaction} = useSyncExternalStore(navigationService.subscribe, navigationService.getSnapshot);
   const place = editorialService.getFactionNarrative(selectedFaction);
+  const progSnap = useSyncExternalStore(progressionService.subscribe, progressionService.getSnapshot);
+  const board = buildMissionBoard(progSnap.prog);
+  const missionSummary = summarizeMissionBoard(board);
+  const nextMission = board.flatMap((p) => p.missions).find((m) => m.period !== "story" && !m.done);
   const step = (d:number) => navigationService.selectFaction(FACTION_IDS[(FACTION_IDS.indexOf(selectedFaction)+d+FACTION_IDS.length)%FACTION_IDS.length]);
   return <section className="imperial-home" data-screen="home">
     <style>{styles}</style>
@@ -26,6 +33,20 @@ export function HomeScreen() {
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round"><path d={path}/></svg>{name}
         </button>)}</nav>
     </div>
+    <aside className="imperial-missions" aria-label="Resumo das missões">
+      <button type="button" className="imperial-missions-card" data-testid="home-missions-summary" onClick={()=>navigationService.navigate("missions")}>
+        <span className="imperial-missions-kicker">Missões em andamento</span>
+        <span className="imperial-missions-tallies">
+          <span>Diárias <strong>{missionSummary.dailyDone}/{missionSummary.dailyTotal}</strong></span>
+          <span>Semanais <strong>{missionSummary.weeklyDone}/{missionSummary.weeklyTotal}</strong></span>
+          <span>História <strong>{missionSummary.storyDone}/{missionSummary.storyTotal}</strong></span>
+        </span>
+        <span className="imperial-missions-next">
+          {nextMission ? <>Próxima: {nextMission.title} <em>{nextMission.current}/{nextMission.goal}</em></> : "Diárias e semanais completas ✓"}
+        </span>
+        <span className="imperial-missions-cta">Abrir mapa de missões →</span>
+      </button>
+    </aside>
     <button className="imperial-settings" aria-label="Configurações" title="Configurações" data-nav="settings" onClick={()=>navigationService.navigate("settings")}>⚙︎</button>
     <div className="imperial-place" role="group" aria-label="Alternar povo em destaque">
       <button aria-label="Povo anterior" onClick={()=>step(-1)}>‹</button>
@@ -67,6 +88,7 @@ const styles = `
 .imperial-place [aria-pressed]:after{content:"";display:inline-block;width:8px;height:8px;border:1px solid #dbaf6f;transform:rotate(45deg)}
 .imperial-place [aria-pressed=true]:after{background:#ffdc89;box-shadow:0 0 9px orange}
 @media(max-width:850px),(max-height:550px){
+.imperial-missions{display:none}
 .g5c-shell:has(.imperial-home) .g5c-topbar{position:relative;padding:5px 48px 5px 4px;background:#070e1bc9}
 .g5c-shell:has(.imperial-home) .g5c-top-right{gap:0;justify-content:center}
 .g5c-shell:has(.imperial-home) .g5c-top-right>*{font-size:11px;padding:6px}
@@ -74,10 +96,20 @@ const styles = `
 .imperial-settings{top:0;right:2px}.g5c-shell:has(.imperial-home) .g5c-topbar{margin-right:46px;padding-right:0}.imperial-settings{top:-42px}
 .imperial-menu{width:min(94vw,345px);background:linear-gradient(90deg,#030b1766,transparent)}
 .imperial-menu img{height:15dvh;min-height:76px}
-.imperial-menu button{min-height:clamp(44px,7dvh,62px);font-size:16px}
+.imperial-menu button{min-height:clamp(40px,6.4dvh,58px);font-size:16px}
 .imperial-place{position:static;align-self:center;padding:14px 0 0}
 .imperial-place strong{font-size:16px}
 .imperial-place em{font-size:14px}
 }
+.imperial-missions{position:absolute;right:3vw;top:13vh;z-index:2;width:clamp(255px,23vw,340px)}
+.imperial-home .imperial-missions-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;padding:14px 16px;border:1px solid #c5a56266;border-radius:12px;background:linear-gradient(160deg,#081524e0,#08101c9c);color:#f4e8cc;text-align:left;font:inherit;box-shadow:0 10px 28px #0008;backdrop-filter:blur(5px);transition:border-color .2s,background .2s,transform .2s}
+.imperial-home .imperial-missions-card:hover,.imperial-home .imperial-missions-card:focus-visible{border-color:#ead296;background:linear-gradient(160deg,#0d1f33f2,#0a1524bd);transform:translateY(-2px)}
+.imperial-home .imperial-missions-card:focus-visible{outline:2px solid #fff0c2;outline-offset:3px}
+.imperial-missions-kicker{font:700 10px var(--font-display);letter-spacing:.13em;text-transform:uppercase;color:#efbd6e}
+.imperial-missions-tallies{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:#d9c9a8}
+.imperial-missions-tallies strong{color:#ffe6b5;font-size:15px;font-variant-numeric:tabular-nums}
+.imperial-missions-next{font-size:13px;line-height:1.35;color:#fff1d4}
+.imperial-missions-next em{font-style:normal;color:#efbd6e;font-weight:700}
+.imperial-missions-cta{margin-top:3px;padding-top:6px;border-top:1px solid #c5a56247;width:100%;font:700 12px var(--font-display);letter-spacing:.05em;color:#f6d99f}
 @media(prefers-reduced-motion:reduce){.imperial-menu button{transition:none}}
 `;
