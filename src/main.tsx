@@ -4,6 +4,7 @@ import "./styles/tokens.css";
 import "./styles/ui.css";
 import "./styles/arcane-card.css";
 import "./styles/lobby.css";
+import "./styles/missions.css";
 import "./styles/battle.css";
 import "./styles/imperial-units.css";
 import "./styles/imperial-hand.css";

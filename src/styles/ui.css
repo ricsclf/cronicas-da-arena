@@ -119,6 +119,57 @@
   color: var(--ivory-bright);
 }
 
+/* Login Diário: só chama atenção quando há recompensa para resgatar (#66). */
+.g5c-pill-btn.g5c-daily-btn.is-claimable,
+.g5c-shell .g5c-topbar .g5c-top-right > .g5c-pill-btn.g5c-daily-btn.is-claimable {
+  border: 1px solid #ffe7ae;
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, #f6df9d, #d9ad55 55%, #b68632);
+  color: #1b1204;
+  font-weight: 800;
+  text-shadow: none;
+  box-shadow: 0 0 0 1px rgba(255, 222, 141, 0.25), 0 0 18px rgba(240, 181, 69, 0.62);
+  animation: g5c-daily-pulse 1.8s ease-in-out infinite;
+}
+
+.g5c-pill-btn.g5c-daily-btn.is-claimable:hover:not(:disabled),
+.g5c-shell .g5c-topbar .g5c-top-right > .g5c-pill-btn.g5c-daily-btn.is-claimable:hover:not(:disabled) {
+  border-color: #fff4d1;
+  background: linear-gradient(180deg, #ffecb5, #e6ba61 55%, #c2913a);
+  color: #1b1204;
+}
+
+.g5c-daily-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #2c1d07;
+  color: #ffe6a8;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+@keyframes g5c-daily-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(255, 222, 141, 0.25), 0 0 10px rgba(240, 181, 69, 0.42);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(255, 222, 141, 0.45), 0 0 22px rgba(244, 187, 77, 0.82);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g5c-pill-btn.g5c-daily-btn.is-claimable,
+  .g5c-shell .g5c-topbar .g5c-top-right > .g5c-pill-btn.g5c-daily-btn.is-claimable {
+    animation: none;
+  }
+}
+
 /* Badges & Indicators */
 .g5c-badge {
   display: inline-flex;

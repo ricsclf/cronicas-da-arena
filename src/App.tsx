@@ -23,6 +23,7 @@ const DecksScreen = lazy(() => import("@screens/DecksScreen").then((m) => ({ def
 const GachaScreen = lazy(() => import("@screens/GachaScreen").then((m) => ({ default: m.GachaScreen })));
 const BattlePassScreen = lazy(() => import("@screens/BattlePassScreen").then((m) => ({ default: m.BattlePassScreen })));
 const DailyLoginScreen = lazy(() => import("@screens/DailyLoginScreen").then((m) => ({ default: m.DailyLoginScreen })));
+const MissionMapScreen = lazy(() => import("@screens/MissionMapScreen").then((m) => ({ default: m.MissionMapScreen })));
 const RulesScreen = lazy(() => import("@screens/RulesScreen").then((m) => ({ default: m.RulesScreen })));
 const SettingsScreen = lazy(() => import("@screens/SettingsScreen").then((m) => ({ default: m.SettingsScreen })));
 const AccountScreen = lazy(() => import("@screens/AccountScreen").then((m) => ({ default: m.AccountScreen })));
@@ -47,6 +48,8 @@ function renderScreen(screen: ScreenId) {
       return <BattlePassScreen />;
     case "daily":
       return <DailyLoginScreen />;
+    case "missions":
+      return <MissionMapScreen />;
     case "rules":
       return <RulesScreen />;
     case "settings":

@@ -52,12 +52,33 @@ export function TopBar() {
         {!inMatch && (
           <button
             type="button"
-            className="g5c-pill-btn"
+            className="g5c-pill-btn g5c-topbar-missions"
+            data-testid="topbar-missions"
+            onClick={() => navigationService.navigate("missions")}
+            title="Mapa de Missões"
+          >
+            <span aria-hidden="true">🧭</span>
+            <span>Missões</span>
+          </button>
+        )}
+
+        {!inMatch && (
+          <button
+            type="button"
+            className={`g5c-pill-btn g5c-daily-btn${canClaimDaily ? " is-claimable" : ""}`}
             data-testid="topbar-daily"
+            data-claimable={canClaimDaily ? "true" : "false"}
+            aria-label={
+              canClaimDaily
+                ? "Login Diário — recompensa disponível para resgatar"
+                : "Login Diário"
+            }
+            title={canClaimDaily ? "Recompensa disponível — clique para resgatar" : "Login Diário"}
             onClick={() => navigationService.navigate("daily")}
           >
+            <span aria-hidden="true">🎁</span>
             <span>Login Diário</span>
-            {canClaimDaily && <span className="g5c-daily-dot" title="Recompensa disponível" />}
+            {canClaimDaily && <span className="g5c-daily-cta">Resgatar</span>}
           </button>
         )}
 

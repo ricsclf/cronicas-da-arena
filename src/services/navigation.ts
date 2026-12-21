@@ -12,6 +12,7 @@ export type ScreenId =
   | "gacha"
   | "pass"
   | "daily"
+  | "missions"
   | "rules"
   | "settings"
   | "account"
@@ -51,6 +52,7 @@ const VALID_SCREENS = new Set<ScreenId>([
   "gacha",
   "pass",
   "daily",
+  "missions",
   "rules",
   "settings",
   "account",

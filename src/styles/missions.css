@@ -1,0 +1,600 @@
+/* ==========================================================================
+   Mapa de Missões — Diárias, Semanais e História (#67, #74)
+   ========================================================================== */
+
+.g5c-missions {
+  position: relative;
+}
+
+.g5c-missions-intro {
+  margin: 8px 0 0;
+  max-width: 64ch;
+  font-family: var(--font-narrative);
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: rgba(230, 215, 180, 0.86);
+}
+
+/* Resumo no topo */
+.g5c-mission-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.g5c-mission-summary-card {
+  --mission-summary-accent: var(--gold-highlight);
+  position: relative;
+  overflow: hidden;
+  padding: 12px 14px 11px 17px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(197, 165, 98, 0.28);
+  background: linear-gradient(160deg, rgba(20, 38, 63, 0.78), rgba(8, 16, 28, 0.72));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.g5c-mission-summary-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--mission-summary-accent);
+  opacity: 0.85;
+}
+
+.g5c-mission-summary-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.g5c-mission-summary-label {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.76rem;
+  color: var(--gold-highlight);
+}
+
+.g5c-mission-summary-count {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--ivory-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.g5c-mission-summary-count span {
+  font-size: 0.85rem;
+  color: rgba(230, 215, 180, 0.55);
+}
+
+.g5c-mission-summary-bar {
+  height: 5px;
+  margin: 8px 0 6px;
+  border-radius: 999px;
+  background: rgba(4, 10, 18, 0.55);
+  overflow: hidden;
+}
+
+.g5c-mission-summary-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mission-summary-accent);
+  transition: width 0.35s var(--ease-ui);
+}
+
+.g5c-mission-summary-hint {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: rgba(230, 215, 180, 0.62);
+}
+
+.g5c-mission-summary-card.is-complete .g5c-mission-summary-hint {
+  color: #c9dfa8;
+}
+
+/* Layout mapa + detalhe */
+.g5c-missions-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.g5c-missions-map-panel {
+  position: sticky;
+  top: 84px;
+  padding: 16px;
+}
+
+.g5c-missions-map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.g5c-missions-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: rgba(230, 215, 180, 0.68);
+  white-space: nowrap;
+}
+
+.g5c-missions-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-highlight);
+  box-shadow: 0 0 8px rgba(234, 210, 150, 0.8);
+}
+
+.g5c-mission-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 800 / 520;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(197, 165, 98, 0.3);
+  background: #07111f;
+  isolation: isolate;
+}
+
+.g5c-mission-map-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Pinos: o topo do botão é posicionado para que o medalhão fique centrado na coordenada. */
+.g5c-map-pin {
+  --g5c-pin-size: 64px;
+  --g5c-pin-width: 116px;
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: var(--g5c-pin-width);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: inherit;
+  transform: translate(-50%, calc(var(--g5c-pin-size) / -2));
+  transition: transform 0.2s var(--ease-ui);
+}
+
+.g5c-map-pin:hover,
+.g5c-map-pin:focus-visible {
+  transform: translate(-50%, calc(var(--g5c-pin-size) / -2)) scale(1.04);
+  z-index: 4;
+}
+
+.g5c-map-pin:focus-visible {
+  outline: 2px solid #fff0c2;
+  outline-offset: 5px;
+}
+
+.g5c-map-pin-medallion {
+  display: block;
+  width: var(--g5c-pin-size);
+  height: var(--g5c-pin-size);
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid rgba(234, 210, 150, 0.72);
+  background: #0a1727;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.72), 0 0 0 3px rgba(7, 17, 31, 0.86);
+  transition: border-color 0.2s var(--ease-ui), box-shadow 0.2s var(--ease-ui);
+}
+
+.g5c-map-pin-medallion img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.04) brightness(0.94);
+}
+
+.g5c-map-pin:hover .g5c-map-pin-medallion,
+.g5c-map-pin:focus-visible .g5c-map-pin-medallion {
+  border-color: #fff0c2;
+}
+
+.g5c-map-pin.is-selected .g5c-map-pin-medallion {
+  border-color: #fff4d4;
+  box-shadow: 0 0 0 3px rgba(234, 210, 150, 0.38), 0 0 24px rgba(234, 210, 150, 0.62);
+}
+
+.g5c-map-pin.is-selected .g5c-map-pin-medallion img {
+  filter: saturate(1.14) brightness(1.08);
+}
+
+.g5c-map-pin-count {
+  position: absolute;
+  top: calc(var(--g5c-pin-size) * 0.66);
+  left: calc(50% + var(--g5c-pin-size) * 0.25);
+  min-width: 28px;
+  height: 21px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 210, 150, 0.7);
+  background: #071322;
+  color: var(--gold-highlight);
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.g5c-map-pin.is-complete .g5c-map-pin-count {
+  background: #e5cb8d;
+  color: #1c1405;
+}
+
+.g5c-map-pin-label {
+  display: block;
+  max-width: var(--g5c-pin-width);
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 210, 150, 0.2);
+  background: rgba(5, 13, 24, 0.9);
+  color: #f4e8cc;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-shadow: 0 1px 3px #000;
+  transition: background 0.2s var(--ease-ui), color 0.2s var(--ease-ui);
+}
+
+.g5c-map-pin.is-selected .g5c-map-pin-label {
+  border-color: #fff0c2;
+  background: linear-gradient(180deg, #ead296, #c6a45c);
+  color: #1a1305;
+  text-shadow: none;
+}
+
+.g5c-missions-map-note {
+  margin: 10px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: rgba(230, 215, 180, 0.6);
+}
+
+/* Detalhe do lugar escolhido */
+.g5c-mission-place {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.g5c-mission-place-banner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 164px;
+  padding: 16px 18px 14px;
+  overflow: hidden;
+}
+
+.g5c-mission-place-banner > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.g5c-mission-place-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 12, 22, 0.12) 0%, rgba(5, 12, 22, 0.52) 42%, rgba(7, 14, 26, 0.97) 100%),
+    linear-gradient(90deg, rgba(5, 12, 22, 0.5), transparent 70%);
+}
+
+.g5c-mission-place-title {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.g5c-mission-place-title h2 {
+  margin: 2px 0 2px;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 1.08;
+  color: #fff2d2;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.g5c-mission-place-title > span {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: rgba(230, 215, 180, 0.84);
+  text-shadow: 0 1px 4px #000;
+}
+
+.g5c-mission-place-count {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 210, 150, 0.4);
+  background: rgba(5, 12, 22, 0.82);
+  color: var(--gold-highlight);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.g5c-mission-group {
+  padding: 13px 16px 0;
+}
+
+.g5c-mission-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 7px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(197, 165, 98, 0.22);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-imperial);
+}
+
+.g5c-mission-group-count {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  letter-spacing: 0;
+  color: rgba(230, 215, 180, 0.64);
+  font-variant-numeric: tabular-nums;
+}
+
+.g5c-mission-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.g5c-mission-card {
+  padding: 9px 11px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(197, 165, 98, 0.22);
+  background: rgba(20, 38, 63, 0.45);
+  transition: border-color 0.2s var(--ease-ui), background 0.2s var(--ease-ui);
+}
+
+.g5c-mission-card:hover {
+  border-color: rgba(197, 165, 98, 0.45);
+  background: rgba(24, 45, 72, 0.58);
+}
+
+.g5c-mission-card.is-done {
+  border-color: rgba(234, 210, 150, 0.42);
+  background: rgba(47, 61, 43, 0.25);
+}
+
+.g5c-mission-card.is-locked {
+  opacity: 0.62;
+}
+
+.g5c-mission-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.g5c-mission-reward {
+  font-size: 0.7rem;
+  line-height: 1.25;
+  text-align: right;
+  color: var(--gold-highlight);
+}
+
+.g5c-mission-card-title {
+  margin: 5px 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ivory-bright);
+}
+
+.g5c-mission-card-detail {
+  margin: 3px 0 0;
+  font-family: var(--font-narrative);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: rgba(230, 215, 180, 0.78);
+}
+
+.g5c-mission-progress {
+  margin-top: 8px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 165, 98, 0.16);
+  background: rgba(4, 10, 18, 0.65);
+}
+
+.g5c-mission-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b98a36, #f4db9a);
+  transition: width 0.35s var(--ease-ui);
+}
+
+.g5c-mission-card.is-done .g5c-mission-progress > span {
+  background: linear-gradient(90deg, #7da76f, #c9dfa8);
+}
+
+.g5c-mission-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  font-size: 0.76rem;
+}
+
+.g5c-mission-missing {
+  color: rgba(230, 215, 180, 0.72);
+}
+
+.g5c-mission-missing.is-done {
+  color: #c9dfa8;
+}
+
+.g5c-mission-count {
+  flex: none;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-highlight);
+}
+
+.g5c-mission-card-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.g5c-mission-place-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 16px 18px;
+}
+
+.g5c-mission-place-actions .g5c-btn {
+  flex: 1 1 150px;
+}
+
+/* Responsivo */
+@media (max-width: 960px) {
+  .g5c-missions-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .g5c-missions-map-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .g5c-mission-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .g5c-mission-summary-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 12px;
+    align-items: center;
+    padding: 9px 12px 9px 15px;
+  }
+
+  .g5c-mission-summary-top {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .g5c-mission-summary-bar {
+    grid-column: 1 / -1;
+    margin: 6px 0 4px;
+  }
+
+  .g5c-mission-summary-hint {
+    grid-column: 1 / -1;
+  }
+
+  .g5c-mission-summary-count {
+    font-size: 1.2rem;
+  }
+
+  .g5c-missions-map-panel {
+    padding: 12px;
+  }
+
+  .g5c-map-pin {
+    --g5c-pin-size: 38px;
+    --g5c-pin-width: 86px;
+    gap: 3px;
+  }
+
+  .g5c-map-pin-count {
+    min-width: 24px;
+    height: 18px;
+    padding: 0 4px;
+    font-size: 0.58rem;
+  }
+
+  .g5c-map-pin-label {
+    padding: 2px 5px;
+    font-size: 0.58rem;
+    line-height: 1.15;
+  }
+
+  .g5c-map-pin[data-place="verdemora"],
+  .g5c-map-pin[data-place="santuarios"] {
+    top: 15%;
+  }
+
+  .g5c-map-pin[data-place="ferrolume"] {
+    top: 44%;
+  }
+
+  .g5c-map-pin[data-place="velaria"],
+  .g5c-map-pin[data-place="terras-livres"] {
+    top: 80%;
+  }
+
+  .g5c-mission-place-banner {
+    min-height: 140px;
+  }
+
+  .g5c-mission-place-title h2 {
+    font-size: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g5c-map-pin,
+  .g5c-map-pin-medallion,
+  .g5c-mission-progress > span,
+  .g5c-mission-summary-bar > span {
+    transition: none;
+  }
+}
