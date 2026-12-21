@@ -1,0 +1,63 @@
+#eclipse {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background: #060a1a url('/assets/eclipse-celestial.webp') center / cover;
+  color: #fff2cd;
+  font: clamp(15px, 2.5vh, 26px) Georgia, serif;
+  text-align: center;
+  text-shadow: 0 2px 6px #000;
+  transition: opacity .36s ease-out;
+}
+#eclipse video, #eclipse::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#eclipse::after {
+  content: "";
+  background: linear-gradient(#03071688, transparent 22%, transparent 65%, #040718f5);
+}
+#eclipse img {
+  position: relative;
+  z-index: 1;
+  width: min(65vw, 43vh);
+  height: 16%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px #000);
+}
+#eclipse .eclipse-status {
+  position: absolute;
+  z-index: 1;
+  bottom: max(5%, env(safe-area-inset-bottom));
+  left: 5%;
+  width: 90%;
+}
+#eclipse progress {
+  display: block;
+  appearance: none;
+  width: min(80vw, 90vh);
+  height: clamp(8px, 1.3vh, 16px);
+  margin: 0 auto 1.4vh;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #040918;
+  border: 1px solid #ecc57f;
+  accent-color: #ecb758;
+}
+#eclipse progress::-webkit-progress-bar { background: #040918; }
+#eclipse progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #a35f1c, #efb449, #fff2bc);
+  transition: width .15s;
+}
+#eclipse progress::-moz-progress-bar { background: #efb449; }
+#eclipse small { display: block; margin-top: .45em; }
+#eclipse a { color: inherit; }
+#eclipse.ready { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  #eclipse { transition: none; }
+  #eclipse video { display: none; }
+}

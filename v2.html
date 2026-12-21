@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Fall of Asterian</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="stylesheet" href="/src/styles/eclipse.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,6 +14,36 @@
     />
   </head>
   <body>
+    <div id="eclipse" role="status">
+      <video muted playsinline loop preload="none" aria-hidden="true"></video>
+      <img src="/assets/logo-the-fall-of-asterian.png" alt="The Fall of Asterian" />
+      <div class="eclipse-status">
+        <progress max="3" value="1" aria-label="Etapas de inicialização"></progress>
+        <span>Carregando o jogo…</span>
+        <small>A cada rodada, o relógio avança 3 horas.</small>
+        <a hidden href="">Tentar novamente</a>
+      </div>
+    </div>
+    <script>
+      // Optional media must never block the first screen.
+      (() => {
+        const splash = document.getElementById("eclipse");
+        setTimeout(() => {
+          if (!splash.isConnected || splash.classList.contains("ready")) return;
+          splash.querySelector("a").hidden = false;
+        }, 15000);
+        setTimeout(() => {
+          if (!splash.isConnected || splash.classList.contains("ready")) return;
+          if (navigator.connection?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          try {
+            if (["off", "reduced"].includes(localStorage.getItem("g5c_visual_prefs"))) return;
+          } catch { return; }
+          const video = splash.querySelector("video");
+          video.src = "/assets/eclipse-celestial.mp4";
+          video.play().catch(() => video.remove());
+        }, 350);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

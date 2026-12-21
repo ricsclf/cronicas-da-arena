@@ -63,6 +63,20 @@ function renderScreen(screen: ScreenId) {
   }
 }
 
+// Mount inside Suspense so a fallback never signals a completed boot.
+function FirstScreenReady() {
+  useEffect(() => {
+    const splash = document.getElementById("eclipse");
+    if (!splash || splash.classList.contains("ready")) return;
+    splash.querySelector("progress")!.value = 3;
+    splash.querySelector("span")!.textContent = "Tudo pronto";
+    splash.classList.add("ready");
+    splash.setAttribute("aria-hidden", "true");
+    window.setTimeout(() => splash.remove(), 400);
+  }, []);
+  return null;
+}
+
 function ScreenFallback() {
   return (
     <div className="g5c-screen" style={{ paddingTop: 40, textAlign: "center", opacity: 0.78 }}>
@@ -192,10 +206,14 @@ export function App() {
       {inBattleView ? (
         <Suspense fallback={<ScreenFallback />}>
           <BattleScreen />
+          <FirstScreenReady />
         </Suspense>
       ) : (
         <main ref={stageRef} className="g5c-stage">
-          <Suspense fallback={<ScreenFallback />}>{renderScreen(nav.screen)}</Suspense>
+          <Suspense fallback={<ScreenFallback />}>
+            {renderScreen(nav.screen)}
+            <FirstScreenReady />
+          </Suspense>
         </main>
       )}
 

@@ -19,3 +19,5 @@
 5. Adicionar trilha MP3 exclusiva de Ferrolume (`dwarf`), se fornecida pelo Paulo.
 
 - Atlas de missões em design-paulo/atlas. Mapa responsivo ligado ao quadro de missões existente, sem mudanças de progressão.
+
+- Eclipse Celestial na inicialização de v2.html. Progresso por etapas até a primeira tela, vídeo opcional e imagem estática de reserva.
