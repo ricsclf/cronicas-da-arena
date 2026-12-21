@@ -109,6 +109,8 @@ Planilha "card game" é o oficial; publicado junto com as artes do PV já na mai
 
 ## Raios e efeitos de ataque (#61, visual)
 Sem mudar regra, custo ou atributo — só apresentação:
-- Todo ataque de capanga tem um raio origem→alvo sobre a arena: de capanga a capanga ou de capanga ao herói adversário. O contra-ataque ganha o mesmo vínculo, em outra cor. O raio é uma camada independente e não substitui a animação de avanço (`is-attacking`), o aviso central ("X atacou Y!") nem os números de DEF/Vida que aparecem no passo do dano.
-- Poder de herói com alvo usa o avatar do herói como origem: Rajada da Reserva, Dominação, Sacrifício Sanguinário, Emboscada Lunar e demais poderes que atingem/buffam capangas ou o herói adversário ganham raios até os alvos efetivamente atingidos. Poderes sem alvo mantêm o burst atual.
+- Todo ataque de capanga sai da arte da carta atacante e vai até a arte do alvo (ou até o retrato do herói adversário). O contra-ataque usa o estilo do capanga que revidou. O raio é uma camada independente e não substitui a animação de avanço (`is-attacking`), o aviso central ("X atacou Y!") nem os números de DEF/Vida que aparecem no passo do dano.
+- Cada povo tem cor/forma de golpe: Humanos = golpe sagrado dourado; Elfos = natureza verde; Eterianos = sangue carmesim; Orcs = impacto laranja; Anões = runas âmbar.
+- Poder de herói com alvo sai do retrato do herói (não existe carta de poder em campo) até os alvos efetivamente atingidos e varia por tipo de poder: Eco de Guerra = ondas sonoras douradas; Rajada da Reserva = rajada/feixe verde com bola de carga; Dominação = relâmpago violeta; Emboscada Lunar = feixe lunar azul; Sacrifício Sanguinário = sangue carmesim. Poderes sem alvo mantêm o burst atual.
+- O evento `ability` entra antes dos eventos do efeito: na Rajada da Reserva o alvo ainda está em campo, e na Dominação o capanga aparece sendo atingido antes de sair do tabuleiro. Poder que falha não deixa VFX.
 - Com movimento reduzido os raios continuam visíveis, apenas encurtados. A camada lê a posição dos elementos no DOM; não muda IDs, estado, balanceamento nem a fila de passos.

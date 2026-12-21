@@ -1976,18 +1976,27 @@ export function useHeroPower(
   opts: EngineOptions = {}
 ): boolean {
   const eventStart = state.events.length;
+  const side = uiSide(p.side);
+  // O evento entra ANTES dos eventos do efeito: assim o VFX mostra o alvo
+  // ainda em campo (ex.: Dominação elimina um capanga; o raio precisa sair do
+  // herói antes de a carta sair do tabuleiro). Se o poder falhar, ele é
+  // removido de novo — o recordSteps do controlador descarta o passo órfão.
+  const abilityEvent: Extract<GameEvent, { type: "ability" }> = {
+    type: "ability",
+    side,
+    uid: powerTargetUid ?? null,
+    name: heroOf(p).powerName.split(" — ")[0].trim(),
+    targets: [],
+  };
+  state.events.push(abilityEvent);
   const ok = useHeroPowerInternal(state, p, powerTargetUid, opts);
-  if (ok) {
-    // Poder de herói: efeito visível na tela, não só o log.
-    state.events.push({
-      type: "ability",
-      side: uiSide(p.side),
-      uid: powerTargetUid ?? null,
-      name: heroOf(p).powerName.split(" — ")[0].trim(),
-      targets: collectHeroPowerTargets(state.events.slice(eventStart), uiSide(p.side), powerTargetUid),
-    });
+  if (!ok) {
+    const idx = state.events.lastIndexOf(abilityEvent);
+    if (idx >= 0) state.events.splice(idx, 1);
+    return false;
   }
-  return ok;
+  abilityEvent.targets = collectHeroPowerTargets(state.events.slice(eventStart), side, powerTargetUid);
+  return true;
 }
 
 function useHeroPowerInternal(

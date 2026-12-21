@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import type { AttackFxAnchor, AttackFxItem } from "@services/battle";
+import type { AttackFxAnchor, AttackFxItem, AttackFxVariant } from "@services/battle";
 
 interface Point {
   x: number;
@@ -9,10 +9,28 @@ interface Point {
 interface ResolvedStrike {
   id: number;
   kind: AttackFxItem["kind"];
+  variant: AttackFxVariant;
   x1: number;
   y1: number;
   x2: number;
   y2: number;
+}
+
+/** Caminho em zigue-zague determinístico (semente = id do golpe) para os relâmpagos. */
+function boltPath(seed: number): string {
+  const segments = 9;
+  let d = "M 0 10";
+  for (let i = 1; i <= segments; i++) {
+    const x = (i / segments) * 100;
+    if (i === segments) {
+      d += " L 100 10";
+      break;
+    }
+    const wobble = ((seed * 17 + i * 29) % 11) - 5;
+    const y = 10 + wobble * 1.35;
+    d += ` L ${x.toFixed(2)} ${y.toFixed(2)}`;
+  }
+  return d;
 }
 
 function anchorKey(anchor: AttackFxAnchor): string {
@@ -54,7 +72,9 @@ export function AttackVfxLayer({ strikes }: { strikes: AttackFxItem[] }) {
     for (const el of shell.querySelectorAll<HTMLElement>("[data-unit-uid]")) {
       const uid = el.getAttribute("data-unit-uid");
       if (!uid) continue;
-      const point = centerIn(el, layerRect);
+      // O golpe sai da ARTE da carta (não do avatar do herói).
+      const art = el.querySelector<HTMLElement>(".g5c-unit-art") ?? el;
+      const point = centerIn(art, layerRect);
       if (point) cache.set(`minion:${uid}`, point);
     }
     for (const el of shell.querySelectorAll<HTMLElement>("[data-hero-avatar]")) {
@@ -81,6 +101,7 @@ export function AttackVfxLayer({ strikes }: { strikes: AttackFxItem[] }) {
       resolvedRef.current.set(strike.id, {
         id: strike.id,
         kind: strike.kind,
+        variant: strike.variant,
         x1: source.x,
         y1: source.y,
         x2: target.x,
@@ -109,9 +130,10 @@ export function AttackVfxLayer({ strikes }: { strikes: AttackFxItem[] }) {
         return (
           <div
             key={strike.id}
-            className={`g5c-attack-fx g5c-attack-fx--${strike.kind}`}
+            className={`g5c-attack-fx g5c-attack-fx--${strike.kind} g5c-attack-fx--${strike.variant}`}
             data-strike-id={strike.id}
             data-strike-kind={strike.kind}
+            data-strike-variant={strike.variant}
             style={{
               left: strike.x1,
               top: strike.y1,
@@ -120,10 +142,20 @@ export function AttackVfxLayer({ strikes }: { strikes: AttackFxItem[] }) {
             }}
           >
             <span className="g5c-attack-fx-origin" />
+            <span className="g5c-attack-fx-charge" />
             <span className="g5c-attack-fx-glow" />
             <span className="g5c-attack-fx-beam" />
             <span className="g5c-attack-fx-fork g5c-attack-fx-fork--a" />
             <span className="g5c-attack-fx-fork g5c-attack-fx-fork--b" />
+            <svg
+              className="g5c-attack-fx-zigzag"
+              viewBox="0 0 100 20"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path className="g5c-attack-fx-bolt" d={boltPath(strike.id)} />
+              <path className="g5c-attack-fx-bolt g5c-attack-fx-bolt--ghost" d={boltPath(strike.id + 3)} />
+            </svg>
             <span className="g5c-attack-fx-head" />
             <span className="g5c-attack-fx-impact" />
           </div>

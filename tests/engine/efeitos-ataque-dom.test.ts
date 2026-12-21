@@ -38,7 +38,12 @@ describe("Camada DOM dos raios de ataque (#61)", () => {
     const originalRect = HTMLElement.prototype.getBoundingClientRect;
     HTMLElement.prototype.getBoundingClientRect = function (this: HTMLElement) {
       if (this.classList.contains("g5c-attack-fx-layer")) return rect(0, 0, 1000, 700);
-      const uid = this.getAttribute("data-unit-uid");
+      const unit = this.getAttribute("data-unit-uid")
+        ? this
+        : this.classList.contains("g5c-unit-art")
+          ? this.closest("[data-unit-uid]")
+          : null;
+      const uid = unit?.getAttribute("data-unit-uid");
       if (uid) {
         const n = Number(uid);
         return rect(100 + (n % 2) * 500, 220 + (n % 3) * 90, 120, 140);
@@ -76,6 +81,8 @@ describe("Camada DOM dos raios de ataque (#61)", () => {
       const counterRay = container.querySelector('.g5c-attack-fx[data-strike-kind="counter"]');
       expect(attackRay).not.toBeNull();
       expect(counterRay).not.toBeNull();
+      expect((attackRay as HTMLElement).dataset.strikeVariant).toBe("nature");
+      expect((counterRay as HTMLElement).dataset.strikeVariant).toBe("nature");
       expect((attackRay as HTMLElement).style.width).not.toBe("");
       expect((attackRay as HTMLElement).style.transform).toContain("rotate");
       // O atacante continua com a animação de sempre (lunge) — o raio é uma camada extra.

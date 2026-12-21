@@ -52,8 +52,20 @@ describe("Raios e efeitos de ataque (#61)", () => {
         { kind: "minion", uid: 7102 },
       ]),
     );
+    // O evento ability vem ANTES do dano: no passo do VFX o alvo ainda está em campo.
+    expect(events.findIndex((e) => e.type === "ability")).toBeLessThan(
+      events.findIndex((e) => e.type === "dmgMinion"),
+    );
     // Regra intacta: Rajada da Reserva usa o elixir gasto (5) − 2 em todos.
     expect(st.ai.board.map((m) => m.hp)).toEqual([17, 17]);
+  });
+
+  it("poder que falha não deixa evento ability órfão (sem VFX fantasma)", () => {
+    const st = createGame({ playerRace: "elf", playerHeroId: "kaelith", aiRace: "human", rng: () => 0.5 });
+    st.player.elixir = 0;
+    st.ai.board = [minion(7151, 1, 20)] as never;
+    expect(useHeroPower(st, st.player)).toBe(false);
+    expect(drainEvents(st).some((e) => e.type === "ability")).toBe(false);
   });
 
   it("poder de herói com alvo escolhido também traz o alvo no evento", () => {
@@ -86,6 +98,7 @@ describe("Raios e efeitos de ataque (#61)", () => {
     expect(snap.attackFx).toContainEqual(
       expect.objectContaining({
         kind: "attack",
+        variant: "nature",
         source: { kind: "minion", uid: 7300 },
         target: { kind: "minion", uid: 7301 },
       }),
@@ -93,6 +106,7 @@ describe("Raios e efeitos de ataque (#61)", () => {
     expect(snap.attackFx).toContainEqual(
       expect.objectContaining({
         kind: "counter",
+        variant: "nature",
         source: { kind: "minion", uid: 7301 },
         target: { kind: "minion", uid: 7300 },
       }),
@@ -147,6 +161,7 @@ describe("Raios e efeitos de ataque (#61)", () => {
     const powers = battle.getSnapshot().attackFx.filter((fx) => fx.kind === "power");
     expect(powers).toHaveLength(2);
     for (const fx of powers) expect(fx.source).toEqual({ kind: "hero", side: "ally" });
+    expect(powers.every((fx) => fx.variant === "beam")).toBe(true); // Rajada da Reserva: estilo rajada
     expect(powers.map((fx) => (fx.target.kind === "minion" ? fx.target.uid : -1)).sort()).toEqual([7501, 7502]);
     expect(st.ai.board.map((m) => m.hp)).toEqual([17, 17]);
     battle.resetMatch();
@@ -181,11 +196,48 @@ describe("Raios e efeitos de ataque (#61)", () => {
     audio.destroy();
   });
 
+  it("variantes mudam com o povo atacante e com o tipo do poder", () => {
+    // Ataque de capanga humano → estilo sagrado/dourado.
+    const human = makeBattle();
+    human.battle.startMatch(
+      { mode: "ai", faction: "human", heroId: "aldric", difficulty: "facil" },
+      { aiDelayMs: 0, rng: () => 0 },
+    );
+    const hs = human.battle.getSnapshot().state!;
+    hs.player.board.push(minion(7800, 4, 20, { race: "human", defId: "h1" }) as never);
+    hs.ai.board.push(minion(7801, 1, 20, { canAttack: false }) as never);
+    human.battle.passTurn();
+    human.battle.selectTargetMinion("ally", 7800);
+    human.battle.selectTargetMinion("enemy", 7801);
+    expect(human.battle.getSnapshot().attackFx[0]?.variant).toBe("holy");
+    human.battle.resetMatch();
+    human.audio.destroy();
+
+    // Dominação (Vesperion, Eterianos): eletricidade violeta, diferente da Rajada da Reserva.
+    const vamp = makeBattle();
+    vamp.battle.startMatch(
+      { mode: "ai", faction: "vampire", heroId: "dracula", difficulty: "facil" },
+      { aiDelayMs: 0, rng: () => 0 },
+    );
+    const vs = vamp.battle.getSnapshot().state!;
+    vs.player.elixir = 9;
+    vs.ai.board = [minion(7900, 1, 20, { canAttack: false }) as never];
+    expect(vamp.battle.triggerHeroPower()).toBe(true);
+    expect(vamp.battle.selectTargetMinion("enemy", 7900)).toBe(true);
+    const powers = vamp.battle.getSnapshot().attackFx.filter((fx) => fx.kind === "power");
+    expect(powers.length).toBeGreaterThan(0);
+    expect(powers.every((fx) => fx.variant === "lightning")).toBe(true);
+    vamp.battle.resetMatch();
+    vamp.audio.destroy();
+  });
+
   it("a camada de raios fica acima da arena e respeita movimento reduzido", () => {
     const css = readFileSync("src/styles/battle.css", "utf8");
     expect(css).toContain(".g5c-attack-fx-layer");
     expect(css).toContain("@keyframes g5c-attack-beam");
-    expect(css).toContain(".g5c-attack-fx--power");
+    expect(css).toContain(".g5c-attack-fx--beam");
+    expect(css).toContain(".g5c-attack-fx--lightning");
+    expect(css).toContain("@keyframes g5c-attack-flicker");
     expect(css).toMatch(/\.g5c-attack-fx-layer \{[^}]*z-index: 38/);
     // Em movimento reduzido encurta, mas não apaga o raio (é informação de quem atacou).
     expect(css).toMatch(/prefers-reduced-motion[\s\S]*\.g5c-attack-fx-beam[\s\S]*animation-duration: 0\.42s/);
