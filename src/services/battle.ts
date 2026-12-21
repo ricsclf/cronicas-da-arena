@@ -60,6 +60,50 @@ export interface StructureFxItem {
   phase: "summon" | "activate";
 }
 
+/** Ponto de origem/alvo de um efeito de ataque (UID de capanga ou avatar de herói). */
+export type AttackFxAnchor =
+  | { kind: "minion"; uid: number }
+  | { kind: "hero"; side: "ally" | "enemy" };
+
+/** Estilo visual do golpe: cada povo/poder tem forma e cor próprias. */
+export type AttackFxVariant =
+  | "holy"
+  | "nature"
+  | "blood"
+  | "impact"
+  | "rune"
+  | "lightning"
+  | "beam"
+  | "lunar"
+  | "sonic";
+
+/** Raio/efeito de ataque ligando origem→alvo (#61). */
+export interface AttackFxItem {
+  id: number;
+  kind: "attack" | "counter" | "power";
+  variant: AttackFxVariant;
+  source: AttackFxAnchor;
+  target: AttackFxAnchor;
+}
+
+/** Ataque físico de capanga: cor/forma pela facção que atacou. */
+const RACE_ATTACK_VARIANT: Record<FactionId, AttackFxVariant> = {
+  human: "holy",
+  elf: "nature",
+  vampire: "blood",
+  werewolf: "impact",
+  dwarf: "rune",
+};
+
+/** Poder de herói: estilo próprio por tipo de poder (não só pela facção). */
+const POWER_VARIANT: Record<string, AttackFxVariant> = {
+  echo: "sonic",
+  elfBlast: "beam",
+  draculaDrain: "lightning",
+  lunaAmbush: "lunar",
+  sacrifice: "blood",
+};
+
 export interface FloatingFxItem {
   id: number;
   target: "minion" | "player-hero" | "enemy-hero" | "arena";
@@ -90,6 +134,7 @@ export interface BattleSnapshot {
   floatingFx: FloatingFxItem[];
   unitAnimations: UnitAnimationItem[];
   structureFx: StructureFxItem[];
+  attackFx: AttackFxItem[];
   burstNonce: number;
   burstKind: ArenaVfxBurstKind;
   /** Carta jogada pelo oponente, mostrada ~1s antes do efeito (Ricardo, 2026-12-19). */
@@ -167,6 +212,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   let floatingFx: FloatingFxItem[] = [];
   let unitAnimations: UnitAnimationItem[] = [];
   let structureFx: StructureFxItem[] = [];
+  let attackFx: AttackFxItem[] = [];
   let burstNonce = 0;
   let burstKind: ArenaVfxBurstKind = "clock";
   // Reprodução passo a passo (Ricardo, 2026-12-19): o estado exibido é o
@@ -207,6 +253,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       floatingFx: [...floatingFx],
       unitAnimations: [...unitAnimations],
       structureFx: [...structureFx],
+      attackFx: [...attackFx],
       burstNonce,
       burstKind,
       opponentReveal,
@@ -310,6 +357,24 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     fxTimers.add(handle);
   }
 
+  function minionOnDisplay(uid: number) {
+    const st = displayState ?? state;
+    if (!st) return null;
+    return st.player.board.find((m) => m.uid === uid) ?? st.ai.board.find((m) => m.uid === uid) ?? null;
+  }
+
+  /** O raio vive ~1s e não bloqueia a fila: a animação de ataque atual segue igual. */
+  function pushAttackFx(item: Omit<AttackFxItem, "id">) {
+    const id = fxIdCounter++;
+    attackFx = [...attackFx.slice(-7), { ...item, id }];
+    const handle = setTimeout(() => {
+      fxTimers.delete(handle);
+      attackFx = attackFx.filter((fx) => fx.id !== id);
+      emit();
+    }, 1000);
+    fxTimers.add(handle);
+  }
+
   function appendLog(text: string) {
     combatLog = [...combatLog.slice(-59), text];
   }
@@ -373,6 +438,18 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
             kind: ev.counter ? "counter" : "attack",
             side: ev.attackerSide === "player" ? "ally" : "enemy",
           });
+          // Raio de ataque: liga quem atacou a quem recebeu (capanga ou herói).
+          const attackerSide = ev.attackerSide === "player" ? "ally" : "enemy";
+          const attackerRace = minionOnDisplay(ev.attackerUid)?.race ?? "human";
+          pushAttackFx({
+            kind: ev.counter ? "counter" : "attack",
+            variant: RACE_ATTACK_VARIANT[attackerRace] ?? "holy",
+            source: { kind: "minion", uid: ev.attackerUid },
+            target:
+              ev.targetUid !== null
+                ? { kind: "minion", uid: ev.targetUid }
+                : { kind: "hero", side: attackerSide === "ally" ? "enemy" : "ally" },
+          });
           pushFx({
             target: "arena",
             text: ev.counter
@@ -402,7 +479,13 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           pushFx({ target: "minion", uid: ev.uid, text: "📣 Grito de Guerra!", tone: "buff" });
           break;
         case "ability": {
-          const isClock = ev.name.includes("Apressar a Lua");
+          // O evento ability agora vem antes dos efeitos do poder (para o alvo
+          // ainda estar em campo). Seus FX próprios não consomem o stagger da
+          // fila dos eventos seguintes, preservando o ritmo anterior.
+          const prevImmediateForAbility = fxImmediate;
+          fxImmediate = true;
+          try {
+            const isClock = ev.name.includes("Apressar a Lua");
           if (!playedPowerCue) { audio.playCue(isClock ? "timeShift" : "power"); playedPowerCue = true; }
           triggerBurst(isClock ? "clock" : "power");
           if (ev.uid !== null) {
@@ -432,6 +515,26 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
                 tone: "info",
               });
             }
+          }
+          // Poder de herói: raio do avatar do herói até os alvos atingidos (#61).
+          if (ev.targets?.length) {
+            const sourceSide = ev.side === "player" ? "ally" : "enemy";
+            const power = heroOf(ev.side === "player" ? state.player : state.ai).power;
+            const variant = POWER_VARIANT[power] ?? "beam";
+            for (const target of ev.targets) {
+              pushAttackFx({
+                kind: "power",
+                variant,
+                source: { kind: "hero", side: sourceSide },
+                target:
+                  target.kind === "minion"
+                    ? { kind: "minion", uid: target.uid }
+                    : { kind: "hero", side: target.side === "player" ? "ally" : "enemy" },
+              });
+            }
+          }
+          } finally {
+            fxImmediate = prevImmediateForAbility;
           }
           break;
         }
@@ -569,7 +672,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     };
     try {
       const result = fn();
-      return { result, steps, initial };
+      // Eventos que o próprio motor retirou (ex.: ability tentativa de poder
+      // que falhou) não viram passo visual.
+      const alive = new Set(state?.events ?? []);
+      return { result, steps: steps.filter((s) => alive.has(s.ev)), initial };
     } finally {
       eventsArr.push = origPush;
     }
@@ -1053,6 +1159,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       floatingFx = [];
       unitAnimations = [];
       structureFx = [];
+      attackFx = [];
       displayState = null;
       opponentReveal = null;
       animating = false;
@@ -1568,6 +1675,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       floatingFx = [];
       unitAnimations = [];
       structureFx = [];
+      attackFx = [];
       result = null;
       rewardsSummary = [];
       recordedResult = false;
@@ -1624,6 +1732,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       floatingFx = [];
       unitAnimations = [];
       structureFx = [];
+      attackFx = [];
       displayState = null;
       opponentReveal = null;
       animating = false;

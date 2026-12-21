@@ -178,6 +178,11 @@ export interface PendingTarget {
 
 export type GameResult = "win" | "lose" | "draw";
 
+/** Alvo atingido por uma habilidade, usado para ligar origem→alvo no VFX. */
+export type AbilityTargetRef =
+  | { kind: "minion"; uid: number }
+  | { kind: "hero"; side: "player" | "enemy" };
+
 export type GameEvent =
   | { type: "log"; text: string }
   | { type: "toast"; text: string }
@@ -202,8 +207,9 @@ export type GameEvent =
   | { type: "spellCast"; side: "player" | "enemy"; name: string; cardId?: string }
   /** Grito de Guerra ativado pelo capanga uid. */
   | { type: "battlecry"; uid: number; name: string }
-  /** Poder de herói / habilidade com alvo resolvida. */
-  | { type: "ability"; side: "player" | "enemy"; uid: number | null; name: string }
+  /** Poder de herói / habilidade com alvo resolvida. `targets` são os
+      alvos efetivos do poder (capangas e/ou herói), para o VFX origem→alvo. */
+  | { type: "ability"; side: "player" | "enemy"; uid: number | null; name: string; targets?: AbilityTargetRef[] }
   | { type: "summon"; side: "player" | "enemy"; uid: number; name: string; cardId?: string }
   /** Estrutura anã: kind diz qual figura/animação; activation=true só na
       ativação de verdade (laser da Torre, brasas da Forja) — reparo,
