@@ -5,6 +5,7 @@ import { canAfford, heroOf, isMidnightWindow, midnightNextTurnWarning, padHour, 
 import type { CardDef } from "@factions/types";
 import { editorialService } from "@editorial/service";
 import { ArenaStage25D } from "@components/ArenaStage25D";
+import { AttackVfxLayer } from "@components/AttackVfxLayer";
 import { ArcaneCard } from "@components/ArcaneCard";
 import { Button } from "@components/Button";
 import { CardInspectModal } from "@components/CardInspectModal";
@@ -378,6 +379,7 @@ export function BattleScreen() {
           burstNonce={battle.burstNonce}
           burstKind={battle.burstKind}
         />
+        <AttackVfxLayer strikes={battle.attackFx} />
 
       {/* 1. Área Superior / Adversário */}
       <header className="g5c-battle-top">
@@ -390,7 +392,7 @@ export function BattleScreen() {
             if (enemyHeroAttackable) battleController.attackEnemyHero();
           }}
         >
-          <div className={`g5c-hero-avatar-ring${heroSummonClass(enemyStructureFx)}`}>
+          <div className={`g5c-hero-avatar-ring${heroSummonClass(enemyStructureFx)}`} data-hero-avatar="enemy">
             {renderFxBadges(enemyHeroFx)}
             <span className="crest-banner" aria-hidden="true" data-faction={state.ai.race}>
               {{human:"✧",elf:"❧",vampire:"☾",werewolf:"ᛏ",dwarf:"ᛟ"}[state.ai.race]}
@@ -565,7 +567,7 @@ export function BattleScreen() {
       {/* 3. Doca Unificada do Jogador */}
       <footer className="g5c-battle-dock">
         <div className="g5c-dock-player">
-          <div className={`g5c-hero-avatar-ring${heroSummonClass(allyStructureFx)}`}>
+          <div className={`g5c-hero-avatar-ring${heroSummonClass(allyStructureFx)}`} data-hero-avatar="ally">
             {renderFxBadges(playerHeroFx)}
             <span className="crest-banner" aria-hidden="true" data-faction={state.player.race}>
               {{human:"✧",elf:"❧",vampire:"☾",werewolf:"ᛏ",dwarf:"ᛟ"}[state.player.race]}

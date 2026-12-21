@@ -30,7 +30,7 @@ import {
 } from "./damage";
 import { drawCard } from "./deck";
 import { activateStructure, destroyStructure, restoreStructure, structureMasterpiece, summonStructure } from "./structures";
-import type { EngineOptions, GameState, MinionInstance, PendingTarget, PlayerState, Rng } from "./types";
+import type { AbilityTargetRef, EngineOptions, GameEvent, GameState, MinionInstance, PendingTarget, PlayerState, Rng } from "./types";
 
 export function heroOf(p: PlayerState): HeroDef {
   return HEROES_BY_ID[p.heroId] || Object.values(HEROES_BY_ID)[0];
@@ -1931,12 +1931,51 @@ export function resolveSpell(
   state._spellDmg = false;
 }
 
+/**
+ * Alvos efetivos de um poder de herói: o alvo escolhido + capangas/heróis que
+ * receberam dano, buff ou morreram durante a execução. Serve ao VFX do
+ * poder (origem = avatar do herói), sem alterar nenhuma regra.
+ */
+function collectHeroPowerTargets(
+  events: GameEvent[],
+  ownerUiSide: "player" | "enemy",
+  explicitUid?: number
+): AbilityTargetRef[] {
+  const seen = new Set<string>();
+  const targets: AbilityTargetRef[] = [];
+  const add = (ref: AbilityTargetRef) => {
+    const key = ref.kind === "minion" ? `m:${ref.uid}` : `h:${ref.side}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    targets.push(ref);
+  };
+  if (explicitUid !== undefined) add({ kind: "minion", uid: explicitUid });
+  for (const ev of events) {
+    switch (ev.type) {
+      case "dmgMinion":
+      case "buffMinion":
+      case "statBuff":
+      case "death":
+        add({ kind: "minion", uid: ev.uid });
+        break;
+      // Dano ao próprio herói (custo de poder) não é alvo; só o herói adversário.
+      case "dmgHero":
+        if (ev.side !== ownerUiSide) add({ kind: "hero", side: ev.side });
+        break;
+      default:
+        break;
+    }
+  }
+  return targets;
+}
+
 export function useHeroPower(
   state: GameState,
   p: PlayerState,
   powerTargetUid?: number,
   opts: EngineOptions = {}
 ): boolean {
+  const eventStart = state.events.length;
   const ok = useHeroPowerInternal(state, p, powerTargetUid, opts);
   if (ok) {
     // Poder de herói: efeito visível na tela, não só o log.
@@ -1945,6 +1984,7 @@ export function useHeroPower(
       side: uiSide(p.side),
       uid: powerTargetUid ?? null,
       name: heroOf(p).powerName.split(" — ")[0].trim(),
+      targets: collectHeroPowerTargets(state.events.slice(eventStart), uiSide(p.side), powerTargetUid),
     });
   }
   return ok;

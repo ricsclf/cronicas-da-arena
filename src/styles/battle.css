@@ -1238,3 +1238,185 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* ==========================================================================
+   Raios e efeitos de ataque (#61)
+   Camada independente sobre a arena: liga o capanga/herói que atacou ao
+   alvo atingido, sem substituir is-attacking/is-countering nem a fila atual.
+   ========================================================================== */
+.g5c-attack-fx-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 38;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.g5c-attack-fx {
+  --g5c-attack-core: #fff4cf;
+  --g5c-attack-primary: #ffb347;
+  --g5c-attack-glow: rgba(255, 150, 60, 0.72);
+  position: absolute;
+  height: 0;
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+.g5c-attack-fx--counter {
+  --g5c-attack-core: #effaff;
+  --g5c-attack-primary: #8fd6ff;
+  --g5c-attack-glow: rgba(90, 170, 255, 0.76);
+}
+
+.g5c-attack-fx--power {
+  --g5c-attack-core: #f4feff;
+  --g5c-attack-primary: #54e0ff;
+  --g5c-attack-glow: rgba(84, 224, 255, 0.78);
+}
+
+.g5c-attack-fx-origin {
+  position: absolute;
+  left: -17px;
+  top: -17px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--g5c-attack-primary);
+  box-shadow: 0 0 14px var(--g5c-attack-primary), inset 0 0 12px var(--g5c-attack-glow);
+  opacity: 0;
+  animation: g5c-attack-origin 0.42s ease-out both;
+}
+
+.g5c-attack-fx-glow {
+  position: absolute;
+  left: 0;
+  top: -11px;
+  width: 100%;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, var(--g5c-attack-glow) 12%, var(--g5c-attack-glow) 88%, transparent 100%);
+  filter: blur(6px);
+  transform-origin: left center;
+  opacity: 0;
+  animation: g5c-attack-glow 0.86s ease-out both;
+}
+
+.g5c-attack-fx-beam {
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, var(--g5c-attack-core) 7%, var(--g5c-attack-primary) 48%, var(--g5c-attack-core) 92%, transparent 100%);
+  box-shadow: 0 0 7px var(--g5c-attack-primary), 0 0 20px var(--g5c-attack-glow);
+  transform-origin: left center;
+  opacity: 0;
+  animation: g5c-attack-beam 0.86s cubic-bezier(0.16, 0.84, 0.32, 1) both;
+}
+
+.g5c-attack-fx-fork {
+  position: absolute;
+  top: -1px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--g5c-attack-primary) 30%, var(--g5c-attack-core) 64%, transparent);
+  filter: drop-shadow(0 0 4px var(--g5c-attack-primary));
+  opacity: 0;
+  animation: g5c-attack-fork 0.6s ease-out 0.06s both;
+}
+
+.g5c-attack-fx-fork--a {
+  left: 18%;
+  width: 25%;
+  transform: rotate(-9deg);
+  transform-origin: left center;
+}
+
+.g5c-attack-fx-fork--b {
+  left: 48%;
+  width: 19%;
+  transform: rotate(8deg);
+  transform-origin: left center;
+  animation-delay: 0.12s;
+}
+
+.g5c-attack-fx-head {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0 30%, var(--g5c-attack-primary) 62%, transparent 80%);
+  box-shadow: 0 0 15px var(--g5c-attack-primary), 0 0 32px var(--g5c-attack-glow);
+  opacity: 0;
+  animation: g5c-attack-head 0.55s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+.g5c-attack-fx-impact {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-radius: 50%;
+  border: 2px solid var(--g5c-attack-core);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, var(--g5c-attack-glow) 32%, transparent 70%);
+  box-shadow: 0 0 18px var(--g5c-attack-primary), inset 0 0 15px var(--g5c-attack-glow);
+  opacity: 0;
+  animation: g5c-attack-impact 0.48s ease-out 0.32s both;
+}
+
+@keyframes g5c-attack-origin {
+  0% { transform: scale(0.25); opacity: 0; }
+  30% { opacity: 0.95; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes g5c-attack-glow {
+  0% { transform: scaleX(0.08); opacity: 0; }
+  18% { opacity: 0.95; }
+  58% { transform: scaleX(1); opacity: 0.72; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes g5c-attack-beam {
+  0% { transform: scaleX(0); opacity: 0; }
+  12% { opacity: 1; }
+  42% { transform: scaleX(1); opacity: 1; }
+  76% { transform: scaleX(1); opacity: 0.92; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes g5c-attack-fork {
+  0% { opacity: 0; }
+  28% { opacity: 0.88; }
+  65% { opacity: 0.52; }
+  100% { opacity: 0; }
+}
+
+@keyframes g5c-attack-head {
+  0% { left: 0; transform: scale(0.6); opacity: 0; }
+  12% { opacity: 1; }
+  78% { left: 100%; transform: scale(1); opacity: 1; }
+  100% { left: 100%; transform: scale(1.35); opacity: 0; }
+}
+
+@keyframes g5c-attack-impact {
+  0% { transform: scale(0.2); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* O raio é informação (origem→alvo): encurta, mas não desaparece. */
+  .g5c-attack-fx-origin,
+  .g5c-attack-fx-glow,
+  .g5c-attack-fx-beam,
+  .g5c-attack-fx-fork,
+  .g5c-attack-fx-head,
+  .g5c-attack-fx-impact { animation-duration: 0.42s; }
+  .g5c-attack-fx-impact { animation-delay: 0.2s; }
+}

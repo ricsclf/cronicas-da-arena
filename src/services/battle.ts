@@ -60,6 +60,19 @@ export interface StructureFxItem {
   phase: "summon" | "activate";
 }
 
+/** Ponto de origem/alvo de um efeito de ataque (UID de capanga ou avatar de herói). */
+export type AttackFxAnchor =
+  | { kind: "minion"; uid: number }
+  | { kind: "hero"; side: "ally" | "enemy" };
+
+/** Raio/efeito de ataque ligando origem→alvo (#61). */
+export interface AttackFxItem {
+  id: number;
+  kind: "attack" | "counter" | "power";
+  source: AttackFxAnchor;
+  target: AttackFxAnchor;
+}
+
 export interface FloatingFxItem {
   id: number;
   target: "minion" | "player-hero" | "enemy-hero" | "arena";
@@ -90,6 +103,7 @@ export interface BattleSnapshot {
   floatingFx: FloatingFxItem[];
   unitAnimations: UnitAnimationItem[];
   structureFx: StructureFxItem[];
+  attackFx: AttackFxItem[];
   burstNonce: number;
   burstKind: ArenaVfxBurstKind;
   /** Carta jogada pelo oponente, mostrada ~1s antes do efeito (Ricardo, 2026-12-19). */
@@ -167,6 +181,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   let floatingFx: FloatingFxItem[] = [];
   let unitAnimations: UnitAnimationItem[] = [];
   let structureFx: StructureFxItem[] = [];
+  let attackFx: AttackFxItem[] = [];
   let burstNonce = 0;
   let burstKind: ArenaVfxBurstKind = "clock";
   // Reprodução passo a passo (Ricardo, 2026-12-19): o estado exibido é o
@@ -207,6 +222,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       floatingFx: [...floatingFx],
       unitAnimations: [...unitAnimations],
       structureFx: [...structureFx],
+      attackFx: [...attackFx],
       burstNonce,
       burstKind,
       opponentReveal,
@@ -310,6 +326,18 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     fxTimers.add(handle);
   }
 
+  /** O raio vive ~1s e não bloqueia a fila: a animação de ataque atual segue igual. */
+  function pushAttackFx(item: Omit<AttackFxItem, "id">) {
+    const id = fxIdCounter++;
+    attackFx = [...attackFx.slice(-7), { ...item, id }];
+    const handle = setTimeout(() => {
+      fxTimers.delete(handle);
+      attackFx = attackFx.filter((fx) => fx.id !== id);
+      emit();
+    }, 1000);
+    fxTimers.add(handle);
+  }
+
   function appendLog(text: string) {
     combatLog = [...combatLog.slice(-59), text];
   }
@@ -373,6 +401,16 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
             kind: ev.counter ? "counter" : "attack",
             side: ev.attackerSide === "player" ? "ally" : "enemy",
           });
+          // Raio de ataque: liga quem atacou a quem recebeu (capanga ou herói).
+          const attackerSide = ev.attackerSide === "player" ? "ally" : "enemy";
+          pushAttackFx({
+            kind: ev.counter ? "counter" : "attack",
+            source: { kind: "minion", uid: ev.attackerUid },
+            target:
+              ev.targetUid !== null
+                ? { kind: "minion", uid: ev.targetUid }
+                : { kind: "hero", side: attackerSide === "ally" ? "enemy" : "ally" },
+          });
           pushFx({
             target: "arena",
             text: ev.counter
@@ -430,6 +468,20 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
                 target: "enemy-hero",
                 text: `✦ ${editorialService.translateCombatText(ev.name)}`,
                 tone: "info",
+              });
+            }
+          }
+          // Poder de herói: raio do avatar do herói até os alvos atingidos (#61).
+          if (ev.targets?.length) {
+            const sourceSide = ev.side === "player" ? "ally" : "enemy";
+            for (const target of ev.targets) {
+              pushAttackFx({
+                kind: "power",
+                source: { kind: "hero", side: sourceSide },
+                target:
+                  target.kind === "minion"
+                    ? { kind: "minion", uid: target.uid }
+                    : { kind: "hero", side: target.side === "player" ? "ally" : "enemy" },
               });
             }
           }
@@ -1053,6 +1105,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       floatingFx = [];
       unitAnimations = [];
       structureFx = [];
+      attackFx = [];
       displayState = null;
       opponentReveal = null;
       animating = false;
@@ -1568,6 +1621,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       floatingFx = [];
       unitAnimations = [];
       structureFx = [];
+      attackFx = [];
       result = null;
       rewardsSummary = [];
       recordedResult = false;
@@ -1624,6 +1678,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       floatingFx = [];
       unitAnimations = [];
       structureFx = [];
+      attackFx = [];
       displayState = null;
       opponentReveal = null;
       animating = false;
