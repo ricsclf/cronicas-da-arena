@@ -4,7 +4,7 @@
     "atk": 2,
     "bc": "structRepair1",
     "cost": 1,
-    "def": 1,
+    "def": 2,
     "detail": "Grito de Guerra: restaura 2 de durabilidade da sua estrutura.",
     "hp": 1,
     "id": "d1",
@@ -16,7 +16,7 @@
   {
     "artPath": "/assets/extracted/cards/art-d2.webp",
     "atk": 3,
-    "cost": 2,
+    "cost": 3,
     "def": 3,
     "detail": "Passiva: quando a estrutura aliada ativa, ganha +2 de DEF.",
     "hp": 1,

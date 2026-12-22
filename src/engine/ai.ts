@@ -454,7 +454,7 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
     if (ai.board.length === 0) {
       play("h5");
     } else if (ai.hand.some((c) => c.id === "h1")) {
-      ai.elixir = Math.max(ai.elixir, 3);
+      ai.elixir = Math.max(ai.elixir, 6); // 3× Recruta custo 2 (2026-12-22)
       play("h1"); play("h1"); play("h1");
       for (const m of ai.board) m.canAttack = false; // segura o ataque: cena da lição
     }

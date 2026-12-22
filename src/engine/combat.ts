@@ -96,9 +96,12 @@ function tutorialPreset(phase: 1 | 2 | 3 | 4 | 5) {
   return {
     aiRace: "human" as const,
     aiHp: 10,
-    pDeck: ["w1", "w1", "w1", "w2", "w2", "w3", "w3", "w4", "w6", "ws4", "ws4", "ws2"],
+    // Orcs refeito (Ricardo, 2026-12-22): começa às 18h, joga capanga
+    // barato, às 21h usa o poder do herói (+3h) para TRAZER a meia-noite
+    // e ataca com o buff — sem feitiço de +6h pulando a janela.
+    pDeck: ["w1", "w1", "w1", "w2", "w2", "w3", "w3", "w4", "w6", "w13", "w13", "ws2"],
     aDeck: ["h1", "h1", "h1", "h1", "h2", "h2", "h2", "h2", "h1", "h2", "h1", "h2"],
-    hour: 21,
+    hour: 18,
   };
 }
 
@@ -208,8 +211,10 @@ export function createGame(options: CreateGameOptions): GameState {
       state.ai.hand = hand(["h1", "h1", "h2", "h2", "h1"]);
       state.ai.deck = hand(["h2", "h1", "h2", "h1", "h2", "h1", "h2"]);
     } else {
-      state.player.hand = hand(["w1", "w2", "ws4", "w3", "w6"]);
-      state.player.deck = hand(["w1", "w2", "w4", "ws4", "w3", "w6", "w2"]);
+      state.player.hand = hand(["w1", "w2", "w13", "w3", "w6"]);
+      // Última carta do deck é a compra do turno 2: outro Jovem custo 1
+      // para jogar já à meia-noite com o elixir que sobra do poder.
+      state.player.deck = hand(["w2", "w4", "w3", "w6", "w2", "w13", "w1"]);
       state.ai.hand = hand(["h1", "h1", "h2", "h2", "h1"]);
       state.ai.deck = hand(["h2", "h1", "h2", "h1", "h2", "h1", "h2"]);
     }
@@ -223,6 +228,9 @@ export function createGame(options: CreateGameOptions): GameState {
     if (p.race === "vampire" && isDaytime(state.hour)) vampireSunLoss(state, p);
   }
   if (tutPhase === 1) state.ai.elixir = 4; // roteiro: IA joga o capanga poderoso (h5, custo 4 no modelo novo) no 1º turno
+  // Humanos (Ricardo, 2026-12-22): começa com 3 de elixir para o
+  // capanga humano e na 2ª rodada joga o capanga com grito de guerra.
+  if (tutPhase === 2) state.player.elixir = 3;
   state.ai.skipNextElixirGrant = true;
   state.ai.sunPaidOpening = true;
 
@@ -486,11 +494,17 @@ export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}
   drawCard(state, p, false, rng);
   if (state.over) return;
   grantTurnElixir(state, p, false);
-  // Roteiro fase 1: no 3º turno o jogador precisa pagar a Ira da Floresta
-  // (custo 5) para a lição de dano em área acontecer na hora certa.
-  if (state.tutorialPhase === 1 && side === "player" && p.turnsTaken === 3 && p.elixir < 5) {
-    p.elixir = 5;
-    emitLog(state, "Tutorial: seu elixir foi ajustado para 5 para a lição do feitiço em área.");
+  // Roteiro fase 1: no 3º turno o jogador paga a Ira da Floresta
+  // (custo 5) e ainda sobram 3 para a lição da habilidade da heroína.
+  if (state.tutorialPhase === 1 && side === "player" && p.turnsTaken === 3 && p.elixir < 8) {
+    p.elixir = 8;
+    emitLog(state, "Tutorial: seu elixir foi ajustado para 8 para as lições do feitiço em área e da habilidade da heroína.");
+  }
+  // Roteiro fase 2 (Ricardo, 2026-12-22): na 2ª rodada o Capitão da
+  // Guarda (custo 4, grito de guerra) precisa caber no elixir.
+  if (state.tutorialPhase === 2 && side === "player" && p.turnsTaken === 2 && p.elixir < 4) {
+    p.elixir = 4;
+    emitLog(state, "Tutorial: seu elixir foi ajustado para 4 para a lição do grito de guerra.");
   }
 }
 

@@ -35,20 +35,19 @@ describe("pacote 2026-12-19 (Ricardo)", () => {
     expect(attacks.map((e) => (e as { targetUid: number | null }).targetUid)).toEqual([11, 12, null, null]);
   });
 
-  it("tutorial 2: custo 1 → Soldado Veterano → Capitão da Guarda (grito)", () => {
+  it("tutorial 2: 3 de elixir → capanga; 2ª rodada → Capitão (grito) (Ricardo, 2026-12-22)", () => {
     const st = createGame({ playerRace: "human", tutorialPhase: 2 });
     const coach = (attackPhase = false) => tutorialCoachStep({ phase: 2, aiThinking: false, attackPhase, boardEmpty: st.player.board.length === 0, hour: st.hour, playerTurns: st.player.turnsTaken, playerBoard: st.player.board.length, enemyBoard: st.ai.board.length, handIds: st.player.hand.map((c) => c.id), playerBoardIds: st.player.board.map((m) => m.defId), elixir: st.player.elixir, heroPowerUsed: st.player.heroPowerUsed });
     const play = (id: string) => { const i = st.player.hand.findIndex((c) => c.id === id); expect(i).toBeGreaterThanOrEqual(0); expect(playCard(st, "player", i)).toBe(true); };
     expect(st.player.hand.map((c) => c.id)).toEqual(["h1", "h2", "h5", "h6", "h1"]);
+    expect(st.player.elixir).toBe(3); // começa com 3 (Ricardo, 2026-12-22)
     expect(coach().highlightCardId).toBe("h1");
-    expect(coach().message).toContain("custa 1");
-    play("h1"); endTurn(st, "player"); startTurn(st, "ai"); runAiTurn(st);
-    expect(coach().highlightCardId).toBe("h2");
-    expect(coach().message).toContain("Soldado Veterano");
-    play("h2"); endTurn(st, "player"); startTurn(st, "ai"); runAiTurn(st);
-    // Modelo novo: Capitão custa 4 — turno 3 só espera, joga no turno 4.
-    expect(coach().message).toContain("4 de elixir para o Capitão");
+    expect(coach().message).toContain("3 de elixir");
+    play("h1");
+    expect(coach().highlightTarget).toBe("endTurn");
     endTurn(st, "player"); startTurn(st, "ai"); runAiTurn(st);
+    // 2ª rodada: capanga com grito de guerra, pagável (elixir ajustado p/ 4).
+    expect(st.player.turnsTaken).toBe(2);
     expect(st.player.elixir).toBeGreaterThanOrEqual(4);
     expect(coach().highlightCardId).toBe("h5");
     expect(coach().message).toContain("Capitão da Guarda");
@@ -59,6 +58,7 @@ describe("pacote 2026-12-19 (Ricardo)", () => {
     others.forEach((m, i) => expect(m.def).toBe(defBefore[i] + 5));
     expect(coach().message).toContain("Viu o grito do Capitão");
     expect(coach().followUp?.message).toContain("Encerrar turno");
+    expect(coach().followUp?.highlightTarget).toBe("endTurn");
     startAttackPhase(st, "player");
     expect(coach(true).message).not.toContain("Viu o grito");
   });
@@ -69,8 +69,8 @@ describe("pacote 2026-12-19 (Ricardo)", () => {
     expect(tutorialCoachStep({ ...base, phase: 3 }).message).toContain("3 horas");
     expect(tutorialCoachStep({ ...base, phase: 1, playerTurns: 4, boardEmpty: false, playerBoard: 1, handIds: [] }).message).toContain("Visão da Floresta");
     expect(tutorialCoachStep({ ...base, phase: 2, playerTurns: 5, boardEmpty: false, playerBoard: 2, handIds: [] }).message).toContain("Eco de Guerra");
-    expect(tutorialCoachStep({ ...base, phase: 3, playerTurns: 3, boardEmpty: false, playerBoard: 2, handIds: [] }).message).toContain("Ruptura de Essência");
-    expect(tutorialCoachStep({ ...base, phase: 4, hour: 21, playerTurns: 2, boardEmpty: false, playerBoard: 1, handIds: [], elixir: 2 }).message).toContain("Apressar a Noite");
+    expect(tutorialCoachStep({ ...base, phase: 3, playerTurns: 3, boardEmpty: false, playerBoard: 2, handIds: [] }).message).toContain("Sacrifício Sanguinário");
+    expect(tutorialCoachStep({ ...base, phase: 4, hour: 21, playerTurns: 2, boardEmpty: false, playerBoard: 1, handIds: [], elixir: 2 }).message).toContain("Apressar a Lua");
   });
 
   it("sem histórico à esquerda na tela de batalha", () => {

@@ -19,7 +19,7 @@ describe("tutorial por fase (Ricardo, 2026-12-18)", () => {
   });
   it("orcs explicam buff de meia-noite", () => {
     expect(tutorialCoachMessage({ ...base, phase: 4, hour: 21 })).toContain("meia-noite");
-    expect(tutorialCoachMessage({ ...base, phase: 4, hour: 0 })).toContain("00h às 06h");
+    expect(tutorialCoachMessage({ ...base, phase: 4, hour: 0, playerTurns: 2, playerBoard: 1, boardEmpty: false, handIds: ["w1"], elixir: 1 })).toContain("00h às 06h");
   });
 });
 

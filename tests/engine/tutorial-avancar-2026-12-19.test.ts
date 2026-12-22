@@ -11,12 +11,12 @@ describe("tutorial Avançar + perfurante área +1 (Ricardo, 2026-12-19)", () => 
       const step = tutorialCoachStep({ ...base, attackPhase: true, playerTurns: pt, handIds: ["h5"], playerBoardIds: ["h1", "h2"] });
       expect(step.message).not.toContain("Viu o grito");
     }
-    // Turno 4 ainda com o Capitão na mão (custo 4, modelo novo): pede pra jogar, sem "Viu".
-    const before = tutorialCoachStep({ ...base, attackPhase: false, playerTurns: 4, handIds: ["h5"], playerBoardIds: ["h1", "h2"] });
+    // 2ª rodada com o Capitão na mão (Ricardo, 2026-12-22): pede pra jogar, sem "Viu".
+    const before = tutorialCoachStep({ ...base, attackPhase: false, playerTurns: 2, handIds: ["h5"], playerBoardIds: ["h1"] });
     expect(before.message).toContain("jogue o Capitão da Guarda");
     expect(before.message).not.toContain("Viu o grito");
     // Depois de jogar (Capitão em campo): aí sim, com Encerrar no Avançar.
-    const after = tutorialCoachStep({ ...base, attackPhase: false, playerTurns: 4, handIds: [], playerBoardIds: ["h1", "h2", "h5"] });
+    const after = tutorialCoachStep({ ...base, attackPhase: false, playerTurns: 2, handIds: [], playerBoardIds: ["h1", "h5"] });
     expect(after.message).toContain("Viu o grito do Capitão");
     expect(after.followUp?.message).toContain("Encerrar turno");
   });

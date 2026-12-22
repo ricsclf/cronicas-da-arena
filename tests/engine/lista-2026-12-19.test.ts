@@ -14,9 +14,9 @@ describe("lista 2026-12-19 (Ricardo)", () => {
   it("tutorial 1 circula o elixir numa mensagem e depois apaga; eterianos circulam o relógio idem", () => {
     const base = { aiThinking: false, attackPhase: false, boardEmpty: true, hour: 6, playerTurns: 1, playerBoard: 0, enemyBoard: 0, handIds: ["e1"], elixir: 1, heroPowerUsed: false };
     expect(tutorialCoachStep({ ...base, phase: 1 }).highlightTarget).toBe("elixir");
-    expect(tutorialCoachStep({ ...base, phase: 1, playerTurns: 1, playerBoard: 1, boardEmpty: false }).highlightTarget).toBeUndefined();
+    expect(tutorialCoachStep({ ...base, phase: 1, playerTurns: 1, playerBoard: 1, boardEmpty: false }).highlightTarget).toBe("endTurn"); // 2026-12-22: circula o passar turno
     expect(tutorialCoachStep({ ...base, phase: 3, hour: 12, handIds: ["v1"] }).highlightTarget).toBe("clock");
-    expect(tutorialCoachStep({ ...base, phase: 3, hour: 15, playerTurns: 1, playerBoard: 1, boardEmpty: false }).highlightTarget).toBeUndefined();
+    expect(tutorialCoachStep({ ...base, phase: 3, hour: 15, playerTurns: 1, playerBoard: 1, boardEmpty: false }).highlightTarget).toBe("clock"); // 2026-12-22: circula o horário ao falar dele
   });
 
   it("vitória por raça: Orcs venceram etc., inclusive quando o adversário vence", () => {

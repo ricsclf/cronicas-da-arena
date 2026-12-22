@@ -29,10 +29,13 @@ import type { MergedMatchView } from "@multiplayer/authoritativeClient";
 import {
   adoptPvpSnapshot,
   buildPvpSnapshot,
+  flipPvpEvent,
   otherPvpRole,
   type PvpRole,
   type PvpWireAction,
+  type PvpWirePlayerStep,
   type PvpWireState,
+  type PvpWireStep,
 } from "@multiplayer/pvp";
 import type { MatchIntent } from "@server/types";
 import type { AmbiencePeriod, AudioService } from "@services/audio";
@@ -200,6 +203,15 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   let publishPvpCb: ((wire: PvpWireState) => void) | null = null;
   let sendIntentCb: ((intent: MatchIntent) => Promise<{ ok: boolean; error?: string }>) | null = null;
   let lastAuthAudioHour: number | null = null;
+  // Passos da minha ação aguardando publicação no PvP: acumulam entre a
+  // jogada que pede alvo e a escolha do alvo, e vão junto no snapshot
+  // para o oponente reproduzir cada movimento (Ricardo, 2026-12-22).
+  let pendingPvpSteps: Array<{ ev: GameEvent; snap: GameState }> = [];
+  // Snapshots do oponente que chegaram enquanto eu ainda animava a
+  // jogada anterior: entram na fila e reproduzem em ordem, sem pular.
+  let remoteWireQueue: PvpWireState[] = [];
+  let onPlaybackIdle: (() => void) | null = null;
+  let replayingRemote = false;
   let lastOpponentOpts: {
     race?: FactionId;
     heroId?: string;
@@ -474,7 +486,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           pushUnitAnim({
             uid: ev.uid,
             kind: "battlecry",
-            side: state.player.board.some((m) => m.uid === ev.uid) ? "ally" : "enemy",
+            side: (displayState ?? state).player.board.some((m) => m.uid === ev.uid) ? "ally" : "enemy",
           });
           pushFx({ target: "minion", uid: ev.uid, text: "📣 Grito de Guerra!", tone: "buff" });
           break;
@@ -492,7 +504,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
             pushUnitAnim({
               uid: ev.uid,
               kind: "ability",
-              side: state.player.board.some((m) => m.uid === ev.uid) ? "ally" : "enemy",
+              side: (displayState ?? state).player.board.some((m) => m.uid === ev.uid) ? "ally" : "enemy",
             });
             pushFx({
               target: "minion",
@@ -519,7 +531,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           // Poder de herói: raio do avatar do herói até os alvos atingidos (#61).
           if (ev.targets?.length) {
             const sourceSide = ev.side === "player" ? "ally" : "enemy";
-            const power = heroOf(ev.side === "player" ? state.player : state.ai).power;
+            const power = heroOf(ev.side === "player" ? (displayState ?? state).player : (displayState ?? state).ai).power;
             const variant = POWER_VARIANT[power] ?? "beam";
             for (const target of ev.targets) {
               pushAttackFx({
@@ -541,7 +553,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         case "summon":
           audio.playCue("summon");
           triggerBurst("summon");
-          pushUnitAnim({ uid: ev.uid, kind: "battlecry", side: state.player.board.some((m) => m.uid === ev.uid) ? "ally" : "enemy" });
+          pushUnitAnim({ uid: ev.uid, kind: "battlecry", side: (displayState ?? state).player.board.some((m) => m.uid === ev.uid) ? "ally" : "enemy" });
           pushFx({ target: "minion", uid: ev.uid, text: "Invocado!", tone: "buff" });
           break;
         case "dmgMinion":
@@ -564,7 +576,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
             triggerBurst("attack");
             playedAttackCue = true;
           }
-          if (ev.side === "enemy" && ev.amount > 0) {
+          if (ev.side === "enemy" && ev.amount > 0 && !replayingRemote) {
             stats.heroDamageDealt += ev.amount;
           }
           pushFx({
@@ -703,12 +715,24 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
    * vida cai no passo do dano. Com aiDelayMs=0 (testes) aplica tudo
    * na hora.
    */
-  function playSteps(steps: PlaybackStep[], initial: GameState, done: () => void) {
+  function playSteps(
+    steps: PlaybackStep[],
+    initial: GameState,
+    done: () => void,
+    opts: { remote?: boolean } = {},
+  ) {
     if (!steps.length || aiDelayMs <= 0) {
+      const prevRemote = replayingRemote;
+      if (opts.remote) replayingRemote = true;
+      // displayState no último passo para os FX acharem os capangas certos.
+      if (steps.length) displayState = steps[steps.length - 1].snap;
       processEvents(steps.map((x) => x.ev));
+      displayState = null;
+      replayingRemote = prevRemote;
       done();
       return;
     }
+    if (opts.remote) replayingRemote = true;
     animating = true;
     displayState = initial;
     let i = 0;
@@ -717,6 +741,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       displayState = null;
       opponentReveal = null;
       animating = false;
+      if (opts.remote) replayingRemote = false;
       if (pendingGameOver) {
         const res = pendingGameOver;
         pendingGameOver = null;
@@ -724,6 +749,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       }
       emit();
       done();
+      // Snapshot do oponente que chegou durante esta animação: agora
+      // reproduz, em ordem.
+      if (!animating && remoteWireQueue.length) onPlaybackIdle?.();
     };
     const next = () => {
       while (i < steps.length) {
@@ -769,12 +797,18 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   function runWithPlayback<T>(fn: () => T, done: (result: T) => void, onRecorded?: (result: T) => void): T {
     const { result, steps, initial } = recordSteps(fn);
     if (state) drainEvents(state);
+    // No PvP os passos vão junto no próximo snapshot publicado: é assim
+    // que o oponente vê carta revelada, grito, poder e cada ataque um
+    // por um, em vez de só o campo final trocado de uma vez.
+    if (state?.pvp) pendingPvpSteps = [...pendingPvpSteps, ...steps];
     onRecorded?.(result);
     playSteps(steps, initial, () => done(result));
     return result;
   }
 
   function publishPvpSnapshot(awaitingStart: PvpRole | null, lastAction: PvpWireAction | null = null) {
+    const steps = pendingPvpSteps;
+    pendingPvpSteps = [];
     if (!state || !state.pvp || !pvpRole || !publishPvpCb) return;
     const wire = buildPvpSnapshot(
       state,
@@ -784,9 +818,81 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       combatLog,
       awaitingStart,
       lastAction,
+      steps.length ? steps : null,
     );
     pvpVersion = wire.v;
     publishPvpCb(wire);
+  }
+
+  /** RTDB pode devolver array como objeto: normaliza para lista. */
+  function wireArray<T>(raw: T[] | Record<string, T> | null | undefined): T[] {
+    if (Array.isArray(raw)) return raw;
+    if (raw && typeof raw === "object") return Object.values(raw);
+    return [];
+  }
+
+  function applyWirePlayerStep(
+    base: GameState["player"],
+    step: PvpWirePlayerStep,
+    isMine: boolean,
+  ): GameState["player"] {
+    const board = wireArray(step.board).map((m) => ({ ...m }));
+    // Mão/deck: só a quantidade importa durante a reprodução. A minha
+    // mão continua a anterior (a carta comprada aparece no estado final);
+    // a do oponente é virada, só contagem.
+    const hand = isMine
+      ? base.hand.slice(0, Math.max(step.handCount, 0))
+      : Array.from({ length: step.handCount }, (_, i) => makeHiddenCard(base.race, i));
+    const deck =
+      step.deckCount <= base.deck.length
+        ? base.deck.slice(0, step.deckCount)
+        : [
+            ...base.deck,
+            ...Array.from({ length: step.deckCount - base.deck.length }, (_, i) =>
+              makeHiddenCard(base.race, 100 + i),
+            ),
+          ];
+    return {
+      ...base,
+      hp: step.hp,
+      maxHp: step.maxHp,
+      elixir: step.elixir,
+      shield: step.shield,
+      heroPowerUsed: step.heroPowerUsed,
+      hand,
+      deck,
+      board,
+      structure: step.structure ?? null,
+    };
+  }
+
+  /**
+   * Converte os passos do snapshot para a minha perspectiva: evento com
+   * lados invertidos e snapshot de exibição montado sobre o estado
+   * anterior. É a reprodução que mostra cada movimento do oponente.
+   */
+  function buildRemoteSteps(
+    wire: PvpWireState,
+    prev: GameState,
+  ): PlaybackStep[] {
+    if (!pvpRole || !wire.actionSteps?.length) return [];
+    if (wire.actionActorRole && wire.actionActorRole === pvpRole) return [];
+    return wireArray(wire.actionSteps).map((step: PvpWireStep) => {
+      const mine = pvpRole === "host" ? step.host : step.guest;
+      const theirs = pvpRole === "host" ? step.guest : step.host;
+      const snap: GameState = {
+        ...cloneForDisplay(prev),
+        day: step.day,
+        hour: step.hour,
+        turnPhase: step.turnPhase === "attacks" ? "attacks" : "main",
+        over: Boolean(step.over),
+        activeSide: "ai",
+        pendingTarget: null,
+        player: applyWirePlayerStep(prev.player, mine, true),
+        ai: applyWirePlayerStep(prev.ai, theirs, false),
+      };
+      return { ev: flipPvpEvent(step.ev), snap };
+    });
   }
 
   function executeAiTurnNow() {
@@ -1163,6 +1269,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       displayState = null;
       opponentReveal = null;
       animating = false;
+      pendingPvpSteps = [];
+      remoteWireQueue = [];
       pendingGameOver = null;
       result = null;
       rewardsSummary = [];
@@ -1214,14 +1322,28 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     adoptRemoteSnapshot(wire: PvpWireState): boolean {
       if (!matchInfo || matchInfo.mode !== "pvp" || !pvpRole) return false;
       if (wire.v <= pvpVersion && state !== null) return false;
+      // Chegou enquanto eu ainda animava a jogada anterior (ex.: meus
+      // ataques automáticos): entra na fila e reproduz em ordem, sem
+      // pular nenhum movimento do oponente.
+      if (animating && state !== null && wire.matchId === pvpMatchId) {
+        if (!remoteWireQueue.some((w) => w.v === wire.v)) remoteWireQueue.push(wire);
+        onPlaybackIdle = () => {
+          const nextWire = remoteWireQueue.shift();
+          if (nextWire) this.adoptRemoteSnapshot(nextWire);
+        };
+        return true;
+      }
 
       if (wire.matchId > pvpMatchId) {
         recordedResult = false;
         result = null;
         rewardsSummary = [];
         stats = { minionsPlayed: 0, spellsPlayed: 0, powersUsed: 0, heroDamageDealt: 0 };
+        remoteWireQueue = [];
+        pendingPvpSteps = [];
       }
 
+      const prevState = state ? cloneForDisplay(state) : null;
       pvpVersion = wire.v;
       pvpMatchId = wire.matchId;
 
@@ -1238,62 +1360,74 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       audio.setContext("combat");
       audio.setAmbience(hourToAmbiencePeriod(state.hour), state.player.race);
 
+      // Cada movimento do oponente, um por um (Ricardo, 2026-12-22):
+      // carta revelada antes do efeito, grito, poder, cada ataque com o
+      // atacante avançando e o dano caindo no passo certo. Só cai no
+      // selo genérico/diff quando o snapshot não traz passos (cliente
+      // antigo do outro lado).
+      const remoteSteps = prevState ? buildRemoteSteps(wire, prevState) : [];
       fxStagger = 0;
-      if (wire.lastAction && (wire.lastAction.kind === "spell" || wire.lastAction.kind === "play") && wire.lastAction.detail) {
-        const presented = editorialService.getCardPresentation(wire.lastAction.detail);
-        if (presented) {
-          opponentReveal = { card: presented, key: fxIdCounter++ };
-          const revealKey = opponentReveal.key;
-          const h = setTimeout(() => {
-            fxTimers.delete(h);
-            if (opponentReveal?.key === revealKey) { opponentReveal = null; emit(); }
-          }, 1000);
-          fxTimers.add(h);
-        }
-      }
-      if (wire.lastAction) {
-        const kind = wire.lastAction.kind;
-        if (kind === "attack") { triggerBurst("attack"); pushFx({ target: "arena", text: "⚔ Ataque!", tone: "damage" }); }
-        else if (kind === "spell") { triggerBurst("spell"); pushFx({ target: "arena", text: "✨ Feitiço!", tone: "info" }); }
-        else if (kind === "battlecry") { triggerBurst("battlecry"); pushFx({ target: "arena", text: "📣 Grito de Guerra!", tone: "buff" }); }
-        else if (kind === "power" || kind === "ability" || kind === "bc") { triggerBurst("power"); pushFx({ target: "arena", text: "✦ Habilidade!", tone: "info" }); }
-        else if (kind === "play") triggerBurst("summon");
-        // Atacante inimigo avança na tela (antes só o selo "Ataque!"
-        // aparecia e o capanga ficava parado — Ricardo, 2026-12-20).
-        if (kind === "attack" && wire.lastAction.detail?.startsWith("minion:")) {
-          const attackerUid = Number(wire.lastAction.detail.slice("minion:".length));
-          if (Number.isFinite(attackerUid) && state.ai.board.some((m) => m.uid === attackerUid)) {
-            pushUnitAnim({ uid: attackerUid, kind: "attack", side: "enemy" });
+      if (!remoteSteps.length) {
+        if (wire.lastAction && (wire.lastAction.kind === "spell" || wire.lastAction.kind === "play") && wire.lastAction.detail) {
+          const presented = editorialService.getCardPresentation(wire.lastAction.detail);
+          if (presented) {
+            opponentReveal = { card: presented, key: fxIdCounter++ };
+            const revealKey = opponentReveal.key;
+            const h = setTimeout(() => {
+              fxTimers.delete(h);
+              if (opponentReveal?.key === revealKey) { opponentReveal = null; emit(); }
+            }, 1000);
+            fxTimers.add(h);
           }
         }
-      }
-      // Jogada do oponente no PvP: capanga novo entra animado e o dano
-      // sofrido aparece nos meus capangas/herói (diff do snapshot).
-      for (const m of state.ai.board) {
-        if (!prevEnemyUids.has(m.uid)) {
-          pushUnitAnim({ uid: m.uid, kind: "battlecry", side: "enemy" });
-          pushFx({ target: "minion", uid: m.uid, text: "Invocado!", tone: "buff" });
-        } else if ((prevEnemyHp.get(m.uid) ?? 0) > m.hp + m.def) {
-          pushFx({ target: "minion", uid: m.uid, text: `-${(prevEnemyHp.get(m.uid) ?? 0) - (m.hp + m.def)}`, tone: "damage" });
+        if (wire.lastAction) {
+          const kind = wire.lastAction.kind;
+          if (kind === "attack") { triggerBurst("attack"); pushFx({ target: "arena", text: "⚔ Ataque!", tone: "damage" }); }
+          else if (kind === "spell") { triggerBurst("spell"); pushFx({ target: "arena", text: "✨ Feitiço!", tone: "info" }); }
+          else if (kind === "battlecry") { triggerBurst("battlecry"); pushFx({ target: "arena", text: "📣 Grito de Guerra!", tone: "buff" }); }
+          else if (kind === "power" || kind === "ability" || kind === "bc") { triggerBurst("power"); pushFx({ target: "arena", text: "✦ Habilidade!", tone: "info" }); }
+          else if (kind === "play") triggerBurst("summon");
+          if (kind === "attack" && wire.lastAction.detail?.startsWith("minion:")) {
+            const attackerUid = Number(wire.lastAction.detail.slice("minion:".length));
+            if (Number.isFinite(attackerUid) && state.ai.board.some((m) => m.uid === attackerUid)) {
+              pushUnitAnim({ uid: attackerUid, kind: "attack", side: "enemy" });
+            }
+          }
         }
-      }
-      for (const m of state.player.board) {
-        if ((prevAllyHp.get(m.uid) ?? 0) > m.hp + m.def) {
-          pushFx({ target: "minion", uid: m.uid, text: `-${(prevAllyHp.get(m.uid) ?? 0) - (m.hp + m.def)}`, tone: "damage" });
+        for (const m of state.ai.board) {
+          if (!prevEnemyUids.has(m.uid)) {
+            pushUnitAnim({ uid: m.uid, kind: "battlecry", side: "enemy" });
+            pushFx({ target: "minion", uid: m.uid, text: "Invocado!", tone: "buff" });
+          } else if ((prevEnemyHp.get(m.uid) ?? 0) > m.hp + m.def) {
+            pushFx({ target: "minion", uid: m.uid, text: `-${(prevEnemyHp.get(m.uid) ?? 0) - (m.hp + m.def)}`, tone: "damage" });
+          }
         }
-      }
-      if (prevPlayerHeroHp !== null && state.player.hp < prevPlayerHeroHp) {
-        pushFx({ target: "player-hero", text: `-${prevPlayerHeroHp - state.player.hp}`, tone: "damage" });
+        for (const m of state.player.board) {
+          if ((prevAllyHp.get(m.uid) ?? 0) > m.hp + m.def) {
+            pushFx({ target: "minion", uid: m.uid, text: `-${(prevAllyHp.get(m.uid) ?? 0) - (m.hp + m.def)}`, tone: "damage" });
+          }
+        }
+        if (prevPlayerHeroHp !== null && state.player.hp < prevPlayerHeroHp) {
+          pushFx({ target: "player-hero", text: `-${prevPlayerHeroHp - state.player.hp}`, tone: "damage" });
+        }
       }
 
+      // Início do meu turno (compra, sol/noite eteriano, buff de
+      // meia-noite): gravado para o oponente também ver esses passos no
+      // snapshot de confirmação, e reproduzido aqui depois dos passos
+      // dele, sem travar a confirmação.
+      let ownStartSteps: PlaybackStep[] = [];
       if (adopted.shouldStartMyTurn && !state.over) {
-        startTurn(state, "player", { rng, autoPickTargets: false });
-        const events = drainEvents(state);
-        processEvents(events);
+        const recorded = recordSteps(() =>
+          startTurn(state!, "player", { rng, autoPickTargets: false }),
+        );
+        ownStartSteps = recorded.steps;
+        drainEvents(state);
+        pendingPvpSteps = [...pendingPvpSteps, ...ownStartSteps];
         phase = state.over ? "over" : "player";
         // Envia confirmação com awaitingStart = null para impedir compra dupla em reconexão
         publishPvpSnapshot(null, { kind: "confirmTurn", detail: pvpRole });
-      } else if (state.over) {
+      } else if (state.over && !remoteSteps.length) {
         const res: GameResult =
           state.player.hp <= 0 && state.ai.hp <= 0
             ? "draw"
@@ -1303,8 +1437,28 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         finalizeGameOver(res);
       } else {
         phase = state.activeSide === "player" ? "player" : "remote-waiting";
+        if (state.over) phase = "over";
       }
 
+      const playback = [...remoteSteps, ...ownStartSteps];
+      if (playback.length && prevState) {
+        // Entrada travada (animating) até terminar de ver tudo; a fase
+        // final já está definida e o próximo snapshot entra na fila.
+        playSteps(playback, prevState, () => {
+          if (state?.over && phase !== "over") {
+            const res: GameResult =
+              state.player.hp <= 0 && state.ai.hp <= 0
+                ? "draw"
+                : state.ai.hp <= 0
+                  ? "win"
+                  : "lose";
+            finalizeGameOver(res);
+          }
+          emit();
+          const nextWire = remoteWireQueue.shift();
+          if (nextWire) this.adoptRemoteSnapshot(nextWire);
+        }, { remote: remoteSteps.length > 0 });
+      }
       emit();
       return true;
     },
@@ -1512,7 +1666,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           () => performAttack(state!, "player", attackerUid, { type: "minion", minionUid: uid }),
           () => emit(),
           (attacked) => {
-            if (attacked && state?.pvp) publishPvpSnapshot(null, { kind: "attack", detail: `minion:${uid}` });
+            if (attacked && state?.pvp) publishPvpSnapshot(null, { kind: "attack", detail: `minion:${attackerUid}` });
           },
         );
         if (!ok) {
@@ -1566,7 +1720,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         () => performAttack(state!, "player", attackerUid, { type: "hero" }),
         () => emit(),
         (attacked) => {
-          if (attacked && state?.pvp) publishPvpSnapshot(null, { kind: "attack", detail: "hero" });
+          if (attacked && state?.pvp) publishPvpSnapshot(null, { kind: "attack", detail: `hero:${attackerUid}` });
         },
       );
       if (!ok) {
@@ -1736,6 +1890,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       displayState = null;
       opponentReveal = null;
       animating = false;
+      pendingPvpSteps = [];
+      remoteWireQueue = [];
       pendingGameOver = null;
       result = null;
       rewardsSummary = [];

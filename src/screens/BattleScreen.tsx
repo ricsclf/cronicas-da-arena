@@ -598,8 +598,10 @@ export function BattleScreen() {
           <button
             type="button"
             data-testid="hero-power-btn"
+            data-tutorial-circled={tutorialHighlightTarget === "heroPower" ? "heroPower" : undefined}
             className={[
               "g5c-power-btn",
+              tutorialHighlightTarget === "heroPower" ? "is-tutorial-circled" : "",
               !state.player.heroPowerUsed && state.player.elixir >= playerHero.powerCost && isPlayerTurn ? "is-ready" : "",
               battle.heroPowerTargeting ? "is-armed" : "",
             ]
@@ -717,7 +719,8 @@ export function BattleScreen() {
           <button
             type="button"
             data-testid="battle-end-turn"
-            className={`g5c-turn-btn ${!isPlayerTurn ? "is-waiting" : ""}`.trim()}
+            data-tutorial-circled={tutorialHighlightTarget === "endTurn" ? "endTurn" : undefined}
+            className={`g5c-turn-btn ${!isPlayerTurn ? "is-waiting" : ""} ${tutorialHighlightTarget === "endTurn" ? "is-tutorial-circled" : ""}`.trim()}
             disabled={!isPlayerTurn}
             onClick={() => battleController.passTurn()}
           >
