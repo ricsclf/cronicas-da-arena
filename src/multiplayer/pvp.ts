@@ -1,4 +1,11 @@
-import type { GameState, PlayerState, TurnPhase } from "@engine/types";
+import type {
+  GameEvent,
+  GameState,
+  MinionInstance,
+  PlayerState,
+  StructureState,
+  TurnPhase,
+} from "@engine/types";
 import type { FactionId } from "@factions/types";
 import {
   createAuthoritativePvpClient,
@@ -23,6 +30,36 @@ export interface PvpWireAction {
   detail: string;
 }
 
+/** Estado visível de um lado num passo da ação (sem mão/deck inteiros). */
+export interface PvpWirePlayerStep {
+  hp: number;
+  maxHp: number;
+  elixir: number;
+  shield: number;
+  heroPowerUsed: boolean;
+  handCount: number;
+  deckCount: number;
+  board: MinionInstance[];
+  structure: StructureState | null;
+}
+
+/**
+ * Um movimento da ação de quem jogou (Ricardo, 2026-12-22: no PvP ele
+ * precisa ver cada movimento do oponente, um por um). O evento vem na
+ * perspectiva de quem agiu (player = autor, enemy = outro) e o snapshot
+ * compacto é o campo logo depois daquele evento; quem recebe inverte os
+ * lados e reproduz passo a passo antes de mostrar o estado final.
+ */
+export interface PvpWireStep {
+  ev: GameEvent;
+  day: number;
+  hour: number;
+  turnPhase: TurnPhase;
+  over: boolean;
+  host: PvpWirePlayerStep;
+  guest: PvpWirePlayerStep;
+}
+
 export interface PvpWireState {
   v: number;
   matchId: number;
@@ -40,6 +77,9 @@ export interface PvpWireState {
   guest: PlayerState;
   log: string[];
   lastAction?: PvpWireAction | null;
+  /** Quem executou a ação dos passos (o outro lado reproduz). */
+  actionActorRole?: PvpRole | null;
+  actionSteps?: PvpWireStep[] | null;
 }
 
 export interface PvpSnapshot {
@@ -114,6 +154,20 @@ export function otherPvpRole(role: PvpRole): PvpRole {
   return role === "host" ? "guest" : "host";
 }
 
+function playerStep(p: PlayerState): PvpWirePlayerStep {
+  return deepClone({
+    hp: p.hp,
+    maxHp: p.maxHp,
+    elixir: p.elixir,
+    shield: p.shield,
+    heroPowerUsed: p.heroPowerUsed,
+    handCount: p.hand.length,
+    deckCount: p.deck.length,
+    board: p.board,
+    structure: p.structure,
+  });
+}
+
 export function buildPvpSnapshot(
   state: GameState,
   myRole: PvpRole,
@@ -122,9 +176,24 @@ export function buildPvpSnapshot(
   combatLog: string[],
   awaitingStart: PvpRole | null,
   lastAction: PvpWireAction | null = null,
+  actionSteps: Array<{ ev: GameEvent; snap: GameState }> | null = null,
 ): PvpWireState {
   const hostPlayer = deepClone(myRole === "host" ? state.player : state.ai);
   const guestPlayer = deepClone(myRole === "host" ? state.ai : state.player);
+
+  // Passos gravados na perspectiva de quem agiu (player = autor): o lado
+  // do autor vai para host/guest conforme o papel dele na sala.
+  const wireSteps: PvpWireStep[] | null = actionSteps?.length
+    ? actionSteps.slice(0, 80).map(({ ev, snap }) => ({
+        ev: deepClone(ev),
+        day: snap.day,
+        hour: snap.hour,
+        turnPhase: snap.turnPhase,
+        over: Boolean(snap.over),
+        host: playerStep(myRole === "host" ? snap.player : snap.ai),
+        guest: playerStep(myRole === "host" ? snap.ai : snap.player),
+      }))
+    : null;
 
   return {
     v: prevVersion + 1,
@@ -143,7 +212,42 @@ export function buildPvpSnapshot(
     guest: guestPlayer,
     log: combatLog.slice(-60),
     lastAction,
+    actionActorRole: wireSteps ? myRole : null,
+    actionSteps: wireSteps,
   };
+}
+
+/** Inverte os lados de um evento: autor (player) vira oponente (enemy). */
+export function flipPvpEvent(ev: GameEvent): GameEvent {
+  const flip = (side: "player" | "enemy"): "player" | "enemy" => (side === "player" ? "enemy" : "player");
+  switch (ev.type) {
+    case "dmgHero":
+    case "sunHero":
+    case "healHero":
+    case "spellCast":
+    case "summon":
+    case "structSummon":
+    case "structAct":
+    case "structGone":
+      return { ...ev, side: flip(ev.side) };
+    case "attack":
+      return { ...ev, attackerSide: flip(ev.attackerSide) };
+    case "ability":
+      return {
+        ...ev,
+        side: flip(ev.side),
+        targets: ev.targets?.map((t) =>
+          t.kind === "hero" ? { kind: "hero" as const, side: flip(t.side) } : t,
+        ),
+      };
+    case "gameOver":
+      return {
+        ...ev,
+        result: ev.result === "win" ? "lose" : ev.result === "lose" ? "win" : "draw",
+      };
+    default:
+      return { ...ev };
+  }
 }
 
 function normalizePlayerState(raw: PlayerState, side: "player" | "ai", isRemote: boolean): PlayerState {

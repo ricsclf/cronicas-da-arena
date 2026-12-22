@@ -56,7 +56,7 @@ describe("pacote 2026-12-20 (Ricardo)", () => {
     expect(playCard(st, "player", 0)).toBe(true); // Titã
     const batedor = st.player.board.find((m) => m.defId === "e1")!;
     const tita = st.player.board.find((m) => m.defId === "e12")!;
-    expect([batedor.atk, batedor.def]).toEqual([6, 3]);
+    expect([batedor.atk, batedor.def]).toEqual([5, 5]); // Batedor 2/2/1 (2026-12-22) +3/+3 do Titã
     expect([tita.atk, tita.def]).toEqual([9, 5]); // ele mesmo não recebe
     expect(tita.titanWard).toBe(false);
   });

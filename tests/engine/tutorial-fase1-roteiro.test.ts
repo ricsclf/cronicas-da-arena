@@ -8,6 +8,7 @@ import {
   runAiTurn,
   startAttackPhase,
   startTurn,
+  useHeroPower,
 } from "@engine/index";
 import { tutorialCoachStep } from "../../src/services/tutorialCoach";
 
@@ -30,6 +31,8 @@ describe("tutorial fase 1 roteirizado", () => {
         playerBoard: st.player.board.length,
         enemyBoard: st.ai.board.length,
         handIds: st.player.hand.map((c) => c.id),
+        elixir: st.player.elixir,
+        heroPowerUsed: st.player.heroPowerUsed,
       });
     const play = (id: string) => {
       const i = st.player.hand.findIndex((c) => c.id === id);
@@ -43,6 +46,7 @@ describe("tutorial fase 1 roteirizado", () => {
     expect(coach().highlightCardId).toBe("e1");
     play("e1");
     expect(coach().message).toContain("Encerrar turno");
+    expect(coach().highlightTarget).toBe("endTurn"); // circula o passar turno
     endTurn(st, "player");
     startTurn(st, "ai");
     runAiTurn(st);
@@ -68,7 +72,7 @@ describe("tutorial fase 1 roteirizado", () => {
     const h4 = st.ai.board[0]; // Capitão da Guarda 4/5/6 (pacote 2026-12-20)
     expect(performAttack(st, "player", e1.uid, { type: "minion", minionUid: h4.uid })).toBe(true);
     // ATK 3 não zerou DEF+Vida; contra-ataque matou o fraco
-    expect(h4.def).toBe(0); // Batedor 3 ATK +2 do grito do Espião = 5, zerou a DEF 5 (escudo)
+    expect(h4.def).toBe(1); // Batedor 2 ATK +2 do grito do Espião = 4, DEF 5 do Capitão segura (escudo)
     expect(h4.hp).toBe(6);
     expect(st.player.board.map((m) => m.defId)).toEqual(["e15"]);
     resolveAttackPhase(st, "player");
@@ -87,6 +91,13 @@ describe("tutorial fase 1 roteirizado", () => {
     expect(st.player.elixir).toBeGreaterThanOrEqual(5);
     play("es3");
     expect(st.ai.board.filter((m) => m.defId === "h1")).toHaveLength(0);
+    // Habilidade da heroína ensinada e circulada (Ricardo, 2026-12-22):
+    // sobraram 3 de elixir depois da Ira.
+    expect(coach().highlightTarget).toBe("heroPower");
+    expect(coach().message).toContain("Visão da Floresta");
+    const handBefore = st.player.hand.length;
+    expect(useHeroPower(st, st.player)).toBe(true);
+    expect(st.player.hand.length).toBe(handBefore + 2);
     expect(coach().message).toContain("Parabéns");
   });
 });

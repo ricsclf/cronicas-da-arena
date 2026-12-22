@@ -28,11 +28,11 @@ describe("reflexo e redução 2026-12-20 (Ricardo)", () => {
     const st = createGame({ playerRace: "human", aiRace: "elf" });
     st.player.elixir = 99;
     st.ai.elixir = 99;
-    st.ai.hand = [{ ...CARDS_BY_ID.e1 }]; // Batedor 3 ATK
+    st.ai.hand = [{ ...CARDS_BY_ID.e15 }]; // Espião 8 ATK
     expect(playCard(st, "ai", 0)).toBe(true);
     st.player.hand = [{ ...CARDS_BY_ID.hs7 }];
     expect(playCard(st, "player", 0)).toBe(true);
-    expect(st.ai.board[0].atk).toBe(1); // 3 - 2
+    expect(st.ai.board[0].atk).toBe(6); // 8 - 2
 
     const st2 = createGame({ playerRace: "dwarf", aiRace: "elf" });
     st2.player.elixir = 99;

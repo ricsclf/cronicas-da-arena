@@ -15,7 +15,7 @@ describe("pacote 2026-12-20 tarde (Ricardo)", () => {
       const c = CARDS_BY_ID[id];
       return [c.cost, c.atk, c.def, c.hp];
     };
-    expect(v("d2")).toEqual([2, 3, 3, 1]); // Sentinela da Mina
+    expect(v("d2")).toEqual([3, 3, 3, 1]); // Sentinela da Mina (custo 3 em 2026-12-22)
     expect(CARDS_BY_ID.d2.taunt).toBeFalsy();
     expect(CARDS_BY_ID.es6.cost).toBe(2); // Cântico de Guerra
     expect(CARDS_BY_ID.es9.cost).toBe(3); // Bênção da Lua
