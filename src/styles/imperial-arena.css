@@ -246,3 +246,102 @@
   color: #dceeff;
   animation: g5c-midnight-warn 1.4s ease-in-out infinite;
 }
+
+/* ---- Perspectiva das cartas no tabuleiro + Barra inferior estilo .ast-topbar no mobile ---- */
+@media (min-width: 1025px) {
+  .g5c-battle-shell {
+    grid-template-rows: 11dvh minmax(0, 1fr) 24dvh;
+  }
+  .g5c-battle-arena {
+    justify-content: flex-end;
+    padding: clamp(16dvh, 21dvh, 26dvh) 2vw clamp(40px, 6.2dvh, 62px);
+    gap: clamp(6px, 1.4dvh, 14px);
+    perspective: 950px;
+  }
+  .g5c-lane-wrap {
+    flex: 0 0 auto;
+    align-items: flex-end;
+  }
+  .g5c-lane-wrap:first-of-type .g5c-lane {
+    transform: scale(0.8);
+    transform-origin: center bottom;
+    gap: clamp(12px, 3.2vw, 52px);
+  }
+  .g5c-lane-wrap:last-of-type .g5c-lane {
+    transform: scale(1);
+    transform-origin: center bottom;
+    gap: clamp(20px, 5vw, 84px);
+  }
+  .g5c-battle-shell .g5c-unit {
+    width: min(8.6vw, 15.2dvh);
+  }
+  .g5c-battle-shell .g5c-unit-art {
+    height: min(6.8vw, 11.6dvh);
+  }
+  .g5c-battle-banner {
+    top: 44%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .g5c-battle-dock {
+    position: relative;
+    padding: 0 8px max(8px, env(safe-area-inset-bottom));
+    row-gap: 6px;
+  }
+  .g5c-battle-dock::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(114px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(6, 13, 26, 0.94) 0%, rgba(8, 17, 32, 0.90) 100%);
+    border-top: 1px solid var(--ast-gold-soft, rgba(197, 165, 98, 0.45));
+    backdrop-filter: blur(10px);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .g5c-battle-dock > .g5c-hand-strip,
+  .g5c-battle-dock > .g5c-dock-player,
+  .g5c-battle-dock > .g5c-dock-turn {
+    position: relative;
+    z-index: 1;
+  }
+  .g5c-battle-shell .g5c-dock-player {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 6px 2px;
+    border-radius: 0;
+  }
+  .g5c-battle-arena {
+    justify-content: flex-end;
+    padding: 12dvh 2vw 24px;
+    gap: 8px;
+  }
+  .g5c-lane-wrap {
+    flex: 0 0 auto;
+    align-items: flex-end;
+  }
+  .g5c-lane-wrap:first-of-type .g5c-lane {
+    transform: scale(0.84);
+    transform-origin: center bottom;
+    gap: 1.6vw;
+  }
+  .g5c-lane-wrap:last-of-type .g5c-lane {
+    transform: scale(1);
+    transform-origin: center bottom;
+    gap: 2.8vw;
+  }
+  .g5c-battle-shell .g5c-unit {
+    width: min(20.5vw, 13.5dvh);
+  }
+  .g5c-battle-shell .g5c-unit-art {
+    height: min(15.5vw, 9.8dvh);
+  }
+  .g5c-battle-banner {
+    top: 32%;
+  }
+}

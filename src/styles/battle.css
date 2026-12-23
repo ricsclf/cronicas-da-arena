@@ -254,7 +254,6 @@
 .g5c-arena-bg.is-incoming {
   z-index: 1;
   opacity: 0;
-  transition: opacity 650ms var(--ease-ui);
 }
 
 .g5c-arena-bg.is-incoming.is-visible {
@@ -930,6 +929,14 @@
   .g5c-arena-stage25d,
   .g5c-arena-intro {
     --arena-pos-y: 54%;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .g5c-arena-stage25d,
+  .g5c-arena-intro {
+    top: -10dvh;
+    bottom: calc(112px + env(safe-area-inset-bottom));
+    height: auto;
   }
 }
 .g5c-arena-stage25d[data-arena="cycle"][data-hour="3"] { --imperial-light: brightness(1.07) saturate(.9); }
