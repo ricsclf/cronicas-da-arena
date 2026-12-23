@@ -938,6 +938,22 @@ export function createArenaAmbientController(): ArenaAmbientController {
     solariaLeaf = img;
   }
 
+  function parseObjectPosY(img: HTMLImageElement | null): number {
+    if (!img || typeof getComputedStyle !== "function") return 0.5;
+    const raw = getComputedStyle(img).objectPosition || "";
+    const parts = raw.trim().split(/\s+/);
+    const yToken = parts[1] ?? parts[0] ?? "";
+    if (!yToken) return 0.5;
+    if (yToken === "top") return 0;
+    if (yToken === "center") return 0.5;
+    if (yToken === "bottom") return 1;
+    if (yToken.endsWith("%")) {
+      const val = parseFloat(yToken);
+      return Number.isFinite(val) ? val / 100 : 0.5;
+    }
+    return 0.5;
+  }
+
   function computeProjection(place: ArenaPlaceId, img: HTMLImageElement | null) {
     const dim = ARENA_LOGICAL_SIZE[place];
     const natW = img && img.complete && img.naturalWidth > 0 ? img.naturalWidth : dim.w;
@@ -945,8 +961,10 @@ export function createArenaAmbientController(): ArenaAmbientController {
     const renderedH = Math.max(viewH, viewW * (natH / natW));
     const scale = renderedH / dim.h;
     const offsetX = (viewW - dim.w * scale) / 2;
+    const posY = parseObjectPosY(img);
+    const offsetY = (viewH - renderedH) * posY;
     const isLandscape = natW > natH;
-    return { dim, scale, offsetX, isLandscape };
+    return { dim, scale, offsetX, offsetY, isLandscape };
   }
 
   function resize() {
@@ -994,12 +1012,12 @@ export function createArenaAmbientController(): ArenaAmbientController {
 
     const isLow = state.quality === "reduced";
     const imgs = getImagesRef ? getImagesRef() : { base: null, incoming: null };
-    const { dim, scale, offsetX, isLandscape } = computeProjection(state.place, imgs.base);
+    const { dim, scale, offsetX, offsetY, isLandscape } = computeProjection(state.place, imgs.base);
     const ratio = ambientCanvas.width / Math.max(1, viewW);
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
-    ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, 0);
+    ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
 
     if (state.place === "cycle") {
       if (clothCanvas) clothCanvas.style.display = "none";
@@ -1016,7 +1034,7 @@ export function createArenaAmbientController(): ArenaAmbientController {
       if (clothCanvas && clothGl && isLandscape) {
         clothCanvas.style.display = "block";
         clothCanvas.style.left = `${offsetX}px`;
-        clothCanvas.style.top = "0px";
+        clothCanvas.style.top = `${offsetY}px`;
         clothCanvas.style.width = `${dim.w * scale}px`;
         clothCanvas.style.height = `${dim.h * scale}px`;
         clothGl.setPlace(state.place);

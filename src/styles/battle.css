@@ -232,6 +232,7 @@
 }
 
 .g5c-arena-stage25d {
+  --arena-pos-y: 50%;
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -485,6 +486,7 @@
 }
 
 .g5c-arena-intro {
+  --arena-pos-y: 50%;
   position: absolute;
   inset: 0;
   z-index: 30;
@@ -510,7 +512,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: 50% var(--arena-pos-y, 50%);
   display: block;
 }
 
@@ -923,7 +925,13 @@
 
 /* Arena imperial A3 */
 .imperial-dial { width: clamp(36px, 6vh, 64px); flex: none; }
-.g5c-arena-stage25d .g5c-arena-bg { object-fit: cover; object-position: center top; filter: var(--imperial-light, none); }
+.g5c-arena-stage25d .g5c-arena-bg { object-fit: cover; object-position: 50% var(--arena-pos-y, 50%); filter: var(--imperial-light, none); }
+@media (min-aspect-ratio: 2/1) {
+  .g5c-arena-stage25d,
+  .g5c-arena-intro {
+    --arena-pos-y: 54%;
+  }
+}
 .g5c-arena-stage25d[data-arena="cycle"][data-hour="3"] { --imperial-light: brightness(1.07) saturate(.9); }
 .g5c-arena-stage25d[data-arena="cycle"][data-hour="6"] { --imperial-light: brightness(.91) sepia(.18); }
 .g5c-arena-stage25d[data-arena="cycle"][data-hour="12"] { --imperial-light: brightness(1.08); }
