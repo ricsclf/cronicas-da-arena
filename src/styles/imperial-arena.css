@@ -2,7 +2,7 @@
 .g5c-battle-top,.g5c-battle-dock{background:none;border:none;padding:1vh 1vw;gap:1vw}
 .g5c-battle-dock{grid-template-columns:26% minmax(0,1fr) 23%;align-items:end}
 .g5c-battle-arena{min-height:0;overflow:visible;padding:0 2vw;gap:0;justify-content:space-evenly}
-.g5c-battle-banner{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);max-width:94%;width:max-content}
+.g5c-battle-banner{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);max-width:min(94%,860px);width:max-content;border-radius:18px;padding:10px 18px}
 .g5c-lane-wrap{padding-bottom:0;align-items:center;gap:1vw;flex:0 0 44%}
 .g5c-lane{gap:clamp(10px,5.8vw,11vh);max-width:100%}
 .g5c-lane-wrap:first-of-type .g5c-lane{transform:scale(.93)}
@@ -28,7 +28,11 @@
 .g5c-unit{width:min(21vw,15dvh)}
 .g5c-unit-art{height:min(17vw,12dvh)}
 .g5c-unit-stats{font-size:11px}
-.g5c-battle-banner{font-size:11px;padding:4px 8px}
+.g5c-battle-banner{width:min(94vw,520px);max-width:94vw;border-radius:14px;font-size:12px;line-height:1.38;padding:10px 14px;gap:10px}
+}
+@media(max-width:520px){
+.g5c-battle-banner{flex-wrap:wrap;justify-content:flex-end}
+.g5c-battle-banner > span{flex:1 1 200px;text-align:left}
 }
 .g5c-hand-strip{max-width:100%;padding:24px 16px 8px;scrollbar-width:thin}
 .g5c-hand-card + .g5c-hand-card{margin-left:-.6vw}
@@ -195,13 +199,18 @@
 .crest-banner[data-faction]{color:transparent;text-shadow:none;clip-path:none;background:var(--flag) center/100% 100% no-repeat;left:-39%;width:46%;height:103%;filter:drop-shadow(0 2px 2px #0009)}
 .crest-banner:before,.g5c-battle-shell .g5c-unit-stats:after{display:none}
 .g5c-battle-shell .g5c-unit[data-board-side]::before{width:124%;height:21%;bottom:-12%;left:-12%;background:transparent url('/assets/imperial/pedestal.webp') center/100% 100% no-repeat;box-shadow:none;border:0;border-radius:0;filter:drop-shadow(0 3px 3px #000c)}
-.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn{background:transparent url('/assets/imperial/turno.webp') center/100% 100% no-repeat;box-shadow:none;border:0;border-radius:0;filter:drop-shadow(0 3px 5px #000b);padding:8px 13%;min-height:clamp(58px,8dvh,86px);font-size:clamp(10.5px,.86vw,14px);line-height:1.16;letter-spacing:.04em;gap:6px;text-align:center;overflow:hidden}
-.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn span{display:inline-block;max-width:100%;overflow-wrap:break-word}
+.g5c-deck-meta{font-size:0.78rem;color:rgba(230,215,180,0.85);white-space:nowrap;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,0.85)}
+.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn{background:transparent url('/assets/imperial/turno.webp') center/100% 100% no-repeat;box-shadow:none;border:0;border-radius:0;filter:drop-shadow(0 3px 5px #000b);padding:8px 13%;min-height:clamp(58px,8dvh,86px);font-size:clamp(10.5px,.86vw,14px);line-height:1.12;letter-spacing:.04em;gap:6px;text-align:center;overflow:hidden}
+.g5c-battle-shell .g5c-dock-turn .g5c-turn-label{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;max-width:100%}
+.g5c-battle-shell .g5c-dock-turn .g5c-turn-label strong{font-weight:700;white-space:nowrap}
+.g5c-battle-shell .g5c-dock-turn .g5c-turn-sub{font-size:.76em;font-weight:600;opacity:.92;letter-spacing:.05em;white-space:nowrap}
 .g5c-battle-shell .g5c-dock-turn .g5c-turn-btn img{width:18px;height:18px;flex:0 0 auto}
 .g5c-battle-shell .g5c-turn-btn:disabled{opacity:.66}
 .g5c-battle-shell .g5c-turn-btn:enabled:hover{filter:brightness(1.2) drop-shadow(0 0 6px #feb44b88)}
 @media(max-width:1024px){
-.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn{width:100%;min-height:49px;font-size:11px;line-height:1.08;gap:4px;padding:6px 10%}
+.g5c-dock-turn{min-width:136px;max-width:168px}
+.g5c-deck-meta{font-size:0.68rem}
+.g5c-battle-shell .g5c-dock-turn .g5c-turn-btn{width:100%;min-height:52px;font-size:10.5px;line-height:1.1;gap:5px;padding:8px 16px}
 .g5c-turn-btn img{width:14px}
 .g5c-battle-shell .g5c-hand-card{overflow:hidden}
 .g5c-battle-shell .g5c-hand-card-art{flex:1 1 42%;min-height:42px}
