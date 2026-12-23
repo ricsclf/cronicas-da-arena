@@ -414,8 +414,8 @@ export interface ArenaAmbientState {
   quality: VisualQuality;
   baseSrc: string;
   incomingSrc: string | null;
-  transitionStartedAt: number;
-  transitionDurationMs: number;
+  transitionStartedAt?: number;
+  transitionDurationMs?: number;
 }
 
 export interface ArenaAmbientController {
@@ -425,6 +425,7 @@ export interface ArenaAmbientController {
     getImages: () => { base: HTMLImageElement | null; incoming: HTMLImageElement | null },
   ): void;
   update(state: ArenaAmbientState): void;
+  setTimeBlend(hourA: number, hourB: number, k: number): void;
   destroy(): void;
 }
 
@@ -913,6 +914,9 @@ export function createArenaAmbientController(): ArenaAmbientController {
   let lastNow = 0;
   let viewW = 1;
   let viewH = 1;
+  let blendHourA = 12;
+  let blendHourB = 12;
+  let blendK = 0;
   let state: ArenaAmbientState = {
     place: "cycle",
     hour: 12,
@@ -938,6 +942,22 @@ export function createArenaAmbientController(): ArenaAmbientController {
     solariaLeaf = img;
   }
 
+  function parseObjectPosY(img: HTMLImageElement | null): number {
+    if (!img || typeof getComputedStyle !== "function") return 0.5;
+    const raw = getComputedStyle(img).objectPosition || "";
+    const parts = raw.trim().split(/\s+/);
+    const yToken = parts[1] ?? parts[0] ?? "";
+    if (!yToken) return 0.5;
+    if (yToken === "top") return 0;
+    if (yToken === "center") return 0.5;
+    if (yToken === "bottom") return 1;
+    if (yToken.endsWith("%")) {
+      const val = parseFloat(yToken);
+      return Number.isFinite(val) ? val / 100 : 0.5;
+    }
+    return 0.5;
+  }
+
   function computeProjection(place: ArenaPlaceId, img: HTMLImageElement | null) {
     const dim = ARENA_LOGICAL_SIZE[place];
     const natW = img && img.complete && img.naturalWidth > 0 ? img.naturalWidth : dim.w;
@@ -945,8 +965,10 @@ export function createArenaAmbientController(): ArenaAmbientController {
     const renderedH = Math.max(viewH, viewW * (natH / natW));
     const scale = renderedH / dim.h;
     const offsetX = (viewW - dim.w * scale) / 2;
+    const posY = parseObjectPosY(img);
+    const offsetY = (viewH - renderedH) * posY;
     const isLandscape = natW > natH;
-    return { dim, scale, offsetX, isLandscape };
+    return { dim, scale, offsetX, offsetY, isLandscape };
   }
 
   function resize() {
@@ -994,44 +1016,43 @@ export function createArenaAmbientController(): ArenaAmbientController {
 
     const isLow = state.quality === "reduced";
     const imgs = getImagesRef ? getImagesRef() : { base: null, incoming: null };
-    const { dim, scale, offsetX, isLandscape } = computeProjection(state.place, imgs.base);
+    const { dim, scale, offsetX, offsetY, isLandscape } = computeProjection(state.place, imgs.base);
     const ratio = ambientCanvas.width / Math.max(1, viewW);
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
-    ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, 0);
+    ctx.setTransform(scale * ratio, 0, 0, scale * ratio, offsetX * ratio, offsetY * ratio);
 
     if (state.place === "cycle") {
       if (clothCanvas) clothCanvas.style.display = "none";
       if (!imperialCloth) imperialCloth = createImperialClothBanner();
-      const dark = state.hour >= 18 || state.hour < 6 ? 1 : 0;
+      const darkA = blendHourA >= 18 || blendHourA < 6 ? 1 : 0;
+      const darkB = blendHourB >= 18 || blendHourB < 6 ? 1 : 0;
+      const dark = darkA * (1 - blendK) + darkB * blendK;
       const gust = Math.pow(0.5 + 0.5 * sin(t * 1.03 + 0.7 * sin(t * 0.49)), 4);
       wind += dt * (5 + 52 * gust);
       drawCycle2D(ctx, t, wind, dark, imperialCloth, imperialLeaves);
     } else {
       const curve = NIGHT_CURVES[state.place];
-      const night = curve[state.hour] ?? 0;
+      const nightA = curve[blendHourA] ?? 0;
+      const nightB = curve[blendHourB] ?? nightA;
+      const night = nightA * (1 - blendK) + nightB * blendK;
 
       // Cloth WebGL layer (landscape only — portrait crops exclude the side banners)
       if (clothCanvas && clothGl && isLandscape) {
         clothCanvas.style.display = "block";
         clothCanvas.style.left = `${offsetX}px`;
-        clothCanvas.style.top = "0px";
+        clothCanvas.style.top = `${offsetY}px`;
         clothCanvas.style.width = `${dim.w * scale}px`;
         clothCanvas.style.height = `${dim.h * scale}px`;
         clothGl.setPlace(state.place);
-        const rawProgress =
-          state.incomingSrc && state.transitionDurationMs > 0
-            ? Math.max(0, Math.min(1, (now - state.transitionStartedAt) / state.transitionDurationMs))
-            : 0;
-        const k = rawProgress * rawProgress * (3 - 2 * rawProgress);
         clothGl.render(
           t,
           imgs.base,
           state.baseSrc,
           imgs.incoming,
           state.incomingSrc ?? state.baseSrc,
-          k,
+          state.incomingSrc ? blendK : 0,
         );
       } else if (clothCanvas) {
         clothGl?.clear();
@@ -1081,6 +1102,11 @@ export function createArenaAmbientController(): ArenaAmbientController {
       const prevPlace = state.place;
       const prevQuality = state.quality;
       state = nextState;
+      if (!nextState.incomingSrc) {
+        blendHourA = nextState.hour;
+        blendHourB = nextState.hour;
+        blendK = 0;
+      }
       if (state.place === "humanos") ensureSolariaLeaf();
       if (prevPlace !== state.place && clothGl && state.place !== "cycle") {
         clothGl.setPlace(state.place);
@@ -1089,6 +1115,11 @@ export function createArenaAmbientController(): ArenaAmbientController {
       if (prevPlace !== state.place || prevQuality !== state.quality) {
         syncLoop();
       }
+    },
+    setTimeBlend(hourA, hourB, k) {
+      blendHourA = hourA;
+      blendHourB = hourB;
+      blendK = Math.max(0, Math.min(1, k));
     },
     destroy() {
       stopLoop();
