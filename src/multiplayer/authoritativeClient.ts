@@ -1,4 +1,4 @@
-import type { TurnPhase } from "@engine/types";
+import type { OpeningPhase, TurnPhase } from "@engine/types";
 import type { FactionId } from "@factions/types";
 import type { PvpRole } from "@multiplayer/pvp";
 import type {
@@ -28,6 +28,7 @@ export interface MergedMatchView {
   hour: number;
   turnCount: number;
   turnPhase: TurnPhase;
+  openingPhase: OpeningPhase;
   over: boolean;
   winnerUid: string | null;
   rematch: { host: boolean; guest: boolean };
@@ -82,6 +83,7 @@ function normalizePublicPlayer(raw: unknown): PublicPlayerView | null {
     graveyardCount: typeof p.graveyardCount === "number" ? p.graveyardCount : 0,
     heroPowerUsed: Boolean(p.heroPowerUsed),
     cardsRescued: typeof p.cardsRescued === "number" ? p.cardsRescued : 0,
+    mulliganDone: Boolean(p.mulliganDone),
   };
 }
 
@@ -102,6 +104,7 @@ export function normalizePublicView(raw: unknown): AuthoritativePublicView | nul
     hour: typeof pub.hour === "number" ? pub.hour : 6,
     turnCount: typeof pub.turnCount === "number" ? pub.turnCount : 1,
     turnPhase: pub.turnPhase === "attacks" ? "attacks" : "main",
+    openingPhase: pub.openingPhase === "mulligan" ? "mulligan" : "playing",
     over: Boolean(pub.over),
     winnerUid: pub.winnerUid ?? null,
     rematch: {
@@ -167,6 +170,7 @@ export function mergePublicAndPrivateView(
     hour: pub.hour,
     turnCount: pub.turnCount,
     turnPhase: pub.turnPhase,
+    openingPhase: pub.openingPhase ?? "playing",
     over: pub.over,
     winnerUid: pub.winnerUid,
     rematch: pub.rematch,

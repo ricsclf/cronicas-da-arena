@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { activateStructure, createGame, playCard, summonStructure, useHeroPower } from "@engine/index";
+import { createStartedGame as createGame } from "./opening-helper";
+import { activateStructure, playCard, summonStructure, useHeroPower } from "@engine/index";
 import { CARDS_BY_ID } from "../../src/factions/index";
 
 // Ricardo, 2026-12-20 tarde (planilha "card game" é o oficial):

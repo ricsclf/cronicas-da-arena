@@ -102,6 +102,7 @@ export function createPlayer(
     sunPaidOpening: false,
     eclipseNext: false,
     isSecond: false,
+    mulliganDone: false,
     pvpRole: null,
     endsRound: false,
     isRemote: false,
@@ -165,14 +166,10 @@ export function drawCard(
 export function drawOpeningCard(state: GameState, p: PlayerState, rng: Rng = Math.random): CardDef | null {
   if ((p.cardsRescued || 0) >= MAX_CARDS_RESCUED) return applyFatigue(state, p);
   if (p.deck.length === 0) p.deck = reshuffleDeck(p, rng);
-  const cheapIdx: number[] = [];
-  for (let i = 0; i < p.deck.length; i++) {
-    if (p.deck[i].cost <= 3) cheapIdx.push(i);
-  }
-  const pickIdx =
-    cheapIdx.length > 0
-      ? cheapIdx[Math.floor(rng() * cheapIdx.length)]
-      : Math.floor(rng() * p.deck.length);
+  // Abertura estilo Hearthstone (Ricardo, 2026-12-23): carta inicial é
+  // totalmente aleatória, sem priorizar custo baixo. O mulligan é a
+  // única correção da mão inicial.
+  const pickIdx = Math.floor(rng() * p.deck.length);
   const c = p.deck.splice(pickIdx, 1)[0] ?? null;
   if (!c) return null;
   p.cardsRescued = (p.cardsRescued || 0) + 1;
@@ -196,10 +193,10 @@ export function elixirGainForTurn(turnIndex: number): number {
   return Math.min(Math.max(turnIndex, 1), 9);
 }
 
-export function turnBaseElixir(p: PlayerState | null | undefined, turnIndex: number): number {
-  let base = elixirGainForTurn(turnIndex);
-  if (p && p.isSecond && turnIndex <= 1) base += 1;
-  return base;
+export function turnBaseElixir(_p: PlayerState | null | undefined, turnIndex: number): number {
+  // Sem bônus automático do segundo jogador: a compensação dele é a
+  // carta extra + Moeda guardável (Ricardo, 2026-12-23).
+  return elixirGainForTurn(turnIndex);
 }
 
 export function grantTurnElixir(state: GameState, p: PlayerState, opening: boolean): void {

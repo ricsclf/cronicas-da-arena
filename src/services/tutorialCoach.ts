@@ -48,7 +48,7 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
       if (input.attackPhase)
         return { message: "Agora ataque com seus capangas: selecione quem ataca e depois o alvo. Vença zerando a Vida do herói inimigo." };
       if (pt <= 1 && mine === 0)
-        return { message: "Agora você joga com os Humanos. A especialidade deles é o grito de guerra: um efeito que acontece na hora que o capanga entra em campo. Você começa com 3 de elixir: jogue a carta marcada, ela custa 2.", highlightCardId: "h1" };
+        return { message: "Agora você joga com os Humanos. A especialidade deles é o grito de guerra: um efeito que acontece na hora que o capanga entra em campo. Você começa com 3 de elixir: jogue a carta marcada, ela custa 1.", highlightCardId: "h1" };
       if (pt <= 1)
         return { message: "Muito bem! Agora aperte Encerrar turno, circulado, para o adversário jogar.", highlightTarget: "endTurn" };
       if (pt === 2 && has("h5") && !boardIds.includes("h5"))
@@ -155,7 +155,7 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
       if (pt <= 1 && mine === 0)
         return {
           message:
-            "Olá! Nesse tutorial vou te ensinar o básico do jogo: jogar as cartas, como elas interagem e a contagem de elixir. Aqui é onde fica seu elixir, circulado agora: você pode jogar as cartas de acordo com o elixir que tem, e ele aumenta a cada turno. De dia os Elfos ganham +1 de elixir extra, então você começa com 2: jogue a carta marcada, pois ela custa 2 de elixir.",
+            "Olá! Nesse tutorial vou te ensinar o básico do jogo: jogar as cartas, como elas interagem e a contagem de elixir. Aqui é onde fica seu elixir, circulado agora: você pode jogar as cartas de acordo com o elixir que tem, e ele aumenta a cada turno. De dia os Elfos ganham +1 de elixir extra, então você começa com 2: jogue a carta marcada, pois ela custa 1 de elixir.",
           highlightCardId: "e1",
           highlightTarget: "elixir",
         };

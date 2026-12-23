@@ -1,15 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { createStartedGame as createGame } from "./opening-helper";
 import { CARDS_BY_ID } from "@factions/index";
 import { editorialService } from "@editorial/service";
-import {
-  createGame,
-  endTurn,
-  playCard,
-  resolveAttackPhase,
-  runAiTurn,
-  startAttackPhase,
-  startTurn,
-} from "@engine/index";
+import { endTurn, playCard, resolveAttackPhase, runAiTurn, startAttackPhase, startTurn } from "@engine/index";
 import { createSeededRng } from "./legacy-harness";
 
 const RACES = ["human", "elf", "vampire", "werewolf", "dwarf"] as const;

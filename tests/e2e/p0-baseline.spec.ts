@@ -196,7 +196,12 @@ test.describe("Nova Arquitetura v2 (React Nativa sem Iframe + P1.2 Audio + P1.3 
       await expect(page.locator('[data-screen="match"]')).toBeVisible();
       await expect(page.locator("[data-arena-vfx]")).toBeAttached();
       await expect(page.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00");
-      await expect(page.locator('[data-hand-card]')).toHaveCount(5);
+      await expect(page.locator('[data-testid="mulligan-modal"]')).toBeVisible();
+      await expect(page.locator('[data-testid^="mulligan-card-"]')).toHaveCount(3);
+      await expect(page.locator('[data-testid="enemy-hand-backs"]')).toContainText("5");
+      await page.locator('[data-testid="mulligan-confirm"]').click();
+      await expect(page.locator('[data-testid="mulligan-modal"]')).toBeHidden();
+      await expect(page.locator('[data-hand-card]')).toHaveCount(4);
       await checkVisibleImagesLoaded();
       await checkNoOverflow();
 

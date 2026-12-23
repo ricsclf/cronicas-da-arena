@@ -1,4 +1,5 @@
 import {
+  applyMulligan,
   canAfford,
   createGame,
   drainEvents,
@@ -44,7 +45,7 @@ import type { ActiveMatchInfo } from "@services/navigation";
 import { progressionService, type ProgressionService } from "@services/progression";
 import { toastService } from "@services/toast";
 
-export type BattlePhase = "idle" | "player" | "ai-thinking" | "remote-waiting" | "over";
+export type BattlePhase = "idle" | "mulligan" | "player" | "ai-thinking" | "remote-waiting" | "over";
 
 export interface UnitAnimationItem {
   id: number;
@@ -127,6 +128,8 @@ export interface BattleSnapshot {
   matchInfo: ActiveMatchInfo | null;
   state: GameState | null;
   phase: BattlePhase;
+  /** Mulligan já confirmado localmente, aguardando o oponente. */
+  mulliganWaiting: boolean;
   /** Fase do turno do jogador: principal ou ataques. */
   turnPhase: TurnPhase;
   paused: boolean;
@@ -210,6 +213,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   // Snapshots do oponente que chegaram enquanto eu ainda animava a
   // jogada anterior: entram na fila e reproduzem em ordem, sem pular.
   let remoteWireQueue: PvpWireState[] = [];
+  let pendingMulliganIndices: number[] | null = null;
+  let mulliganSubmitted = false;
   let onPlaybackIdle: (() => void) | null = null;
   let replayingRemote = false;
   let lastOpponentOpts: {
@@ -256,6 +261,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       matchInfo,
       state: displayState ?? state,
       phase,
+      mulliganWaiting:
+        phase === "mulligan" && Boolean(mulliganSubmitted || state?.player.mulliganDone),
       turnPhase: state?.turnPhase === "attacks" ? "attacks" : "main",
       paused,
       pvpRole,
@@ -984,6 +991,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       sunPaidOpening: false,
       eclipseNext: false,
       isSecond: view.myRole === "guest",
+      mulliganDone: Boolean(view.me.mulliganDone),
       pvpRole: view.myRole,
       endsRound: view.myRole === "guest",
       isRemote: false,
@@ -1028,6 +1036,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       sunPaidOpening: false,
       eclipseNext: false,
       isSecond: oppRole === "guest",
+      mulliganDone: Boolean(view.opponent.mulliganDone),
       pvpRole: oppRole,
       endsRound: oppRole === "guest",
       isRemote: true,
@@ -1051,6 +1060,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       turnStamp: view.turnCount,
       activeSide: view.isMyTurn ? "player" : "ai",
       turnPhase: view.turnPhase,
+      openingPhase: view.openingPhase ?? "playing",
       difficulty: "medio",
       tutorial: false,
       pvp: true,
@@ -1089,6 +1099,12 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       recordedResult = false;
       result = null;
       rewardsSummary = [];
+      pendingMulliganIndices = null;
+      mulliganSubmitted = false;
+    }
+    if (view.openingPhase !== "mulligan" || view.me.mulliganDone) {
+      mulliganSubmitted = Boolean(view.me.mulliganDone && view.openingPhase === "mulligan");
+      if (view.openingPhase !== "mulligan") pendingMulliganIndices = null;
     }
 
     const prevEnemyUids = new Set((state?.ai.board ?? []).map((m) => m.uid));
@@ -1170,7 +1186,12 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
     } else {
       result = null;
       rewardsSummary = [];
-      phase = view.isMyTurn ? "player" : "remote-waiting";
+      phase =
+        view.openingPhase === "mulligan"
+          ? "mulligan"
+          : view.isMyTurn
+            ? "player"
+            : "remote-waiting";
     }
 
     emit();
@@ -1271,6 +1292,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       animating = false;
       pendingPvpSteps = [];
       remoteWireQueue = [];
+      pendingMulliganIndices = null;
+      mulliganSubmitted = false;
       pendingGameOver = null;
       result = null;
       rewardsSummary = [];
@@ -1305,8 +1328,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
 
       phase = state.over
         ? "over"
-        : state.pvp && pvpRole === "guest"
-          ? "remote-waiting"
+        : state.openingPhase === "mulligan"
+          ? "mulligan"
           : "player";
 
       audio.setContext("combat");
@@ -1341,6 +1364,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         stats = { minionsPlayed: 0, spellsPlayed: 0, powersUsed: 0, heroDamageDealt: 0 };
         remoteWireQueue = [];
         pendingPvpSteps = [];
+        pendingMulliganIndices = null;
+        mulliganSubmitted = false;
       }
 
       const prevState = state ? cloneForDisplay(state) : null;
@@ -1356,6 +1381,36 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       combatLog = adopted.combatLog.map((line) => editorialService.translateCombatText(line));
       selectedAttackerUid = null;
       heroPowerTargeting = false;
+
+      // Mulligan PvP sem colisão de snapshots: os dois escolhem ao mesmo
+      // tempo na tela, mas a confirmação do guest só é aplicada/publicada
+      // depois da do host. Assim um snapshot não apaga o outro e a
+      // reconexão não duplica cartas nem Moeda.
+      let appliedPendingMulligan = false;
+      if (
+        state.openingPhase === "mulligan" &&
+        pvpRole === "guest" &&
+        pendingMulliganIndices !== null &&
+        state.ai.mulliganDone &&
+        !state.player.mulliganDone
+      ) {
+        appliedPendingMulligan = applyMulligan(
+          state,
+          "player",
+          pendingMulliganIndices,
+          rng,
+        );
+        if (appliedPendingMulligan) {
+          pendingMulliganIndices = null;
+          mulliganSubmitted = true;
+          processEvents(drainEvents(state));
+          publishPvpSnapshot(null, { kind: "mulligan", detail: "guest" });
+        }
+      }
+      if (state.openingPhase !== "mulligan") {
+        pendingMulliganIndices = null;
+        mulliganSubmitted = false;
+      }
 
       audio.setContext("combat");
       audio.setAmbience(hourToAmbiencePeriod(state.hour), state.player.race);
@@ -1417,7 +1472,20 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       // snapshot de confirmação, e reproduzido aqui depois dos passos
       // dele, sem travar a confirmação.
       let ownStartSteps: PlaybackStep[] = [];
-      if (adopted.shouldStartMyTurn && !state.over) {
+      if (state.over && !remoteSteps.length) {
+        const res: GameResult =
+          state.player.hp <= 0 && state.ai.hp <= 0
+            ? "draw"
+            : state.ai.hp <= 0
+              ? "win"
+              : "lose";
+        finalizeGameOver(res);
+      } else if (appliedPendingMulligan) {
+        phase = state.over ? "over" : "remote-waiting";
+      } else if (state.openingPhase === "mulligan") {
+        phase = "mulligan";
+        mulliganSubmitted = Boolean(state.player.mulliganDone || pendingMulliganIndices !== null);
+      } else if (adopted.shouldStartMyTurn && !state.over) {
         const recorded = recordSteps(() =>
           startTurn(state!, "player", { rng, autoPickTargets: false }),
         );
@@ -1427,14 +1495,6 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         phase = state.over ? "over" : "player";
         // Envia confirmação com awaitingStart = null para impedir compra dupla em reconexão
         publishPvpSnapshot(null, { kind: "confirmTurn", detail: pvpRole });
-      } else if (state.over && !remoteSteps.length) {
-        const res: GameResult =
-          state.player.hp <= 0 && state.ai.hp <= 0
-            ? "draw"
-            : state.ai.hp <= 0
-              ? "win"
-              : "lose";
-        finalizeGameOver(res);
       } else {
         phase = state.activeSide === "player" ? "player" : "remote-waiting";
         if (state.over) phase = "over";
@@ -1458,6 +1518,60 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           const nextWire = remoteWireQueue.shift();
           if (nextWire) this.adoptRemoteSnapshot(nextWire);
         }, { remote: remoteSteps.length > 0 });
+      }
+      emit();
+      return true;
+    },
+
+    confirmMulligan(replaceIndices: number[]): boolean {
+      if (!state || state.over || phase !== "mulligan" || animating) return false;
+      if (state.openingPhase !== "mulligan" || state.player.mulliganDone || mulliganSubmitted) {
+        return false;
+      }
+      const indices = [...new Set(replaceIndices)].filter(
+        (index) => Number.isInteger(index) && index >= 0 && index < state!.player.hand.length,
+      );
+
+      if (sendIntentCb) {
+        mulliganSubmitted = true;
+        emit();
+        const sent = dispatchAuthoritativeIntent({ type: "mulligan", replaceIndices: indices });
+        if (!sent) {
+          mulliganSubmitted = false;
+          emit();
+        }
+        return sent;
+      }
+
+      if (state.pvp && pvpRole === "guest" && !state.ai.mulliganDone) {
+        // Escolha simultânea, publicação sequencial: guarda a seleção e
+        // aplica quando o snapshot do host chegar.
+        pendingMulliganIndices = indices;
+        mulliganSubmitted = true;
+        audio.playCue("click");
+        emit();
+        return true;
+      }
+
+      const ok = applyMulligan(state, "player", indices, rng);
+      if (!ok) return false;
+      mulliganSubmitted = true;
+      processEvents(drainEvents(state));
+      audio.playCue("click");
+
+      if (state.pvp && pvpRole === "host") {
+        phase = state.openingPhase === "mulligan" ? "mulligan" : "player";
+        publishPvpSnapshot(null, { kind: "mulligan", detail: "host" });
+      } else if (state.pvp && pvpRole === "guest") {
+        phase = state.over ? "over" : "remote-waiting";
+        publishPvpSnapshot(null, { kind: "mulligan", detail: "guest" });
+      } else {
+        phase = state.over
+          ? "over"
+          : state.openingPhase === "mulligan"
+            ? "mulligan"
+            : "player";
+        mulliganSubmitted = state.openingPhase === "mulligan";
       }
       emit();
       return true;
@@ -1833,6 +1947,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       result = null;
       rewardsSummary = [];
       recordedResult = false;
+      pendingMulliganIndices = null;
+      mulliganSubmitted = false;
+      pendingPvpSteps = [];
+      remoteWireQueue = [];
       stats = { minionsPlayed: 0, spellsPlayed: 0, powersUsed: 0, heroDamageDealt: 0 };
 
       const deckIds = progression.getDeckIds(matchInfo.faction);
@@ -1849,7 +1967,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         rng,
       });
 
-      phase = state.over ? "over" : "player";
+      phase = state.over ? "over" : state.openingPhase === "mulligan" ? "mulligan" : "player";
       audio.setContext("combat");
       audio.setAmbience(hourToAmbiencePeriod(state.hour), state.player.race);
       processEvents(drainEvents(state));
@@ -1892,6 +2010,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       animating = false;
       pendingPvpSteps = [];
       remoteWireQueue = [];
+      pendingMulliganIndices = null;
+      mulliganSubmitted = false;
       pendingGameOver = null;
       result = null;
       rewardsSummary = [];

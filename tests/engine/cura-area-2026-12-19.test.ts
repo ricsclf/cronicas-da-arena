@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createGame, playCard } from "@engine/index";
+import { createStartedGame as createGame } from "./opening-helper";
+import { playCard } from "@engine/index";
 import { CARDS_BY_ID, CARDS_BY_FACTION } from "../../src/factions/index";
 
 const EXPECTED: Record<string, number> = { hs10: 7, es10: 8, ws10: 8, vs10: 5, ds10: 8 };

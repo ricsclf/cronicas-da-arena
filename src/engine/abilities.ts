@@ -29,6 +29,7 @@ import {
   sweepDeaths,
 } from "./damage";
 import { drawCard } from "./deck";
+import { isOpeningMulligan } from "./opening";
 import { activateStructure, destroyStructure, restoreStructure, structureMasterpiece, summonStructure } from "./structures";
 import type { AbilityTargetRef, EngineOptions, GameEvent, GameState, MinionInstance, PendingTarget, PlayerState, Rng } from "./types";
 
@@ -1491,6 +1492,13 @@ export function resolveSpell(
   state._spellDmg = true;
   const rng = opts.rng ?? Math.random;
   switch (card.spell) {
+    case "coin": {
+      // Moeda: feitiço especial sem alvo. Só +1 de elixir neste turno;
+      // o elixir base do próximo turno volta à curva normal.
+      p.elixir += 1;
+      emitLog(state, `${capitalize(sideName(state, p))} jogou a Moeda: +1 de elixir neste turno.`);
+      break;
+    }
     case "swapGain": {
       // Modelo novo (Ricardo, 2026-12-19): cantrip custo 0 compra só 1 carta.
       p.elixir += 1;
@@ -2005,7 +2013,7 @@ function useHeroPowerInternal(
   powerTargetUid?: number,
   opts: EngineOptions = {}
 ): boolean {
-  if (state.over || p.heroPowerUsed) return false;
+  if (state.over || p.heroPowerUsed || isOpeningMulligan(state)) return false;
   // Fase de ataque: poder de herói travado (só ataques acontecem).
   if (state.turnPhase === "attacks") return false;
   state._spellDmg = false;

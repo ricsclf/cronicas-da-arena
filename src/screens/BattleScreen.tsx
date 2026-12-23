@@ -1,7 +1,7 @@
 import { Astrolabe } from "@components/Astrolabe";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
-import { canAfford, heroOf, isMidnightWindow, midnightNextTurnWarning, padHour, phaseName, targetActionEligible, type MinionInstance } from "@engine/index";
+import { canAfford, heroOf, isCoinCard, isMidnightWindow, midnightNextTurnWarning, padHour, phaseName, targetActionEligible, type MinionInstance } from "@engine/index";
 import type { CardDef } from "@factions/types";
 import { getArenaIntroForFaction, type ArenaIntroDef } from "@animations/arenaIntro";
 import { editorialService } from "@editorial/service";
@@ -203,6 +203,10 @@ export function BattleScreen() {
   // Carta da mão aberta em preview: clique NUNCA joga direto, só confirmação.
   const [handPreview, setHandPreview] = useState<{ index: number; cardId: string } | null>(null);
   const [heroPowerPreview, setHeroPowerPreview] = useState(false);
+  const [mulliganSelection, setMulliganSelection] = useState<{ key: string; indices: number[] }>({
+    key: "",
+    indices: [],
+  });
   // Tutorial (Ricardo, 2026-12-19): cada etapa exige apertar Avançar.
   const [tutorialAcked, setTutorialAcked] = useState<string | null>(null);
   const [tutorialFollowUp, setTutorialFollowUp] = useState(false);
@@ -287,7 +291,30 @@ export function BattleScreen() {
     !battle.heroPowerTargeting &&
     (state.ai.board.length === 0 || bypassActive);
 
-  const contextualPrompt = pt
+  const inMulligan = battle.phase === "mulligan" && state.openingPhase === "mulligan" && !state.tutorial;
+  const mulliganKey = inMulligan
+    ? `${battle.matchInfo?.mode ?? "match"}:${state.player.hand.map((card) => card.id).join(",")}:${state.ai.hand.length}`
+    : "";
+  const selectedMulliganIndices =
+    mulliganSelection.key === mulliganKey ? mulliganSelection.indices : [];
+  const toggleMulliganCard = (index: number) => {
+    if (battle.mulliganWaiting) return;
+    setMulliganSelection((current) => {
+      const indices = current.key === mulliganKey ? current.indices : [];
+      return {
+        key: mulliganKey,
+        indices: indices.includes(index)
+          ? indices.filter((item) => item !== index)
+          : [...indices, index].sort((a, b) => a - b),
+      };
+    });
+  };
+
+  const contextualPrompt = inMulligan
+    ? battle.mulliganWaiting
+      ? "Mulligan confirmado. Aguardando o oponente confirmar..."
+      : "Mulligan inicial: escolha as cartas que quer trocar e confirme."
+    : pt
     ? `${editorialService.translateCombatText(pt.label)}: ${editorialService.translateCombatText(pt.hint || "Clique em um capanga válido.")}`
     : battle.heroPowerTargeting
       ? `Alvo de ${playerHero.powerName}: clique no capanga desejado.`
@@ -321,8 +348,10 @@ export function BattleScreen() {
     ? null
     : state.over
       ? "A partida terminou."
-      : !isPlayerTurn
-        ? "Aguarde o seu turno para jogar esta carta."
+      : inMulligan
+        ? "Confirme o mulligan inicial antes de jogar."
+        : !isPlayerTurn
+          ? "Aguarde o seu turno para jogar esta carta."
         : inAttackPhase
           ? "Fase de ataque: cartas travadas até o próximo turno."
           : pt
@@ -753,7 +782,11 @@ export function BattleScreen() {
                 </>
               ) : (
                 <strong>
-                  {battle.phase === "remote-waiting" ? "Vez do Oponente" : "Vez da IA..."}
+                  {battle.phase === "mulligan"
+                    ? "Mulligan inicial"
+                    : battle.phase === "remote-waiting"
+                      ? "Vez do Oponente"
+                      : "Vez da IA..."}
                 </strong>
               )}
             </span>
@@ -767,6 +800,85 @@ export function BattleScreen() {
           <ArcaneCard key={battle.opponentReveal.key} card={battle.opponentReveal.card} variant="tile" showEffect />
         </div>
       )}
+
+      <Modal
+        open={inMulligan}
+        title="Mulligan inicial"
+        className="g5c-mulligan-modal"
+        ornate
+        sigil="✦"
+      >
+        <div data-testid="mulligan-modal">
+          <p className="g5c-mulligan-status">
+            {state.player.isSecond ? (
+              <>
+                <strong>O oponente começa.</strong> Você joga em segundo com 4 cartas +{" "}
+                <strong>Moeda</strong> extra.
+              </>
+            ) : (
+              <>
+                <strong>Você começa</strong> com 3 cartas. O oponente joga em segundo com 4 cartas +{" "}
+                <strong>Moeda</strong> extra.
+              </>
+            )}
+          </p>
+          <p className="g5c-modal-copy g5c-mulligan-copy">
+            Toque nas cartas que quer trocar. Você pode trocar qualquer quantidade uma única vez;
+            as substitutas vêm aleatoriamente do deck restante.
+            {state.player.isSecond ? " A Moeda fica na mão e não entra na troca." : ""}
+          </p>
+
+          <div className="g5c-mulligan-grid" aria-label="Cartas iniciais para mulligan">
+            {state.player.hand.map((card, index) => {
+              const presented = editorialService.getCardPresentation(card) ?? card;
+              const coin = isCoinCard(card);
+              const selected = selectedMulliganIndices.includes(index);
+              return (
+                <button
+                  key={`${card.id}-${index}`}
+                  type="button"
+                  className={`g5c-mulligan-card${selected ? " is-selected" : ""}${coin ? " is-coin" : ""}`}
+                  data-testid={`mulligan-card-${index}`}
+                  data-card-id={card.id}
+                  aria-pressed={coin ? undefined : selected}
+                  aria-label={
+                    coin
+                      ? "Moeda: fica na mão, ganhe +1 de elixir no turno em que jogar"
+                      : `${presented.name}: ${selected ? "marcada para trocar" : "manter"}`
+                  }
+                  disabled={coin || battle.mulliganWaiting}
+                  onClick={() => toggleMulliganCard(index)}
+                >
+                  <ArcaneCard card={presented} variant="tile" showEffect />
+                  <span className="g5c-mulligan-badge">
+                    {coin ? "Moeda · fica" : selected ? "Trocar" : "Manter"}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {battle.mulliganWaiting ? (
+            <p className="g5c-mulligan-waiting" role="status">
+              Mulligan confirmado. Aguardando o oponente confirmar...
+            </p>
+          ) : (
+            <div className="g5c-modal-actions">
+              <Button
+                variant="gold"
+                data-testid="mulligan-confirm"
+                onClick={() => battleController.confirmMulligan(selectedMulliganIndices)}
+              >
+                {selectedMulliganIndices.length === 0
+                  ? "Manter mão e começar"
+                  : `Confirmar troca de ${selectedMulliganIndices.length} ${
+                      selectedMulliganIndices.length === 1 ? "carta" : "cartas"
+                    }`}
+              </Button>
+            </div>
+          )}
+        </div>
+      </Modal>
 
       <CardInspectModal card={inspectedCard} onClose={() => setInspectedCard(null)} />
 

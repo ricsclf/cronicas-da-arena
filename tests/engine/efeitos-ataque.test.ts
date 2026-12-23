@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
+import { createStartedGame as createGame, confirmBattleOpening } from "./opening-helper";
 import { describe, expect, it } from "vitest";
-import { createGame, drainEvents, useHeroPower } from "@engine/index";
+import { drainEvents, useHeroPower } from "@engine/index";
 import { createAudioService, type StorageLike } from "../../src/services/audio";
 import { createBattleController } from "../../src/services/battle";
 import { createProgressionService } from "../../src/services/progression";
@@ -86,6 +87,7 @@ describe("Raios e efeitos de ataque (#61)", () => {
       { mode: "ai", faction: "elf", heroId: "sylvaris", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0 },
     );
+    confirmBattleOpening(battle);
     const st = battle.getSnapshot().state!;
     st.player.board.push(minion(7300, 4, 20) as never);
     st.ai.board.push(minion(7301, 3, 20, { canAttack: false }) as never);
@@ -126,6 +128,7 @@ describe("Raios e efeitos de ataque (#61)", () => {
       { mode: "ai", faction: "elf", heroId: "sylvaris", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0 },
     );
+    confirmBattleOpening(battle);
     const st = battle.getSnapshot().state!;
     st.player.board.push(minion(7400, 5, 20) as never);
     st.ai.board = [];
@@ -153,6 +156,7 @@ describe("Raios e efeitos de ataque (#61)", () => {
       { mode: "ai", faction: "elf", heroId: "kaelith", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0 },
     );
+    confirmBattleOpening(battle);
     const st = battle.getSnapshot().state!;
     st.player.elixir = 5;
     st.ai.board = [minion(7501, 1, 20, { canAttack: false }), minion(7502, 1, 20, { canAttack: false })] as never;
@@ -174,6 +178,7 @@ describe("Raios e efeitos de ataque (#61)", () => {
       { mode: "ai", faction: "elf", heroId: "sylvaris", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0 },
     );
+    confirmBattleOpening(battle);
     const st = battle.getSnapshot().state!;
     st.player.board = [];
     st.ai.board = [minion(7700, 4, 20, { canAttack: true }) as never];
@@ -203,6 +208,7 @@ describe("Raios e efeitos de ataque (#61)", () => {
       { mode: "ai", faction: "human", heroId: "aldric", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0 },
     );
+    confirmBattleOpening(human.battle);
     const hs = human.battle.getSnapshot().state!;
     hs.player.board.push(minion(7800, 4, 20, { race: "human", defId: "h1" }) as never);
     hs.ai.board.push(minion(7801, 1, 20, { canAttack: false }) as never);
@@ -219,6 +225,7 @@ describe("Raios e efeitos de ataque (#61)", () => {
       { mode: "ai", faction: "vampire", heroId: "dracula", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0 },
     );
+    confirmBattleOpening(vamp.battle);
     const vs = vamp.battle.getSnapshot().state!;
     vs.player.elixir = 9;
     vs.ai.board = [minion(7900, 1, 20, { canAttack: false }) as never];

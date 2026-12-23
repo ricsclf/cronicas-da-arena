@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { confirmBattleOpening } from "./opening-helper";
 import { createAudioService, type StorageLike } from "../../src/services/audio";
 import { createBattleController } from "../../src/services/battle";
 import { createProgressionService } from "../../src/services/progression";
@@ -49,10 +50,11 @@ describe("P2.1 BattleController", () => {
       { mode: "ai", faction: "elf", heroId: "sylvaris", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0.25 },
     );
+    confirmBattleOpening(battle);
 
     const snap0 = battle.getSnapshot();
     expect(snap0.phase).toBe("player");
-    expect(snap0.state?.player.hand).toHaveLength(5);
+    expect(snap0.state?.player.hand).toHaveLength(4); // 3 iniciais + compra do 1º turno
     expect(snap0.state?.hour).toBe(6);
 
     const playableIdx = snap0.state!.player.hand.findIndex(
@@ -79,6 +81,7 @@ describe("P2.1 BattleController", () => {
       { mode: "ai", faction: "werewolf", heroId: "fenris", difficulty: "medio" },
       { aiDelayMs: 0, rng: () => 0.3 },
     );
+    confirmBattleOpening(battle);
 
     // Fenris: Apressar a Lua custa 1 elixir e avança +3h (06h -> 09h)
     expect(battle.triggerHeroPower()).toBe(true);
@@ -114,6 +117,7 @@ describe("P2.1 BattleController", () => {
       { mode: "ai", faction: "elf", heroId: "sylvaris", difficulty: "medio" },
       { aiDelayMs: 0, rng: () => 0.42 },
     );
+    confirmBattleOpening(battle);
 
     // Várias rodadas só passando o turno: a IA precisa encher o campo.
     for (let round = 0; round < 10; round++) {
@@ -141,6 +145,7 @@ describe("P2.1 BattleController", () => {
         { mode: "ai", faction: "dwarf", heroId: "thorgar", difficulty: "facil" },
         { aiDelayMs: 400, rng: () => 0.5 },
       );
+      confirmBattleOpening(battle);
 
       battle.passTurn(); // sem prontos: passa direto -> IA pensando
       expect(battle.getSnapshot().phase).toBe("ai-thinking");
@@ -243,6 +248,7 @@ describe("P2.1 BattleController", () => {
       { mode: "ai", faction: "elf", heroId: "sylvaris", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0.42 },
     );
+    confirmBattleOpening(battle);
     const st = battle.getSnapshot().state!;
     // Defensor inimigo protege o herói: o ataque automático cai nele.
     const defender = readyMinion(901, 1, 10);

@@ -5,6 +5,9 @@ export type Side = "player" | "ai";
 /** Fase do turno ativo: principal (cartas/poder) ou ataques (só ataques). */
 export type TurnPhase = "main" | "attacks";
 
+/** Abertura de partida normal: mulligan dos dois lados antes do 1º turno. */
+export type OpeningPhase = "mulligan" | "playing";
+
 export type TimePhase = "midnight" | "predawn" | "dawn" | "day" | "dusk" | "twilight";
 
 export type StructureKind = "tower" | "forge" | "ballista";
@@ -130,6 +133,8 @@ export interface PlayerState {
   sunPaidOpening: boolean;
   eclipseNext: boolean;
   isSecond: boolean;
+  /** Mulligan da abertura já confirmado (ausente em snapshots antigos). */
+  mulliganDone?: boolean;
   pvpRole: "host" | "guest" | null;
   endsRound: boolean;
   isRemote: boolean;
@@ -233,6 +238,8 @@ export interface GameState {
   turnStamp: number;
   activeSide: Side;
   turnPhase: TurnPhase;
+  /** Ausente em snapshots antigos: tratar como partida já em andamento. */
+  openingPhase?: OpeningPhase;
   difficulty: DifficultyId;
   tutorial: boolean;
   tutorialPhase?: 1 | 2 | 3 | 4 | 5;

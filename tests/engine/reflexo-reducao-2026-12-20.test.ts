@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { applyFatigue, createGame, damageHero, playCard, vampireSunLoss } from "@engine/index";
+import { createStartedGame as createGame } from "./opening-helper";
+import { applyFatigue, damageHero, playCard, vampireSunLoss } from "@engine/index";
 import { CARDS_BY_ID } from "../../src/factions/index";
 
 // Ricardo, 2026-12-20 (planilha "card game" é o oficial):

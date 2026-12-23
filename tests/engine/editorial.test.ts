@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createStartedGame as createGame } from "./opening-helper";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -12,7 +13,7 @@ import {
 } from "../../src/factions";
 import { CARD_EDITORIAL_BY_ID } from "../../src/editorial/catalog";
 import { createEditorialService } from "../../src/editorial/service";
-import { createGame, drainEvents, endTurn, playCard, useHeroPower } from "../../src/engine";
+import { drainEvents, endTurn, playCard, useHeroPower } from "@engine/index";
 import type { StorageLike } from "../../src/services/audio";
 import { createProgressionService, DECKS_KEY, PROG_KEY } from "../../src/services/progression";
 

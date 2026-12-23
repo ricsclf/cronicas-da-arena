@@ -86,11 +86,24 @@ describe("P2.2 PvP Realtime Sync", () => {
       },
     );
 
-    expect(guestClient.battle.getSnapshot().phase).toBe("remote-waiting");
+    expect(guestClient.battle.getSnapshot().phase).toBe("mulligan");
     expect(guestClient.battle.getSnapshot().state?.player.race).toBe("human");
     expect(guestClient.battle.getSnapshot().state?.ai.race).toBe("elf");
+    expect(guestClient.battle.getSnapshot().state?.player.hand).toHaveLength(5); // 4 + Moeda
+    expect(hostClient.battle.getSnapshot().state?.player.hand).toHaveLength(3);
 
-    // Host joga uma carta jogável da mão -> publica v2
+    // Mulligan sincronizado: guest guarda a escolha, host publica, guest
+    // aplica e publica o estado final; host adota e começa com 4 cartas.
+    expect(guestClient.battle.confirmMulligan([])).toBe(true);
+    expect(guestClient.battle.getSnapshot().mulliganWaiting).toBe(true);
+    expect(hostClient.battle.confirmMulligan([])).toBe(true);
+    expect(guestClient.battle.adoptRemoteSnapshot(wireLog[wireLog.length - 1])).toBe(true);
+    expect(guestClient.battle.getSnapshot().phase).toBe("remote-waiting");
+    expect(hostClient.battle.adoptRemoteSnapshot(wireLog[wireLog.length - 1])).toBe(true);
+    expect(hostClient.battle.getSnapshot().phase).toBe("player");
+    expect(hostClient.battle.getSnapshot().state?.player.hand).toHaveLength(4);
+
+    // Host joga uma carta jogável da mão -> publica o movimento
     const hostHand = hostClient.battle.getSnapshot().state!.player.hand;
     const hostElixir = hostClient.battle.getSnapshot().state!.player.elixir;
     const playableIdx = hostHand.findIndex((c) => c.kind === "minion" && c.cost <= hostElixir);
@@ -227,7 +240,7 @@ describe("P2.2 PvP Realtime Sync", () => {
     expect(rematchWire.matchId).toBe(2);
     expect(rematchWire.v).toBeGreaterThan(forfeitWire.v);
     expect(guest.battle.adoptRemoteSnapshot(rematchWire)).toBe(true);
-    expect(guest.battle.getSnapshot().phase).toBe("remote-waiting");
+    expect(guest.battle.getSnapshot().phase).toBe("mulligan");
 
     expect(host.battle.forfeitPvpMatch()).toBe(true);
     const forfeitWire2 = wires[wires.length - 1];

@@ -28,11 +28,11 @@ describe("cartas da planilha (2026-12-22)", () => {
     };
     expect(CARDS_BY_ID.ws3.cost).toBe(5); // Sinal dos Tambores 3 → 5
     expect(v("d2")).toEqual([3, 3, 3, 1]); // Sentinela da Mina 2 → 3
-    expect(v("h1")).toEqual([2, 2, 2, 1]); // Recruta da Milícia
-    expect(v("h13")).toEqual([4, 2, 4, 3]); // Batedor de Fronteira
-    expect(v("e1")).toEqual([2, 2, 2, 1]); // Batedor da Floresta
-    expect(v("e13")).toEqual([3, 3, 2, 3]); // Broto Espinhoso
-    expect(v("e2")).toEqual([3, 4, 0, 5]); // Sentinela Élfica
+    expect(v("h1")).toEqual([1, 2, 2, 1]); // Recruta da Milícia
+    expect(v("h13")).toEqual([2, 2, 4, 3]); // Batedor de Fronteira
+    expect(v("e1")).toEqual([1, 2, 2, 1]); // Batedor da Floresta
+    expect(v("e13")).toEqual([2, 3, 2, 3]); // Broto Espinhoso
+    expect(v("e2")).toEqual([2, 4, 0, 5]); // Sentinela Élfica
     expect(v("w1")).toEqual([1, 2, 2, 1]); // Jovem da Estacada
     expect(v("w13")).toEqual([2, 3, 2, 2]); // Aprendiz do Clã
     expect(v("w2")).toEqual([2, 4, 2, 3]); // Vigia da Estacada
@@ -102,6 +102,15 @@ function makePair() {
       rng: () => 0.4, onPublishPvpState: (w) => wires.push(w),
     },
   );
+  // Abertura nova: os dois confirmam o mulligan (mantendo a mão) antes
+  // dos movimentos testados abaixo.
+  expect(guest.getSnapshot().phase).toBe("mulligan");
+  expect(guest.confirmMulligan([])).toBe(true); // seleção guardada
+  expect(host.confirmMulligan([])).toBe(true); // host publica primeiro
+  expect(guest.adoptRemoteSnapshot(wires[wires.length - 1])).toBe(true);
+  expect(host.adoptRemoteSnapshot(wires[wires.length - 1])).toBe(true);
+  expect(host.getSnapshot().phase).toBe("player");
+  expect(guest.getSnapshot().phase).toBe("remote-waiting");
   return { host, guest, wires, lastWire: () => wires[wires.length - 1] };
 }
 
@@ -315,7 +324,7 @@ describe("tutoriais revistos (2026-12-22)", () => {
   it("humano: 3 de elixir, grito na 2ª rodada, habilidade na 3ª", () => {
     const st = createGame({ playerRace: "human", tutorialPhase: 2 });
     expect(st.player.elixir).toBe(3);
-    playId(st, "h1"); // custo 2
+    playId(st, "h1"); // custo 1 (custo original mantido, correção 2026-12-22)
     endPlayerTurn(st);
     expect(st.player.turnsTaken).toBe(2);
     expect(coachFor(st, 2).highlightCardId).toBe("h5");

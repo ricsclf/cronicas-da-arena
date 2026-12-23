@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { createStartedGame as createGame } from "./opening-helper";
 import { readFileSync } from "node:fs";
-import { createGame, endTurn, playCard, resolveAttackPhase, runAiTurn, startAttackPhase, startTurn } from "@engine/index";
+import { endTurn, playCard, resolveAttackPhase, runAiTurn, startAttackPhase, startTurn } from "@engine/index";
 import { CARDS_BY_ID } from "../../src/factions/index";
 import { tutorialCoachStep } from "../../src/services/tutorialCoach";
 

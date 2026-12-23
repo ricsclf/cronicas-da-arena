@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { createStartedGame as createGame } from "./opening-helper";
 import { CARDS_BY_ID } from "@factions/index";
-import { createGame, playCard } from "@engine/index";
+import { playCard } from "@engine/index";
 import { advanceClock } from "@engine/clock";
 import { createSeededRng } from "./legacy-harness";
 

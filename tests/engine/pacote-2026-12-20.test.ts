@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createGame, playCard } from "@engine/index";
+import { createStartedGame as createGame } from "./opening-helper";
+import { playCard } from "@engine/index";
 import { killMinion } from "@engine/damage";
 import { CARDS_BY_ID } from "../../src/factions/index";
 

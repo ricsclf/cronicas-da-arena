@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createGame, playCard } from "@engine/index";
+import { createStartedGame as createGame } from "./opening-helper";
+import { playCard } from "@engine/index";
 import { CARDS_BY_ID } from "../../src/factions/index";
 
 // Modelo novo de custo (Ricardo, 2026-12-19): custo = atributos precificados
@@ -8,8 +9,8 @@ import { CARDS_BY_ID } from "../../src/factions/index";
 // planilha "card game" (aba balanceamento). Capangas e cantrips compram
 // só 1 carta. Usurpadora/Tecelão: corpo valendo 2 + extra 7 = custo 9.
 const ESPERADO: Record<string, [number, number, number, number]> = {
-  h1: [2, 2, 2, 1], // Recruta da Milícia,
-  h13: [4, 2, 4, 3], // Batedor de Fronteira,
+  h1: [1, 2, 2, 1], // Recruta da Milícia,
+  h13: [2, 2, 4, 3], // Batedor de Fronteira,
   h2: [2, 3, 2, 3], // Soldado Veterano,
   h3: [6, 4, 2, 2], // Arauto de Guerra,
   h15: [3, 4, 1, 2], // Clériga da Aurora,
@@ -26,9 +27,9 @@ const ESPERADO: Record<string, [number, number, number, number]> = {
   h8: [7, 5, 4, 6], // Colosso da Fronteira,
   h10: [7, 6, 8, 14], // Guardião da Muralha,
   h9: [8, 1, 1, 2], // Cronista da Batalha,
-  e1: [2, 2, 2, 1], // Batedor da Floresta,
-  e13: [3, 3, 2, 3], // Broto Espinhoso,
-  e2: [3, 4, 0, 5], // Sentinela Élfica,
+  e1: [1, 2, 2, 1], // Batedor da Floresta,
+  e13: [2, 3, 2, 3], // Broto Espinhoso,
+  e2: [2, 4, 0, 5], // Sentinela Élfica,
   e3: [6, 4, 2, 3], // Ladino do Crepúsculo,
   e14: [4, 7, 2, 3], // Dançarina das Folhas,
   e15: [3, 8, 0, 3], // Espião da Floresta,

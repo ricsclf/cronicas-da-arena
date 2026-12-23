@@ -21,6 +21,8 @@ export interface CardDef {
   taunt?: boolean;
   haste?: boolean;
   spellImmune?: boolean;
+  /** Carta especial fora do catálogo/deck (Moeda do segundo jogador). */
+  special?: "coin";
   pack?: string;
   artPath: string | null;
   [extra: string]: unknown;

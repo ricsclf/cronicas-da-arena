@@ -1,24 +1,8 @@
 import { readFileSync } from "node:fs";
+import { createStartedGame as createGame, confirmBattleOpening } from "./opening-helper";
 import { describe, expect, it, vi } from "vitest";
 import { CARDS_BY_ID } from "@factions/index";
-import {
-  checkGameOver,
-  createGame,
-  createMinionFromCard,
-  drawCard,
-  endTurn,
-  hasReadyAttacker,
-  maybeWarnMidnightApproaching,
-  midnightNextTurnWarning,
-  performAttack,
-  playCard,
-  resolveAttackPhase,
-  runAiTurn,
-  startAttackPhase,
-  startTurn,
-  useHeroPower,
-  type GameState,
-} from "@engine/index";
+import { checkGameOver, createMinionFromCard, drawCard, endTurn, hasReadyAttacker, maybeWarnMidnightApproaching, midnightNextTurnWarning, performAttack, playCard, resolveAttackPhase, runAiTurn, startAttackPhase, startTurn, useHeroPower, type GameState } from "@engine/index";
 import { createAudioService, type StorageLike } from "../../src/services/audio";
 import { createBattleController } from "../../src/services/battle";
 import { createProgressionService } from "../../src/services/progression";
@@ -78,6 +62,7 @@ describe("Pacote motor/UI — itens 1, 3, 4 (fase de ataque e passe automático)
       { mode: "ai", faction: "dwarf", heroId: "thorgar", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0 },
     );
+    confirmBattleOpening(battle);
     const st = battle.getSnapshot().state!;
     st.player.elixir = 10;
     expect(battle.triggerHeroPower()).toBe(true); // Torre Rúnica
@@ -104,6 +89,7 @@ describe("Pacote motor/UI — itens 1, 3, 4 (fase de ataque e passe automático)
       { mode: "ai", faction: "elf", heroId: "sylvaris", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0 },
     );
+    confirmBattleOpening(battle);
     const st = battle.getSnapshot().state!;
     put(st, "player", "e1", { atk: 0, hp: 10, maxHp: 10, canAttack: true }); // ATK 0 também conta
     expect(hasReadyAttacker(st, "player")).toBe(true);
@@ -136,6 +122,8 @@ describe("Pacote motor/UI — itens 1, 3, 4 (fase de ataque e passe automático)
       bonusDmg: 0, doubleNext: false, freeActivations: 0,
     };
     const defender = put(match.state!, "ai", "h1", { atk: 0, def: 0, hp: 20, maxHp: 20 });
+    match = applyMatchIntent(match, "host-a", { type: "mulligan", replaceIndices: [] });
+    match = applyMatchIntent(match, "guest-b", { type: "mulligan", replaceIndices: [] });
 
     match = applyMatchIntent(match, "host-a", { type: "startAttackPhase" });
     expect(match.state?.ai.board.find((m) => m.uid === defender.uid)?.hp).toBe(18); // Torre Rúnica resolveu
@@ -244,6 +232,7 @@ describe("Pacote motor/UI — itens 2 e 9 (animações e contra-ataque)", () => 
         { mode: "ai", faction: "elf", heroId: "sylvaris", difficulty: "facil" },
         { aiDelayMs: 0, rng: () => 0 },
       );
+      confirmBattleOpening(battle);
       const st = battle.getSnapshot().state!;
       const att = put(st, "player", "e1", { atk: 2, def: 0, hp: 10, maxHp: 10, canAttack: true });
       const def = put(st, "ai", "h1", { atk: 3, def: 0, hp: 10, maxHp: 10 });
@@ -317,8 +306,8 @@ describe("Pacote motor/UI — itens 5, 6 e 15", () => {
   it("15. fadiga exata: 30 cartas para puxar, 31ª toma 1, 32ª toma 2, crescente", () => {
     const st = game();
     const p = st.player;
-    expect(p.cardsRescued).toBe(5); // mão inicial conta nas 30
-    for (let i = 0; i < 25; i++) {
+    expect(p.cardsRescued).toBe(4); // 3 iniciais + compra do 1º turno contam nas 30
+    for (let i = 0; i < 26; i++) {
       expect(drawCard(st, p, true, () => 0)).not.toBeNull(); // reembaralha o baralho de 12
     }
     expect(p.cardsRescued).toBe(30);

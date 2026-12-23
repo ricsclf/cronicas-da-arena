@@ -2,6 +2,7 @@ import type {
   GameEvent,
   GameState,
   MinionInstance,
+  OpeningPhase,
   PlayerState,
   StructureState,
   TurnPhase,
@@ -71,6 +72,7 @@ export interface PvpWireState {
   turnCount: number;
   turnStamp: number;
   turnPhase?: TurnPhase;
+  openingPhase?: OpeningPhase;
   uidCounter: number;
   midnightWarnedDay: number;
   host: PlayerState;
@@ -206,6 +208,7 @@ export function buildPvpSnapshot(
     turnCount: state.turnCount,
     turnStamp: state.turnStamp,
     turnPhase: state.turnPhase,
+    openingPhase: state.openingPhase ?? "playing",
     uidCounter: state.uidCounter,
     midnightWarnedDay: state.midnightWarnedDay,
     host: hostPlayer,
@@ -250,7 +253,12 @@ export function flipPvpEvent(ev: GameEvent): GameEvent {
   }
 }
 
-function normalizePlayerState(raw: PlayerState, side: "player" | "ai", isRemote: boolean): PlayerState {
+function normalizePlayerState(
+  raw: PlayerState,
+  side: "player" | "ai",
+  isRemote: boolean,
+  openingPhase: OpeningPhase,
+): PlayerState {
   const cloned = deepClone(raw);
   cloned.side = side;
   cloned.isAI = false;
@@ -264,6 +272,18 @@ function normalizePlayerState(raw: PlayerState, side: "player" | "ai", isRemote:
   cloned.hasteAuraUid = cloned.hasteAuraUid ?? null;
   cloned.pvpRole = cloned.pvpRole ?? null;
   cloned.structure = cloned.structure ?? null;
+  // Snapshots antigos não tinham abertura/mulligan: partida já em andamento.
+  cloned.mulliganDone =
+    typeof cloned.mulliganDone === "boolean" ? cloned.mulliganDone : openingPhase !== "mulligan";
+  cloned.cardsRescued = typeof cloned.cardsRescued === "number" ? cloned.cardsRescued : cloned.hand.length;
+  cloned.fatigue = typeof cloned.fatigue === "number" ? cloned.fatigue : 0;
+  cloned.turnsTaken = typeof cloned.turnsTaken === "number" ? cloned.turnsTaken : 0;
+  cloned.elixir = typeof cloned.elixir === "number" ? cloned.elixir : 0;
+  cloned.shield = typeof cloned.shield === "number" ? cloned.shield : 0;
+  cloned.heroPowerUsed = Boolean(cloned.heroPowerUsed);
+  cloned.isSecond = Boolean(cloned.isSecond);
+  cloned.skipNextElixirGrant = Boolean(cloned.skipNextElixirGrant);
+  cloned.sunPaidOpening = Boolean(cloned.sunPaidOpening);
   return cloned;
 }
 
@@ -271,8 +291,19 @@ export function adoptPvpSnapshot(
   wire: PvpWireState,
   myRole: PvpRole,
 ): { state: GameState; shouldStartMyTurn: boolean; combatLog: string[] } {
-  const localPlayer = normalizePlayerState(myRole === "host" ? wire.host : wire.guest, "player", false);
-  const remotePlayer = normalizePlayerState(myRole === "host" ? wire.guest : wire.host, "ai", true);
+  const openingPhase: OpeningPhase = wire.openingPhase === "mulligan" ? "mulligan" : "playing";
+  const localPlayer = normalizePlayerState(
+    myRole === "host" ? wire.host : wire.guest,
+    "player",
+    false,
+    openingPhase,
+  );
+  const remotePlayer = normalizePlayerState(
+    myRole === "host" ? wire.guest : wire.host,
+    "ai",
+    true,
+    openingPhase,
+  );
 
   const state: GameState = {
     uidCounter: wire.uidCounter,
@@ -286,6 +317,7 @@ export function adoptPvpSnapshot(
     turnStamp: wire.turnStamp,
     activeSide: wire.activeRole === myRole ? "player" : "ai",
     turnPhase: wire.turnPhase === "attacks" ? "attacks" : "main",
+    openingPhase,
     difficulty: "medio",
     tutorial: false,
     pvp: true,

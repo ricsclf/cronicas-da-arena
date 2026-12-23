@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { createStartedGame as createGame, confirmBattleOpening } from "./opening-helper";
 import { readFileSync } from "node:fs";
-import { createGame, drainEvents, startAttackPhase, useHeroPower } from "@engine/index";
+import { drainEvents, startAttackPhase, useHeroPower } from "@engine/index";
 import { restoreStructure } from "../../src/engine/structures";
 import { createAudioService, type StorageLike } from "../../src/services/audio";
 import { createBattleController } from "../../src/services/battle";
@@ -90,6 +91,7 @@ describe("visual anões + borda dourada (Ricardo, 2026-12-19)", () => {
       { mode: "ai", faction: "dwarf", heroId: "thorgar", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0.25 },
     );
+    confirmBattleOpening(battle);
     const st = battle.getSnapshot().state!;
     st.player.elixir = 9;
     st.ai.board = [enemyMinion(921)] as never;
@@ -113,6 +115,7 @@ describe("visual anões + borda dourada (Ricardo, 2026-12-19)", () => {
       { mode: "ai", faction: "dwarf", heroId: "brunhilda", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0.25 },
     );
+    confirmBattleOpening(battle);
     battle.getSnapshot().state!.player.elixir = 9;
     expect(battle.triggerHeroPower()).toBe(true);
     expect(battle.getSnapshot().structureFx).toContainEqual(

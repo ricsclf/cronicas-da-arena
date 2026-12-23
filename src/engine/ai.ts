@@ -3,6 +3,7 @@ import type { CardDef, DifficultyId } from "@factions/types";
 import { emitLog, isDaytime, isMidnightWindow, padHour, raceName } from "./clock";
 import { MAX_BOARD_MINIONS, effDamage, effectiveAttackDamage, spellAffectable } from "./damage";
 import { turnBaseElixir } from "./deck";
+import { isCoinCard } from "./opening";
 import {
   boardMinionsWithBC,
   bouncePickAI,
@@ -69,6 +70,7 @@ export function aiWantsStructure(ai: PlayerState, me: PlayerState): boolean {
 }
 
 export function aiCardPriority(state: GameState, c: CardDef, ai: PlayerState, me: PlayerState): number {
+  if (isCoinCard(c)) return -999;
   let score = c.cost * 2;
   const inWin = isMidnightWindow(state);
 
@@ -351,7 +353,7 @@ export function aiEchoHasValue(state: GameState, ai: PlayerState, me: PlayerStat
 }
 
 export function aiCardHasNoValue(state: GameState, c: CardDef | null | undefined, ai: PlayerState, me: PlayerState): boolean {
-  if (!c) return true;
+  if (!c || isCoinCard(c)) return true;
   if ((c.spell === "aoeAll5" || c.spell === "aoeMinions5") && isMidnightWindow(state) && me.race === "werewolf") {
     const dmg = c.spell === "aoeAll5" ? 5 : 3;
     const killsW = me.board.filter((t) => Math.max(0, dmg - t.def) >= t.hp).length;
@@ -427,6 +429,61 @@ export function aiCardHasNoValue(state: GameState, c: CardDef | null | undefined
   ) {
     return true;
   }
+  return false;
+}
+
+/**
+ * A IA só gasta a Moeda quando ela destrava uma jogada relevante ou uma
+ * curva de duas cartas. Sem isso, guarda para um turno melhor.
+ */
+export function aiShouldUseCoin(state: GameState): boolean {
+  const ai = state.ai;
+  const me = state.player;
+  if (state.tutorial || !ai.hand.some((c) => isCoinCard(c))) return false;
+
+  const relevant = (c: CardDef): boolean => {
+    if (isCoinCard(c)) return false;
+    if (c.kind === "minion") return ai.board.length < MAX_BOARD_MINIONS;
+    return aiCardPriority(state, c, ai, me) >= 40 && !aiCardHasNoValue(state, c, ai, me);
+  };
+
+  const cards = ai.hand.filter((c) => !isCoinCard(c));
+  const affordableRelevant = cards.filter((c) => relevant(c) && c.cost <= ai.elixir);
+  const unlocked = cards.filter((c) => relevant(c) && c.cost === ai.elixir + 1);
+
+  // Curva de duas cartas: cada uma cabe sozinha, as duas só com a Moeda.
+  const affordableMinions = cards
+    .filter((c) => c.kind === "minion" && c.cost <= ai.elixir && ai.board.length < MAX_BOARD_MINIONS - 1)
+    .sort((a, b) => a.cost - b.cost);
+  if (
+    affordableMinions.length >= 2 &&
+    affordableMinions[0].cost + affordableMinions[1].cost === ai.elixir + 1
+  ) {
+    return true;
+  }
+
+  if (unlocked.length) {
+    const bestUnlocked = Math.max(...unlocked.map((c) => aiCardPriority(state, c, ai, me)));
+    const hasAffordableMinion = affordableRelevant.some((c) => c.kind === "minion");
+    if (!affordableRelevant.length) return true;
+    if (ai.board.length === 0 && !hasAffordableMinion) return true;
+    if (ai.turnsTaken <= 4 && !hasAffordableMinion && unlocked.some((c) => c.kind === "minion")) {
+      return true;
+    }
+    if (bestUnlocked >= 58) return true;
+  }
+
+  // Poder de herói relevante destravado pela Moeda, sem carta melhor.
+  const hero = heroOf(ai);
+  if (
+    !ai.heroPowerUsed &&
+    hero.powerCost === ai.elixir + 1 &&
+    !affordableRelevant.length &&
+    (hero.power === "summonTower" || hero.power === "summonForge" || hero.power === "draw2")
+  ) {
+    return true;
+  }
+
   return false;
 }
 
@@ -517,10 +574,19 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
     if (state.tutorial && tutPlays >= 1) break;
     if (diff === "facil" && diffPlays >= 1) break;
 
+    if (aiShouldUseCoin(state)) {
+      const coinIndex = ai.hand.findIndex((c) => isCoinCard(c));
+      if (coinIndex >= 0 && playCard(state, "ai", coinIndex, undefined, execOpts)) {
+        actions.push({ kind: "play", detail: "__coin" });
+        continue;
+      }
+    }
+
     const playable = ai.hand
       .map((c, i) => ({ c, i }))
       .filter(
         (x) =>
+          !isCoinCard(x.c) &&
           x.c.cost <= ai.elixir &&
           !(x.c.kind === "minion" && ai.board.length >= MAX_BOARD_MINIONS) &&
           !skipped.includes(x.c)

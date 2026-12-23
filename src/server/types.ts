@@ -1,8 +1,16 @@
 import type { CardDef, FactionId } from "@factions/types";
-import type { GameState, MinionInstance, PendingTarget, StructureState, TurnPhase } from "@engine/types";
+import type {
+  GameState,
+  MinionInstance,
+  OpeningPhase,
+  PendingTarget,
+  StructureState,
+  TurnPhase,
+} from "@engine/types";
 import type { PvpRole } from "@multiplayer/pvp";
 
 export type MatchIntent =
+  | { type: "mulligan"; replaceIndices: number[] }
   | { type: "playCard"; handIndex: number; targetUid?: number }
   | { type: "selectTarget"; side: "ally" | "enemy"; uid: number }
   | { type: "attack"; attackerUid: number; target: { type: "hero" } | { type: "minion"; minionUid: number } }
@@ -78,6 +86,7 @@ export interface PublicPlayerView {
   graveyardCount: number;
   heroPowerUsed: boolean;
   cardsRescued: number;
+  mulliganDone?: boolean;
 }
 
 export interface AuthoritativePublicView {
@@ -93,6 +102,7 @@ export interface AuthoritativePublicView {
   hour: number;
   turnCount: number;
   turnPhase: TurnPhase;
+  openingPhase?: OpeningPhase;
   over: boolean;
   winnerUid: string | null;
   rematch: { host: boolean; guest: boolean };
