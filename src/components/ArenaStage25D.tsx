@@ -2,7 +2,12 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { FactionId } from "@factions/types";
 import { createCanvasArenaVfx, type ArenaVfxBurstKind } from "@animations/arenaVfx";
 function portrait(src: string) {
-  return src.replace("desktop.webp", "mobile.webp").replace("night.webp", "portrait.webp");
+  return src.replace(/\.webp$/, "-portrait.webp");
+}
+const ARENA_HOURS = [0, 3, 6, 9, 12, 15, 18, 21];
+function arenaSrc(hour: number) {
+  const h = ARENA_HOURS.includes(hour) ? hour : 12;
+  return `/assets/arena/cycle-${String(h).padStart(2, "0")}h.webp`;
 }
 import { visualPrefsService } from "@services/visualPrefs";
 
@@ -20,7 +25,7 @@ export function ArenaStage25D({
   burstKind = "clock",
 }: ArenaStage25DProps) {
   const quality = useSyncExternalStore(visualPrefsService.subscribe, visualPrefsService.getSnapshot);
-  const nextSrc = `/assets/imperial/${hour >= 6 && hour < 18 ? "desktop" : "night"}.webp`;
+  const nextSrc = arenaSrc(hour);
 
   const [baseSrc, setBaseSrc] = useState(nextSrc);
   const [incomingSrc, setIncomingSrc] = useState<string | null>(null);
