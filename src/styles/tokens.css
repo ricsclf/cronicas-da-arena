@@ -46,6 +46,17 @@
   --dur-fast: 150ms;
   --dur-base: 260ms;
   --dur-sky: 1100ms;
+
+  /* Acabamento Asterian (Home / TopBar / Perfil) */
+  --ast-navy-deep: #060D1A;
+  --ast-navy-card: rgba(11, 22, 39, 0.88);
+  --ast-crimson-card: rgba(68, 20, 26, 0.82);
+  --ast-gold-border: rgba(197, 165, 98, 0.58);
+  --ast-gold-soft: rgba(197, 165, 98, 0.28);
+  --ast-gold-plate: linear-gradient(180deg, #F0CF82 0%, #C69A44 48%, #8F6422 100%);
+  --ast-xp-fill: linear-gradient(90deg, #3A6DA8 0%, #7CC4FF 100%);
+  --ast-xp-track: rgba(6, 12, 22, 0.9);
+  --ast-shard: #A679E6;
 }
 
 *,

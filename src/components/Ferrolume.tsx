@@ -55,7 +55,7 @@ export function Ferrolume() {
       for (const v of [a,b]) { v.pause(); v.removeAttribute("src"); v.load(); }
     };
   }, []);
-  return <div ref={root} aria-hidden="true" style={{position:"absolute",inset:0,opacity:0,transition:"opacity .55s",pointerEvents:"none"}}>
+  return <div ref={root} aria-hidden="true" style={{position:"absolute",inset:0,zIndex:0,isolation:"isolate",opacity:0,transition:"opacity .55s",pointerEvents:"none"}}>
     {[0,1].map(i=><video key={i} muted playsInline preload="none" onLoadedMetadata={e=>{e.currentTarget.currentTime=2.1}}
       style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",opacity:1-i,zIndex:1-i}} />)}
   </div>;
