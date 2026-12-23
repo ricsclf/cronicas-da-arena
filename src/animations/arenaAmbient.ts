@@ -8,8 +8,7 @@ export const ARENA_HOURS = [0, 3, 6, 9, 12, 15, 18, 21] as const;
 export function arenaPlaceForFaction(faction: FactionId): ArenaPlaceId {
   if (faction === "human") return "humanos";
   if (faction === "elf") return "verdemora";
-  if (faction === "vampire") return "eterianos";
-  return "cycle";
+  return "eterianos";
 }
 
 export function arenaImageSrc(hour: number, faction: FactionId): string {
