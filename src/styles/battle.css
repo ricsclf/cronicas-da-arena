@@ -768,7 +768,10 @@
 
 /* Arena imperial A3 */
 .imperial-dial { width: clamp(36px, 6vh, 64px); flex: none; }
-.g5c-arena-stage25d .g5c-arena-bg { object-fit: cover; object-position: center top; filter: var(--imperial-light, none); }
+.g5c-arena-stage25d .g5c-arena-bg { object-fit: cover; object-position: 50% 58%; filter: var(--imperial-light, none); }
+@media (min-aspect-ratio: 21/9) { .g5c-arena-stage25d .g5c-arena-bg { object-position: 50% 62%; } }
+@media (max-aspect-ratio: 4/3) { .g5c-arena-stage25d .g5c-arena-bg { object-position: 50% 52%; } }
+@media (max-aspect-ratio: 1/1) { .g5c-arena-stage25d .g5c-arena-bg { object-position: 50% 50%; } }
 .g5c-arena-stage25d[data-hour="3"] { --imperial-light: brightness(1.07) saturate(.9); }
 .g5c-arena-stage25d[data-hour="6"] { --imperial-light: brightness(.91) sepia(.18); }
 .g5c-arena-stage25d[data-hour="12"] { --imperial-light: brightness(1.08); }
