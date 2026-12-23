@@ -47,7 +47,6 @@ export function HomeScreen() {
         <span className="imperial-missions-cta">Abrir mapa de missões →</span>
       </button>
     </aside>
-    <button className="imperial-settings" aria-label="Configurações" title="Configurações" data-nav="settings" onClick={()=>navigationService.navigate("settings")}>⚙︎</button>
     <div className="imperial-place" role="group" aria-label="Alternar povo em destaque">
       <button aria-label="Povo anterior" onClick={()=>step(-1)}>‹</button>
       <div aria-live="polite"><strong>{place.name==="Anões"?"Ferrolume":place.name}</strong>
@@ -62,11 +61,12 @@ export function HomeScreen() {
 const styles = `
 .g5c-shell:has(.imperial-home) .g5c-backdrop-vignette{background:linear-gradient(90deg,#040b16f5,#081325ba 22%,transparent 55%),linear-gradient(0deg,#030911bd,transparent 36%)}
 .g5c-shell:has(.imperial-home) .g5c-backdrop-scenario{filter:saturate(1.17) brightness(1.09)}
-.g5c-shell:has(.imperial-home) .g5c-topbar{position:absolute;right:0;justify-content:flex-end;padding:12px 66px 12px 12px;background:linear-gradient(270deg,#040b16dd,transparent);width:auto}
+.g5c-shell:has(.imperial-home) .g5c-topbar{position:absolute;right:0;justify-content:flex-end;padding:12px 16px 12px 12px;background:linear-gradient(270deg,#040b16dd,transparent);width:auto}
 .g5c-shell:has(.imperial-home) .g5c-top-left{display:none}
 .g5c-shell:has(.imperial-home) .g5c-top-right>*{background:none;border:0;border-radius:0;border-right:1px solid #dcb37270;color:#ffe6b5;text-shadow:0 2px 4px #000}
-.g5c-stage:has(.imperial-home){padding:0;position:relative;z-index:var(--z-ui)}
-.imperial-home{position:relative;display:flex;align-items:center;min-height:100dvh;padding:2vh 3vw;color:#ffe6b5}
+.g5c-shell:has(.imperial-home) .g5c-top-right>*:last-child{border-right:0}
+.g5c-stage:has(.imperial-home){padding:0;position:relative;z-index:auto}
+.imperial-home{position:relative;z-index:var(--z-ui);display:flex;align-items:center;min-height:100dvh;padding:2vh 3vw;color:#ffe6b5}
 .imperial-menu{width:clamp(300px,30vw,530px)}
 .imperial-menu h1{margin:0 0 2vh}
 .imperial-menu img{display:block;width:100%;height:clamp(85px,22dvh,240px);object-fit:contain;object-position:left;filter:drop-shadow(0 5px 12px #000)}
@@ -78,7 +78,6 @@ const styles = `
 .imperial-menu button:is(:first-child,:hover,:focus-visible){background:radial-gradient(ellipse at 37% 100%,#e693244a,transparent 68%);color:#fff4d8}
 .imperial-menu button:is(:first-child,:hover,:focus-visible):after{background:linear-gradient(90deg,transparent,#ffbc48,#fff4bd,#df8e28,transparent);box-shadow:0 1px 9px #fc9028}
 .imperial-menu button:is(:hover,:focus-visible){transform:translateX(6px)}
-.imperial-settings{position:absolute;right:13px;top:10px;font-size:26px;width:44px;height:44px;z-index:2}
 .imperial-place{position:absolute;right:3vw;bottom:3vh;display:flex;align-items:center;text-align:center;text-shadow:0 2px 6px black;background:radial-gradient(ellipse,#030b17c9,transparent 72%);padding:10px}
 .imperial-place strong{position:relative;display:block;font:600 20px var(--font-display);letter-spacing:.14em;text-transform:uppercase;padding-top:10px}
 .imperial-place strong:before{top:0;width:100%}
@@ -89,17 +88,39 @@ const styles = `
 .imperial-place [aria-pressed=true]:after{background:#ffdc89;box-shadow:0 0 9px orange}
 @media(max-width:850px),(max-height:550px){
 .imperial-missions{display:none}
-.g5c-shell:has(.imperial-home) .g5c-topbar{position:relative;padding:5px 48px 5px 4px;background:#070e1bc9}
-.g5c-shell:has(.imperial-home) .g5c-top-right{gap:0;justify-content:center}
-.g5c-shell:has(.imperial-home) .g5c-top-right>*{font-size:11px;padding:6px}
-.imperial-home{position:static;min-height:auto;flex:1;flex-direction:column;justify-content:space-around;align-items:flex-start}
-.imperial-settings{top:0;right:2px}.g5c-shell:has(.imperial-home) .g5c-topbar{margin-right:46px;padding-right:0}.imperial-settings{top:-42px}
-.imperial-menu{width:min(94vw,345px);background:linear-gradient(90deg,#030b1766,transparent)}
-.imperial-menu img{height:15dvh;min-height:76px}
-.imperial-menu button{min-height:clamp(40px,6.4dvh,58px);font-size:16px}
-.imperial-place{position:static;align-self:center;padding:14px 0 0}
-.imperial-place strong{font-size:16px}
-.imperial-place em{font-size:14px}
+.g5c-shell:has(.imperial-home) .g5c-backdrop-vignette{background:linear-gradient(180deg,#040b16d8 0%,#040b1640 24%,transparent 44%,#040b1655 62%,#040b16e6 100%)}
+.g5c-shell:has(.imperial-home) .g5c-topbar{position:relative;width:100%;padding:max(6px,env(safe-area-inset-top)) 10px 6px;background:linear-gradient(180deg,rgba(6,12,22,.92),rgba(6,12,22,.72));border-bottom:1px solid rgba(197,165,98,.22);backdrop-filter:blur(8px)}
+.g5c-shell:has(.imperial-home) .g5c-top-right{gap:5px;justify-content:center;width:100%}
+.g5c-shell:has(.imperial-home) .g5c-top-right>*{font-size:12px;padding:4px 8px;border:1px solid rgba(197,165,98,.32);border-radius:999px;background:rgba(10,18,32,.68);min-height:34px}
+.g5c-shell:has(.imperial-home) .g5c-top-right>.g5c-daily-btn.is-claimable{border-color:#ead296;background:linear-gradient(135deg,#c9a04e55,#14263fcc)}
+.imperial-home{position:static;min-height:auto;flex:1;flex-direction:column;justify-content:space-between;align-items:center;padding:8px 14px max(12px,env(safe-area-inset-bottom));gap:10px}
+.imperial-menu{display:contents}
+.imperial-menu h1{order:1;width:100%;margin:4px 0 0;text-align:center}
+.imperial-menu img{height:clamp(74px,13.5dvh,114px);min-height:0;object-position:center;margin:0 auto}
+.imperial-menu nav{order:2;margin-top:auto;width:min(100%,420px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border-radius:16px;background:linear-gradient(180deg,rgba(7,15,27,.62),rgba(5,11,20,.84));border:1px solid rgba(197,165,98,.26);backdrop-filter:blur(10px);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.imperial-menu button{min-height:44px;padding:0 10px;gap:8px;font-size:clamp(11px,3.05vw,13.5px);letter-spacing:.035em;white-space:nowrap;border-radius:10px;border:1px solid rgba(197,165,98,.26);background:rgba(12,24,42,.72);justify-content:flex-start}
+.imperial-menu button:after{display:none}
+.imperial-menu button:first-child{grid-column:1/-1;min-height:52px;justify-content:center;font-size:clamp(19px,5.4vw,24px);letter-spacing:.1em;gap:10px;color:#171006;text-shadow:0 1px 0 rgba(255,244,214,.45);border:1.5px solid #f4d892;background:linear-gradient(180deg,#f3cf7c 0%,#c7953c 55%,#966820 100%);box-shadow:0 6px 20px rgba(230,155,48,.38),inset 0 1px 0 rgba(255,248,225,.6)}
+.imperial-menu button:first-child svg{color:#261805}
+.imperial-menu button:last-child{grid-column:1/-1;justify-content:center}
+.imperial-menu button:is(:hover,:focus-visible){transform:none;filter:brightness(1.08)}
+.imperial-menu svg{width:1.15em;flex:none}
+.imperial-place{order:3;position:static;align-self:center;width:min(100%,420px);justify-content:space-between;padding:6px 8px 2px;background:none;text-shadow:0 2px 8px #000}
+.imperial-place strong{font-size:15px;padding-top:0;letter-spacing:.16em}
+.imperial-place strong:before{display:none}
+.imperial-place em{font-size:12.5px;margin:2px 0 4px;opacity:.9}
+.imperial-place>button{font-size:28px;width:40px;height:40px}
+.imperial-place [aria-pressed]{width:28px;height:26px}
+}
+@media(max-height:550px) and (orientation:landscape){
+.imperial-home{flex-direction:row;align-items:center;gap:16px}
+.imperial-menu{display:flex;flex-direction:column;width:min(52vw,380px)}
+.imperial-menu h1{text-align:left;margin:0 0 6px}
+.imperial-menu img{height:64px;object-position:left;margin:0}
+.imperial-menu nav{margin-top:0;padding:8px;gap:5px}
+.imperial-menu button{min-height:36px;font-size:11px}
+.imperial-menu button:first-child{min-height:42px;font-size:16px}
+.imperial-place{width:auto;align-self:flex-end}
 }
 .imperial-missions{position:absolute;right:3vw;top:13vh;z-index:2;width:clamp(255px,23vw,340px)}
 .imperial-home .imperial-missions-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;padding:14px 16px;border:1px solid #c5a56266;border-radius:12px;background:linear-gradient(160deg,#081524e0,#08101c9c);color:#f4e8cc;text-align:left;font:inherit;box-shadow:0 10px 28px #0008;backdrop-filter:blur(5px);transition:border-color .2s,background .2s,transform .2s}

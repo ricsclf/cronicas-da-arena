@@ -448,3 +448,49 @@
     grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
   }
 }
+
+/* Mobile compacto: TopBar em uma linha com icones acessiveis (aria-label/title)
+   e Login Diario mantendo destaque dourado e selo Resgatar. */
+.g5c-account-icon { display: none; }
+
+@media (max-width: 850px) {
+  .g5c-topbar {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    padding: max(6px, env(safe-area-inset-top)) 10px 6px;
+    background: linear-gradient(180deg, rgba(6, 12, 22, 0.92), rgba(6, 12, 22, 0.72));
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(197, 165, 98, 0.22);
+  }
+
+  .g5c-top-left {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .g5c-top-right {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .g5c-topbar .g5c-brand-btn { display: none; }
+
+  .g5c-topbar .g5c-pill-btn,
+  .g5c-topbar .g5c-resource-pill {
+    min-height: 36px;
+    padding: 4px 9px;
+    gap: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .g5c-topbar-label { display: none; }
+  .g5c-account-icon { display: inline; }
+  .g5c-topbar .g5c-daily-cta { padding: 1px 5px; font-size: 0.58rem; }
+  .g5c-topbar .g5c-topbar-back { padding-inline: 10px; }
+}
