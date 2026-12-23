@@ -1,5 +1,5 @@
 import { Astrolabe } from "@components/Astrolabe";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { memo, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { canAfford, heroOf, isMidnightWindow, midnightNextTurnWarning, padHour, phaseName, targetActionEligible, type MinionInstance } from "@engine/index";
 import type { CardDef } from "@factions/types";
@@ -30,7 +30,7 @@ function renderFxBadges(items: FloatingFxItem[]) {
   ));
 }
 
-function UnitCard({
+const UnitCard = memo(function UnitCard({
   minion,
   side,
   isSelected,
@@ -124,7 +124,7 @@ function UnitCard({
       </div>
     </div>
   );
-}
+});
 
 function StructureCard({
   structure,
@@ -197,7 +197,7 @@ function StructureLaneFx({ fx }: { fx: StructureFxItem }) {
 export function BattleScreen() {
   useSyncExternalStore(editorialService.subscribe, editorialService.getVersion);
   const battle = useSyncExternalStore(battleController.subscribe, battleController.getSnapshot);
-  const audioSnap = useSyncExternalStore(audioService.subscribe, audioService.getSnapshot);
+  const isMuted = useSyncExternalStore(audioService.subscribe, () => audioService.getSnapshot().prefs.muted);
   const vfxQuality = useSyncExternalStore(visualPrefsService.subscribe, visualPrefsService.getSnapshot);
   const [inspectedCard, setInspectedCard] = useState<CardDef | null>(null);
   // Carta da mão aberta em preview: clique NUNCA joga direto, só confirmação.
@@ -206,13 +206,20 @@ export function BattleScreen() {
   // Tutorial (Ricardo, 2026-12-19): cada etapa exige apertar Avançar.
   const [tutorialAcked, setTutorialAcked] = useState<string | null>(null);
   const [tutorialFollowUp, setTutorialFollowUp] = useState(false);
-  const [tutorialSeenKey, setTutorialSeenKey] = useState<string | null>(null);
+  const lastMatchInfoRef = useRef<typeof battle.matchInfo>(null);
   const [activeIntro, setActiveIntro] = useState<ArenaIntroDef | null>(() =>
     battle.state ? getArenaIntroForFaction(battle.state.player.race) : null,
   );
   const [hudRevealed, setHudRevealed] = useState<boolean>(() =>
     !(battle.state && getArenaIntroForFaction(battle.state.player.race)),
   );
+  useEffect(() => {
+    if (!battle.matchInfo || battle.matchInfo === lastMatchInfoRef.current) return;
+    lastMatchInfoRef.current = battle.matchInfo;
+    const nextIntro = getArenaIntroForFaction(battle.matchInfo.faction);
+    setActiveIntro(nextIntro);
+    setHudRevealed(!nextIntro);
+  }, [battle.matchInfo]);
   const handleRevealHud = useCallback(() => setHudRevealed(true), []);
   const handleIntroComplete = useCallback(() => {
     setHudRevealed(true);
@@ -260,6 +267,33 @@ export function BattleScreen() {
       { scale: 1, filter: "brightness(1)", duration: 0.45, ease: "power2.out", clearProps: "transform,filter" },
     );
   }, [currentHour, vfxQuality]);
+
+  const tutorialStep = battle.state?.tutorial
+    ? tutorialCoachStep({
+        phase: battle.state.tutorialPhase,
+        aiThinking: battle.phase === "ai-thinking",
+        attackPhase: battle.phase === "player" && !battle.state.over && !battle.animating && battle.turnPhase === "attacks",
+        boardEmpty: battle.state.player.board.length === 0,
+        hour: battle.state.hour,
+        turnCount: battle.state.turnCount,
+        playerTurns: battle.state.player.turnsTaken,
+        playerBoard: battle.state.player.board.length,
+        enemyBoard: battle.state.ai.board.length,
+        handIds: battle.state.player.hand.map((c) => c.id),
+        playerBoardIds: battle.state.player.board.map((m) => m.defId),
+        elixir: battle.state.player.elixir,
+        heroPowerUsed: battle.state.player.heroPowerUsed,
+        hasStructure: Boolean(battle.state.player.structure),
+        structureName: battle.state.player.structure?.name,
+        structureDurability: battle.state.player.structure?.durability,
+        structureMaxDurability: battle.state.player.structure?.maxDurability,
+      })
+    : null;
+  const tutorialKey = tutorialStep ? `${battle.state?.tutorialPhase}:${tutorialStep.message}` : null;
+  useEffect(() => {
+    setTutorialFollowUp(false);
+    setTutorialAcked(null);
+  }, [tutorialKey]);
 
   if (!state) return null;
 
@@ -334,33 +368,6 @@ export function BattleScreen() {
               : null;
 
   const arenaFx = battle.floatingFx.filter((f) => f.target === "arena");
-  const tutorialStep = state.tutorial
-    ? tutorialCoachStep({
-        phase: state.tutorialPhase,
-        aiThinking: battle.phase === "ai-thinking",
-        attackPhase: inAttackPhase,
-        boardEmpty: state.player.board.length === 0,
-        hour: state.hour,
-        turnCount: state.turnCount,
-        playerTurns: state.player.turnsTaken,
-        playerBoard: state.player.board.length,
-        enemyBoard: state.ai.board.length,
-        handIds: state.player.hand.map((c) => c.id),
-        playerBoardIds: state.player.board.map((m) => m.defId),
-        elixir: state.player.elixir,
-        heroPowerUsed: state.player.heroPowerUsed,
-        hasStructure: Boolean(state.player.structure),
-        structureName: state.player.structure?.name,
-        structureDurability: state.player.structure?.durability,
-        structureMaxDurability: state.player.structure?.maxDurability,
-      })
-    : null;
-  const tutorialKey = tutorialStep ? `${state.tutorialPhase}:${tutorialStep.message}` : null;
-  if (tutorialKey !== tutorialSeenKey) {
-    setTutorialSeenKey(tutorialKey);
-    setTutorialFollowUp(false);
-    setTutorialAcked(null);
-  }
   const tutorialDisplayed = tutorialFollowUp && tutorialStep?.followUp ? tutorialStep.followUp : tutorialStep;
   const tutorialCoach = tutorialDisplayed && tutorialAcked !== tutorialDisplayed.message ? tutorialDisplayed.message : null;
   const tutorialHighlightId = tutorialDisplayed?.highlightCardId ?? null;
@@ -474,11 +481,21 @@ export function BattleScreen() {
         <div className="g5c-battle-controls">
           <button
             type="button"
+            className={`g5c-pill-btn ${battle.playbackSpeed === 2 ? "is-active" : ""}`.trim()}
+            data-testid="battle-speed-toggle"
+            aria-pressed={battle.playbackSpeed === 2}
+            title={battle.playbackSpeed === 2 ? "Velocidade 2× (clique para 1×)" : "Velocidade 1× (clique para 2×)"}
+            onClick={() => battleController.togglePlaybackSpeed()}
+          >
+            {battle.playbackSpeed}×
+          </button>
+          <button
+            type="button"
             className="g5c-pill-btn"
             onClick={() => audioService.toggleMute()}
-            aria-pressed={audioSnap.prefs.muted}
+            aria-pressed={isMuted}
           >
-            {audioSnap.prefs.muted ? "🔇" : "🔊"}
+            {isMuted ? "🔇" : "🔊"}
           </button>
           <button
             type="button"

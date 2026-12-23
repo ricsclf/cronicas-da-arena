@@ -77,6 +77,16 @@ function parseHashScreen(): ScreenId | null {
   return raw === "match" ? "home" : (raw as ScreenId);
 }
 
+function sanitizeHistory(history: ScreenId[], activeMatch: ActiveMatchInfo | null): ScreenId[] {
+  const out: ScreenId[] = [];
+  for (const item of history) {
+    if (item === "match" && !activeMatch) continue;
+    if (out[out.length - 1] === item) continue;
+    out.push(item);
+  }
+  return out.length > 0 ? out : ["home"];
+}
+
 export interface NavigationDeps {
   audio?: AudioService;
   progression?: ProgressionService;
@@ -140,13 +150,21 @@ export function createNavigationService(deps: NavigationDeps = {}) {
   }
 
   function applyTransition(target: ScreenId, options: { pushHistory?: boolean; pushUrl?: boolean } = {}) {
+    const safeTarget: ScreenId = target === "match" && !state.activeMatch ? "home" : target;
     const pushHistory = options.pushHistory ?? true;
-    const nextHistory = pushHistory
-      ? [...state.history.filter((s) => s !== target || target === "home"), target].slice(-16)
-      : state.history;
+    const clean = sanitizeHistory(state.history, state.activeMatch);
+    let nextHistory: ScreenId[];
+    if (pushHistory) {
+      nextHistory = [...clean.filter((s) => s !== safeTarget || safeTarget === "home"), safeTarget].slice(-16);
+      nextHistory = sanitizeHistory(nextHistory, state.activeMatch);
+    } else if (safeTarget === "home") {
+      nextHistory = ["home"];
+    } else {
+      nextHistory = clean[clean.length - 1] === safeTarget ? clean : [...clean.filter((s) => s !== safeTarget), safeTarget];
+    }
 
     const wasMatch = state.screen === "match";
-    const enteringMatch = target === "match";
+    const enteringMatch = safeTarget === "match";
 
     if (enteringMatch && !wasMatch) {
       audio.setContext("combat");
@@ -155,7 +173,7 @@ export function createNavigationService(deps: NavigationDeps = {}) {
     }
 
     emit({
-      screen: target,
+      screen: safeTarget,
       history: nextHistory,
       pauseOpen: false,
       abandonModalOpen: false,
@@ -163,7 +181,7 @@ export function createNavigationService(deps: NavigationDeps = {}) {
     });
 
     if (options.pushUrl !== false) {
-      syncUrlHash(target, !pushHistory);
+      syncUrlHash(safeTarget, !pushHistory);
     }
   }
 
@@ -259,9 +277,17 @@ export function createNavigationService(deps: NavigationDeps = {}) {
         this.requestAbandon("modes");
         return;
       }
-      const prev = state.history.length > 1 ? state.history[state.history.length - 2] : "home";
+      const clean = sanitizeHistory(state.history, null);
+      let targetIdx = -1;
+      for (let i = clean.length - 1; i >= 0; i--) {
+        if (clean[i] !== state.screen && clean[i] !== "match") {
+          targetIdx = i;
+          break;
+        }
+      }
+      const prev: ScreenId = targetIdx >= 0 ? clean[targetIdx] : "home";
+      const trimmed: ScreenId[] = targetIdx >= 0 ? clean.slice(0, targetIdx + 1) : ["home"];
       audio.playCue("click");
-      const trimmed = state.history.length > 1 ? state.history.slice(0, -1) : ["home" as ScreenId];
       emit({
         screen: prev,
         history: trimmed,
@@ -385,17 +411,20 @@ export function createNavigationService(deps: NavigationDeps = {}) {
     },
 
     confirmAbandon(): void {
-      const target = state.pendingTargetScreen ?? "home";
+      const rawTarget = state.pendingTargetScreen ?? "home";
+      const target: ScreenId = rawTarget === "match" ? "home" : rawTarget;
       audio.playCue("defeat");
       audio.setContext("menu");
       audio.setAmbience("night", state.selectedFaction);
       emit({
         activeMatch: null,
+        screen: target,
+        history: target === "home" ? ["home"] : ["home", target],
         pauseOpen: false,
         abandonModalOpen: false,
         pendingTargetScreen: null,
       });
-      applyTransition(target, { pushHistory: false });
+      syncUrlHash(target, true);
     },
 
     destroy(): void {

@@ -45,6 +45,28 @@ import { progressionService, type ProgressionService } from "@services/progressi
 import { toastService } from "@services/toast";
 
 export type BattlePhase = "idle" | "player" | "ai-thinking" | "remote-waiting" | "over";
+export type PlaybackSpeed = 1 | 2;
+
+const BATTLE_SPEED_KEY = "g5c_battle_speed";
+
+function loadPlaybackSpeed(): PlaybackSpeed {
+  try {
+    if (typeof window === "undefined" || !window.localStorage) return 1;
+    const raw = window.localStorage.getItem(BATTLE_SPEED_KEY);
+    return raw === "2" ? 2 : 1;
+  } catch {
+    return 1;
+  }
+}
+
+function savePlaybackSpeed(speed: PlaybackSpeed): void {
+  try {
+    if (typeof window === "undefined" || !window.localStorage) return;
+    window.localStorage.setItem(BATTLE_SPEED_KEY, String(speed));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export interface UnitAnimationItem {
   id: number;
@@ -144,6 +166,7 @@ export interface BattleSnapshot {
   opponentReveal: { card: CardDef; key: number } | null;
   /** Reproduzindo animações uma por uma: entrada travada até terminar. */
   animating: boolean;
+  playbackSpeed: PlaybackSpeed;
   result: GameResult | null;
   rewardsSummary: string[];
   stats: BattleMatchStats;
@@ -233,6 +256,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   let displayState: GameState | null = null;
   let opponentReveal: { card: CardDef; key: number } | null = null;
   let animating = false;
+  let playbackSpeed: PlaybackSpeed = loadPlaybackSpeed();
   let pendingGameOver: GameResult | null = null;
   let result: GameResult | null = null;
   let rewardsSummary: string[] = [];
@@ -270,6 +294,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       burstKind,
       opponentReveal,
       animating,
+      playbackSpeed,
       result,
       rewardsSummary: [...rewardsSummary],
       stats: { ...stats },
@@ -675,11 +700,18 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   function recordSteps<T>(fn: () => T): { result: T; steps: PlaybackStep[]; initial: GameState } {
     const steps: PlaybackStep[] = [];
     const initial = cloneForDisplay(state!);
+    let lastSnap = initial;
     const eventsArr = state!.events;
     const origPush = eventsArr.push.bind(eventsArr);
     eventsArr.push = (...evs: GameEvent[]) => {
       const r = origPush(...evs);
-      for (const ev of evs) steps.push({ ev, snap: cloneForDisplay(state!) });
+      for (const ev of evs) {
+        const textOnly = ev.type === "log" || ev.type === "toast" || ev.type === "midnightWarning";
+        if (!textOnly) {
+          lastSnap = cloneForDisplay(state!);
+        }
+        steps.push({ ev, snap: lastSnap });
+      }
       return r;
     };
     try {
@@ -694,17 +726,19 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   }
 
   function stepDelayMs(ev: GameEvent): number {
+    let base: number;
     switch (ev.type) {
       case "log": case "toast": case "midnightWarning": return 0;
-      // Carta inimiga: a revelação (antes do efeito) já segurou ~1,1s;
+      // Carta inimiga: a revelação (antes do efeito) já segurou ~0,88s;
       // aqui é só o tempo do efeito em si na tela.
-      case "spellCast": case "summon": return ev.side === "enemy" ? 650 : 450;
-      case "attack": return 900;
-      case "dmgMinion": case "dmgHero": case "sunHero": case "healHero": case "death": return 450;
-      case "battlecry": case "ability": case "structSummon": case "structAct": case "structGone": return 700;
-      case "clock": return 450;
-      default: return 350;
+      case "spellCast": case "summon": base = ev.side === "enemy" ? 520 : 360; break;
+      case "attack": base = 720; break;
+      case "dmgMinion": case "dmgHero": case "sunHero": case "healHero": case "death": base = 340; break;
+      case "battlecry": case "ability": case "structSummon": case "structAct": case "structGone": base = 540; break;
+      case "clock": base = 340; break;
+      default: base = 280; break;
     }
+    return Math.round(base / playbackSpeed);
   }
 
   /**
@@ -769,7 +803,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
             displayState = i === 0 ? initial : steps[i - 1].snap;
             opponentReveal = { card: presented, key: fxIdCounter++ };
             emit();
-            const h = setTimeout(() => { fxTimers.delete(h); next(); }, 1100);
+            const revealDelay = Math.round(880 / playbackSpeed);
+            const h = setTimeout(() => { fxTimers.delete(h); next(); }, revealDelay);
             fxTimers.add(h);
             return;
           }
@@ -1856,6 +1891,20 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       publishPvpSnapshot(null, { kind: "rematch", detail: String(pvpMatchId) });
       emit();
       return true;
+    },
+
+    setPlaybackSpeed(speed: PlaybackSpeed): void {
+      if (playbackSpeed === speed) return;
+      playbackSpeed = speed;
+      savePlaybackSpeed(speed);
+      emit();
+    },
+
+    togglePlaybackSpeed(): void {
+      const next: PlaybackSpeed = playbackSpeed === 1 ? 2 : 1;
+      playbackSpeed = next;
+      savePlaybackSpeed(next);
+      emit();
     },
 
     setPaused(nextPaused: boolean): void {
