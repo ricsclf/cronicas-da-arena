@@ -95,10 +95,9 @@ test.describe("P2.4 Firebase Emulator Suite Oficial (Auth + RTDB)", () => {
       await hostPage.locator('[data-testid="pvp-enter-battle"]').click();
       await expect(hostPage.locator('[data-screen="match"]')).toBeVisible();
       await expect(hostPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00");
-      await expect(hostPage.locator('[data-testid="mulligan-modal"]')).toBeVisible();
-      await expect(hostPage.locator('[data-testid^="mulligan-card-"]')).toHaveCount(3);
-      await hostPage.locator('[data-testid="mulligan-confirm"]').click();
-      await expect(hostPage.locator('[data-testid="mulligan-modal"]')).toContainText("Aguardando o oponente");
+      await expect(hostPage.locator('[data-testid="hero-select-modal"]')).toBeVisible();
+      await hostPage.locator('[data-testid="hero-select-confirm"]').click();
+      await expect(hostPage.locator('[data-testid="hero-select-modal"]')).toContainText("Aguardando o oponente");
 
       await expect.poll(async () => (await fetchRoom(roomCode))?.state?.v ?? 0).toBeGreaterThanOrEqual(1);
       await expect(async () => {
@@ -108,10 +107,14 @@ test.describe("P2.4 Firebase Emulator Suite Oficial (Auth + RTDB)", () => {
         await expect(guestPage.locator('[data-screen="match"]')).toBeVisible({ timeout: 1_000 });
       }).toPass({ timeout: 10_000 });
       await expect(guestPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00");
+      await expect(guestPage.locator('[data-testid="hero-select-modal"]')).toBeVisible();
+      await guestPage.locator('[data-testid="hero-select-confirm"]').click();
+      await expect(hostPage.locator('[data-testid="mulligan-modal"]')).toBeVisible({ timeout: 10_000 });
       await expect(guestPage.locator('[data-testid="mulligan-modal"]')).toBeVisible();
       await expect(guestPage.locator('[data-testid^="mulligan-card-"]')).toHaveCount(5);
       await expect(guestPage.locator('[data-card-id="__coin"]')).toBeDisabled();
       await guestPage.locator('[data-testid="mulligan-confirm"]').click();
+      await hostPage.locator('[data-testid="mulligan-confirm"]').click();
       await expect(hostPage.locator('[data-testid="mulligan-modal"]')).toBeHidden({ timeout: 10_000 });
       await expect(guestPage.locator('[data-testid="mulligan-modal"]')).toBeHidden({ timeout: 10_000 });
       await expect(hostPage.locator("[data-hand-card]")).toHaveCount(4);
@@ -248,6 +251,10 @@ test.describe("P2.4 Firebase Emulator Suite Oficial (Auth + RTDB)", () => {
       await expect(guestPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00", {
         timeout: 10_000,
       });
+      await expect(hostPage.locator('[data-testid="hero-select-modal"]')).toBeVisible({ timeout: 10_000 });
+      await expect(guestPage.locator('[data-testid="hero-select-modal"]')).toBeVisible({ timeout: 10_000 });
+      await guestPage.locator('[data-testid="hero-select-confirm"]').click();
+      await hostPage.locator('[data-testid="hero-select-confirm"]').click();
       await expect(hostPage.locator('[data-testid="mulligan-modal"]')).toBeVisible({ timeout: 10_000 });
       await expect(guestPage.locator('[data-testid="mulligan-modal"]')).toBeVisible({ timeout: 10_000 });
       await guestPage.locator('[data-testid="mulligan-confirm"]').click();

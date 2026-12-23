@@ -86,9 +86,18 @@ describe("P2.2 PvP Realtime Sync", () => {
       },
     );
 
-    expect(guestClient.battle.getSnapshot().phase).toBe("mulligan");
+    expect(guestClient.battle.getSnapshot().phase).toBe("heroSelect");
     expect(guestClient.battle.getSnapshot().state?.player.race).toBe("human");
     expect(guestClient.battle.getSnapshot().state?.ai.race).toBe("elf");
+    expect(guestClient.battle.getSnapshot().state?.player.hand).toHaveLength(0);
+
+    // Heróis simultâneos: guest guarda, host publica, guest aplica e
+    // compra as cartas; host adota já no mulligan.
+    expect(guestClient.battle.confirmHeroChoice("aldric")).toBe(true);
+    expect(hostClient.battle.confirmHeroChoice("sylvaris")).toBe(true);
+    expect(guestClient.battle.adoptRemoteSnapshot(wireLog[wireLog.length - 1])).toBe(true);
+    expect(guestClient.battle.getSnapshot().phase).toBe("mulligan");
+    expect(hostClient.battle.adoptRemoteSnapshot(wireLog[wireLog.length - 1])).toBe(true);
     expect(guestClient.battle.getSnapshot().state?.player.hand).toHaveLength(5); // 4 + Moeda
     expect(hostClient.battle.getSnapshot().state?.player.hand).toHaveLength(3);
 
@@ -240,7 +249,7 @@ describe("P2.2 PvP Realtime Sync", () => {
     expect(rematchWire.matchId).toBe(2);
     expect(rematchWire.v).toBeGreaterThan(forfeitWire.v);
     expect(guest.battle.adoptRemoteSnapshot(rematchWire)).toBe(true);
-    expect(guest.battle.getSnapshot().phase).toBe("mulligan");
+    expect(guest.battle.getSnapshot().phase).toBe("heroSelect");
 
     expect(host.battle.forfeitPvpMatch()).toBe(true);
     const forfeitWire2 = wires[wires.length - 1];

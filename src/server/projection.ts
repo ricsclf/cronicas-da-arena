@@ -1,4 +1,5 @@
 import type { GameState, PendingTarget, PlayerState } from "@engine/types";
+import { ORIGINAL_HERO_BY_FACTION } from "@factions/index";
 import type { PvpRole } from "@multiplayer/pvp";
 import type {
   AuthoritativePrivateHandView,
@@ -11,11 +12,13 @@ function cloneJson<T>(val: T): T {
   return JSON.parse(JSON.stringify(val)) as T;
 }
 
-function projectPlayer(player: PlayerState | undefined): PublicPlayerView | null {
+function projectPlayer(player: PlayerState | undefined, hideHero = false): PublicPlayerView | null {
   if (!player) return null;
   return {
     race: player.race,
-    heroId: player.heroId,
+    // Seleção simultânea: a visão pública não revela o herói escolhido
+    // até os dois confirmarem (mostra o herói base da raça).
+    heroId: hideHero ? ORIGINAL_HERO_BY_FACTION[player.race] : player.heroId,
     hp: player.hp,
     maxHp: player.maxHp,
     shield: player.shield,
@@ -28,6 +31,7 @@ function projectPlayer(player: PlayerState | undefined): PublicPlayerView | null
     heroPowerUsed: Boolean(player.heroPowerUsed),
     cardsRescued: player.cardsRescued ?? 0,
     mulliganDone: Boolean(player.mulliganDone),
+    heroChoiceDone: Boolean(player.heroChoiceDone),
   };
 }
 
@@ -59,7 +63,7 @@ export function projectPublicView(priv: AuthoritativePrivateMatch): Authoritativ
     hour: st ? st.hour : 6,
     turnCount: st ? st.turnCount : 1,
     turnPhase: st?.turnPhase === "attacks" ? "attacks" : "main",
-    openingPhase: st?.openingPhase === "mulligan" ? "mulligan" : "playing",
+    openingPhase: st?.openingPhase ?? "playing",
     over: Boolean(st?.over),
     winnerUid: priv.winnerUid,
     rematch: {
@@ -68,8 +72,8 @@ export function projectPublicView(priv: AuthoritativePrivateMatch): Authoritativ
     },
     log: Array.isArray(priv.log) ? priv.log.slice(-60) : [],
     lastAction: priv.lastAction ? cloneJson(priv.lastAction) : null,
-    host: projectPlayer(st?.player),
-    guest: projectPlayer(st?.ai),
+    host: projectPlayer(st?.player, st?.openingPhase === "heroSelect"),
+    guest: projectPlayer(st?.ai, st?.openingPhase === "heroSelect"),
   };
 }
 
@@ -93,5 +97,7 @@ export function projectPlayerHand(
     role,
     hand: Array.isArray(targetPlayer.hand) ? cloneJson(targetPlayer.hand) : [],
     pendingTarget,
+    heroId: targetPlayer.heroId,
+    heroChoiceDone: Boolean(targetPlayer.heroChoiceDone),
   };
 }

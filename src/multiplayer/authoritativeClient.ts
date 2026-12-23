@@ -84,6 +84,7 @@ function normalizePublicPlayer(raw: unknown): PublicPlayerView | null {
     heroPowerUsed: Boolean(p.heroPowerUsed),
     cardsRescued: typeof p.cardsRescued === "number" ? p.cardsRescued : 0,
     mulliganDone: Boolean(p.mulliganDone),
+    heroChoiceDone: Boolean(p.heroChoiceDone),
   };
 }
 
@@ -104,7 +105,7 @@ export function normalizePublicView(raw: unknown): AuthoritativePublicView | nul
     hour: typeof pub.hour === "number" ? pub.hour : 6,
     turnCount: typeof pub.turnCount === "number" ? pub.turnCount : 1,
     turnPhase: pub.turnPhase === "attacks" ? "attacks" : "main",
-    openingPhase: pub.openingPhase === "mulligan" ? "mulligan" : "playing",
+    openingPhase: pub.openingPhase === "heroSelect" || pub.openingPhase === "mulligan" ? pub.openingPhase : "playing",
     over: Boolean(pub.over),
     winnerUid: pub.winnerUid ?? null,
     rematch: {
@@ -129,6 +130,8 @@ export function normalizePrivateHand(raw: unknown): AuthoritativePrivateHandView
     role: h.role,
     hand: Array.isArray(h.hand) ? h.hand : [],
     pendingTarget: h.pendingTarget ?? null,
+    heroId: typeof h.heroId === "string" ? h.heroId : undefined,
+    heroChoiceDone: Boolean(h.heroChoiceDone),
   };
 }
 
@@ -157,7 +160,12 @@ export function mergePublicAndPrivateView(
 ): MergedMatchView | null {
   if (!pub.host || !pub.guest) return null;
   const myRole = privHand.role;
-  const me = myRole === "host" ? pub.host : pub.guest;
+  const me = {
+    ...(myRole === "host" ? pub.host : pub.guest),
+    // Minha escolha real vem da visão privada; a pública mascara os dois.
+    heroId: privHand.heroId ?? (myRole === "host" ? pub.host : pub.guest).heroId,
+    heroChoiceDone: privHand.heroChoiceDone ?? (myRole === "host" ? pub.host : pub.guest).heroChoiceDone,
+  };
   const opponent = myRole === "host" ? pub.guest : pub.host;
   return {
     matchId: pub.matchId,

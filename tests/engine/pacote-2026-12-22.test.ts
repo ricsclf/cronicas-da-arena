@@ -102,8 +102,12 @@ function makePair() {
       rng: () => 0.4, onPublishPvpState: (w) => wires.push(w),
     },
   );
-  // Abertura nova: os dois confirmam o mulligan (mantendo a mão) antes
-  // dos movimentos testados abaixo.
+  // Abertura nova: heróis simultâneos, depois mulligan (mantendo a mão).
+  expect(guest.getSnapshot().phase).toBe("heroSelect");
+  expect(guest.confirmHeroChoice("aldric")).toBe(true);
+  expect(host.confirmHeroChoice("sylvaris")).toBe(true);
+  expect(guest.adoptRemoteSnapshot(wires[wires.length - 1])).toBe(true);
+  expect(host.adoptRemoteSnapshot(wires[wires.length - 1])).toBe(true);
   expect(guest.getSnapshot().phase).toBe("mulligan");
   expect(guest.confirmMulligan([])).toBe(true); // seleção guardada
   expect(host.confirmMulligan([])).toBe(true); // host publica primeiro

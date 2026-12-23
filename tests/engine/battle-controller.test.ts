@@ -130,7 +130,8 @@ describe("P2.1 BattleController", () => {
     // Elixir da IA foi concedido mais de uma vez (turnsTaken avança) e ela
     // invocou capangas além do que os 2 de elixir de abertura permitiriam.
     expect(snap.state!.ai.turnsTaken).toBeGreaterThanOrEqual(4);
-    const aiSummons = snap.combatLog.filter((l) => l.includes("invocou")).length;
+    // Log é capado em 60 linhas; campo + cemitério contam as invocações.
+    const aiSummons = snap.state!.ai.board.length + snap.state!.ai.graveyard.length;
     expect(aiSummons).toBeGreaterThanOrEqual(3);
 
     battle.resetMatch();

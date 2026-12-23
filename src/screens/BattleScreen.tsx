@@ -203,6 +203,8 @@ export function BattleScreen() {
   // Carta da mão aberta em preview: clique NUNCA joga direto, só confirmação.
   const [handPreview, setHandPreview] = useState<{ index: number; cardId: string } | null>(null);
   const [heroPowerPreview, setHeroPowerPreview] = useState(false);
+  const [selectedHeroId, setSelectedHeroId] = useState<string | null>(null);
+  const [heroNow, setHeroNow] = useState(() => Date.now());
   const [mulliganSelection, setMulliganSelection] = useState<{ key: string; indices: number[] }>({
     key: "",
     indices: [],
@@ -255,6 +257,25 @@ export function BattleScreen() {
   const state = battle.state;
   const currentHour = state?.hour ?? 6;
 
+  // Ordem da abertura (Ricardo, 2026-12-23): animação de entrada termina
+  // ou é pulada → seleção simultânea de heróis → cartas/mulligan. Nenhum
+  // modal da abertura pode tapar a animação do PV.
+  const introDone = !activeIntro && hudRevealed;
+  useEffect(() => {
+    if (introDone && battle.phase === "heroSelect") battleController.beginHeroSelection();
+  }, [introDone, battle.phase]);
+  useEffect(() => {
+    if (battle.phase !== "heroSelect" || !battle.heroDeadline) return;
+    setHeroNow(Date.now());
+    const t = setInterval(() => setHeroNow(Date.now()), 250);
+    return () => clearInterval(t);
+  }, [battle.phase, battle.heroDeadline]);
+  useEffect(() => {
+    if (battle.phase === "heroSelect" && battle.defaultHeroId && !battle.heroOptions.includes(selectedHeroId ?? "")) {
+      setSelectedHeroId(battle.defaultHeroId);
+    }
+  }, [battle.phase, battle.defaultHeroId, battle.heroOptions, selectedHeroId]);
+
   useEffect(() => {
     const el = clockRef.current;
     if (!el || vfxQuality === "off") return;
@@ -291,7 +312,13 @@ export function BattleScreen() {
     !battle.heroPowerTargeting &&
     (state.ai.board.length === 0 || bypassActive);
 
-  const inMulligan = battle.phase === "mulligan" && state.openingPhase === "mulligan" && !state.tutorial;
+  const inHeroSelect =
+    introDone && battle.phase === "heroSelect" && state.openingPhase === "heroSelect" && !state.tutorial;
+  const heroSecondsLeft = battle.heroDeadline
+    ? Math.max(0, Math.ceil((battle.heroDeadline - heroNow) / 1000))
+    : null;
+  const inMulligan =
+    introDone && battle.phase === "mulligan" && state.openingPhase === "mulligan" && !state.tutorial;
   const mulliganKey = inMulligan
     ? `${battle.matchInfo?.mode ?? "match"}:${state.player.hand.map((card) => card.id).join(",")}:${state.ai.hand.length}`
     : "";
@@ -310,7 +337,11 @@ export function BattleScreen() {
     });
   };
 
-  const contextualPrompt = inMulligan
+  const contextualPrompt = inHeroSelect
+    ? battle.heroWaiting
+      ? "Herói confirmado. Aguardando o oponente escolher..."
+      : `Escolha seu herói contra ${editorialService.getFactionLabel(state.ai.race)}.`
+    : inMulligan
     ? battle.mulliganWaiting
       ? "Mulligan confirmado. Aguardando o oponente confirmar..."
       : "Mulligan inicial: escolha as cartas que quer trocar e confirme."
@@ -447,11 +478,19 @@ export function BattleScreen() {
         >
           <div className={`g5c-hero-avatar-ring${heroSummonClass(enemyStructureFx)}`} data-hero-avatar="enemy">
             {renderFxBadges(enemyHeroFx)}
-            <span className="crest-portrait" data-hero={state.ai.heroId}><img className="g5c-hero-avatar-img" src={aiHero.img} alt={aiHero.name} /></span>
+            {state.openingPhase === "heroSelect" ? (
+              <span className="crest-portrait" data-hero="hidden" aria-label="Herói do oponente oculto">?</span>
+            ) : (
+              <span className="crest-portrait" data-hero={state.ai.heroId}><img className="g5c-hero-avatar-img" src={aiHero.img} alt={aiHero.name} /></span>
+            )}
           </div>
           <div className="g5c-hero-vitals">
             <div className="g5c-hero-name-row">
-              <span>{aiHero.name.split(",")[0]}</span><small>{aiHero.name.includes(",") && <span className="hud-separator">, </span>}{[aiHero.name.split(",").slice(1).join(",").trim(), editorialService.getFactionLabel(state.ai.race)].filter(Boolean).join(" · ")}</small>
+              {state.openingPhase === "heroSelect" ? (
+                <><span>Herói oculto</span><small>{editorialService.getFactionLabel(state.ai.race)}</small></>
+              ) : (
+                <><span>{aiHero.name.split(",")[0]}</span><small>{aiHero.name.includes(",") && <span className="hud-separator">, </span>}{[aiHero.name.split(",").slice(1).join(",").trim(), editorialService.getFactionLabel(state.ai.race)].filter(Boolean).join(" · ")}</small></>
+              )}
               
             </div>
             <div className="g5c-hp-bar">
@@ -619,11 +658,19 @@ export function BattleScreen() {
         <div className="g5c-dock-player">
           <div className={`g5c-hero-avatar-ring${heroSummonClass(allyStructureFx)}`} data-hero-avatar="ally">
             {renderFxBadges(playerHeroFx)}
-            <span className="crest-portrait" data-hero={state.player.heroId}><img className="g5c-hero-avatar-img" src={playerHero.img} alt={playerHero.name} /></span>
+            {state.openingPhase === "heroSelect" && !state.player.heroChoiceDone ? (
+              <span className="crest-portrait" data-hero="choosing" aria-label="Escolha seu herói">?</span>
+            ) : (
+              <span className="crest-portrait" data-hero={state.player.heroId}><img className="g5c-hero-avatar-img" src={playerHero.img} alt={playerHero.name} /></span>
+            )}
           </div>
           <div className="g5c-hero-vitals">
             <div className="g5c-hero-name-row">
-              <span>{playerHero.name.split(",")[0]}</span><small>{playerHero.name.includes(",") && <span className="hud-separator">, </span>}{[playerHero.name.split(",").slice(1).join(",").trim(), editorialService.getFactionLabel(state.player.race)].filter(Boolean).join(" · ")}</small>
+              {state.openingPhase === "heroSelect" && !state.player.heroChoiceDone ? (
+                <><span>Escolha seu herói</span><small>{editorialService.getFactionLabel(state.player.race)}</small></>
+              ) : (
+                <><span>{playerHero.name.split(",")[0]}</span><small>{playerHero.name.includes(",") && <span className="hud-separator">, </span>}{[playerHero.name.split(",").slice(1).join(",").trim(), editorialService.getFactionLabel(state.player.race)].filter(Boolean).join(" · ")}</small></>
+              )}
             </div>
             <div className="g5c-hp-bar">
               <div
@@ -782,8 +829,10 @@ export function BattleScreen() {
                 </>
               ) : (
                 <strong>
-                  {battle.phase === "mulligan"
-                    ? "Mulligan inicial"
+                  {battle.phase === "heroSelect"
+                    ? "Escolha de heróis"
+                    : battle.phase === "mulligan"
+                      ? "Mulligan inicial"
                     : battle.phase === "remote-waiting"
                       ? "Vez do Oponente"
                       : "Vez da IA..."}
@@ -800,6 +849,62 @@ export function BattleScreen() {
           <ArcaneCard key={battle.opponentReveal.key} card={battle.opponentReveal.card} variant="tile" showEffect />
         </div>
       )}
+
+      <Modal
+        open={inHeroSelect}
+        title="Escolha seu herói"
+        className="g5c-mulligan-modal g5c-hero-select-modal"
+        ornate
+        sigil="✦"
+      >
+        <div data-testid="hero-select-modal">
+          <p className="g5c-mulligan-status">
+            Oponente: <strong>{editorialService.getFactionLabel(state.ai.race)}</strong>. Os dois
+            escolhem ao mesmo tempo, sem ver o herói um do outro.
+            {heroSecondsLeft !== null ? <> Tempo: <strong>{heroSecondsLeft}s</strong>.</> : null}
+          </p>
+          <div className="g5c-hero-select-grid" aria-label="Heróis disponíveis">
+            {battle.heroOptions.map((heroId) => {
+              const hero = editorialService.getHeroPresentationDef(heroId);
+              if (!hero) return null;
+              const selected = selectedHeroId === heroId;
+              return (
+                <button
+                  key={heroId}
+                  type="button"
+                  className={`g5c-hero-select-card${selected ? " is-selected" : ""}`}
+                  data-testid={`hero-option-${heroId}`}
+                  aria-pressed={selected}
+                  disabled={battle.heroWaiting}
+                  onClick={() => setSelectedHeroId(heroId)}
+                >
+                  <img src={hero.img} alt={hero.name} />
+                  <strong>{hero.name}</strong>
+                  <span>{hero.passive}</span>
+                  <span>{hero.powerName}: {hero.powerText}</span>
+                  <span className="g5c-mulligan-badge">{selected ? "Selecionado" : "Escolher"}</span>
+                </button>
+              );
+            })}
+          </div>
+          {battle.heroWaiting ? (
+            <p className="g5c-mulligan-waiting" role="status">
+              Herói confirmado. Aguardando o oponente escolher...
+            </p>
+          ) : (
+            <div className="g5c-modal-actions">
+              <Button
+                variant="gold"
+                data-testid="hero-select-confirm"
+                disabled={!selectedHeroId}
+                onClick={() => selectedHeroId && battleController.confirmHeroChoice(selectedHeroId)}
+              >
+                Confirmar herói
+              </Button>
+            </div>
+          )}
+        </div>
+      </Modal>
 
       <Modal
         open={inMulligan}

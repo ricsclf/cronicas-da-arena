@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import {
   COIN_CARD_ID,
   aiShouldUseCoin,
+  applyHeroChoice,
   applyMulligan,
   chooseAiMulliganIndices,
   createCoinCard,
@@ -67,8 +68,18 @@ function markerCards(prefix: string, count: number): CardDef[] {
   );
 }
 
+function confirmHeroes(state: GameState): void {
+  if (!state.ai.heroChoiceDone) {
+    expect(applyHeroChoice(state, "ai", state.ai.heroId, seededRng(10))).toBe(true);
+  }
+  if (!state.player.heroChoiceDone) {
+    expect(applyHeroChoice(state, "player", state.player.heroId, seededRng(11))).toBe(true);
+  }
+  expect(state.openingPhase).toBe("mulligan");
+}
+
 function makePvpOpening(): GameState {
-  return createGame({
+  const state = createGame({
     playerRace: "human",
     playerHeroId: "aldric",
     playerDeckIds: defaultDeckIds("human"),
@@ -78,6 +89,8 @@ function makePvpOpening(): GameState {
     pvp: true,
     rng: seededRng(20261223),
   });
+  confirmHeroes(state);
+  return state;
 }
 
 function confirmBoth(state: GameState): void {
@@ -121,7 +134,10 @@ describe("Abertura estilo Hearthstone + custos corrigidos (Ricardo, 2026-12-23)"
       rng: seededRng(42),
     });
 
-    expect(state.openingPhase).toBe("mulligan");
+    expect(state.openingPhase).toBe("heroSelect");
+    expect(state.player.hand).toHaveLength(0);
+    expect(state.ai.hand).toHaveLength(0);
+    confirmHeroes(state);
     expect(state.player.hand).toHaveLength(3);
     expect(state.player.deck).toHaveLength(9);
     expect(state.player.cardsRescued).toBe(3);
@@ -275,7 +291,7 @@ describe("Abertura estilo Hearthstone + custos corrigidos (Ricardo, 2026-12-23)"
     expect(state.ai.cardsRescued).toBe(30);
   });
 
-  it("passiva élfica continua +1 de dia para P1 ou P2, sem bônus à noite", () => {
+  it("passiva élfica +1 às 06h para P1 ou P2, sem bônus à noite", () => {
     const elfFirst = createGame({
       playerRace: "elf",
       aiRace: "human",
@@ -283,6 +299,7 @@ describe("Abertura estilo Hearthstone + custos corrigidos (Ricardo, 2026-12-23)"
       aiDeckIds: defaultDeckIds("human"),
       rng: seededRng(31),
     });
+    confirmHeroes(elfFirst);
     expect(applyMulligan(elfFirst, "player", [], seededRng(32))).toBe(true);
     expect(elfFirst.player.elixir).toBe(2); // 1 base + 1 passiva
     expect(elfFirst.ai.elixir).toBe(1);
@@ -294,6 +311,7 @@ describe("Abertura estilo Hearthstone + custos corrigidos (Ricardo, 2026-12-23)"
       aiDeckIds: defaultDeckIds("elf"),
       rng: seededRng(33),
     });
+    confirmHeroes(elfSecond);
     expect(applyMulligan(elfSecond, "player", [], seededRng(34))).toBe(true);
     expect(elfSecond.player.elixir).toBe(1);
     expect(elfSecond.ai.elixir).toBe(2);
@@ -308,6 +326,7 @@ describe("Abertura estilo Hearthstone + custos corrigidos (Ricardo, 2026-12-23)"
       startingHour: 21,
       rng: seededRng(36),
     });
+    confirmHeroes(elfNight);
     expect(applyMulligan(elfNight, "player", [], seededRng(37))).toBe(true);
     expect(elfNight.player.elixir).toBe(1);
     expect(elfNight.ai.elixir).toBe(1);
@@ -340,6 +359,7 @@ describe("Abertura estilo Hearthstone + custos corrigidos (Ricardo, 2026-12-23)"
       aiDeckIds: defaultDeckIds("dwarf"),
       rng: seededRng(51),
     });
+    confirmHeroes(state);
     expect(applyMulligan(state, "player", [], seededRng(52))).toBe(true);
     startTurn(state, "ai", { rng: seededRng(53) });
 
@@ -393,9 +413,9 @@ describe("Abertura no PvP de produção, autoritativo, tutoriais e UI", () => {
       },
     );
     expect(wires).toHaveLength(1);
-    expect(wires[0].openingPhase).toBe("mulligan");
-    expect(wires[0].host.hand).toHaveLength(3);
-    expect(wires[0].guest.hand).toHaveLength(5);
+    expect(wires[0].openingPhase).toBe("heroSelect");
+    expect(wires[0].host.hand).toHaveLength(0);
+    expect(wires[0].guest.hand).toHaveLength(0);
 
     guest.battle.startMatch(
       { mode: "pvp", faction: "dwarf", heroId: "thorgar", roomCode: "AB23" },
@@ -407,44 +427,61 @@ describe("Abertura no PvP de produção, autoritativo, tutoriais e UI", () => {
         onPublishPvpState: publish,
       },
     );
-    expect(guest.battle.getSnapshot().phase).toBe("mulligan");
-    expect(guest.battle.getSnapshot().state?.player.hand).toHaveLength(5);
-    expect(guest.battle.getSnapshot().state?.ai.hand).toHaveLength(3);
+    expect(guest.battle.getSnapshot().phase).toBe("heroSelect");
+    expect(guest.battle.getSnapshot().state?.player.hand).toHaveLength(0);
 
-    // Guest escolhe primeiro: guarda localmente e não publica antes do host.
-    expect(guest.battle.confirmMulligan([0])).toBe(true);
-    expect(guest.battle.getSnapshot().mulliganWaiting).toBe(true);
+    // Guest escolhe o herói primeiro: guarda localmente, sem publicar.
+    expect(guest.battle.confirmHeroChoice("thorgar")).toBe(true);
+    expect(guest.battle.getSnapshot().heroWaiting).toBe(true);
     expect(wires).toHaveLength(1);
-
-    expect(host.battle.confirmMulligan([])).toBe(true);
-    expect(host.battle.getSnapshot().phase).toBe("mulligan");
-    expect(host.battle.getSnapshot().mulliganWaiting).toBe(true);
+    expect(host.battle.confirmHeroChoice("aldric")).toBe(true);
     expect(wires).toHaveLength(2);
-    expect(wires[1].host.mulliganDone).toBe(true);
-    expect(wires[1].guest.mulliganDone).toBe(false);
+    expect(wires[1].openingPhase).toBe("heroSelect");
+    expect(wires[1].host.heroChoiceDone).toBe(true);
+    expect(wires[1].guest.heroChoiceDone).toBe(false);
+    expect(wires[1].host.hand).toHaveLength(0);
 
-    // Ao adotar o snapshot do host, guest aplica a escolha uma vez e publica o final.
+    // Guest adota, aplica o herói guardado e só então as cartas são compradas.
     expect(guest.battle.adoptRemoteSnapshot(wires[1])).toBe(true);
     expect(wires).toHaveLength(3);
-    expect(wires[2].openingPhase).toBe("playing");
-    expect(wires[2].host.hand).toHaveLength(4);
+    expect(wires[2].openingPhase).toBe("mulligan");
+    expect(wires[2].host.hand).toHaveLength(3);
     expect(wires[2].guest.hand).toHaveLength(5);
-    expect(wires[2].host.elixir).toBe(1);
-    expect(wires[2].guest.elixir).toBe(1);
-    expect(wires[2].guest.skipNextElixirGrant).toBe(true);
+    expect(guest.battle.getSnapshot().phase).toBe("mulligan");
+    expect(host.battle.adoptRemoteSnapshot(wires[2])).toBe(true);
+    expect(host.battle.getSnapshot().phase).toBe("mulligan");
+
+    // Mulligan: guest escolhe primeiro e guarda até o host confirmar.
+    expect(guest.battle.confirmMulligan([0])).toBe(true);
+    expect(guest.battle.getSnapshot().mulliganWaiting).toBe(true);
+    expect(wires).toHaveLength(3);
+    expect(host.battle.confirmMulligan([])).toBe(true);
+    expect(host.battle.getSnapshot().mulliganWaiting).toBe(true);
+    expect(wires).toHaveLength(4);
+    expect(wires[3].host.mulliganDone).toBe(true);
+    expect(wires[3].guest.mulliganDone).toBe(false);
+
+    expect(guest.battle.adoptRemoteSnapshot(wires[3])).toBe(true);
+    expect(wires).toHaveLength(5);
+    expect(wires[4].openingPhase).toBe("playing");
+    expect(wires[4].host.hand).toHaveLength(4);
+    expect(wires[4].guest.hand).toHaveLength(5);
+    expect(wires[4].host.elixir).toBe(1);
+    expect(wires[4].guest.elixir).toBe(1);
+    expect(wires[4].guest.skipNextElixirGrant).toBe(true);
     expect(guest.battle.getSnapshot().phase).toBe("remote-waiting");
     expect(guest.battle.getSnapshot().state?.player.hand).toHaveLength(5);
     expect(guest.battle.getSnapshot().state?.player.cardsRescued).toBe(4);
 
-    expect(host.battle.adoptRemoteSnapshot(wires[2])).toBe(true);
+    expect(host.battle.adoptRemoteSnapshot(wires[4])).toBe(true);
     expect(host.battle.getSnapshot().phase).toBe("player");
     expect(host.battle.getSnapshot().state?.player.hand).toHaveLength(4);
     expect(host.battle.getSnapshot().state?.ai.hand).toHaveLength(5);
     expect(host.battle.getSnapshot().state?.ai.skipNextElixirGrant).toBe(true);
 
     // Readoptar o mesmo snapshot/reconectar não compra nem duplica Moeda.
-    expect(host.battle.adoptRemoteSnapshot(wires[2])).toBe(false);
-    const reconnectedGuest = adoptPvpSnapshot(wires[2], "guest");
+    expect(host.battle.adoptRemoteSnapshot(wires[4])).toBe(false);
+    const reconnectedGuest = adoptPvpSnapshot(wires[4], "guest");
     expect(reconnectedGuest.state.player.hand).toHaveLength(5);
     expect(reconnectedGuest.state.player.hand.filter(isCoinCard)).toHaveLength(1);
     expect(reconnectedGuest.shouldStartMyTurn).toBe(false);
@@ -555,6 +592,16 @@ describe("Abertura no PvP de produção, autoritativo, tutoriais e UI", () => {
     );
 
     let pub = projectPublicView(match);
+    expect(pub.openingPhase).toBe("heroSelect");
+    expect(pub.host?.handCount).toBe(0);
+    expect(pub.guest?.handCount).toBe(0);
+    expect(() => applyMatchIntent(match, "host-abertura", { type: "passTurn" })).toThrow(/herói/);
+    match = applyMatchIntent(match, "guest-abertura", { type: "chooseHero", heroId: "thorgar" });
+    pub = projectPublicView(match);
+    expect(pub.openingPhase).toBe("heroSelect");
+    expect(pub.guest?.heroChoiceDone).toBe(true);
+    match = applyMatchIntent(match, "host-abertura", { type: "chooseHero", heroId: "aldric" });
+    pub = projectPublicView(match);
     expect(pub.openingPhase).toBe("mulligan");
     expect(pub.host?.handCount).toBe(3);
     expect(pub.guest?.handCount).toBe(5); // 4 + Moeda
@@ -593,10 +640,10 @@ describe("Abertura no PvP de produção, autoritativo, tutoriais e UI", () => {
     match = applyMatchIntent(match, "host-abertura", { type: "requestRematch" });
     match = applyMatchIntent(match, "guest-abertura", { type: "requestRematch" });
     expect(match.matchNumber).toBe(2);
-    expect(match.state?.openingPhase).toBe("mulligan");
-    expect(match.state?.player.hand).toHaveLength(3);
-    expect(match.state?.ai.hand).toHaveLength(5);
-    expect(projectPublicView(match).openingPhase).toBe("mulligan");
+    expect(match.state?.openingPhase).toBe("heroSelect");
+    expect(match.state?.player.hand).toHaveLength(0);
+    expect(match.state?.ai.hand).toHaveLength(0);
+    expect(projectPublicView(match).openingPhase).toBe("heroSelect");
   });
 
   it("tutoriais 1–5 continuam roteirizados, sem mulligan nem Moeda", () => {
@@ -661,6 +708,12 @@ describe("Abertura no PvP de produção, autoritativo, tutoriais e UI", () => {
         { opponentRace: "dwarf", opponentHeroId: "thorgar", rng: seededRng(71), aiDelayMs: 0 },
       );
       await act(async () => root.render(React.createElement(BattleScreen)));
+      expect(container.textContent).toContain("Escolha seu herói");
+      expect(container.textContent).toContain("Herói oculto");
+      expect(container.querySelector('[data-testid="mulligan-confirm"]')).toBeNull();
+      await act(async () => {
+        (container.querySelector('[data-testid="hero-select-confirm"]') as HTMLButtonElement).click();
+      });
       expect(container.textContent).toContain("Mulligan inicial");
       expect(container.textContent).toContain("Você começa com 3 cartas");
       expect(container.querySelectorAll('[data-testid^="mulligan-card-"]')).toHaveLength(3);
@@ -704,6 +757,16 @@ describe("Abertura no PvP de produção, autoritativo, tutoriais e UI", () => {
         );
       });
       await act(async () => root.render(React.createElement(BattleScreen)));
+      expect(container.textContent).toContain("Escolha seu herói");
+      await act(async () => {
+        (container.querySelector('[data-testid="hero-select-confirm"]') as HTMLButtonElement).click();
+      });
+      expect(container.textContent).toContain("Aguardando o oponente escolher");
+      expect(host.battle.confirmHeroChoice("aldric")).toBe(true);
+      await act(async () => {
+        battleController.adoptRemoteSnapshot(wires[wires.length - 1]);
+      });
+      expect(host.battle.adoptRemoteSnapshot(wires[wires.length - 1])).toBe(true);
       expect(container.textContent).toContain("Você joga em segundo com 4 cartas + Moeda extra");
       const mulliganCards = container.querySelectorAll('[data-testid^="mulligan-card-"]');
       expect(mulliganCards).toHaveLength(5);

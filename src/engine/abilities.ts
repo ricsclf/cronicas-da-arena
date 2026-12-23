@@ -29,7 +29,7 @@ import {
   sweepDeaths,
 } from "./damage";
 import { drawCard } from "./deck";
-import { isOpeningMulligan } from "./opening";
+import { isOpeningPhase } from "./opening";
 import { activateStructure, destroyStructure, restoreStructure, structureMasterpiece, summonStructure } from "./structures";
 import type { AbilityTargetRef, EngineOptions, GameEvent, GameState, MinionInstance, PendingTarget, PlayerState, Rng } from "./types";
 
@@ -2013,7 +2013,7 @@ function useHeroPowerInternal(
   powerTargetUid?: number,
   opts: EngineOptions = {}
 ): boolean {
-  if (state.over || p.heroPowerUsed || isOpeningMulligan(state)) return false;
+  if (state.over || p.heroPowerUsed || isOpeningPhase(state)) return false;
   // Fase de ataque: poder de herói travado (só ataques acontecem).
   if (state.turnPhase === "attacks") return false;
   state._spellDmg = false;

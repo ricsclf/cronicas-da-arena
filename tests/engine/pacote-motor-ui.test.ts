@@ -122,6 +122,8 @@ describe("Pacote motor/UI — itens 1, 3, 4 (fase de ataque e passe automático)
       bonusDmg: 0, doubleNext: false, freeActivations: 0,
     };
     const defender = put(match.state!, "ai", "h1", { atk: 0, def: 0, hp: 20, maxHp: 20 });
+    match = applyMatchIntent(match, "host-a", { type: "chooseHero", heroId: "sylvaris" });
+    match = applyMatchIntent(match, "guest-b", { type: "chooseHero", heroId: "aldric" });
     match = applyMatchIntent(match, "host-a", { type: "mulligan", replaceIndices: [] });
     match = applyMatchIntent(match, "guest-b", { type: "mulligan", replaceIndices: [] });
 

@@ -275,6 +275,8 @@ function normalizePlayerState(
   // Snapshots antigos não tinham abertura/mulligan: partida já em andamento.
   cloned.mulliganDone =
     typeof cloned.mulliganDone === "boolean" ? cloned.mulliganDone : openingPhase !== "mulligan";
+  cloned.heroChoiceDone =
+    typeof cloned.heroChoiceDone === "boolean" ? cloned.heroChoiceDone : openingPhase !== "heroSelect";
   cloned.cardsRescued = typeof cloned.cardsRescued === "number" ? cloned.cardsRescued : cloned.hand.length;
   cloned.fatigue = typeof cloned.fatigue === "number" ? cloned.fatigue : 0;
   cloned.turnsTaken = typeof cloned.turnsTaken === "number" ? cloned.turnsTaken : 0;
@@ -291,7 +293,8 @@ export function adoptPvpSnapshot(
   wire: PvpWireState,
   myRole: PvpRole,
 ): { state: GameState; shouldStartMyTurn: boolean; combatLog: string[] } {
-  const openingPhase: OpeningPhase = wire.openingPhase === "mulligan" ? "mulligan" : "playing";
+  const openingPhase: OpeningPhase =
+    wire.openingPhase === "heroSelect" || wire.openingPhase === "mulligan" ? wire.openingPhase : "playing";
   const localPlayer = normalizePlayerState(
     myRole === "host" ? wire.host : wire.guest,
     "player",

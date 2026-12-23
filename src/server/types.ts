@@ -10,6 +10,7 @@ import type {
 import type { PvpRole } from "@multiplayer/pvp";
 
 export type MatchIntent =
+  | { type: "chooseHero"; heroId: string }
   | { type: "mulligan"; replaceIndices: number[] }
   | { type: "playCard"; handIndex: number; targetUid?: number }
   | { type: "selectTarget"; side: "ally" | "enemy"; uid: number }
@@ -87,6 +88,7 @@ export interface PublicPlayerView {
   heroPowerUsed: boolean;
   cardsRescued: number;
   mulliganDone?: boolean;
+  heroChoiceDone?: boolean;
 }
 
 export interface AuthoritativePublicView {
@@ -119,6 +121,9 @@ export interface AuthoritativePrivateHandView {
   role: PvpRole;
   hand: CardDef[];
   pendingTarget: PendingTarget | null;
+  /** Herói real do dono da mão (a visão pública mascara até revelar). */
+  heroId?: string;
+  heroChoiceDone?: boolean;
 }
 
 export class ServerActionError extends Error {

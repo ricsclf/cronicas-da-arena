@@ -97,7 +97,15 @@ describe("P2.5 Servidor Autoritativo Puro (src/server/)", () => {
       economy: vetEco,
     });
 
-    const pub = projectPublicView(active);
+    const heroPub = projectPublicView(active);
+    expect(heroPub.openingPhase).toBe("heroSelect");
+    expect(heroPub.host?.handCount).toBe(0);
+    const chosen = applyMatchIntent(
+      applyMatchIntent(active, "u-guest", { type: "chooseHero", heroId: "aldric" }),
+      "u-host",
+      { type: "chooseHero", heroId: "sylvaris" },
+    );
+    const pub = projectPublicView(chosen);
     const serialized = JSON.stringify(pub);
 
     expect(pub.openingPhase).toBe("mulligan");
@@ -110,18 +118,18 @@ describe("P2.5 Servidor Autoritativo Puro (src/server/)", () => {
     expect((pub.guest as unknown as Record<string, unknown>).hand).toBeUndefined();
     expect((pub.guest as unknown as Record<string, unknown>).deck).toBeUndefined();
 
-    for (const card of active.state!.player.hand) {
+    for (const card of chosen.state!.player.hand) {
       expect(serialized).not.toContain(card.name);
     }
-    for (const card of active.state!.ai.hand) {
+    for (const card of chosen.state!.ai.hand) {
       // A palavra Moeda aparece no log público da abertura; a carta em si
       // não vaza na projeção (só handCount).
       if (card.id !== "__coin") expect(serialized).not.toContain(card.name);
     }
 
-    expect(projectPlayerHand(active, "u-host")?.hand).toHaveLength(3);
-    expect(projectPlayerHand(active, "u-guest")?.hand).toHaveLength(5);
-    expect(projectPlayerHand(active, "u-intruder")).toBeNull();
+    expect(projectPlayerHand(chosen, "u-host")?.hand).toHaveLength(3);
+    expect(projectPlayerHand(chosen, "u-guest")?.hand).toHaveLength(5);
+    expect(projectPlayerHand(chosen, "u-intruder")).toBeNull();
   });
 
   it("valida turno autoritativo, perspectiva do convidado (com carta + relógio) e idempotência econômica + revanche", () => {
@@ -146,7 +154,12 @@ describe("P2.5 Servidor Autoritativo Puro (src/server/)", () => {
       },
     );
 
-    // Abertura: ninguém joga antes dos dois confirmarem o mulligan.
+    // Abertura: ninguém joga antes dos heróis e do mulligan.
+    expect(() =>
+      applyMatchIntent(match, "guest-b", { type: "passTurn" }),
+    ).toThrowError(/herói/);
+    match = applyMatchIntent(match, "guest-b", { type: "chooseHero", heroId: "aldric" });
+    match = applyMatchIntent(match, "host-a", { type: "chooseHero", heroId: "sylvaris" });
     expect(() =>
       applyMatchIntent(match, "guest-b", { type: "passTurn" }),
     ).toThrowError(/mulligan/);

@@ -41,7 +41,7 @@ import {
   randomDeckIds,
 } from "./deck";
 import { resolveBattlecry, resolveSpell, summonGenerated } from "./abilities";
-import { applyMulligan, chooseAiMulliganIndices, createCoinCard, isOpeningMulligan } from "./opening";
+import { chooseAiHero, isOpeningPhase } from "./opening";
 import { activateStructure, restoreStructure } from "./structures";
 import type {
   AttackTarget,
@@ -61,7 +61,7 @@ function tutorialPreset(phase: 1 | 2 | 3 | 4 | 5) {
       // fim do deck — jogador [e1, es1, e4, es3, e2], IA [h4, h1, h1, h1, h2].
       // Modelo novo (2026-12-19): e10 subiu pra custo 5 e não cabe no
       // turno 2; nerf elixir élfico (2026-12-20): es1 custa 1 (líquido 0)
-      // e e4 subiu pra 5 — e15 (custo 3, 8/0/3) mantém a lição.
+      // e e4 subiu pra 5 — e15 (custo 4 desde 2026-12-23, 8/0/3) mantém a lição.
       pDeck: ["e2", "e2", "e2", "e2", "e2", "e2", "e2", "e2", "es3", "e15", "es1", "e1"],
       aDeck: ["h2", "h2", "h2", "h2", "h2", "h2", "h2", "h2", "h2", "h1", "h1", "h1", "h4"],
       hour: 6,
@@ -165,7 +165,7 @@ export function createGame(options: CreateGameOptions): GameState {
     turnStamp: 1,
     activeSide: "player",
     turnPhase: "main",
-    openingPhase: preset ? "playing" : "mulligan",
+    openingPhase: preset ? "playing" : "heroSelect",
     difficulty,
     tutorial: !!tutPhase,
     tutorialPhase: tutPhase,
@@ -181,21 +181,20 @@ export function createGame(options: CreateGameOptions): GameState {
   };
 
   if (preset) {
-    // Tutoriais são roteirizados e isentos da abertura nova.
+    // Tutoriais são roteirizados, com herói fixo e isentos da abertura nova.
     state.player.mulliganDone = true;
     state.ai.mulliganDone = true;
+    state.player.heroChoiceDone = true;
+    state.ai.heroChoiceDone = true;
     drawOpeningHand(state, state.player, 5, rng);
     drawOpeningHand(state, state.ai, 5, rng);
-  } else {
-    // P1: 3 cartas aleatórias. P2: 4 cartas aleatórias + Moeda extra.
-    drawOpeningHand(state, state.player, 3, rng);
-    drawOpeningHand(state, state.ai, 4, rng);
-    state.ai.hand.push(createCoinCard(state.ai.race));
-    if (!options.pvp) {
-      // Contra a IA, ela confirma o mulligan na criação; o jogador
-      // confirma na tela e só então o primeiro turno começa.
-      applyMulligan(state, "ai", chooseAiMulliganIndices(state.ai), rng);
-    }
+  } else if (!options.pvp) {
+    // Seleção simultânea (Ricardo, 2026-12-23): a IA já escolhe sabendo a
+    // raça do jogador, mas a tela só revela quando o jogador confirma.
+    // As cartas iniciais só são compradas depois dos dois heróis.
+    state.ai.heroId =
+      options.aiHeroId ?? chooseAiHero(aiRace, options.playerRace, options.aiHeroOptions);
+    state.ai.heroChoiceDone = true;
   }
   if (tutPhase === 1) {
     // Mão roteirizada exata: cada lição com a carta certa na mão.
@@ -266,7 +265,7 @@ export function createGame(options: CreateGameOptions): GameState {
   } else {
     emitLog(
       state,
-      `Mulligan: ${raceName(options.playerRace)} começa com 3 cartas; ${raceName(aiRace)} joga depois com 4 cartas + Moeda. Dia 1, ${padHour(state.hour)}.`
+      `Escolha de heróis: ${raceName(options.playerRace)} × ${raceName(aiRace)} — cada um escolhe sabendo a raça rival, sem ver o herói do outro. Dia 1, ${padHour(state.hour)}.`
     );
   }
   return state;
@@ -289,7 +288,7 @@ export function playCard(
   explicitTargetUid?: number,
   opts: EngineOptions = {}
 ): boolean {
-  if (state.over || isOpeningMulligan(state)) return false;
+  if (state.over || isOpeningPhase(state)) return false;
   // Fase de ataque: cartas travadas (só ataques acontecem).
   if (state.turnPhase === "attacks") return false;
   const p = playerOf(state, side);
@@ -456,7 +455,7 @@ export function performAttack(
 }
 
 export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}): void {
-  if (isOpeningMulligan(state)) return;
+  if (isOpeningPhase(state)) return;
   const p = playerOf(state, side);
   const rng = opts.rng ?? Math.random;
   state.turnStamp += 1;
@@ -526,6 +525,12 @@ export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}
   drawCard(state, p, false, rng);
   if (state.over) return;
   grantTurnElixir(state, p, false);
+  // Roteiro fase 1: no 2º turno (09h, sem passiva élfica nova) o
+  // Espião da Floresta custa 4 depois da Dádiva; elixir roteirizado.
+  if (state.tutorialPhase === 1 && side === "player" && p.turnsTaken === 2 && p.elixir < 4) {
+    p.elixir = 4;
+    emitLog(state, "Tutorial: seu elixir foi ajustado para 4 para a lição do capanga mais forte.");
+  }
   // Roteiro fase 1: no 3º turno o jogador paga a Ira da Floresta
   // (custo 5) e ainda sobram 3 para a lição da habilidade da heroína.
   if (state.tutorialPhase === 1 && side === "player" && p.turnsTaken === 3 && p.elixir < 8) {
@@ -547,7 +552,7 @@ export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}
  */
 export function startAttackPhase(state: GameState, side: Side, opts: EngineOptions = {}): boolean {
   const p = playerOf(state, side);
-  if (state.over || isOpeningMulligan(state)) return false;
+  if (state.over || isOpeningPhase(state)) return false;
   state.turnPhase = "attacks";
   if (p.attackStartedStamp === state.turnStamp) return false;
   p.attackStartedStamp = state.turnStamp;
@@ -606,7 +611,7 @@ export function resolveAttackPhase(state: GameState, side: Side, opts: EngineOpt
 }
 
 export function endTurn(state: GameState, side: Side): void {
-  if (isOpeningMulligan(state)) return;
+  if (isOpeningPhase(state)) return;
   const p = playerOf(state, side);
   state.turnPhase = "main";
   if (p.structure && p.board.some((m) => m.structRepairEnd && m.hp > 0)) {
