@@ -25,6 +25,8 @@ import type { CardDef, FactionId } from "@factions/types";
 import type { StructureKind } from "@engine/types";
 import { editorialService } from "@editorial/service";
 import type { ArenaVfxBurstKind } from "@animations/arenaVfx";
+import { getCardVfx } from "@vfx/cardVfxManifest";
+import type { AttackArchetype, AttackImpact, CardSpecialVfxSpec, VfxPaletteId } from "@vfx/types";
 import type { MergedMatchView } from "@multiplayer/authoritativeClient";
 import {
   adoptPvpSnapshot,
@@ -85,6 +87,10 @@ export interface AttackFxItem {
   id: number;
   kind: "attack" | "counter" | "power";
   variant: AttackFxVariant;
+  archetype?: AttackArchetype;
+  palette?: VfxPaletteId;
+  intensity?: 1 | 2 | 3;
+  impact?: AttackImpact;
   source: AttackFxAnchor;
   target: AttackFxAnchor;
 }
@@ -140,6 +146,9 @@ export interface BattleSnapshot {
   attackFx: AttackFxItem[];
   burstNonce: number;
   burstKind: ArenaVfxBurstKind;
+  specialFxNonce: number;
+  specialFxSpec: CardSpecialVfxSpec | null;
+  specialFxCoords?: { x: number; y: number };
   /** Carta jogada pelo oponente, mostrada ~1s antes do efeito (Ricardo, 2026-12-19). */
   opponentReveal: { card: CardDef; key: number } | null;
   /** Reproduzindo animações uma por uma: entrada travada até terminar. */
@@ -227,6 +236,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   let attackFx: AttackFxItem[] = [];
   let burstNonce = 0;
   let burstKind: ArenaVfxBurstKind = "clock";
+  let specialFxNonce = 0;
+  let specialFxSpec: CardSpecialVfxSpec | null = null;
+  let specialFxCoords: { x: number; y: number } | undefined;
   // Reprodução passo a passo (Ricardo, 2026-12-19): o estado exibido é o
   // snapshot de cada evento, um por um — nada de turno inteiro instantâneo
   // com o campo final vazio e a vida já caída sem ver o que aconteceu.
@@ -268,6 +280,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       attackFx: [...attackFx],
       burstNonce,
       burstKind,
+      specialFxNonce,
+      specialFxSpec,
+      specialFxCoords,
       opponentReveal,
       animating,
       result,
@@ -302,6 +317,14 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   function triggerBurst(kind: ArenaVfxBurstKind) {
     burstNonce += 1;
     burstKind = kind;
+  }
+
+  function triggerSpecialVfx(spec: CardSpecialVfxSpec, side: "ally" | "enemy" | "arena" = "arena") {
+    specialFxNonce += 1;
+    specialFxSpec = spec;
+    if (side === "ally") specialFxCoords = { x: 0.5, y: 0.68 };
+    else if (side === "enemy") specialFxCoords = { x: 0.5, y: 0.32 };
+    else specialFxCoords = { x: 0.5, y: 0.5 };
   }
 
   let fxStagger = 0;
@@ -442,20 +465,26 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           break;
         case "attack": {
           // Atacante avança/recua; defensor vivo revida (contra-ataque).
-          if (!playedAttackCue) audio.playCue("attack");
+          const attackerUnit = minionOnDisplay(ev.attackerUid);
+          const attackerSide = ev.attackerSide === "player" ? "ally" : "enemy";
+          const attackerRace = attackerUnit?.race ?? "human";
+          const attackVfx = getCardVfx(attackerUnit?.defId, attackerRace).attack;
+          if (!playedAttackCue) audio.playAttackSfx(attackVfx.sfx, attackVfx.intensity);
           triggerBurst("attack");
           playedAttackCue = true;
           pushUnitAnim({
             uid: ev.attackerUid,
             kind: ev.counter ? "counter" : "attack",
-            side: ev.attackerSide === "player" ? "ally" : "enemy",
+            side: attackerSide,
           });
-          // Raio de ataque: liga quem atacou a quem recebeu (capanga ou herói).
-          const attackerSide = ev.attackerSide === "player" ? "ally" : "enemy";
-          const attackerRace = minionOnDisplay(ev.attackerUid)?.race ?? "human";
+          // Raio de ataque: usa a geometria e paleta própria da carta.
           pushAttackFx({
             kind: ev.counter ? "counter" : "attack",
             variant: RACE_ATTACK_VARIANT[attackerRace] ?? "holy",
+            archetype: attackVfx.archetype,
+            palette: attackVfx.palette,
+            intensity: attackVfx.intensity,
+            impact: attackVfx.impact,
             source: { kind: "minion", uid: ev.attackerUid },
             target:
               ev.targetUid !== null
@@ -471,25 +500,34 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
           });
           break;
         }
-        case "spellCast":
-          if (!playedSpellCue) { audio.playCue("spell"); playedSpellCue = true; }
+        case "spellCast": {
+          const spellSide = ev.side === "enemy" ? "enemy" : "ally";
+          const spellVfx = getCardVfx(ev.cardId, spellSide === "enemy" ? (displayState ?? state).ai.race : (displayState ?? state).player.race).special;
+          if (!playedSpellCue) { audio.playSpecialSfx(spellVfx.sfx, spellVfx.intensity); playedSpellCue = true; }
           triggerBurst("spell");
+          triggerSpecialVfx(spellVfx, spellVfx.targetMode === "all-enemies" || spellVfx.targetMode === "enemy-hero" ? "enemy" : spellVfx.targetMode === "all-allies" || spellVfx.targetMode === "ally-hero" ? "ally" : "arena");
           pushFx({
             target: "arena",
             text: `✨ ${editorialService.translateCombatText(ev.name)}`,
             tone: "info",
           });
           break;
-        case "battlecry":
-          if (!playedPowerCue) { audio.playCue("power"); playedPowerCue = true; }
+        }
+        case "battlecry": {
+          const bcUnit = minionOnDisplay(ev.uid);
+          const bcVfx = getCardVfx(bcUnit?.defId, bcUnit?.race ?? "human").special;
+          const bcSide = (displayState ?? state).player.board.some((m) => m.uid === ev.uid) ? "ally" : "enemy";
+          if (!playedPowerCue) { audio.playSpecialSfx(bcVfx.sfx, bcVfx.intensity); playedPowerCue = true; }
           triggerBurst("battlecry");
+          triggerSpecialVfx(bcVfx, bcSide);
           pushUnitAnim({
             uid: ev.uid,
             kind: "battlecry",
-            side: (displayState ?? state).player.board.some((m) => m.uid === ev.uid) ? "ally" : "enemy",
+            side: bcSide,
           });
           pushFx({ target: "minion", uid: ev.uid, text: "📣 Grito de Guerra!", tone: "buff" });
           break;
+        }
         case "ability": {
           // O evento ability agora vem antes dos efeitos do poder (para o alvo
           // ainda estar em campo). Seus FX próprios não consomem o stagger da

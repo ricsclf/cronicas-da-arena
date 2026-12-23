@@ -20,6 +20,8 @@
       "@components/*": ["src/components/*"],
       "@screens/*": ["src/screens/*"],
       "@animations/*": ["src/animations/*"],
+      "@vfx/*": ["src/vfx/*"],
+      "@styles/*": ["src/styles/*"],
       "@multiplayer/*": ["src/multiplayer/*"],
       "@server/*": ["src/server/*"]
     }

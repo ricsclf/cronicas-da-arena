@@ -1,5 +1,8 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import type { AttackFxAnchor, AttackFxItem, AttackFxVariant } from "@services/battle";
+import { VFX_PALETTES } from "@vfx/palettes";
+import type { AttackArchetype, AttackImpact, VfxPaletteId } from "@vfx/types";
+import "@styles/card-vfx.css";
 
 interface Point {
   x: number;
@@ -10,6 +13,10 @@ interface ResolvedStrike {
   id: number;
   kind: AttackFxItem["kind"];
   variant: AttackFxVariant;
+  archetype?: AttackArchetype;
+  palette?: VfxPaletteId;
+  intensity?: 1 | 2 | 3;
+  impact?: AttackImpact;
   x1: number;
   y1: number;
   x2: number;
@@ -102,6 +109,10 @@ export function AttackVfxLayer({ strikes }: { strikes: AttackFxItem[] }) {
         id: strike.id,
         kind: strike.kind,
         variant: strike.variant,
+        archetype: strike.archetype,
+        palette: strike.palette,
+        intensity: strike.intensity,
+        impact: strike.impact,
         x1: source.x,
         y1: source.y,
         x2: target.x,
@@ -127,6 +138,20 @@ export function AttackVfxLayer({ strikes }: { strikes: AttackFxItem[] }) {
         const dy = strike.y2 - strike.y1;
         const length = Math.max(1, Math.hypot(dx, dy));
         const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+        const pal = strike.palette ? VFX_PALETTES[strike.palette] : null;
+        const style: CSSProperties = {
+          left: strike.x1,
+          top: strike.y1,
+          width: length,
+          transform: `rotate(${angle}deg)`,
+          ...(pal
+            ? ({
+                "--g5c-attack-core": pal.core,
+                "--g5c-attack-primary": pal.primary,
+                "--g5c-attack-glow": `rgba(${pal.glowRgb}, 0.78)`,
+              } as CSSProperties)
+            : {}),
+        };
         return (
           <div
             key={strike.id}
@@ -134,12 +159,10 @@ export function AttackVfxLayer({ strikes }: { strikes: AttackFxItem[] }) {
             data-strike-id={strike.id}
             data-strike-kind={strike.kind}
             data-strike-variant={strike.variant}
-            style={{
-              left: strike.x1,
-              top: strike.y1,
-              width: length,
-              transform: `rotate(${angle}deg)`,
-            }}
+            data-strike-archetype={strike.archetype}
+            data-strike-intensity={strike.intensity}
+            data-strike-impact={strike.impact}
+            style={style}
           >
             <span className="g5c-attack-fx-origin" />
             <span className="g5c-attack-fx-charge" />

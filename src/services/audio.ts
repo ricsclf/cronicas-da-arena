@@ -1677,6 +1677,96 @@ export function createAudioService(deps: AudioServiceDeps = {}) {
       }
     },
 
+    playAttackSfx(sfxId: string, intensity: 1 | 2 | 3 = 2): boolean {
+      if (prefs.muted || prefs.master <= 0.001 || prefs.sfx <= 0.001) return false;
+      const key = "attack" as CueName;
+      const cur = nowFn();
+      if (cur - (lastCueTime[key] ?? -Infinity) < 70) return false;
+      const ready = ensureWebAudio();
+      if (!ready || !wa.ctx || wa.ctx.state !== "running") return false;
+      lastCueTime[key] = cur;
+      const gain = 0.06 + intensity * 0.025;
+      try {
+        switch (sfxId) {
+          case "solar-lance":
+            waTone(wa.sfxBus, { f: 680, f2: 260, type: "triangle", dur: 0.22, vol: gain, a: 0.006 });
+            waNoise(wa.sfxBus, { ft: "highpass", f: 1800, dur: 0.14, vol: gain * 0.65 });
+            break;
+          case "shield-thud":
+          case "hammer":
+            waTone(wa.sfxBus, { f: 135, f2: 48, type: "triangle", dur: 0.2, vol: gain * 1.25, a: 0.004 });
+            waNoise(wa.sfxBus, { ft: "lowpass", f: 420, dur: 0.12, vol: gain * 0.8 });
+            break;
+          case "lightning":
+            waNoise(wa.sfxBus, { ft: "bandpass", f: 2200, f2: 680, q: 1.4, dur: 0.18, vol: gain * 1.1 });
+            waTone(wa.sfxBus, { f: 920, f2: 180, type: "sawtooth", dur: 0.14, vol: gain * 0.55, lp: 1800 });
+            break;
+          case "arrow":
+          case "volley":
+          case "ballista":
+            waNoise(wa.sfxBus, { ft: "bandpass", f: 2600, f2: 900, q: 2.0, dur: sfxId === "volley" ? 0.26 : 0.11, vol: gain * 0.85 });
+            if (sfxId === "ballista") waTone(wa.sfxBus, { f: 160, f2: 62, type: "square", dur: 0.16, vol: gain * 0.65, lp: 520 });
+            break;
+          case "veil-cut":
+            waTone(wa.sfxBus, { f: 420, f2: 140, type: "sine", dur: 0.24, vol: gain * 0.9 });
+            waNoise(wa.sfxBus, { ft: "bandpass", f: 1400, f2: 400, q: 2.5, dur: 0.16, vol: gain * 0.6 });
+            break;
+          case "elixir-splash":
+            waTone(wa.sfxBus, { f: 520, f2: 880, type: "sine", dur: 0.18, vol: gain * 0.75 });
+            break;
+          default:
+            synthesizeCue("attack");
+        }
+        return true;
+      } catch {
+        return false;
+      }
+    },
+
+    playSpecialSfx(sfxId: string, intensity: 1 | 2 | 3 = 2): boolean {
+      if (prefs.muted || prefs.master <= 0.001 || prefs.sfx <= 0.001) return false;
+      const key = "spell" as CueName;
+      const cur = nowFn();
+      if (cur - (lastCueTime[key] ?? -Infinity) < 95) return false;
+      const ready = ensureWebAudio();
+      if (!ready || !wa.ctx || wa.ctx.state !== "running") return false;
+      lastCueTime[key] = cur;
+      const gain = 0.055 + intensity * 0.022;
+      try {
+        switch (sfxId) {
+          case "astrolabe-chime":
+          case "solar-heal":
+            waTone(wa.sfxBus, { f: 523.25, type: "sine", dur: 0.36, vol: gain * 0.9, a: 0.015 });
+            waTone(wa.sfxBus, { f: 659.25, type: "sine", dur: 0.34, vol: gain * 0.65, a: 0.02, t0: 0.05 });
+            waTone(wa.sfxBus, { f: 783.99, type: "triangle", dur: 0.42, vol: gain * 0.5, a: 0.02, t0: 0.1 });
+            break;
+          case "forge-clang":
+          case "aegis-lock":
+            waTone(wa.sfxBus, { f: 340, f2: 290, type: "square", dur: 0.22, vol: gain * 0.55, lp: 1200 });
+            waNoise(wa.sfxBus, { ft: "highpass", f: 2400, dur: 0.12, vol: gain * 0.5 });
+            break;
+          case "war-drum":
+          case "earth-quake":
+            waTone(wa.sfxBus, { f: sfxId === "earth-quake" ? 95 : 120, f2: 38, type: "triangle", dur: 0.35, vol: gain * 1.25, a: 0.008 });
+            waNoise(wa.sfxBus, { ft: "lowpass", f: 280, dur: 0.3, vol: gain * 0.85 });
+            break;
+          case "eclipse-toll":
+            waTone(wa.sfxBus, { f: 196, f2: 146.83, type: "sine", dur: 0.52, vol: gain * 0.95, a: 0.02 });
+            waTone(wa.sfxBus, { f: 392, type: "triangle", dur: 0.36, vol: gain * 0.4, a: 0.03 });
+            break;
+          case "execution-snap":
+            waNoise(wa.sfxBus, { ft: "highpass", f: 1900, dur: 0.09, vol: gain * 1.0 });
+            waTone(wa.sfxBus, { f: 280, f2: 80, type: "sawtooth", dur: 0.18, vol: gain * 0.7, lp: 900 });
+            break;
+          default:
+            synthesizeCue("spell");
+        }
+        return true;
+      } catch {
+        return false;
+      }
+    },
+
     playCue(cue: CueName): boolean {
       const meta = CUE_META[cue];
       if (!meta) return false;

@@ -14,6 +14,8 @@ export default defineConfig({
       "@components": path.resolve(__dirname, "src/components"),
       "@screens": path.resolve(__dirname, "src/screens"),
       "@animations": path.resolve(__dirname, "src/animations"),
+      "@vfx": path.resolve(__dirname, "src/vfx"),
+      "@styles": path.resolve(__dirname, "src/styles"),
       "@multiplayer": path.resolve(__dirname, "src/multiplayer"),
       "@server": path.resolve(__dirname, "src/server"),
     },

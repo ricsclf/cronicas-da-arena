@@ -7,7 +7,8 @@ import {
   arenaPortraitSrc,
   createArenaAmbientController,
 } from "@animations/arenaAmbient";
-import { createCanvasArenaVfx, type ArenaVfxBurstKind } from "@animations/arenaVfx";
+import { createCanvasArenaVfx, type ArenaVfxAdapter, type ArenaVfxBurstKind } from "@animations/arenaVfx";
+import type { CardSpecialVfxSpec } from "@vfx/types";
 import { visualPrefsService } from "@services/visualPrefs";
 
 export { animateImperial };
@@ -19,6 +20,10 @@ export interface ArenaStage25DProps {
   faction: FactionId;
   burstNonce?: number;
   burstKind?: ArenaVfxBurstKind;
+  specialFxNonce?: number;
+  specialFxSpec?: CardSpecialVfxSpec | null;
+  specialFxCoords?: { x: number; y: number };
+  isMidnight?: boolean;
 }
 
 export function ArenaStage25D({
@@ -26,6 +31,10 @@ export function ArenaStage25D({
   faction,
   burstNonce = 0,
   burstKind = "clock",
+  specialFxNonce = 0,
+  specialFxSpec = null,
+  specialFxCoords,
+  isMidnight = false,
 }: ArenaStage25DProps) {
   const quality = useSyncExternalStore(visualPrefsService.subscribe, visualPrefsService.getSnapshot);
   const place = arenaPlaceForFaction(faction);
@@ -43,6 +52,7 @@ export function ArenaStage25D({
   const transitionStartRef = useRef(0);
 
   const vfxCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const lastSpecialRef = useRef(0);
   const adapterRef = useRef<ReturnType<typeof createCanvasArenaVfx> | null>(null);
   const lastBurstRef = useRef(0);
 
@@ -128,6 +138,13 @@ export function ArenaStage25D({
       adapterRef.current?.triggerBurst(burstKind);
     }
   }, [burstNonce, burstKind]);
+
+  useEffect(() => {
+    if (specialFxNonce > 0 && specialFxNonce !== lastSpecialRef.current && specialFxSpec) {
+      lastSpecialRef.current = specialFxNonce;
+      adapterRef.current?.triggerCardSpecial(specialFxSpec, specialFxCoords, isMidnight);
+    }
+  }, [specialFxNonce, specialFxSpec, specialFxCoords, isMidnight]);
 
   return (
     <div className="g5c-arena-stage25d" data-arena={place} data-hour={hour} aria-hidden="true">

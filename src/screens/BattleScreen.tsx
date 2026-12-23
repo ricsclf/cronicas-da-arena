@@ -394,6 +394,10 @@ export function BattleScreen() {
           faction={state.player.race}
           burstNonce={battle.burstNonce}
           burstKind={battle.burstKind}
+          specialFxNonce={battle.specialFxNonce}
+          specialFxSpec={battle.specialFxSpec}
+          specialFxCoords={battle.specialFxCoords}
+          isMidnight={state.hour >= 0 && state.hour < 6}
         />
         {activeIntro && (
           <ArenaIntroVideo

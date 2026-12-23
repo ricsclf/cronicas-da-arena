@@ -1,5 +1,7 @@
 import type { FactionId } from "@factions/types";
 import type { VisualQuality } from "@services/visualPrefs";
+import type { CardSpecialVfxSpec } from "@vfx/types";
+import { drawSpecialVfxInstance, type SpecialVfxInstance } from "./cardSpecialVfx";
 
 export type ArenaVfxBurstKind = "summon" | "attack" | "spell" | "power" | "clock" | "battlecry";
 
@@ -14,6 +16,7 @@ export interface ArenaVfxAdapter {
   init(canvas: HTMLCanvasElement): void;
   setMood(mood: ArenaVfxMood): void;
   triggerBurst(kind: ArenaVfxBurstKind): void;
+  triggerCardSpecial(spec: CardSpecialVfxSpec, coords?: { x: number; y: number }, isMidnight?: boolean): void;
   destroy(): void;
 }
 
@@ -62,6 +65,8 @@ export function createCanvasArenaVfx(): ArenaVfxAdapter {
   let mood: ArenaVfxMood = { hour: 6, faction: "human", quality: "high" };
   let particles: Particle[] = [];
   let bursts: Burst[] = [];
+  let specials: SpecialVfxInstance[] = [];
+  let specialSeed = 1;
   let resizeBound = false;
 
   function buildParticles(q: VisualQuality, hour: number): Particle[] {
@@ -207,6 +212,17 @@ export function createCanvasArenaVfx(): ArenaVfxAdapter {
       bursts = alive;
     }
 
+    if (specials.length) {
+      const aliveSpecials: SpecialVfxInstance[] = [];
+      for (const s of specials) {
+        s.age += 0.016;
+        if (s.age >= s.duration) continue;
+        drawSpecialVfxInstance(ctx, s, width, height);
+        aliveSpecials.push(s);
+      }
+      specials = aliveSpecials;
+    }
+
     rafId = typeof window !== "undefined" ? window.requestAnimationFrame(renderFrame) : 0;
   }
 
@@ -263,6 +279,26 @@ export function createCanvasArenaVfx(): ArenaVfxAdapter {
       });
     },
 
+    triggerCardSpecial(
+      spec: CardSpecialVfxSpec,
+      coords: { x: number; y: number } = { x: 0.5, y: 0.5 },
+      isMidnight = false,
+    ): void {
+      if (mood.quality === "off") return;
+      // Budget de 60fps: limita efeitos especiais simultâneos na arena.
+      if (specials.length >= 6) specials.shift();
+      specials.push({
+        spec,
+        x: Math.max(0.08, Math.min(0.92, coords.x)),
+        y: Math.max(0.08, Math.min(0.92, coords.y)),
+        age: 0,
+        duration: spec.intensity === 3 ? 0.92 : 0.72,
+        isMidnight,
+        seed: specialSeed++,
+      });
+      ensureLoop();
+    },
+
     destroy(): void {
       stopLoop();
       if (resizeBound && typeof window !== "undefined") {
@@ -271,6 +307,7 @@ export function createCanvasArenaVfx(): ArenaVfxAdapter {
       }
       particles = [];
       bursts = [];
+      specials = [];
       canvas = null;
       ctx = null;
     },
