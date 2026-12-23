@@ -260,19 +260,39 @@
   opacity: 1;
 }
 
+.g5c-arena-cloth-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2;
+  display: none;
+}
+
+.g5c-arena-ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 3;
+}
+
 .g5c-arena-vfx-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
-  z-index: 2;
+  pointer-events: none;
+  z-index: 4;
 }
 
 .g5c-arena-veil {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 4;
   background: linear-gradient(180deg, rgba(6, 11, 20, 0.45) 0%, rgba(6, 11, 20, 0.16) 50%, rgba(6, 11, 20, 0.56) 100%);
 }
 
@@ -769,12 +789,12 @@
 /* Arena imperial A3 */
 .imperial-dial { width: clamp(36px, 6vh, 64px); flex: none; }
 .g5c-arena-stage25d .g5c-arena-bg { object-fit: cover; object-position: center top; filter: var(--imperial-light, none); }
-.g5c-arena-stage25d[data-hour="3"] { --imperial-light: brightness(1.07) saturate(.9); }
-.g5c-arena-stage25d[data-hour="6"] { --imperial-light: brightness(.91) sepia(.18); }
-.g5c-arena-stage25d[data-hour="12"] { --imperial-light: brightness(1.08); }
-.g5c-arena-stage25d[data-hour="15"] { --imperial-light: sepia(.15); }
-.g5c-arena-stage25d[data-hour="18"] { --imperial-light: sepia(.38) brightness(1.15); }
-.g5c-arena-stage25d[data-hour="21"] { --imperial-light: brightness(1.04); }
+.g5c-arena-stage25d[data-arena="cycle"][data-hour="3"] { --imperial-light: brightness(1.07) saturate(.9); }
+.g5c-arena-stage25d[data-arena="cycle"][data-hour="6"] { --imperial-light: brightness(.91) sepia(.18); }
+.g5c-arena-stage25d[data-arena="cycle"][data-hour="12"] { --imperial-light: brightness(1.08); }
+.g5c-arena-stage25d[data-arena="cycle"][data-hour="15"] { --imperial-light: sepia(.15); }
+.g5c-arena-stage25d[data-arena="cycle"][data-hour="18"] { --imperial-light: sepia(.38) brightness(1.15); }
+.g5c-arena-stage25d[data-arena="cycle"][data-hour="21"] { --imperial-light: brightness(1.04); }
 .g5c-arena-veil { background: linear-gradient(transparent 72%, #060e223d); }
 .g5c-battle-arena { min-height: 360px; }
 .g5c-lane-wrap { align-items: end; padding-bottom: 3vh; }
