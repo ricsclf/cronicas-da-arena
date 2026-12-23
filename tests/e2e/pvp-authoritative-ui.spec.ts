@@ -132,6 +132,10 @@ test.describe("P2.6 UI Autoritativa End-to-End (2 Navegadores + Firebase Emulato
       await expect(guestPage.locator('[data-screen="match"]')).toBeVisible({ timeout: 10_000 });
       await expect(hostPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00");
       await expect(guestPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00");
+      await expect(hostPage.locator('[data-testid="hero-select-modal"]')).toBeVisible();
+      await expect(guestPage.locator('[data-testid="hero-select-modal"]')).toBeVisible();
+      await guestPage.locator('[data-testid="hero-select-confirm"]').click();
+      await hostPage.locator('[data-testid="hero-select-confirm"]').click();
       await expect(hostPage.locator('[data-testid="mulligan-modal"]')).toBeVisible();
       await expect(guestPage.locator('[data-testid="mulligan-modal"]')).toBeVisible();
       await expect(hostPage.locator('[data-testid^="mulligan-card-"]')).toHaveCount(3);
@@ -221,6 +225,10 @@ test.describe("P2.6 UI Autoritativa End-to-End (2 Navegadores + Firebase Emulato
       await expect(guestPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00", {
         timeout: 10_000,
       });
+      await expect(hostPage.locator('[data-testid="hero-select-modal"]')).toBeVisible();
+      await expect(guestPage.locator('[data-testid="hero-select-modal"]')).toBeVisible();
+      await guestPage.locator('[data-testid="hero-select-confirm"]').click();
+      await hostPage.locator('[data-testid="hero-select-confirm"]').click();
       await expect(hostPage.locator('[data-testid="mulligan-modal"]')).toBeVisible();
       await expect(guestPage.locator('[data-testid="mulligan-modal"]')).toBeVisible();
       await expect(hostPage.locator('[data-testid^="mulligan-card-"]')).toHaveCount(3);
