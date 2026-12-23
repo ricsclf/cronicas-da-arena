@@ -1071,11 +1071,23 @@ export function createArenaAmbientController(): ArenaAmbientController {
     rafId = requestAnimationFrame(paint);
   }
 
+  function onVisibilityChange() {
+    if (typeof document !== "undefined" && document.hidden) {
+      stopLoop();
+    } else {
+      syncLoop();
+    }
+  }
+
   function syncLoop() {
     if (!ambientCanvas || !ctx) return;
     if (state.quality === "off" || reducedMotion()) {
       stopLoop();
       clearAll();
+      return;
+    }
+    if (typeof document !== "undefined" && document.hidden) {
+      stopLoop();
       return;
     }
     resize();
@@ -1095,6 +1107,9 @@ export function createArenaAmbientController(): ArenaAmbientController {
       observer = typeof ResizeObserver === "function" ? new ResizeObserver(() => resize()) : null;
       if (ambientCanvas.parentElement) observer?.observe(ambientCanvas.parentElement);
       else observer?.observe(ambientCanvas);
+      if (typeof document !== "undefined") {
+        document.addEventListener("visibilitychange", onVisibilityChange);
+      }
       syncLoop();
     },
     update(nextState) {
@@ -1122,6 +1137,9 @@ export function createArenaAmbientController(): ArenaAmbientController {
     },
     destroy() {
       stopLoop();
+      if (typeof document !== "undefined") {
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+      }
       observer?.disconnect();
       observer = null;
       clothGl?.destroy();

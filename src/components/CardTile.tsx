@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { memo, useSyncExternalStore } from "react";
 import type { CardDef } from "@factions/types";
 import { editorialService } from "@editorial/service";
 import { ArcaneCard } from "@components/ArcaneCard";
@@ -13,7 +13,7 @@ export interface CardTileProps {
   actionLabel?: string;
 }
 
-export function CardTile({ card, owned, inDeck = false, onClick, onInspect, actionLabel }: CardTileProps) {
+export const CardTile = memo(function CardTile({ card, owned, inDeck = false, onClick, onInspect, actionLabel }: CardTileProps) {
   useSyncExternalStore(editorialService.subscribe, editorialService.getVersion, editorialService.getVersion);
   const presented = editorialService.getCardPresentation(card) ?? card;
   const rarity = cardRarity(card.id);
@@ -59,4 +59,4 @@ export function CardTile({ card, owned, inDeck = false, onClick, onInspect, acti
       <ArcaneCard card={card} variant="tile" actionLabel={actionLabel} />
     </div>
   );
-}
+});

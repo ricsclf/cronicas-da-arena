@@ -53,25 +53,20 @@ export function CinematicBackdrop({ faction, heroId, showHero, dimmed }: Cinemat
     const heroEl = heroStageRef.current;
     if (!scenarioEl) return;
 
+    const setScenX = gsap.quickTo(scenarioEl, "x", { duration: 0.6, ease: "power2.out" });
+    const setScenY = gsap.quickTo(scenarioEl, "y", { duration: 0.6, ease: "power2.out" });
+    const setHeroX = heroEl && showHero ? gsap.quickTo(heroEl, "x", { duration: 0.6, ease: "power2.out" }) : null;
+    const setHeroY = heroEl && showHero ? gsap.quickTo(heroEl, "y", { duration: 0.6, ease: "power2.out" }) : null;
+
     const onMove = (ev: PointerEvent) => {
       if (ev.pointerType === "touch") return;
       const nx = ev.clientX / window.innerWidth - 0.5;
       const ny = ev.clientY / window.innerHeight - 0.5;
-      gsap.to(scenarioEl, {
-        x: -nx * 14,
-        y: -ny * 10,
-        duration: 0.7,
-        ease: "power2.out",
-        overwrite: "auto",
-      });
-      if (heroEl && showHero) {
-        gsap.to(heroEl, {
-          x: -nx * 24,
-          y: -ny * 12,
-          duration: 0.7,
-          ease: "power2.out",
-          overwrite: "auto",
-        });
+      setScenX(-nx * 14);
+      setScenY(-ny * 10);
+      if (setHeroX && setHeroY) {
+        setHeroX(-nx * 24);
+        setHeroY(-ny * 12);
       }
     };
 
@@ -87,7 +82,11 @@ export function CinematicBackdrop({ faction, heroId, showHero, dimmed }: Cinemat
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    if (movie || quality === "off") {
+    const reduced =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (movie || quality === "off" || reduced) {
       const ctx = canvas.getContext("2d");
       ctx?.clearRect(0, 0, canvas.width, canvas.height);
       return;
@@ -125,6 +124,10 @@ export function CinematicBackdrop({ faction, heroId, showHero, dimmed }: Cinemat
     const color = FACTION_PARTICLE_COLORS[faction];
     let t = 0;
     const tick = () => {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
       t += 0.016;
       ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = color;
@@ -144,10 +147,25 @@ export function CinematicBackdrop({ faction, heroId, showHero, dimmed }: Cinemat
       rafId = window.requestAnimationFrame(tick);
     };
 
-    rafId = window.requestAnimationFrame(tick);
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
+    if (!document.hidden) {
+      rafId = window.requestAnimationFrame(tick);
+    }
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [faction, quality, movie]);
 

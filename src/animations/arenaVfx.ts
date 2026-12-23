@@ -63,6 +63,25 @@ export function createCanvasArenaVfx(): ArenaVfxAdapter {
   let particles: Particle[] = [];
   let bursts: Burst[] = [];
   let resizeBound = false;
+  let visBound = false;
+
+  function isHidden(): boolean {
+    return typeof document !== "undefined" && document.hidden;
+  }
+
+  function hasActiveWork(): boolean {
+    if (mood.quality === "off") return false;
+    const hasAmbient = mood.ambientEnabled !== false && particles.length > 0;
+    return hasAmbient || bursts.length > 0;
+  }
+
+  function onVisibilityChange() {
+    if (isHidden()) {
+      stopLoop();
+    } else {
+      ensureLoop();
+    }
+  }
 
   function buildParticles(q: VisualQuality, hour: number): Particle[] {
     if (q === "off") return [];
@@ -207,13 +226,25 @@ export function createCanvasArenaVfx(): ArenaVfxAdapter {
       bursts = alive;
     }
 
-    rafId = typeof window !== "undefined" ? window.requestAnimationFrame(renderFrame) : 0;
+    rafId =
+      hasActiveWork() && !isHidden() && typeof window !== "undefined"
+        ? window.requestAnimationFrame(renderFrame)
+        : 0;
   }
 
   function ensureLoop() {
     if (mood.quality === "off") {
       stopLoop();
       if (ctx) ctx.clearRect(0, 0, width, height);
+      return;
+    }
+    if (!hasActiveWork()) {
+      stopLoop();
+      if (ctx) ctx.clearRect(0, 0, width, height);
+      return;
+    }
+    if (isHidden()) {
+      stopLoop();
       return;
     }
     if (!rafId && typeof window !== "undefined" && ctx) {
@@ -235,7 +266,11 @@ export function createCanvasArenaVfx(): ArenaVfxAdapter {
         window.addEventListener("resize", resize);
         resizeBound = true;
       }
-      particles = buildParticles(mood.quality, mood.hour);
+      if (!visBound && typeof document !== "undefined") {
+        document.addEventListener("visibilitychange", onVisibilityChange);
+        visBound = true;
+      }
+      particles = mood.ambientEnabled === false ? [] : buildParticles(mood.quality, mood.hour);
       ensureLoop();
     },
 
@@ -261,6 +296,7 @@ export function createCanvasArenaVfx(): ArenaVfxAdapter {
         color: BURST_COLOR[kind],
         maxRadius: kind === "clock" ? 210 : 140,
       });
+      ensureLoop();
     },
 
     destroy(): void {
@@ -268,6 +304,10 @@ export function createCanvasArenaVfx(): ArenaVfxAdapter {
       if (resizeBound && typeof window !== "undefined") {
         window.removeEventListener("resize", resize);
         resizeBound = false;
+      }
+      if (visBound && typeof document !== "undefined") {
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+        visBound = false;
       }
       particles = [];
       bursts = [];

@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { memo, useId } from "react";
 import type { CardDef } from "@factions/types";
 import { editorialService } from "@editorial/service";
 import type { EditorialCardDef } from "@editorial/types";
@@ -69,7 +69,7 @@ function HeartIcon() {
   );
 }
 
-export function ArcaneCard({
+export const ArcaneCard = memo(function ArcaneCard({
   card,
   variant = "tile",
   layers,
@@ -106,7 +106,7 @@ export function ArcaneCard({
         {vis.illustration && (
           <>
             <div className="arcane-card-halo" aria-hidden="true" />
-            <img className="arcane-card-art-img" src={artPath} alt={displayName} loading="lazy" />
+            <img className="arcane-card-art-img" src={artPath} alt={displayName} loading="lazy" decoding="async" />
             <div className="arcane-card-vignette" aria-hidden="true" />
           </>
         )}
@@ -238,4 +238,4 @@ export function ArcaneCard({
       )}
     </div>
   );
-}
+});

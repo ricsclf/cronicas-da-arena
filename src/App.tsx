@@ -16,14 +16,20 @@ import { navigationService, type ScreenId } from "@services/navigation";
 import { progressionService } from "@services/progression";
 import { visualPrefsService } from "@services/visualPrefs";
 
-const ModesScreen = lazy(() => import("@screens/ModesScreen").then((m) => ({ default: m.ModesScreen })));
-const HeroSelectScreen = lazy(() => import("@screens/HeroSelectScreen").then((m) => ({ default: m.HeroSelectScreen })));
-const CollectionScreen = lazy(() => import("@screens/CollectionScreen").then((m) => ({ default: m.CollectionScreen })));
-const DecksScreen = lazy(() => import("@screens/DecksScreen").then((m) => ({ default: m.DecksScreen })));
+const loadModes = () => import("@screens/ModesScreen");
+const loadHeroes = () => import("@screens/HeroSelectScreen");
+const loadCollection = () => import("@screens/CollectionScreen");
+const loadDecks = () => import("@screens/DecksScreen");
+const loadMissions = () => import("@screens/MissionMapScreen");
+
+const ModesScreen = lazy(() => loadModes().then((m) => ({ default: m.ModesScreen })));
+const HeroSelectScreen = lazy(() => loadHeroes().then((m) => ({ default: m.HeroSelectScreen })));
+const CollectionScreen = lazy(() => loadCollection().then((m) => ({ default: m.CollectionScreen })));
+const DecksScreen = lazy(() => loadDecks().then((m) => ({ default: m.DecksScreen })));
 const GachaScreen = lazy(() => import("@screens/GachaScreen").then((m) => ({ default: m.GachaScreen })));
 const BattlePassScreen = lazy(() => import("@screens/BattlePassScreen").then((m) => ({ default: m.BattlePassScreen })));
 const DailyLoginScreen = lazy(() => import("@screens/DailyLoginScreen").then((m) => ({ default: m.DailyLoginScreen })));
-const MissionMapScreen = lazy(() => import("@screens/MissionMapScreen").then((m) => ({ default: m.MissionMapScreen })));
+const MissionMapScreen = lazy(() => loadMissions().then((m) => ({ default: m.MissionMapScreen })));
 const RulesScreen = lazy(() => import("@screens/RulesScreen").then((m) => ({ default: m.RulesScreen })));
 const SettingsScreen = lazy(() => import("@screens/SettingsScreen").then((m) => ({ default: m.SettingsScreen })));
 const AccountScreen = lazy(() => import("@screens/AccountScreen").then((m) => ({ default: m.AccountScreen })));
@@ -85,22 +91,87 @@ function ScreenFallback() {
   );
 }
 
+function PauseAudioSettings({ onBack }: { onBack: () => void }) {
+  const audioSnap = useSyncExternalStore(audioService.subscribe, audioService.getSnapshot);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <div className="g5c-slider-row">
+        <label htmlFor="pause-vol-music">Música</label>
+        <input
+          id="pause-vol-music"
+          type="range"
+          min={0}
+          max={100}
+          value={Math.round(audioSnap.prefs.music * 100)}
+          onChange={(e) => audioService.setVolume("music", Number(e.target.value) / 100)}
+        />
+        <output>{Math.round(audioSnap.prefs.music * 100)}%</output>
+      </div>
+      <div className="g5c-slider-row">
+        <label htmlFor="pause-vol-sfx">Efeitos</label>
+        <input
+          id="pause-vol-sfx"
+          type="range"
+          min={0}
+          max={100}
+          value={Math.round(audioSnap.prefs.sfx * 100)}
+          onChange={(e) => audioService.setVolume("sfx", Number(e.target.value) / 100)}
+        />
+        <output>{Math.round(audioSnap.prefs.sfx * 100)}%</output>
+      </div>
+      <div className="g5c-row">
+        <Button variant="ghost" onClick={onBack}>
+          ← Voltar à Pausa
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 export function App() {
   const nav = useSyncExternalStore(navigationService.subscribe, navigationService.getSnapshot);
   const vfxQuality = useSyncExternalStore(visualPrefsService.subscribe, visualPrefsService.getSnapshot);
-  const audioSnap = useSyncExternalStore(audioService.subscribe, audioService.getSnapshot);
   const [pauseTab, setPauseTab] = useState<"menu" | "settings" | "rules">("menu");
   const stageRef = useRef<HTMLElement | null>(null);
   const activeMatchRef = useRef<typeof nav.activeMatch>(null);
 
   const inBattleView = nav.screen === "match" && nav.activeMatch !== null;
-  const showHeroOnBackdrop = nav.screen === "heroes";
+  const effectiveScreen: ScreenId = nav.screen === "match" && !nav.activeMatch ? "home" : nav.screen;
+  const showHeroOnBackdrop = effectiveScreen === "heroes";
   const heroId = nav.selectedHeroByFaction[nav.selectedFaction];
   const pauseCtx = nav.activeMatch ? PAUSE_CONTEXT_INFO[nav.activeMatch.mode] : PAUSE_CONTEXT_INFO.ai;
 
   useEffect(() => {
     progressionService.checkResets();
-  }, [nav.screen]);
+  }, [effectiveScreen]);
+
+  useEffect(() => {
+    if (nav.screen === "match" && !nav.activeMatch) {
+      navigationService.navigate("home");
+    }
+  }, [nav.screen, nav.activeMatch]);
+
+  // Pré-carrega os chunks mais acessados quando o navegador estiver ocioso
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const warm = () => {
+      void loadModes();
+      void loadHeroes();
+      void loadDecks();
+      void loadCollection();
+      void loadMissions();
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(warm, { timeout: 1500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(warm, 900);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Sessão salva (Ricardo, 2026-12-19): restaura o login já na abertura,
   // em qualquer tela — atualizar a página não desloga.
@@ -181,13 +252,24 @@ export function App() {
 
   useEffect(() => {
     const el = stageRef.current;
-    if (!el || vfxQuality === "off" || inBattleView) return;
-    gsap.fromTo(
+    if (!el) return;
+    gsap.killTweensOf(el);
+    if (vfxQuality === "off" || inBattleView) {
+      el.style.opacity = "";
+      el.style.transform = "";
+      return;
+    }
+    const tween = gsap.fromTo(
       el,
       { opacity: 0.01, y: vfxQuality === "high" ? 10 : 4 },
-      { opacity: 1, y: 0, duration: 0.24, ease: "power2.out", clearProps: "transform" },
+      { opacity: 1, y: 0, duration: 0.22, ease: "power2.out", clearProps: "transform,opacity" },
     );
-  }, [nav.screen, vfxQuality, inBattleView]);
+    return () => {
+      tween.kill();
+      el.style.opacity = "";
+      el.style.transform = "";
+    };
+  }, [effectiveScreen, vfxQuality, inBattleView]);
 
   return (
     <div className="g5c-shell">
@@ -197,7 +279,7 @@ export function App() {
             faction={nav.selectedFaction}
             heroId={heroId}
             showHero={showHeroOnBackdrop}
-            dimmed={nav.screen !== "home" && nav.screen !== "heroes"}
+            dimmed={effectiveScreen !== "home" && effectiveScreen !== "heroes"}
           />
           <TopBar />
         </>
@@ -211,7 +293,7 @@ export function App() {
       ) : (
         <main ref={stageRef} className="g5c-stage">
           <Suspense fallback={<ScreenFallback />}>
-            {renderScreen(nav.screen)}
+            {renderScreen(effectiveScreen)}
             <FirstScreenReady />
           </Suspense>
         </main>
@@ -254,37 +336,7 @@ export function App() {
           )}
 
           {pauseTab === "settings" && (
-            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <div className="g5c-slider-row">
-                <label htmlFor="pause-vol-music">Música</label>
-                <input
-                  id="pause-vol-music"
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={Math.round(audioSnap.prefs.music * 100)}
-                  onChange={(e) => audioService.setVolume("music", Number(e.target.value) / 100)}
-                />
-                <output>{Math.round(audioSnap.prefs.music * 100)}%</output>
-              </div>
-              <div className="g5c-slider-row">
-                <label htmlFor="pause-vol-sfx">Efeitos</label>
-                <input
-                  id="pause-vol-sfx"
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={Math.round(audioSnap.prefs.sfx * 100)}
-                  onChange={(e) => audioService.setVolume("sfx", Number(e.target.value) / 100)}
-                />
-                <output>{Math.round(audioSnap.prefs.sfx * 100)}%</output>
-              </div>
-              <div className="g5c-row">
-                <Button variant="ghost" onClick={() => setPauseTab("menu")}>
-                  ← Voltar à Pausa
-                </Button>
-              </div>
-            </div>
+            <PauseAudioSettings onBack={() => setPauseTab("menu")} />
           )}
 
           {pauseTab === "rules" && (
