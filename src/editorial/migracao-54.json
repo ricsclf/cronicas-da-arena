@@ -990,7 +990,7 @@
       "stats": "",
       "text": "Cure 5 de Vida de todos os capangas aliados.",
       "art": "vs10",
-      "path": "public/assets/extracted/cards/art-vs3.webp",
+      "path": "public/assets/editorial/card-vs10-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -1026,7 +1026,7 @@
       "stats": "",
       "text": "Cause 5 de dano a um capanga inimigo, ignorando DEF e escudos.",
       "art": "vs11",
-      "path": "public/assets/extracted/cards/art-vs7.webp",
+      "path": "public/assets/editorial/card-vs11-v4.webp",
       "status": "Aprovada"
     },
     {
@@ -1044,7 +1044,7 @@
       "stats": "",
       "text": "Cause 3 de dano a todos os capangas inimigos, ignorando DEF e escudos.",
       "art": "vs12",
-      "path": "public/assets/extracted/cards/art-vs6.webp",
+      "path": "public/assets/editorial/card-vs12-v4.webp",
       "status": "Aprovada"
     },
     {
