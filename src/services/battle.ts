@@ -1,4 +1,5 @@
 import {
+  applyHeroChoice,
   applyMulligan,
   canAfford,
   createGame,
@@ -22,6 +23,7 @@ import {
   type Rng,
   type TurnPhase,
 } from "@engine/index";
+import { HERO_IDS_BY_FACTION, ORIGINAL_HERO_BY_FACTION } from "@factions/index";
 import type { CardDef, FactionId } from "@factions/types";
 import type { StructureKind } from "@engine/types";
 import { editorialService } from "@editorial/service";
@@ -45,7 +47,7 @@ import type { ActiveMatchInfo } from "@services/navigation";
 import { progressionService, type ProgressionService } from "@services/progression";
 import { toastService } from "@services/toast";
 
-export type BattlePhase = "idle" | "mulligan" | "player" | "ai-thinking" | "remote-waiting" | "over";
+export type BattlePhase = "idle" | "heroSelect" | "mulligan" | "player" | "ai-thinking" | "remote-waiting" | "over";
 
 export interface UnitAnimationItem {
   id: number;
@@ -130,6 +132,14 @@ export interface BattleSnapshot {
   phase: BattlePhase;
   /** Mulligan já confirmado localmente, aguardando o oponente. */
   mulliganWaiting: boolean;
+  /** Herói já confirmado localmente, aguardando a revelação simultânea. */
+  heroWaiting: boolean;
+  /** Heróis desbloqueados da raça do jogador para a seleção da abertura. */
+  heroOptions: string[];
+  /** Herói padrão seguro se o timer da seleção acabar. */
+  defaultHeroId: string | null;
+  /** Prazo (epoch ms) da seleção; null antes da animação de entrada acabar. */
+  heroDeadline: number | null;
   /** Fase do turno do jogador: principal ou ataques. */
   turnPhase: TurnPhase;
   paused: boolean;
@@ -215,6 +225,11 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
   let remoteWireQueue: PvpWireState[] = [];
   let pendingMulliganIndices: number[] | null = null;
   let mulliganSubmitted = false;
+  let pendingHeroChoice: string | null = null;
+  let heroSubmitted = false;
+  let heroDeadline: number | null = null;
+  let heroTimer: ReturnType<typeof setTimeout> | null = null;
+  let heroForceTimer: ReturnType<typeof setTimeout> | null = null;
   let onPlaybackIdle: (() => void) | null = null;
   let replayingRemote = false;
   let lastOpponentOpts: {
@@ -263,6 +278,11 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       phase,
       mulliganWaiting:
         phase === "mulligan" && Boolean(mulliganSubmitted || state?.player.mulliganDone),
+      heroWaiting:
+        phase === "heroSelect" && Boolean(heroSubmitted || state?.player.heroChoiceDone),
+      heroOptions: matchInfo && phase === "heroSelect" ? unlockedHeroOptions(matchInfo.faction) : [],
+      defaultHeroId: matchInfo && phase === "heroSelect" ? defaultHeroId() : null,
+      heroDeadline: phase === "heroSelect" ? heroDeadline : null,
       turnPhase: state?.turnPhase === "attacks" ? "attacks" : "main",
       paused,
       pvpRole,
@@ -302,8 +322,116 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       clearTimeout(aiTimer);
       aiTimer = null;
     }
+    clearHeroTimers();
     fxTimers.forEach((t) => clearTimeout(t));
     fxTimers.clear();
+  }
+
+  function clearHeroTimers() {
+    if (heroTimer) clearTimeout(heroTimer);
+    if (heroForceTimer) clearTimeout(heroForceTimer);
+    heroTimer = null;
+    heroForceTimer = null;
+    heroDeadline = null;
+  }
+
+  function unlockedHeroOptions(race: FactionId): string[] {
+    const options = HERO_IDS_BY_FACTION[race].filter((id) => progression.isHeroUnlocked(id));
+    return options.length ? options : [ORIGINAL_HERO_BY_FACTION[race]];
+  }
+
+  function defaultHeroId(): string | null {
+    if (!matchInfo) return null;
+    const options = unlockedHeroOptions(matchInfo.faction);
+    return options.includes(matchInfo.heroId) ? matchInfo.heroId : options[0];
+  }
+
+  /**
+   * Timer curto da seleção simultânea. Só arma depois que a animação de
+   * entrada termina/pula (a tela chama beginHeroSelection), para a tela
+   * de heróis nunca tapar a animação nem roubar tempo dela. Se acabar,
+   * confirma o herói padrão seguro.
+   */
+  function armHeroTimer() {
+    if (phase !== "heroSelect" || heroSubmitted || heroTimer) return;
+    heroDeadline = Date.now() + 20_000;
+    heroTimer = setTimeout(() => {
+      heroTimer = null;
+      heroDeadline = null;
+      const fallback = defaultHeroId();
+      if (fallback) confirmHeroChoice(fallback);
+    }, 20_000);
+  }
+
+  /**
+   * Guest que já escolheu mas o host demora/desconecta: depois da espera,
+   * publica a própria escolha mesmo sem a do host. Quando o host voltar
+   * e escolher, a transição compra as cartas uma única vez.
+   */
+  function armHeroForceTimer() {
+    if (heroForceTimer) return;
+    heroForceTimer = setTimeout(() => {
+      heroForceTimer = null;
+      if (!state || phase !== "heroSelect" || !pendingHeroChoice) return;
+      const choice = pendingHeroChoice;
+      pendingHeroChoice = null;
+      if (applyHeroChoice(state, "player", choice, rng, unlockedHeroOptions(state.player.race))) {
+        processEvents(drainEvents(state));
+        publishPvpSnapshot(null, { kind: "heroSelect", detail: "guest" });
+      }
+      emit();
+    }, 10_000);
+  }
+
+  function confirmHeroChoice(heroId: string): boolean {
+    if (!state || state.over || phase !== "heroSelect" || animating) return false;
+    if (state.openingPhase !== "heroSelect" || state.player.heroChoiceDone || heroSubmitted) {
+      return false;
+    }
+    const options = unlockedHeroOptions(state.player.race);
+    if (!options.includes(heroId)) return false;
+    if (heroTimer) clearTimeout(heroTimer);
+    heroTimer = null;
+    heroDeadline = null;
+
+    if (sendIntentCb) {
+      heroSubmitted = true;
+      emit();
+      const sent = dispatchAuthoritativeIntent({ type: "chooseHero", heroId });
+      if (!sent) {
+        heroSubmitted = false;
+        armHeroTimer();
+        emit();
+      }
+      return sent;
+    }
+
+    if (state.pvp && pvpRole === "guest" && !state.ai.heroChoiceDone) {
+      // Escolha simultânea, publicação sequencial (igual ao mulligan):
+      // guarda e aplica quando o snapshot do host chegar.
+      pendingHeroChoice = heroId;
+      heroSubmitted = true;
+      armHeroForceTimer();
+      audio.playCue("click");
+      emit();
+      return true;
+    }
+
+    const ok = applyHeroChoice(state, "player", heroId, rng, options);
+    if (!ok) return false;
+    heroSubmitted = true;
+    processEvents(drainEvents(state));
+    audio.playCue("click");
+    phase = state.openingPhase === "heroSelect" ? "heroSelect" : "mulligan";
+    if (state.pvp && pvpRole) {
+      publishPvpSnapshot(null, { kind: "heroSelect", detail: pvpRole });
+    }
+    if (phase !== "heroSelect") {
+      heroSubmitted = false;
+      clearHeroTimers();
+    }
+    emit();
+    return true;
   }
 
   function triggerBurst(kind: ArenaVfxBurstKind) {
@@ -992,6 +1120,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       eclipseNext: false,
       isSecond: view.myRole === "guest",
       mulliganDone: Boolean(view.me.mulliganDone),
+      heroChoiceDone: Boolean(view.me.heroChoiceDone),
       pvpRole: view.myRole,
       endsRound: view.myRole === "guest",
       isRemote: false,
@@ -1037,6 +1166,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       eclipseNext: false,
       isSecond: oppRole === "guest",
       mulliganDone: Boolean(view.opponent.mulliganDone),
+      heroChoiceDone: Boolean(view.opponent.heroChoiceDone),
       pvpRole: oppRole,
       endsRound: oppRole === "guest",
       isRemote: true,
@@ -1101,6 +1231,16 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       rewardsSummary = [];
       pendingMulliganIndices = null;
       mulliganSubmitted = false;
+      pendingHeroChoice = null;
+      heroSubmitted = false;
+      clearHeroTimers();
+    }
+    if (view.openingPhase === "heroSelect") {
+      heroSubmitted = Boolean(view.me.heroChoiceDone);
+    } else {
+      heroSubmitted = false;
+      pendingHeroChoice = null;
+      clearHeroTimers();
     }
     if (view.openingPhase !== "mulligan" || view.me.mulliganDone) {
       mulliganSubmitted = Boolean(view.me.mulliganDone && view.openingPhase === "mulligan");
@@ -1187,9 +1327,11 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       result = null;
       rewardsSummary = [];
       phase =
-        view.openingPhase === "mulligan"
-          ? "mulligan"
-          : view.isMyTurn
+        view.openingPhase === "heroSelect"
+          ? "heroSelect"
+          : view.openingPhase === "mulligan"
+            ? "mulligan"
+            : view.isMyTurn
             ? "player"
             : "remote-waiting";
     }
@@ -1294,6 +1436,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       remoteWireQueue = [];
       pendingMulliganIndices = null;
       mulliganSubmitted = false;
+      pendingHeroChoice = null;
+      heroSubmitted = false;
+      clearHeroTimers();
       pendingGameOver = null;
       result = null;
       rewardsSummary = [];
@@ -1328,9 +1473,11 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
 
       phase = state.over
         ? "over"
-        : state.openingPhase === "mulligan"
-          ? "mulligan"
-          : "player";
+        : state.openingPhase === "heroSelect"
+          ? "heroSelect"
+          : state.openingPhase === "mulligan"
+            ? "mulligan"
+            : "player";
 
       audio.setContext("combat");
       audio.setAmbience(hourToAmbiencePeriod(state.hour), state.player.race);
@@ -1366,6 +1513,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         pendingPvpSteps = [];
         pendingMulliganIndices = null;
         mulliganSubmitted = false;
+        pendingHeroChoice = null;
+        heroSubmitted = false;
+        clearHeroTimers();
       }
 
       const prevState = state ? cloneForDisplay(state) : null;
@@ -1381,6 +1531,38 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       combatLog = adopted.combatLog.map((line) => editorialService.translateCombatText(line));
       selectedAttackerUid = null;
       heroPowerTargeting = false;
+
+      // Heróis PvP sem colisão: guest aplica a escolha guardada quando o
+      // host confirma; a transição compra as cartas uma única vez e a
+      // reconexão não duplica cartas nem Moeda.
+      let appliedPendingHero = false;
+      if (
+        state.openingPhase === "heroSelect" &&
+        pvpRole === "guest" &&
+        pendingHeroChoice !== null &&
+        state.ai.heroChoiceDone &&
+        !state.player.heroChoiceDone
+      ) {
+        appliedPendingHero = applyHeroChoice(
+          state,
+          "player",
+          pendingHeroChoice,
+          rng,
+          unlockedHeroOptions(state.player.race),
+        );
+        if (appliedPendingHero) {
+          pendingHeroChoice = null;
+          heroSubmitted = false;
+          clearHeroTimers();
+          processEvents(drainEvents(state));
+          publishPvpSnapshot(null, { kind: "heroSelect", detail: "guest" });
+        }
+      }
+      if (state.openingPhase !== "heroSelect") {
+        pendingHeroChoice = null;
+        heroSubmitted = false;
+        clearHeroTimers();
+      }
 
       // Mulligan PvP sem colisão de snapshots: os dois escolhem ao mesmo
       // tempo na tela, mas a confirmação do guest só é aplicada/publicada
@@ -1482,7 +1664,10 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         finalizeGameOver(res);
       } else if (appliedPendingMulligan) {
         phase = state.over ? "over" : "remote-waiting";
-      } else if (state.openingPhase === "mulligan") {
+      } else if (state.openingPhase === "heroSelect") {
+        phase = "heroSelect";
+        heroSubmitted = Boolean(state.player.heroChoiceDone || pendingHeroChoice !== null);
+      } else if (appliedPendingHero || state.openingPhase === "mulligan") {
         phase = "mulligan";
         mulliganSubmitted = Boolean(state.player.mulliganDone || pendingMulliganIndices !== null);
       } else if (adopted.shouldStartMyTurn && !state.over) {
@@ -1522,6 +1707,15 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       emit();
       return true;
     },
+
+    /** Animação de entrada terminou/pulou: abre a seleção e arma o timer. */
+    beginHeroSelection(): void {
+      if (phase !== "heroSelect") return;
+      armHeroTimer();
+      emit();
+    },
+
+    confirmHeroChoice,
 
     confirmMulligan(replaceIndices: number[]): boolean {
       if (!state || state.over || phase !== "mulligan" || animating) return false;
@@ -1949,6 +2143,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       recordedResult = false;
       pendingMulliganIndices = null;
       mulliganSubmitted = false;
+      pendingHeroChoice = null;
+      heroSubmitted = false;
+      clearHeroTimers();
       pendingPvpSteps = [];
       remoteWireQueue = [];
       stats = { minionsPlayed: 0, spellsPlayed: 0, powersUsed: 0, heroDamageDealt: 0 };
@@ -1967,7 +2164,7 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         rng,
       });
 
-      phase = state.over ? "over" : state.openingPhase === "mulligan" ? "mulligan" : "player";
+      phase = state.over ? "over" : state.openingPhase === "heroSelect" ? "heroSelect" : state.openingPhase === "mulligan" ? "mulligan" : "player";
       audio.setContext("combat");
       audio.setAmbience(hourToAmbiencePeriod(state.hour), state.player.race);
       processEvents(drainEvents(state));
@@ -2012,6 +2209,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
       remoteWireQueue = [];
       pendingMulliganIndices = null;
       mulliganSubmitted = false;
+      pendingHeroChoice = null;
+      heroSubmitted = false;
+      clearHeroTimers();
       pendingGameOver = null;
       result = null;
       rewardsSummary = [];

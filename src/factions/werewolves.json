@@ -195,7 +195,7 @@
     "artPath": "/assets/extracted/cards/art-w15.webp",
     "atk": 8,
     "bc": "huntHowler",
-    "cost": 4,
+    "cost": 5,
     "def": 2,
     "detail": "Grito de Guerra: orcs aliados ganham +2 de ATK permanente.",
     "hp": 5,
@@ -293,7 +293,7 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-ws5.webp",
-    "cost": 2,
+    "cost": 3,
     "detail": "Seus capangas aliados ganham +6 de ATK neste turno.",
     "id": "ws5",
     "kind": "spell",

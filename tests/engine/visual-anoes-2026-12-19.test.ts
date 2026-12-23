@@ -21,7 +21,13 @@ function makeBattle() {
     createAudioContext: () => null,
     bindGlobalEvents: false,
   });
-  const battle = createBattleController({ audio, progression: createProgressionService({ storage }) });
+  const progression = createProgressionService({ storage });
+  progression.redeemVeteranPack();
+  progression.applyCloudProgress({
+    ...progression.getSnapshot().prog,
+    heroes: { helena: 1, kaelith: 1, dracula: 1, luna: 1, brunhilda: 1 },
+  });
+  const battle = createBattleController({ audio, progression });
   return { battle, audio };
 }
 

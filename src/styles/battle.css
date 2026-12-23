@@ -1810,3 +1810,41 @@
   .g5c-mulligan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .g5c-mulligan-copy { font-size: 0.94rem; }
 }
+
+/* Seleção simultânea de heróis (Ricardo, 2026-12-23): depois da animação
+   de entrada, antes das cartas. Tema escuro preservado. */
+.g5c-hero-select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  margin-top: 18px;
+}
+.g5c-hero-select-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 14px 42px;
+  border: 2px solid rgba(255, 209, 102, 0.28);
+  border-radius: 16px;
+  background: rgba(5, 10, 20, 0.88);
+  color: var(--ivory);
+  text-align: left;
+  cursor: pointer;
+}
+.g5c-hero-select-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 12px;
+}
+.g5c-hero-select-card strong { font-family: var(--font-display); font-size: 1.08rem; }
+.g5c-hero-select-card span { font-size: 0.9rem; line-height: 1.4; }
+.g5c-hero-select-card:hover:not(:disabled),
+.g5c-hero-select-card:focus-visible { border-color: rgba(255, 209, 102, 0.72); outline: none; }
+.g5c-hero-select-card.is-selected {
+  border-color: #ffcf66;
+  box-shadow: 0 0 0 3px rgba(255, 207, 102, 0.24), 0 16px 34px rgba(0, 0, 0, 0.62);
+}
+.g5c-hero-select-card:disabled { cursor: default; opacity: 0.82; }

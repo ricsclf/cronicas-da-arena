@@ -18,8 +18,8 @@ describe("pacote 2026-12-20 tarde (Ricardo)", () => {
     };
     expect(v("d2")).toEqual([3, 3, 3, 1]); // Sentinela da Mina (custo 3 em 2026-12-22)
     expect(CARDS_BY_ID.d2.taunt).toBeFalsy();
-    expect(CARDS_BY_ID.es6.cost).toBe(2); // Cântico de Guerra
-    expect(CARDS_BY_ID.es9.cost).toBe(3); // Bênção da Lua
+    expect(CARDS_BY_ID.es6.cost).toBe(3); // Cântico de Guerra (recalculado 2026-12-23)
+    expect(CARDS_BY_ID.es9.cost).toBe(4); // Bênção da Lua (recalculada 2026-12-23)
     // nerf elixir élfico +1
     expect(CARDS_BY_ID.e3.cost).toBe(6); // Ladino do Crepúsculo
     expect(CARDS_BY_ID.e4.cost).toBe(5); // Oráculo do Luto

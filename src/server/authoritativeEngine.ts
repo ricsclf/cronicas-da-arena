@@ -1,5 +1,6 @@
 import { randomInt } from "node:crypto";
 import {
+  applyHeroChoice,
   applyMulligan,
   canAfford,
   createGame,
@@ -301,6 +302,7 @@ export function applyMatchIntent(
   rawPriv: AuthoritativePrivateMatch,
   callerUid: string,
   intent: MatchIntent,
+  callerEconomy?: ServerEconomyRecord,
 ): AuthoritativePrivateMatch {
   const role: PvpRole | null =
     rawPriv.hostUid === callerUid
@@ -372,6 +374,34 @@ export function applyMatchIntent(
 
   const rng = makeSeededRng(priv);
 
+  if (intent.type === "chooseHero") {
+    if (state.openingPhase !== "heroSelect" || state.tutorial) {
+      throw new ServerActionError(409, "A escolha de heróis já terminou.");
+    }
+    const actor = role === "host" ? state.player : state.ai;
+    if (actor.heroChoiceDone) {
+      throw new ServerActionError(409, "Este jogador já escolheu o herói.");
+    }
+    const hero = HEROES_BY_ID[intent.heroId];
+    if (!hero || hero.race !== actor.race) {
+      throw new ServerActionError(400, "Herói inválido para a facção escolhida.");
+    }
+    if (callerEconomy && !isServerHeroUnlocked(intent.heroId, callerEconomy)) {
+      throw new ServerActionError(403, `Herói ${hero.name} não desbloqueado na conta.`);
+    }
+    const ok = applyHeroChoice(state, role === "host" ? "player" : "ai", intent.heroId, rng);
+    if (!ok) throw new ServerActionError(400, "Escolha de herói inválida.");
+    if (role === "host") priv.hostHeroId = intent.heroId;
+    else priv.guestHeroId = intent.heroId;
+    priv.activeRole = "host";
+    state.activeSide = "player";
+    priv.lastAction = { kind: "heroSelect", detail: role, actorRole: role };
+    priv.v += 1;
+    appendDrainLogs(priv, state);
+    finalizeMatchOutcome(priv);
+    return priv;
+  }
+
   if (intent.type === "mulligan") {
     if (state.openingPhase !== "mulligan" || state.tutorial) {
       throw new ServerActionError(409, "O mulligan inicial já terminou.");
@@ -399,6 +429,9 @@ export function applyMatchIntent(
     return priv;
   }
 
+  if (state.openingPhase === "heroSelect") {
+    throw new ServerActionError(409, "Escolha o herói antes de jogar.");
+  }
   if (state.openingPhase === "mulligan") {
     throw new ServerActionError(409, "Confirme o mulligan inicial antes de jogar.");
   }

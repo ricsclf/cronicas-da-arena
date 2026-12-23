@@ -52,7 +52,7 @@ export function PvpScreen() {
 
       <article className="g5c-panel" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         <div>
-          <strong style={{ color: "var(--gold-highlight)" }}>Povo &amp; Herói para o Duelo</strong>
+          <strong style={{ color: "var(--gold-highlight)" }}>Povo &amp; Herói padrão para o Duelo</strong>
           <div className="g5c-row" style={{ marginTop: 8 }}>
             {FACTION_IDS.map((r) => {
               const unlocked = progressionService.isRaceUnlocked(r);

@@ -6,7 +6,7 @@ export type Side = "player" | "ai";
 export type TurnPhase = "main" | "attacks";
 
 /** Abertura de partida normal: mulligan dos dois lados antes do 1º turno. */
-export type OpeningPhase = "mulligan" | "playing";
+export type OpeningPhase = "heroSelect" | "mulligan" | "playing";
 
 export type TimePhase = "midnight" | "predawn" | "dawn" | "day" | "dusk" | "twilight";
 
@@ -135,6 +135,8 @@ export interface PlayerState {
   isSecond: boolean;
   /** Mulligan da abertura já confirmado (ausente em snapshots antigos). */
   mulliganDone?: boolean;
+  /** Herói da abertura já escolhido (ausente em snapshots antigos). */
+  heroChoiceDone?: boolean;
   pvpRole: "host" | "guest" | null;
   endsRound: boolean;
   isRemote: boolean;
@@ -266,6 +268,9 @@ export interface CreateGameOptions {
   aiRace?: FactionId;
   playerHeroId?: string;
   aiHeroId?: string;
+  /** Heróis desbloqueados disponíveis na seleção simultânea da abertura. */
+  playerHeroOptions?: string[];
+  aiHeroOptions?: string[];
   playerDeckIds?: string[];
   aiDeckIds?: string[];
   difficulty?: DifficultyId;

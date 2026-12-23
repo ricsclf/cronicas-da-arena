@@ -17,8 +17,8 @@ describe("pacote 2026-12-20 (Ricardo)", () => {
       const c = CARDS_BY_ID[id];
       return [c.cost, c.atk, c.def, c.hp];
     };
-    expect(v("e15")).toEqual([3, 8, 0, 3]); // Espião da Floresta
-    expect(v("h10")).toEqual([7, 6, 8, 14]); // Guardião da Muralha
+    expect(v("e15")).toEqual([4, 8, 0, 3]); // Espião da Floresta
+    expect(v("h10")).toEqual([8, 6, 8, 14]); // Guardião da Muralha
     expect(v("v5")).toEqual([8, 12, 0, 12]); // Executor do Eclipse (extra 2 = limite 3 − 1)
     expect(v("v2")).toEqual([6, 10, 4, 5]); // Invocador de Ecos (extra 1,25)
   });
@@ -43,9 +43,9 @@ describe("pacote 2026-12-20 (Ricardo)", () => {
     expect(st.player.shield).toBe(6);
   });
 
-  it("Titã da Floresta: custo 6, 9/5/7, grito +3 ATK/+3 DEF nos outros aliados, sem imunidade em área", () => {
+  it("Titã da Floresta: custo 7, 9/5/7, grito +3 ATK/+3 DEF nos outros aliados, sem imunidade em área", () => {
     const c = CARDS_BY_ID.e12;
-    expect([c.cost, c.atk, c.def, c.hp]).toEqual([6, 9, 5, 7]);
+    expect([c.cost, c.atk, c.def, c.hp]).toEqual([7, 9, 5, 7]);
     expect(c.bc).toBe("titanBuff");
     expect(c.titanWard).toBeUndefined();
     expect(c.text).toContain("+3 de ATK e +3 de DEF");

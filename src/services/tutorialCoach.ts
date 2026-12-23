@@ -155,7 +155,7 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
       if (pt <= 1 && mine === 0)
         return {
           message:
-            "Olá! Nesse tutorial vou te ensinar o básico do jogo: jogar as cartas, como elas interagem e a contagem de elixir. Aqui é onde fica seu elixir, circulado agora: você pode jogar as cartas de acordo com o elixir que tem, e ele aumenta a cada turno. De dia os Elfos ganham +1 de elixir extra, então você começa com 2: jogue a carta marcada, pois ela custa 1 de elixir.",
+            "Olá! Nesse tutorial vou te ensinar o básico do jogo: jogar as cartas, como elas interagem e a contagem de elixir. Aqui é onde fica seu elixir, circulado agora: você pode jogar as cartas de acordo com o elixir que tem, e ele aumenta a cada turno. Às 06h os Elfos ganham +1 de elixir extra, então você começa com 2: jogue a carta marcada, pois ela custa 1 de elixir.",
           highlightCardId: "e1",
           highlightTarget: "elixir",
         };

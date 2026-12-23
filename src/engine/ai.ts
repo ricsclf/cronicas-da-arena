@@ -1,6 +1,6 @@
 import { CARDS_BY_ID } from "@factions/index";
 import type { CardDef, DifficultyId } from "@factions/types";
-import { emitLog, isDaytime, isMidnightWindow, padHour, raceName } from "./clock";
+import { elfPassiveBonus, emitLog, isDaytime, isMidnightWindow, padHour, raceName } from "./clock";
 import { MAX_BOARD_MINIONS, effDamage, effectiveAttackDamage, spellAffectable } from "./damage";
 import { turnBaseElixir } from "./deck";
 import { isCoinCard } from "./opening";
@@ -233,7 +233,7 @@ export function aiCardPriority(state: GameState, c: CardDef, ai: PlayerState, me
 export function aiCardPriorityHard(state: GameState, c: CardDef, ai: PlayerState, me: PlayerState): number {
   let s = aiCardPriority(state, c, ai, me);
   const nearMid = midnightApproaching(state, me);
-  const myNextElixir = turnBaseElixir(me, (me.turnsTaken || 0) + 1) + (me.race === "elf" ? 1 : 0);
+  const myNextElixir = turnBaseElixir(me, (me.turnsTaken || 0) + 1) + (me.race === "elf" ? elfPassiveBonus(state.hour + 3) : 0);
 
   if (c.kind === "spell") {
     if (c.spell === "aoeMinions5")
@@ -398,7 +398,7 @@ export function aiCardHasNoValue(state: GameState, c: CardDef | null | undefined
   }
   if (c.spell === "bloodNova") return me.board.length === 0 && me.hp > 10 && ai.hp <= 6;
   if (c.spell === "drainNext2" || c.spell === "zeroNext") {
-    const myNextElixirV = turnBaseElixir(me, (me.turnsTaken || 0) + 1) + (me.race === "elf" ? 1 : 0);
+    const myNextElixirV = turnBaseElixir(me, (me.turnsTaken || 0) + 1) + (me.race === "elf" ? elfPassiveBonus(state.hour + 3) : 0);
     const drainTiming = state.hour === 21 || myNextElixirV >= 7 || midnightApproaching(state, me);
     if (drainTiming) return false;
     return c.spell === "zeroNext" ? true : myNextElixirV < 5;

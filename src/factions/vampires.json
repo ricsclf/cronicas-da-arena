@@ -293,7 +293,7 @@
   },
   {
     "artPath": "/assets/extracted/cards/art-vs5.webp",
-    "cost": 2,
+    "cost": 3,
     "detail": "Seus capangas aliados ganham +3 de ATK permanente.",
     "id": "vs5",
     "kind": "spell",

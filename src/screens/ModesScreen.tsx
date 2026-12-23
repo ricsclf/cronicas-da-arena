@@ -75,7 +75,7 @@ export function ModesScreen() {
               Iniciar vs IA ({DIFFICULTIES[nav.difficulty].name})
             </Button>
             <Button variant="ghost" onClick={() => navigationService.navigate("heroes")}>
-              Trocar Herói →
+              Herói padrão →
             </Button>
           </div>
         </article>

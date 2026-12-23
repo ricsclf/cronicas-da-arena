@@ -1,7 +1,8 @@
+import { HEROES_BY_ID, HERO_IDS_BY_FACTION, ORIGINAL_HERO_BY_FACTION } from "@factions/index";
 import type { CardDef, FactionId } from "@factions/types";
-import { capitalize, emitLog, isDaytime, playerOf, sideName } from "./clock";
+import { capitalize, emitLog, isDaytime, padHour, playerOf, sideName } from "./clock";
 import { vampireSunLoss } from "./damage";
-import { drawCard, grantTurnElixir, shuffleInPlace } from "./deck";
+import { drawCard, drawOpeningHand, grantTurnElixir, shuffleInPlace } from "./deck";
 import type { GameState, PlayerState, Rng, Side } from "./types";
 
 /**
@@ -38,6 +39,87 @@ export function createCoinCard(race: FactionId): CardDef {
 
 export function isOpeningMulligan(state: GameState): boolean {
   return state.openingPhase === "mulligan" && !state.tutorial;
+}
+
+export function isOpeningHeroSelect(state: GameState): boolean {
+  return state.openingPhase === "heroSelect" && !state.tutorial;
+}
+
+/** Abertura ainda não virou partida: heróis ou mulligan pendentes. */
+export function isOpeningPhase(state: GameState): boolean {
+  return isOpeningHeroSelect(state) || isOpeningMulligan(state);
+}
+
+/**
+ * Escolha de herói da IA sabendo a raça do jogador (Ricardo, 2026-12-23):
+ * counter coerente, respeitando os heróis desbloqueados informados.
+ * Ex.: Eteriano contra Anões prefere Noctis (dano direto que fura a
+ * defesa); Anão contra Eterianos prefere Brunhilda (escudo + −ATK).
+ */
+export function chooseAiHero(
+  aiRace: FactionId,
+  opponentRace: FactionId,
+  options?: string[],
+): string {
+  const allowed = (options?.length ? options : HERO_IDS_BY_FACTION[aiRace]).filter(
+    (id) => HEROES_BY_ID[id]?.race === aiRace,
+  );
+  const pool = allowed.length ? allowed : [ORIGINAL_HERO_BY_FACTION[aiRace]];
+  const preferred: Record<FactionId, Partial<Record<FactionId, string>>> = {
+    human: { elf: "helena", werewolf: "helena", dwarf: "helena" },
+    elf: { dwarf: "kaelith", human: "kaelith" },
+    vampire: { dwarf: "noctis", elf: "dracula", human: "dracula" },
+    werewolf: { dwarf: "luna", vampire: "luna" },
+    dwarf: { vampire: "brunhilda", elf: "brunhilda" },
+  };
+  const pick = preferred[aiRace][opponentRace];
+  return pick && pool.includes(pick) ? pick : pool[0];
+}
+
+/**
+ * Confirma o herói de um lado na seleção simultânea. A escolha do outro
+ * lado não é consultada aqui: os dois escolhem sabendo só a raça rival.
+ * Quando os dois confirmam, as cartas iniciais são compradas e abre o
+ * mulligan — heróis sempre antes das cartas (Ricardo, 2026-12-23).
+ */
+export function applyHeroChoice(
+  state: GameState,
+  side: Side,
+  heroId: string,
+  rng: Rng = Math.random,
+  allowedHeroIds?: string[],
+): boolean {
+  if (!isOpeningHeroSelect(state) || state.over) return false;
+  const p = playerOf(state, side);
+  if (p.heroChoiceDone) return false;
+  const hero = HEROES_BY_ID[heroId];
+  if (!hero || hero.race !== p.race) return false;
+  if (allowedHeroIds?.length && !allowedHeroIds.includes(heroId)) return false;
+  p.heroId = heroId;
+  p.heroChoiceDone = true;
+  emitLog(state, `${capitalize(sideName(state, p))} escolheu o herói.`);
+  finishHeroSelectIfReady(state, rng);
+  return true;
+}
+
+export function finishHeroSelectIfReady(state: GameState, rng: Rng = Math.random): boolean {
+  if (!isOpeningHeroSelect(state)) return false;
+  if (!state.player.heroChoiceDone || !state.ai.heroChoiceDone) return false;
+
+  state.openingPhase = "mulligan";
+  const first = state.player.isSecond ? state.ai : state.player;
+  const second = state.player.isSecond ? state.player : state.ai;
+  drawOpeningHand(state, first, 3, rng);
+  drawOpeningHand(state, second, 4, rng);
+  second.hand.push(createCoinCard(second.race));
+  emitLog(
+    state,
+    `Heróis revelados. Mulligan: quem começa tem 3 cartas; quem joga depois, 4 cartas + Moeda. Dia 1, ${padHour(state.hour)}.`,
+  );
+  if (state.ai.isAI && !state.ai.mulliganDone) {
+    applyMulligan(state, "ai", chooseAiMulliganIndices(state.ai), rng);
+  }
+  return true;
 }
 
 /**

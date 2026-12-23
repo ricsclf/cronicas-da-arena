@@ -1,6 +1,6 @@
 import { CARDS_BY_FACTION, CARDS_BY_ID, FACTION_IDS, HEROES_BY_ID, ORIGINAL_HERO_BY_FACTION } from "@factions/index";
 import type { CardDef, FactionId } from "@factions/types";
-import { capitalize, emitLog, emitToast, isDaytime, sideName } from "./clock";
+import { capitalize, elfPassiveBonus, emitLog, emitToast, sideName } from "./clock";
 import { checkGameOver, cloneCard, damageHero } from "./damage";
 import type { GameState, PlayerState, Rng, Side } from "./types";
 
@@ -103,6 +103,7 @@ export function createPlayer(
     eclipseNext: false,
     isSecond: false,
     mulliganDone: false,
+    heroChoiceDone: false,
     pvpRole: null,
     endsRound: false,
     isRemote: false,
@@ -246,7 +247,7 @@ export function grantTurnElixir(state: GameState, p: PlayerState, opening: boole
 
   p.turnsTaken += 1;
   const gain = turnBaseElixir(p, p.turnsTaken);
-  const elfBonus = p.race === "elf" && isDaytime(state.hour) ? 1 : 0;
+  const elfBonus = p.race === "elf" ? elfPassiveBonus(state.hour) : 0;
   const martyrBonus = opening ? 0 : p.pendingBonusElixir || 0;
   if (!opening) p.pendingBonusElixir = 0;
   const leftoverLost = opening ? 0 : p.elixir;

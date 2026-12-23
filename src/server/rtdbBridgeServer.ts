@@ -339,7 +339,9 @@ export function createRtdbBridgeServer(config: RtdbBridgeConfig) {
               throw new ServerActionError(400, "Intenção inválida.");
             }
 
-            const nextPriv = applyMatchIntent(hydratedPriv, uid, intent);
+            const callerEconomy =
+              intent.type === "chooseHero" ? await loadOrBootstrapEconomy(uid) : undefined;
+            const nextPriv = applyMatchIntent(hydratedPriv, uid, intent, callerEconomy);
             const economyPatch: Record<string, unknown> = {};
 
             if (nextPriv.status === "finished" && nextPriv.guestUid) {
