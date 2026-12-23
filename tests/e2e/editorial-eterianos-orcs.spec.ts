@@ -42,16 +42,18 @@ test.describe("P2.7 Migração Narrativa — Eterianos & Orcs na Interface v2", 
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/v2.html", { waitUntil: "networkidle" });
-    await expect(page.locator('[data-home-faction="vampire"]')).toHaveText("Eterianos");
-    await expect(page.locator('[data-home-faction="werewolf"]')).toHaveText("Orcs");
+    await expect(page.locator('[data-home-faction="vampire"]')).toHaveAttribute("aria-label", "Eterianos");
+    await expect(page.locator('[data-home-faction="werewolf"]')).toHaveAttribute("aria-label", "Orcs");
 
     await page.locator('[data-home-faction="vampire"]').click({ force: true });
-    await expect(page.locator(".g5c-home-showcase-label")).toContainText("Eterianos · Santuários do Culto Lunar");
+    await expect(page.locator(".ast-realm-block")).toContainText("Eterianos");
+    await expect(page.locator(".ast-realm-block")).toContainText("Santuários do Culto Lunar");
     await assertNoObsoleteAndImagesOk(page, "home-eterianos");
     await capture(page, "01-home-eterianos-1440x900.png");
 
     await page.locator('[data-home-faction="werewolf"]').click();
-    await expect(page.locator(".g5c-home-showcase-label")).toContainText("Orcs · Terras Livres e Fronteiras");
+    await expect(page.locator(".ast-realm-block")).toContainText("Orcs");
+    await expect(page.locator(".ast-realm-block")).toContainText("Terras Livres e Fronteiras");
     await assertNoObsoleteAndImagesOk(page, "home-orcs");
     await capture(page, "02-home-orcs-1440x900.png");
 
@@ -124,7 +126,7 @@ test.describe("P2.7 Migração Narrativa — Eterianos & Orcs na Interface v2", 
     await page.goto("/v2.html#/collection", { waitUntil: "domcontentloaded" });
 
     await page.locator('[data-collection-faction="vampire"]').click();
-    await expect(page.locator("[data-card-id]")).toHaveCount(27);
+    await expect(page.locator("[data-card-id]")).toHaveCount(30);
     await expect(page.locator('[data-card-id="v1"]')).toContainText("Iniciado do Véu");
     await expect(page.locator('[data-card-id="vs9"]')).toContainText("Eclipse do Véu");
     await assertNoObsoleteAndImagesOk(page, "collection-eterianos");
@@ -138,7 +140,7 @@ test.describe("P2.7 Migração Narrativa — Eterianos & Orcs na Interface v2", 
     await page.keyboard.press("Escape");
 
     await page.locator('[data-collection-faction="werewolf"]').click();
-    await expect(page.locator("[data-card-id]")).toHaveCount(27);
+    await expect(page.locator("[data-card-id]")).toHaveCount(30);
     await expect(page.locator('[data-card-id="w1"]')).toContainText("Jovem da Estacada");
     await expect(page.locator('[data-card-id="w9"]')).toContainText("Falso Desertor");
     await assertNoObsoleteAndImagesOk(page, "collection-orcs");
@@ -182,13 +184,13 @@ test.describe("P2.7 Migração Narrativa — Eterianos & Orcs na Interface v2", 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/v2.html", { waitUntil: "domcontentloaded" });
     await page.locator('[data-home-faction="werewolf"]').click();
-    await expect(page.locator(".g5c-home-showcase-label")).toContainText("Orcs");
+    await expect(page.locator(".ast-realm-block")).toContainText("Orcs");
     await assertNoObsoleteAndImagesOk(page, "mobile-home-orcs");
     await capture(page, "12-mobile-home-orcs-390x844.png");
 
     await page.goto("/v2.html#/collection", { waitUntil: "domcontentloaded" });
     await page.locator('[data-collection-faction="vampire"]').click();
-    await expect(page.locator("[data-card-id]")).toHaveCount(27);
+    await expect(page.locator("[data-card-id]")).toHaveCount(30);
     await assertNoObsoleteAndImagesOk(page, "mobile-collection-eterianos");
     await capture(page, "13-mobile-collection-eterianos-390x844.png");
 

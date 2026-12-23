@@ -127,7 +127,7 @@ export function TopBar() {
           {!inMatch && (
             <button
               type="button"
-              className={`ast-icon-btn ${canClaimDaily ? "is-active" : ""}`.trim()}
+              className={`ast-icon-btn ${canClaimDaily ? "is-active is-claimable" : ""}`.trim()}
               data-testid="topbar-daily"
               data-claimable={canClaimDaily ? "true" : "false"}
               aria-label={
@@ -139,6 +139,7 @@ export function TopBar() {
               onClick={() => navigationService.navigate("daily")}
             >
               <IconBell size={18} />
+              {canClaimDaily && <span className="ast-sr-only">Resgatar</span>}
               {hasNotification && <span className="ast-notif-dot" aria-hidden="true" />}
             </button>
           )}
