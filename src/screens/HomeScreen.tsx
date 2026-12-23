@@ -9,7 +9,6 @@ import {
   IconHelm,
   IconOpenBook,
   IconScroll,
-  IconStar,
   IconSwords,
 } from "@components/AsterianIcons";
 import { FactionCrest } from "@components/FactionCrest";
@@ -18,13 +17,15 @@ import { buildMissionBoard, summarizeMissionBoard } from "@services/missionBoard
 import { navigationService } from "@services/navigation";
 import { progressionService } from "@services/progression";
 
-const GRID_LINKS = [
-  { id: "missions", label: "Missões", Icon: IconScroll, accent: false },
-  { id: "heroes", label: "Heróis e Povos", Icon: IconHelm, accent: false },
-  { id: "decks", label: "Decks", Icon: IconCards, accent: false },
-  { id: "collection", label: "Coleção", Icon: IconGrimoire, accent: false },
-  { id: "gacha", label: "Invocações", Icon: IconCrystal, accent: false },
-  { id: "pass", label: "Passe de Batalha", Icon: IconBanner, accent: true },
+const MENU_LINKS = [
+  { id: "modes", label: "Jogar", Icon: IconSwords, isPlay: true },
+  { id: "missions", label: "Missões", Icon: IconScroll, isPlay: false },
+  { id: "heroes", label: "Heróis e Povos", Icon: IconHelm, isPlay: false },
+  { id: "decks", label: "Decks", Icon: IconCards, isPlay: false },
+  { id: "collection", label: "Coleção", Icon: IconGrimoire, isPlay: false },
+  { id: "gacha", label: "Invocações", Icon: IconCrystal, isPlay: false },
+  { id: "pass", label: "Passe de Batalha", Icon: IconBanner, isPlay: false },
+  { id: "rules", label: "Regras e Códice", Icon: IconOpenBook, isPlay: false },
 ] as const;
 
 export function HomeScreen() {
@@ -60,11 +61,27 @@ export function HomeScreen() {
     <section className="ast-home" data-screen="home">
       <div className="ast-home-hero">
         <h1 className="ast-home-logo">
+          <span className="ast-sr-only">The Fall of Asterian</span>
           <img src="/assets/logo-the-fall-of-asterian.png" alt="The Fall of Asterian" />
         </h1>
 
+        <nav className="ast-home-menu" aria-label="Menu principal">
+          {MENU_LINKS.map(({ id, label, Icon, isPlay }) => (
+            <button
+              key={id}
+              type="button"
+              data-nav={id}
+              className={`ast-nav-row ${isPlay ? "is-play" : ""}`.trim()}
+              onClick={() => navigationService.navigate(id)}
+            >
+              <Icon size={isPlay ? 28 : 20} />
+              <span>{label}</span>
+            </button>
+          ))}
+        </nav>
+
         <div className="ast-realm-block" role="group" aria-label="Alternar povo em destaque">
-          <FactionCrest faction={selectedFaction} size={50} />
+          <FactionCrest faction={selectedFaction} size={46} />
 
           <div className="ast-realm-row">
             <button
@@ -134,47 +151,6 @@ export function HomeScreen() {
           <span className="ast-missions-cta">Abrir mapa de missões</span>
         </button>
       </aside>
-
-      <nav className="ast-home-menu" aria-label="Menu principal">
-        <button
-          type="button"
-          data-nav="modes"
-          className="ast-play-btn"
-          onClick={() => navigationService.navigate("modes")}
-        >
-          <IconSwords size={24} />
-          <span>Jogar</span>
-        </button>
-
-        <div className="ast-menu-grid">
-          {GRID_LINKS.map(({ id, label, Icon, accent }) => (
-            <button
-              key={id}
-              type="button"
-              data-nav={id}
-              className={`ast-menu-item ${accent ? "is-pass" : ""}`.trim()}
-              onClick={() => navigationService.navigate(id)}
-            >
-              <Icon size={20} />
-              <span>{label}</span>
-            </button>
-          ))}
-
-          <button
-            type="button"
-            data-nav="rules"
-            className="ast-menu-item is-wide"
-            onClick={() => navigationService.navigate("rules")}
-          >
-            <IconOpenBook size={20} />
-            <span>Regras e Códice</span>
-          </button>
-        </div>
-      </nav>
-
-      <div className="ast-home-footer-mark" aria-hidden="true">
-        <IconStar size={14} />
-      </div>
     </section>
   );
 }

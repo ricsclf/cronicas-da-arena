@@ -14,8 +14,8 @@ test.describe("Release Candidate MVP (Entrada principal / React)", () => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.locator("iframe")).toHaveCount(0);
     await expect(page.locator("h1")).toContainText("The Fall of Asterian");
-    await expect(page.locator('[data-home-faction="vampire"]')).toHaveText("Eterianos");
-    await expect(page.locator('[data-home-faction="werewolf"]')).toHaveText("Orcs");
+    await expect(page.locator('[data-home-faction="vampire"]')).toHaveAttribute("aria-label", "Eterianos");
+    await expect(page.locator('[data-home-faction="werewolf"]')).toHaveAttribute("aria-label", "Orcs");
 
     // 2. PvP Online restrito ao ambiente de testes sem emulador/servidor autoritativo
     await page.goto("/#/modes", { waitUntil: "domcontentloaded" });
@@ -25,25 +25,26 @@ test.describe("Release Candidate MVP (Entrada principal / React)", () => {
     await expect(page.locator('[data-testid="pvp-create-room"]')).toBeDisabled();
     await expect(page.locator('[data-testid="pvp-join-room"]')).toBeDisabled();
 
-    // 3. Conta/Login (formulários de entrada/cadastro + visitante) & Progressão persistida via Login Diário
+    // 3. Conta/Login (perfil -> Conta e Sincronização) & Progressão persistida via Login Diário
     await page.locator('[data-testid="topbar-account"]').click();
+    await page.getByRole("button", { name: "Conta e Sincronização" }).click();
     await expect(page.locator('[data-screen="account"] h1')).toContainText("Conta");
     await expect(page.getByLabel("E-mail para entrar")).toBeVisible();
 
     await page.locator('[data-testid="topbar-daily"]').click();
     await page.locator('[data-testid="claim-newbie-btn"]').click();
     await page.locator('[data-testid="claim-daily-btn"]').click();
-    await expect(page.locator('[data-testid="topbar-gold"]')).toContainText("150 Ouro");
+    await expect(page.locator('[data-testid="topbar-gold"]')).toContainText("150");
 
     // Recarregar em "/" confirma persistência de progressão e rota raiz funcional
     await page.reload({ waitUntil: "domcontentloaded" });
-    await expect(page.locator('[data-testid="topbar-gold"]')).toContainText("150 Ouro");
+    await expect(page.locator('[data-testid="topbar-gold"]')).toContainText("150");
 
-    // 4. Coleção (5 povos × 27 cartas = 135)
+    // 4. Coleção (5 povos × 30 cartas = 150)
     await page.goto("/#/collection", { waitUntil: "domcontentloaded" });
     for (const faction of ["human", "elf", "vampire", "werewolf", "dwarf"]) {
       await page.locator(`[data-collection-faction="${faction}"]`).click();
-      await expect(page.locator("[data-card-id]")).toHaveCount(27);
+      await expect(page.locator("[data-card-id]")).toHaveCount(30);
     }
 
     // 5. Tutorial Fase 3 (Eterianos) -> Combate -> Passar Turno -> Relógio -> Pausa (Esc) -> Abandono

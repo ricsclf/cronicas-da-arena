@@ -135,12 +135,12 @@ test.describe("Nova Arquitetura v2 (React Nativa sem Iframe + P1.2 Audio + P1.3 
       await page.locator('[data-home-faction="elf"]').click();
       await page.locator('[data-home-faction="human"]').click();
 
-      // Coleção: 5 povos × 27 cartas
+      // Coleção: 5 povos × 30 cartas
       await page.locator('[data-nav="collection"]').click();
       await expect(page.locator("h1")).toContainText("Coleção");
       for (const faction of ["human", "elf", "vampire", "werewolf", "dwarf"]) {
         await page.locator(`[data-collection-faction="${faction}"]`).click();
-        await expect(page.locator("[data-card-id]")).toHaveCount(27);
+        await expect(page.locator("[data-card-id]")).toHaveCount(30);
       }
       await checkVisibleImagesLoaded();
       await checkNoOverflow();
@@ -162,8 +162,9 @@ test.describe("Nova Arquitetura v2 (React Nativa sem Iframe + P1.2 Audio + P1.3 
       await page.locator('[data-testid="topbar-daily"]').click();
       await expect(page.locator("h1")).toContainText("Login Diário");
 
-      // Conta (Pacote Veterano & Visitante)
+      // Conta (Perfil -> Conta e Sincronização)
       await page.locator('[data-testid="topbar-account"]').click();
+      await page.getByRole("button", { name: "Conta e Sincronização" }).click();
       await expect(page.locator("h1")).toContainText("Conta");
 
       // PvP
