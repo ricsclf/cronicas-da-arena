@@ -2,7 +2,7 @@
   {
     "artPath": "/assets/extracted/cards/art-h1.webp",
     "atk": 2,
-    "cost": 2,
+    "cost": 1,
     "def": 2,
     "hp": 1,
     "id": "h1",
@@ -168,7 +168,7 @@
     "artPath": "/assets/extracted/cards/art-h13.webp",
     "atk": 2,
     "bc": "frontierScout",
-    "cost": 4,
+    "cost": 2,
     "def": 4,
     "detail": "Grito de Guerra: se você tem menos cartas na mão que o oponente, compre 1 carta.",
     "hp": 3,

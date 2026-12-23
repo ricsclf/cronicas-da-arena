@@ -196,13 +196,19 @@ export function createGame(options: CreateGameOptions): GameState {
       // Veterano → Capitão da Guarda (grito visível, no lugar do Arauto).
       state.player.hand = hand(["h1", "h2", "h5", "h6", "h1"]);
       state.player.deck = hand(["h6", "h1", "h2", "h5", "h3", "h2", "h1"]);
-      state.ai.hand = hand(["e1", "e1", "e2", "e2", "e1"]);
-      state.ai.deck = hand(["e2", "e1", "e2", "e1", "e2", "e1", "e2"]);
+      // IA fraca de propósito: com os custos originais mantidos
+      // (Batedor custo 1, Sentinela custo 2), a mão antiga jogava
+      // Sentinelas e matava o Recruta antes da lição do Eco de Guerra.
+      state.ai.hand = hand(["e1", "e14", "e14", "e14", "e14"]);
+      state.ai.deck = hand(["e14", "e14", "e14", "e14", "e14", "e14", "e14"]);
     } else if (tutPhase === 3) {
       state.player.hand = hand(["v1", "v3", "vs2", "v2", "vs1"]);
       state.player.deck = hand(["v1", "v3", "v2", "vs2", "v1", "v3", "v2"]);
-      state.ai.hand = hand(["h1", "h1", "h2", "h2", "h1"]);
-      state.ai.deck = hand(["h2", "h1", "h2", "h1", "h2", "h1", "h2"]);
+      // Recruta voltou a custo 1: com ele a IA jogava no 1º turno e
+      // matava o Iniciado antes da lição do sacrifício. Clériga custo 3
+      // só entra depois das lições de relógio/cura/sacrifício.
+      state.ai.hand = hand(["h15", "h15", "h15", "h15", "h15"]);
+      state.ai.deck = hand(["h15", "h15", "h15", "h15", "h15", "h15", "h15"]);
     } else if (tutPhase === 5) {
       // Anões: custo 1 → custo 2 → poder da Brunhilda (Forja Ancestral,
       // estrutura em campo) → Reparo Rápido/Ferreiro de Runas.
@@ -215,8 +221,10 @@ export function createGame(options: CreateGameOptions): GameState {
       // Última carta do deck é a compra do turno 2: outro Jovem custo 1
       // para jogar já à meia-noite com o elixir que sobra do poder.
       state.player.deck = hand(["w2", "w4", "w3", "w6", "w2", "w13", "w1"]);
-      state.ai.hand = hand(["h1", "h1", "h2", "h2", "h1"]);
-      state.ai.deck = hand(["h2", "h1", "h2", "h1", "h2", "h1", "h2"]);
+      // Recruta custo 1 bloquearia o ataque à meia-noite no herói;
+      // Clériga custo 3 mantém o campo livre pra lição do buff.
+      state.ai.hand = hand(["h15", "h15", "h15", "h15", "h15"]);
+      state.ai.deck = hand(["h15", "h15", "h15", "h15", "h15", "h15", "h15"]);
     }
   }
   state.started = true;
