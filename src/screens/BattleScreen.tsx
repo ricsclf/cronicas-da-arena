@@ -1,9 +1,11 @@
 import { Astrolabe } from "@components/Astrolabe";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { canAfford, heroOf, isMidnightWindow, midnightNextTurnWarning, padHour, phaseName, targetActionEligible, type MinionInstance } from "@engine/index";
 import type { CardDef } from "@factions/types";
+import { getArenaIntroForFaction, type ArenaIntroDef } from "@animations/arenaIntro";
 import { editorialService } from "@editorial/service";
+import { ArenaIntroVideo } from "@components/ArenaIntroVideo";
 import { ArenaStage25D } from "@components/ArenaStage25D";
 import { AttackVfxLayer } from "@components/AttackVfxLayer";
 import { ArcaneCard } from "@components/ArcaneCard";
@@ -205,6 +207,17 @@ export function BattleScreen() {
   const [tutorialAcked, setTutorialAcked] = useState<string | null>(null);
   const [tutorialFollowUp, setTutorialFollowUp] = useState(false);
   const [tutorialSeenKey, setTutorialSeenKey] = useState<string | null>(null);
+  const [activeIntro, setActiveIntro] = useState<ArenaIntroDef | null>(() =>
+    battle.state ? getArenaIntroForFaction(battle.state.player.race) : null,
+  );
+  const [hudRevealed, setHudRevealed] = useState<boolean>(() =>
+    !(battle.state && getArenaIntroForFaction(battle.state.player.race)),
+  );
+  const handleRevealHud = useCallback(() => setHudRevealed(true), []);
+  const handleIntroComplete = useCallback(() => {
+    setHudRevealed(true);
+    setActiveIntro(null);
+  }, []);
   const clockRef = useRef<HTMLDivElement | null>(null);
 
   function inspectMinion(m: MinionInstance) {
@@ -372,13 +385,24 @@ export function BattleScreen() {
     fx?.phase === "summon" ? ` is-hero-summon-${fx.kind}` : "";
 
   return (
-    <div className="g5c-battle-shell" data-screen="match">
+    <div
+      className={`g5c-battle-shell ${!hudRevealed ? "is-intro-active" : ""}`.trim()}
+      data-screen="match"
+    >
         <ArenaStage25D
           hour={state.hour}
           faction={state.player.race}
           burstNonce={battle.burstNonce}
           burstKind={battle.burstKind}
         />
+        {activeIntro && (
+          <ArenaIntroVideo
+            intro={activeIntro}
+            faction={state.player.race}
+            onRevealHud={handleRevealHud}
+            onComplete={handleIntroComplete}
+          />
+        )}
         <AttackVfxLayer strikes={battle.attackFx} />
 
       {/* 1. Área Superior / Adversário */}
@@ -707,8 +731,8 @@ export function BattleScreen() {
         </div>
 
         <div className="g5c-dock-turn">
-          <div style={{ fontSize: "0.78rem", color: "rgba(230,215,180,0.8)" }}>
-            📚 Deck {state.player.deck.length} · Resgatadas {state.player.cardsRescued}/30
+          <div className="g5c-deck-meta">
+            Deck {state.player.deck.length} · Resgatadas {state.player.cardsRescued}/30
           </div>
           <button
             type="button"
@@ -719,14 +743,19 @@ export function BattleScreen() {
             onClick={() => battleController.passTurn()}
           >
             <img src="/assets/ui/ui-hourglass-icon.png" alt="" />
-            <span>
-              {inAttackPhase
-                ? "⚔️ Passar turno"
-                : isPlayerTurn
-                  ? "Encerrar turno · ⚔️ Fase de ataque"
-                  : battle.phase === "remote-waiting"
-                    ? "Vez do Oponente"
-                    : "Vez da IA..."}
+            <span className="g5c-turn-label">
+              {inAttackPhase ? (
+                <strong>{"⚔️ Passar turno"}</strong>
+              ) : isPlayerTurn ? (
+                <>
+                  <strong>Encerrar turno</strong>
+                  <small className="g5c-turn-sub">Fase de ataque</small>
+                </>
+              ) : (
+                <strong>
+                  {battle.phase === "remote-waiting" ? "Vez do Oponente" : "Vez da IA..."}
+                </strong>
+              )}
             </span>
           </button>
         </div>
