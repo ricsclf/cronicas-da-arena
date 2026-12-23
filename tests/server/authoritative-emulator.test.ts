@@ -134,14 +134,16 @@ describe.skipIf(!EMULATOR_READY)(
       const pubRes = await fetch(rtdbUrl(`matches_public/${matchId}`, hostUser.idToken));
       expect(pubRes.status).toBe(200);
       const pubJson = (await pubRes.json()) as AuthoritativePublicView;
-      expect(pubJson.host?.handCount).toBe(5);
+      expect(pubJson.openingPhase).toBe("mulligan");
+      expect(pubJson.host?.handCount).toBe(3);
+      expect(pubJson.guest?.handCount).toBe(5); // 4 cartas + Moeda
       expect((pubJson.host as unknown as Record<string, unknown>).hand).toBeUndefined();
       expect((pubJson.guest as unknown as Record<string, unknown>).deck).toBeUndefined();
 
       const hostHandRes = await fetch(rtdbUrl(`matches_hands/${matchId}/${hostUser.uid}`, hostUser.idToken));
       expect(hostHandRes.status).toBe(200);
       const hostHandJson = (await hostHandRes.json()) as AuthoritativePrivateHandView;
-      expect(hostHandJson.hand).toHaveLength(5);
+      expect(hostHandJson.hand).toHaveLength(3);
 
       const snoopGuestHandRes = await fetch(
         rtdbUrl(`matches_hands/${matchId}/${guestUser.uid}`, hostUser.idToken),
@@ -157,11 +159,23 @@ describe.skipIf(!EMULATOR_READY)(
       });
       expect(forgeWinRes.status).toBe(401);
 
-      // 5. Integridade de turno e relógio via servidor
+      // 5. Mulligan autoritativo: ninguém joga antes dos dois confirmarem.
+      await expect(guestClient.sendIntent(matchId, { type: "passTurn" })).rejects.toThrow(/mulligan/);
+      await guestClient.sendIntent(matchId, { type: "mulligan", replaceIndices: [] });
+      const afterMulligan = await hostClient.sendIntent(matchId, {
+        type: "mulligan",
+        replaceIndices: [],
+      });
+      expect(afterMulligan.publicView.openingPhase).toBe("playing");
+      expect(afterMulligan.publicView.host?.handCount).toBe(4);
+      expect(afterMulligan.publicView.guest?.handCount).toBe(5);
+      expect(afterMulligan.privateHand?.hand).toHaveLength(4);
+
+      // Integridade de turno e relógio via servidor
       await expect(guestClient.sendIntent(matchId, { type: "passTurn" })).rejects.toThrow(/turno/);
 
-      const playableHostIdx = hostHandJson.hand.findIndex(
-        (c) => c.kind === "minion" && c.cost <= (pubJson.host?.elixir ?? 0) && !c.bc,
+      const playableHostIdx = (afterMulligan.privateHand?.hand ?? []).findIndex(
+        (c) => c.kind === "minion" && c.cost <= (afterMulligan.publicView.host?.elixir ?? 0) && !c.bc,
       );
       if (playableHostIdx >= 0) {
         await hostClient.sendIntent(matchId, { type: "playCard", handIndex: playableHostIdx });
@@ -208,6 +222,9 @@ describe.skipIf(!EMULATOR_READY)(
       await hostClient.sendIntent(matchId, { type: "requestRematch" });
       const rematchStarted = await guestClient.sendIntent(matchId, { type: "requestRematch" });
       expect(rematchStarted.publicView.status).toBe("playing");
+      expect(rematchStarted.publicView.openingPhase).toBe("mulligan");
+      expect(rematchStarted.publicView.host?.handCount).toBe(3);
+      expect(rematchStarted.publicView.guest?.handCount).toBe(5);
       expect(rematchStarted.publicView.matchNumber).toBe(2);
       expect(rematchStarted.publicView.v).toBeGreaterThan(afterAbandon.publicView.v);
 

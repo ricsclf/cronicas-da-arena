@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { confirmBattleOpening } from "./opening-helper";
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import React, { act } from "react";
@@ -56,6 +57,7 @@ describe("Animações do inimigo visíveis (Ricardo, 2026-12-20)", () => {
         { mode: "ai", faction: "human", heroId: "aldric", difficulty: "medio" },
         { aiDelayMs: 520, rng: () => 0.5, opponentRace: "dwarf", opponentHeroId: "thorgar" },
       );
+      confirmBattleOpening(battle);
       const st = battle.getSnapshot().state!;
       st.ai.board = [];
       st.ai.hand = [{ ...CARDS_BY_ID.d1 }]; // Aprendiz de Forja, custo 1
@@ -95,6 +97,7 @@ describe("Animações do inimigo visíveis (Ricardo, 2026-12-20)", () => {
         { mode: "ai", faction: "human", heroId: "aldric", difficulty: "medio" },
         { aiDelayMs: 520, rng: () => 0.5, opponentRace: "dwarf", opponentHeroId: "thorgar" },
       );
+      confirmBattleOpening(battle);
       const st = battle.getSnapshot().state!;
       st.player.hp = 30;
       st.player.board = [];
@@ -129,6 +132,7 @@ describe("Animações do inimigo visíveis (Ricardo, 2026-12-20)", () => {
         { mode: "ai", faction: "human", heroId: "aldric", difficulty: "medio" },
         { aiDelayMs: 520, rng: () => 0.5, opponentRace: "dwarf", opponentHeroId: "thorgar" },
       );
+      confirmBattleOpening(battleController);
       const st = battleController.getSnapshot().state!;
       st.ai.board = [readyMinion(961, 5)] as never;
       st.ai.hand = [{ ...CARDS_BY_ID.d1 }];

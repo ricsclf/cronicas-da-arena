@@ -280,8 +280,10 @@ test.describe("PvP 2 Clientes Independentes (Emulador RTDB + database.rules.json
       await hostPage.locator('[data-testid="pvp-enter-battle"]').click();
       await expect(hostPage.locator('[data-screen="match"]')).toBeVisible();
       await expect(hostPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00");
-      await expect(hostPage.locator("[data-hand-card]")).toHaveCount(5);
-      await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled();
+      await expect(hostPage.locator('[data-testid="mulligan-modal"]')).toBeVisible();
+      await expect(hostPage.locator('[data-testid^="mulligan-card-"]')).toHaveCount(3);
+      await hostPage.locator('[data-testid="mulligan-confirm"]').click();
+      await expect(hostPage.locator('[data-testid="mulligan-modal"]')).toContainText("Aguardando o oponente");
 
       // 6. Guest aguarda estado inicial v >= 1 e entra na arena
       await expect
@@ -291,7 +293,15 @@ test.describe("PvP 2 Clientes Independentes (Emulador RTDB + database.rules.json
       await guestPage.locator('[data-testid="pvp-enter-battle"]').click();
       await expect(guestPage.locator('[data-screen="match"]')).toBeVisible({ timeout: 5_000 });
       await expect(guestPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00");
+      await expect(guestPage.locator('[data-testid="mulligan-modal"]')).toBeVisible();
+      await expect(guestPage.locator('[data-testid^="mulligan-card-"]')).toHaveCount(5);
+      await expect(guestPage.locator('[data-card-id="__coin"]')).toBeDisabled();
+      await guestPage.locator('[data-testid="mulligan-confirm"]').click();
+      await expect(hostPage.locator('[data-testid="mulligan-modal"]')).toBeHidden({ timeout: 5_000 });
+      await expect(guestPage.locator('[data-testid="mulligan-modal"]')).toBeHidden({ timeout: 5_000 });
+      await expect(hostPage.locator("[data-hand-card]")).toHaveCount(4);
       await expect(guestPage.locator("[data-hand-card]")).toHaveCount(5);
+      await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled();
       await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled();
 
       // 7. Sincronização de turno Host -> Guest + confirmação awaitingStart === null

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createGame, playCard } from "@engine/index";
+import { createStartedGame as createGame } from "./opening-helper";
+import { playCard } from "@engine/index";
 import { CARDS_BY_ID } from "../../src/factions/index";
 
 // Ricardo, 2026-12-19: Provocação custa 1,5 (custo 1-5), 2 (6-7), 2,5 (8-9);

@@ -1715,3 +1715,98 @@
   .g5c-attack-fx-charge { animation-duration: 0.42s; }
   .g5c-attack-fx-impact { animation-delay: 0.2s; }
 }
+
+/* Abertura estilo Hearthstone (Ricardo, 2026-12-23): mulligan escuro,
+   responsivo e com seleção bem visível antes do primeiro turno. */
+.g5c-modal-card.g5c-mulligan-modal {
+  width: min(940px, 100%);
+  max-height: min(94dvh, 860px);
+  padding: 22px clamp(14px, 3vw, 30px) 26px;
+}
+.g5c-mulligan-status {
+  margin: 4px auto 8px;
+  max-width: 760px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.4vw, 1.22rem);
+  line-height: 1.45;
+  color: var(--ivory);
+}
+.g5c-mulligan-status strong { color: var(--gold-highlight); }
+.g5c-mulligan-copy {
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+}
+.g5c-mulligan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  gap: clamp(10px, 2vw, 18px);
+  align-items: start;
+  margin-top: 18px;
+}
+.g5c-mulligan-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-ui), border-color 160ms var(--ease-ui), filter 160ms var(--ease-ui);
+}
+.g5c-mulligan-card .arcane-card { width: 100%; }
+.g5c-mulligan-card:hover:not(:disabled),
+.g5c-mulligan-card:focus-visible {
+  border-color: rgba(255, 209, 102, 0.72);
+  outline: none;
+  transform: translateY(-3px);
+}
+.g5c-mulligan-card.is-selected {
+  border-color: #ffcf66;
+  box-shadow: 0 0 0 3px rgba(255, 207, 102, 0.24), 0 16px 34px rgba(0, 0, 0, 0.62);
+  transform: translateY(-6px);
+}
+.g5c-mulligan-card.is-selected .arcane-card { filter: saturate(0.72) brightness(0.82); }
+.g5c-mulligan-card:disabled { cursor: default; opacity: 1; }
+.g5c-mulligan-card.is-coin {
+  border-color: rgba(255, 209, 102, 0.52);
+  box-shadow: 0 0 24px rgba(255, 190, 84, 0.24);
+}
+.g5c-mulligan-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  z-index: 4;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 209, 102, 0.72);
+  border-radius: var(--r-pill);
+  background: rgba(5, 10, 20, 0.9);
+  color: var(--gold-highlight);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.g5c-mulligan-card.is-selected .g5c-mulligan-badge {
+  background: rgba(92, 24, 24, 0.94);
+  color: #ffe2a8;
+}
+.g5c-mulligan-waiting {
+  margin: 20px 0 2px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--gold-highlight);
+}
+@media (max-width: 640px) {
+  .g5c-modal-card.g5c-mulligan-modal { padding: 18px 12px 22px; }
+  .g5c-mulligan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .g5c-mulligan-copy { font-size: 0.94rem; }
+}

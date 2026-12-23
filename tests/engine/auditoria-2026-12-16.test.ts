@@ -1,14 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { createStartedGame as createGame } from "./opening-helper";
 import { CARDS_BY_ID } from "@factions/index";
-import {
-  createGame,
-  createMinionFromCard,
-  killMinion,
-  performAttack,
-  playCard,
-  startAttackPhase,
-  startTurn,
-} from "@engine/index";
+import { createMinionFromCard, killMinion, performAttack, playCard, startAttackPhase, startTurn } from "@engine/index";
 import { createProgressionService } from "../../src/services/progression";
 
 function game() {

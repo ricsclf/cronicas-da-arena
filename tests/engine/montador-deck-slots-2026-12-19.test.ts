@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { createStartedGame as createGame } from "./opening-helper";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { CARDS_BY_FACTION, CARDS_BY_ID } from "../../src/factions";
-import { createGame, damageHero, damageMinion, defaultDeckIds, loseHeroLife, playCard } from "../../src/engine";
+import { damageHero, damageMinion, defaultDeckIds, loseHeroLife, playCard } from "@engine/index";
 import { DecksScreen } from "../../src/screens/DecksScreen";
 import type { StorageLike } from "../../src/services/audio";
 import { createProgressionService, DECKS_KEY } from "../../src/services/progression";

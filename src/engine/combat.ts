@@ -41,6 +41,7 @@ import {
   randomDeckIds,
 } from "./deck";
 import { resolveBattlecry, resolveSpell, summonGenerated } from "./abilities";
+import { applyMulligan, chooseAiMulliganIndices, createCoinCard, isOpeningMulligan } from "./opening";
 import { activateStructure, restoreStructure } from "./structures";
 import type {
   AttackTarget,
@@ -164,6 +165,7 @@ export function createGame(options: CreateGameOptions): GameState {
     turnStamp: 1,
     activeSide: "player",
     turnPhase: "main",
+    openingPhase: preset ? "playing" : "mulligan",
     difficulty,
     tutorial: !!tutPhase,
     tutorialPhase: tutPhase,
@@ -178,11 +180,25 @@ export function createGame(options: CreateGameOptions): GameState {
     _replayingBC: false,
   };
 
-  drawOpeningHand(state, state.player, 5, rng);
-  drawOpeningHand(state, state.ai, 5, rng);
+  if (preset) {
+    // Tutoriais são roteirizados e isentos da abertura nova.
+    state.player.mulliganDone = true;
+    state.ai.mulliganDone = true;
+    drawOpeningHand(state, state.player, 5, rng);
+    drawOpeningHand(state, state.ai, 5, rng);
+  } else {
+    // P1: 3 cartas aleatórias. P2: 4 cartas aleatórias + Moeda extra.
+    drawOpeningHand(state, state.player, 3, rng);
+    drawOpeningHand(state, state.ai, 4, rng);
+    state.ai.hand.push(createCoinCard(state.ai.race));
+    if (!options.pvp) {
+      // Contra a IA, ela confirma o mulligan na criação; o jogador
+      // confirma na tela e só então o primeiro turno começa.
+      applyMulligan(state, "ai", chooseAiMulliganIndices(state.ai), rng);
+    }
+  }
   if (tutPhase === 1) {
-    // Mão roteirizada exata (a compra inicial normal só pega custo <= 3 e
-    // nunca entregaria e15/es3): cada lição com a carta certa na mão.
+    // Mão roteirizada exata: cada lição com a carta certa na mão.
     const hand = (ids: string[]) => ids.map((id) => cloneCard(CARDS_BY_ID[id]));
     state.player.hand = hand(["e1", "es1", "e15", "es3", "e2"]);
     state.player.deck = hand(["e2", "e2", "e2", "e2", "e2", "e2", "e2"]);
@@ -196,13 +212,19 @@ export function createGame(options: CreateGameOptions): GameState {
       // Veterano → Capitão da Guarda (grito visível, no lugar do Arauto).
       state.player.hand = hand(["h1", "h2", "h5", "h6", "h1"]);
       state.player.deck = hand(["h6", "h1", "h2", "h5", "h3", "h2", "h1"]);
-      state.ai.hand = hand(["e1", "e1", "e2", "e2", "e1"]);
-      state.ai.deck = hand(["e2", "e1", "e2", "e1", "e2", "e1", "e2"]);
+      // IA fraca de propósito: com os custos originais mantidos
+      // (Batedor custo 1, Sentinela custo 2), a mão antiga jogava
+      // Sentinelas e matava o Recruta antes da lição do Eco de Guerra.
+      state.ai.hand = hand(["e1", "e14", "e14", "e14", "e14"]);
+      state.ai.deck = hand(["e14", "e14", "e14", "e14", "e14", "e14", "e14"]);
     } else if (tutPhase === 3) {
       state.player.hand = hand(["v1", "v3", "vs2", "v2", "vs1"]);
       state.player.deck = hand(["v1", "v3", "v2", "vs2", "v1", "v3", "v2"]);
-      state.ai.hand = hand(["h1", "h1", "h2", "h2", "h1"]);
-      state.ai.deck = hand(["h2", "h1", "h2", "h1", "h2", "h1", "h2"]);
+      // Recruta voltou a custo 1: com ele a IA jogava no 1º turno e
+      // matava o Iniciado antes da lição do sacrifício. Clériga custo 3
+      // só entra depois das lições de relógio/cura/sacrifício.
+      state.ai.hand = hand(["h15", "h15", "h15", "h15", "h15"]);
+      state.ai.deck = hand(["h15", "h15", "h15", "h15", "h15", "h15", "h15"]);
     } else if (tutPhase === 5) {
       // Anões: custo 1 → custo 2 → poder da Brunhilda (Forja Ancestral,
       // estrutura em campo) → Reparo Rápido/Ferreiro de Runas.
@@ -215,29 +237,38 @@ export function createGame(options: CreateGameOptions): GameState {
       // Última carta do deck é a compra do turno 2: outro Jovem custo 1
       // para jogar já à meia-noite com o elixir que sobra do poder.
       state.player.deck = hand(["w2", "w4", "w3", "w6", "w2", "w13", "w1"]);
-      state.ai.hand = hand(["h1", "h1", "h2", "h2", "h1"]);
-      state.ai.deck = hand(["h2", "h1", "h2", "h1", "h2", "h1", "h2"]);
+      // Recruta custo 1 bloquearia o ataque à meia-noite no herói;
+      // Clériga custo 3 mantém o campo livre pra lição do buff.
+      state.ai.hand = hand(["h15", "h15", "h15", "h15", "h15"]);
+      state.ai.deck = hand(["h15", "h15", "h15", "h15", "h15", "h15", "h15"]);
     }
   }
   state.started = true;
 
-  grantTurnElixir(state, state.player, true);
-  grantTurnElixir(state, state.ai, true);
+  if (preset) {
+    grantTurnElixir(state, state.player, true);
+    grantTurnElixir(state, state.ai, true);
 
-  for (const p of [state.player, state.ai]) {
-    if (p.race === "vampire" && isDaytime(state.hour)) vampireSunLoss(state, p);
+    for (const p of [state.player, state.ai]) {
+      if (p.race === "vampire" && isDaytime(state.hour)) vampireSunLoss(state, p);
+    }
+    if (tutPhase === 1) state.ai.elixir = 4; // roteiro: IA joga o capanga poderoso (h5, custo 4 no modelo novo) no 1º turno
+    // Humanos (Ricardo, 2026-12-22): começa com 3 de elixir para o
+    // capanga humano e na 2ª rodada joga o capanga com grito de guerra.
+    if (tutPhase === 2) state.player.elixir = 3;
+    state.ai.skipNextElixirGrant = true;
+    state.ai.sunPaidOpening = true;
+
+    emitLog(
+      state,
+      `Partida iniciada: ${raceName(options.playerRace)} (você) × ${raceName(aiRace)}. Dia 1, ${padHour(state.hour)}.`
+    );
+  } else {
+    emitLog(
+      state,
+      `Mulligan: ${raceName(options.playerRace)} começa com 3 cartas; ${raceName(aiRace)} joga depois com 4 cartas + Moeda. Dia 1, ${padHour(state.hour)}.`
+    );
   }
-  if (tutPhase === 1) state.ai.elixir = 4; // roteiro: IA joga o capanga poderoso (h5, custo 4 no modelo novo) no 1º turno
-  // Humanos (Ricardo, 2026-12-22): começa com 3 de elixir para o
-  // capanga humano e na 2ª rodada joga o capanga com grito de guerra.
-  if (tutPhase === 2) state.player.elixir = 3;
-  state.ai.skipNextElixirGrant = true;
-  state.ai.sunPaidOpening = true;
-
-  emitLog(
-    state,
-    `Partida iniciada: ${raceName(options.playerRace)} (você) × ${raceName(aiRace)}. Dia 1, ${padHour(state.hour)}.`
-  );
   return state;
 }
 
@@ -258,7 +289,7 @@ export function playCard(
   explicitTargetUid?: number,
   opts: EngineOptions = {}
 ): boolean {
-  if (state.over) return false;
+  if (state.over || isOpeningMulligan(state)) return false;
   // Fase de ataque: cartas travadas (só ataques acontecem).
   if (state.turnPhase === "attacks") return false;
   const p = playerOf(state, side);
@@ -425,6 +456,7 @@ export function performAttack(
 }
 
 export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}): void {
+  if (isOpeningMulligan(state)) return;
   const p = playerOf(state, side);
   const rng = opts.rng ?? Math.random;
   state.turnStamp += 1;
@@ -515,7 +547,7 @@ export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}
  */
 export function startAttackPhase(state: GameState, side: Side, opts: EngineOptions = {}): boolean {
   const p = playerOf(state, side);
-  if (state.over) return false;
+  if (state.over || isOpeningMulligan(state)) return false;
   state.turnPhase = "attacks";
   if (p.attackStartedStamp === state.turnStamp) return false;
   p.attackStartedStamp = state.turnStamp;
@@ -574,6 +606,7 @@ export function resolveAttackPhase(state: GameState, side: Side, opts: EngineOpt
 }
 
 export function endTurn(state: GameState, side: Side): void {
+  if (isOpeningMulligan(state)) return;
   const p = playerOf(state, side);
   state.turnPhase = "main";
   if (p.structure && p.board.some((m) => m.structRepairEnd && m.hp > 0)) {

@@ -1,5 +1,6 @@
 import { randomInt } from "node:crypto";
 import {
+  applyMulligan,
   canAfford,
   createGame,
   drainEvents,
@@ -369,11 +370,43 @@ export function applyMatchIntent(
     return priv;
   }
 
+  const rng = makeSeededRng(priv);
+
+  if (intent.type === "mulligan") {
+    if (state.openingPhase !== "mulligan" || state.tutorial) {
+      throw new ServerActionError(409, "O mulligan inicial já terminou.");
+    }
+    if (!Array.isArray(intent.replaceIndices)) {
+      throw new ServerActionError(400, "Seleção de mulligan inválida.");
+    }
+    const actor = role === "host" ? state.player : state.ai;
+    if (actor.mulliganDone) {
+      throw new ServerActionError(409, "Este jogador já confirmou o mulligan.");
+    }
+    const validIndices = intent.replaceIndices.filter(
+      (idx) => Number.isInteger(idx) && idx >= 0 && idx < actor.hand.length,
+    );
+    const ok = applyMulligan(state, role === "host" ? "player" : "ai", validIndices, rng);
+    if (!ok) {
+      throw new ServerActionError(400, "Mulligan inválido.");
+    }
+    priv.activeRole = "host";
+    state.activeSide = "player";
+    priv.lastAction = { kind: "mulligan", detail: role, actorRole: role };
+    priv.v += 1;
+    appendDrainLogs(priv, state);
+    finalizeMatchOutcome(priv);
+    return priv;
+  }
+
+  if (state.openingPhase === "mulligan") {
+    throw new ServerActionError(409, "Confirme o mulligan inicial antes de jogar.");
+  }
+
   if (priv.activeRole !== role) {
     throw new ServerActionError(403, "Não é o turno deste jogador.");
   }
 
-  const rng = makeSeededRng(priv);
 
   // Passa o turno: prontos não usados atacam (inclusive ATK 0), fim de
   // turno resolve e o próximo jogador começa. Sem limite de turnos:

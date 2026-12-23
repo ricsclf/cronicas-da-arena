@@ -98,6 +98,15 @@ export function RulesScreen() {
               , alternando Dia (06h–17:59) e Noite (18h–05:59).
             </p>
             <p className="g5c-modal-copy" style={{ margin: 0 }}>
+              <strong>Abertura:</strong> quem começa recebe <strong>3 cartas</strong> aleatórias; quem joga em
+              segundo recebe <strong>4 cartas + Moeda</strong> extra. Antes do primeiro turno, cada jogador pode
+              trocar qualquer quantidade das cartas iniciais uma única vez (<strong>mulligan</strong>); a Moeda não
+              entra na troca. Cada jogador compra 1 carta no início de todo turno, inclusive no primeiro: quem
+              começa joga com 4 cartas, e quem joga em segundo, com 5 + Moeda. Os dois começam com{" "}
+              <strong>1 de elixir base</strong> (+1 a cada turno próprio, teto 9; Elfos ganham +1 extra de dia).
+              A <strong>Moeda</strong> custa 0, pode ficar guardada e dá <strong>+1 de elixir só no turno jogado</strong>.
+            </p>
+            <p className="g5c-modal-copy" style={{ margin: 0 }}>
               Nos capangas, a <strong>DEF é um escudo</strong>: ela absorve o dano antes da Vida e se
               consome ao absorver — não regenera sozinha. Exemplo: capanga com DEF 2 e Vida 4 que sofre
               5 de dano fica com DEF 0 e Vida 1.

@@ -132,7 +132,17 @@ test.describe("P2.6 UI Autoritativa End-to-End (2 Navegadores + Firebase Emulato
       await expect(guestPage.locator('[data-screen="match"]')).toBeVisible({ timeout: 10_000 });
       await expect(hostPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00");
       await expect(guestPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00");
-      await expect(hostPage.locator("[data-hand-card]")).toHaveCount(5);
+      await expect(hostPage.locator('[data-testid="mulligan-modal"]')).toBeVisible();
+      await expect(guestPage.locator('[data-testid="mulligan-modal"]')).toBeVisible();
+      await expect(hostPage.locator('[data-testid^="mulligan-card-"]')).toHaveCount(3);
+      await expect(guestPage.locator('[data-testid^="mulligan-card-"]')).toHaveCount(5);
+      await expect(guestPage.locator('[data-card-id="__coin"]')).toBeDisabled();
+      await guestPage.locator('[data-testid="mulligan-confirm"]').click();
+      await expect(guestPage.locator('[data-testid="mulligan-modal"]')).toContainText("Aguardando o oponente");
+      await hostPage.locator('[data-testid="mulligan-confirm"]').click();
+      await expect(hostPage.locator('[data-testid="mulligan-modal"]')).toBeHidden({ timeout: 10_000 });
+      await expect(guestPage.locator('[data-testid="mulligan-modal"]')).toBeHidden({ timeout: 10_000 });
+      await expect(hostPage.locator("[data-hand-card]")).toHaveCount(4);
       await expect(guestPage.locator("[data-hand-card]")).toHaveCount(5);
       await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled();
       await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled();
@@ -143,7 +153,7 @@ test.describe("P2.6 UI Autoritativa End-to-End (2 Navegadores + Firebase Emulato
       const guestSnoopRes = await fetch(rtdbUrl(`matches_hands/${matchId}/${hostAuth.uid}`, guestAuth.idToken));
       expect(guestSnoopRes.status).toBe(401);
 
-      // 5. Turno Host -> Guest: Guest recebe 6ª carta e botão ativo via RTDB v2 onValue
+      // 5. Turno Host -> Guest: Guest compra e fica com 5 cartas + Moeda e botão ativo via RTDB v2 onValue
       // Sem capanga pronto, encerrar passa o turno automaticamente.
       await hostPage.locator('[data-testid="battle-end-turn"]').click();
             await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled({ timeout: 10_000 });
@@ -194,7 +204,7 @@ test.describe("P2.6 UI Autoritativa End-to-End (2 Navegadores + Firebase Emulato
       expect(hostEco.pass.pvpWins).toBe(1);
       expect(hostEco.processedMatches[`${matchId}:1`]).toBe(true);
 
-      // 8. Revanche pela UI -> ambos retornam automaticamente para Partida 2 em Dia 1 · 06:00 com 5 cartas
+      // 8. Revanche pela UI -> ambos retornam automaticamente para Partida 2 em Dia 1 · 06:00 com mulligan (host 3; guest 4 + Moeda)
       await hostPage.getByRole("button", { name: "Jogar Novamente" }).click();
 
       await guestPage.goto(mkUrl("pvp"), { waitUntil: "domcontentloaded" });
@@ -211,7 +221,17 @@ test.describe("P2.6 UI Autoritativa End-to-End (2 Navegadores + Firebase Emulato
       await expect(guestPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00", {
         timeout: 10_000,
       });
-      await expect(hostPage.locator("[data-hand-card]")).toHaveCount(5);
+      await expect(hostPage.locator('[data-testid="mulligan-modal"]')).toBeVisible();
+      await expect(guestPage.locator('[data-testid="mulligan-modal"]')).toBeVisible();
+      await expect(hostPage.locator('[data-testid^="mulligan-card-"]')).toHaveCount(3);
+      await expect(guestPage.locator('[data-testid^="mulligan-card-"]')).toHaveCount(5);
+      await expect(guestPage.locator('[data-card-id="__coin"]')).toBeDisabled();
+      await guestPage.locator('[data-testid="mulligan-confirm"]').click();
+      await expect(guestPage.locator('[data-testid="mulligan-modal"]')).toContainText("Aguardando o oponente");
+      await hostPage.locator('[data-testid="mulligan-confirm"]').click();
+      await expect(hostPage.locator('[data-testid="mulligan-modal"]')).toBeHidden({ timeout: 10_000 });
+      await expect(guestPage.locator('[data-testid="mulligan-modal"]')).toBeHidden({ timeout: 10_000 });
+      await expect(hostPage.locator("[data-hand-card]")).toHaveCount(4);
       await expect(guestPage.locator("[data-hand-card]")).toHaveCount(5);
       await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled();
       await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled();

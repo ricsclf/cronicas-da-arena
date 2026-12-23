@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
+import { createStartedGame as createGame, confirmBattleOpening } from "./opening-helper";
 import { readFileSync } from "node:fs";
 import { CARDS_BY_ID } from "../../src/factions";
-import { createGame, playCard } from "../../src/engine";
+import { playCard } from "@engine/index";
 import { createAudioService, type StorageLike } from "../../src/services/audio";
 import { createBattleController } from "../../src/services/battle";
 import { createProgressionService } from "../../src/services/progression";
@@ -60,6 +61,7 @@ describe("Animações uma por uma + Golpe Brutal (Ricardo, 2026-12-19)", () => {
         { mode: "ai", faction: "werewolf", heroId: "korgath", difficulty: "medio" },
         { aiDelayMs: 520, rng: () => 0.5, opponentRace: "vampire", opponentHeroId: "noctis" },
       );
+      confirmBattleOpening(battle);
       const st = battle.getSnapshot().state!;
       st.player.hp = 25;
       st.player.board = [];
@@ -108,6 +110,7 @@ describe("Animações uma por uma + Golpe Brutal (Ricardo, 2026-12-19)", () => {
         { mode: "ai", faction: "werewolf", heroId: "korgath", difficulty: "facil" },
         { aiDelayMs: 520, rng: () => 0.5, opponentRace: "vampire", opponentHeroId: "noctis" },
       );
+      confirmBattleOpening(battle);
       const st = battle.getSnapshot().state!;
       st.player.board = [readyMinion(911, 4), readyMinion(912, 4)] as never;
       st.ai.board = [];

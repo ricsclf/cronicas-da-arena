@@ -67,7 +67,8 @@ Novo Estado (GameState) + Eventos (GameEvent[])
 ```
 
 - **`src/engine/types.ts`:** contratos de `GameState`, `PlayerState`, `MinionInstance`, `StructureState`, `PendingTarget` serializável e união `GameEvent`.
-- **`src/engine/deck.ts`:** montagem/reembaralhamento de deck, mão inicial (priorizando custo ≤ 3), compra, fadiga após 30 cartas resgatadas e progressão de elixir.
+- **`src/engine/deck.ts`:** montagem/reembaralhamento de deck, compra inicial totalmente aleatória, compra, fadiga após 30 cartas resgatadas e progressão de elixir.
+- **`src/engine/opening.ts`:** abertura normal estilo Hearthstone (P1 3 cartas; P2 4 + Moeda extra), mulligan único sem recomprar a mesma cópia física, Moeda especial fora do deck/fadiga e heurística determinística da IA.
 - **`src/engine/clock.ts`:** ciclo 24h (`+3h`/rodada), dia/noite (`06h–17:59`), janela da meia-noite (`00h` e `03h`), bônus dos Lobisomens (`+3/+3/+3` e `Emboscada Lunar`) e reversão às `06h`.
 - **`src/engine/damage.ts`:** implementação fiel do **DEF-escudo consumível** (`febf33d6`), passiva humana (`+2` dia / `+1` noite), passiva vampírica (queima solar `-5` e cura por aliado morto), `Espelho de Dor`, imunidade a feitiços, mortes e verificação de fim de partida.
 - **`src/engine/structures.ts`:** Engenharia Ancestral dos Anões (`Torre Rúnica`, `Forja Ancestral`, `Balista`), reparo de durabilidade, substituição e disparo antes dos ataques ao passar o turno.

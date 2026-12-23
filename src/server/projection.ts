@@ -27,6 +27,7 @@ function projectPlayer(player: PlayerState | undefined): PublicPlayerView | null
     graveyardCount: Array.isArray(player.graveyard) ? player.graveyard.length : 0,
     heroPowerUsed: Boolean(player.heroPowerUsed),
     cardsRescued: player.cardsRescued ?? 0,
+    mulliganDone: Boolean(player.mulliganDone),
   };
 }
 
@@ -58,6 +59,7 @@ export function projectPublicView(priv: AuthoritativePrivateMatch): Authoritativ
     hour: st ? st.hour : 6,
     turnCount: st ? st.turnCount : 1,
     turnPhase: st?.turnPhase === "attacks" ? "attacks" : "main",
+    openingPhase: st?.openingPhase === "mulligan" ? "mulligan" : "playing",
     over: Boolean(st?.over),
     winnerUid: priv.winnerUid,
     rematch: {

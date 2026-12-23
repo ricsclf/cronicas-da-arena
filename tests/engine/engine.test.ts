@@ -1,23 +1,10 @@
 import fs from "node:fs";
+import { createStartedGame as createGame } from "./opening-helper";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { ALL_CARDS, CARDS_BY_ID, HEROES_BY_ID } from "@factions/index";
-import {
-  advanceClock,
-  advanceGameClock,
-  createGame,
-  damageMinion,
-  defaultDeckIds,
-  endTurn,
-  executePendingTarget,
-  performAttack,
-  playCard,
-  runAiTurn,
-  startAttackPhase,
-  startTurn,
-  useHeroPower,
-} from "@engine/index";
+import { advanceClock, advanceGameClock, damageMinion, defaultDeckIds, endTurn, executePendingTarget, performAttack, playCard, runAiTurn, startAttackPhase, startTurn, useHeroPower } from "@engine/index";
 import { createSeededRng } from "./legacy-harness";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));

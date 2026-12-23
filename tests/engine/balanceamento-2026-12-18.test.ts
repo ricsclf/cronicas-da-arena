@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createGame, startTurn } from "@engine/index";
+import { createStartedGame as createGame } from "./opening-helper";
+import { startTurn } from "@engine/index";
 import { humanBcBonus } from "@engine/damage";
 import { isMidnightHour } from "@engine/clock";
 import { tutorialCoachStep } from "../../src/services/tutorialCoach";
@@ -32,7 +33,7 @@ describe("balanceamento Ricardo 2026-12-18", () => {
   it("tutorial roteirizado marca a carta certa", () => {
     const s1 = tutorialCoachStep({ phase: 1, aiThinking: false, attackPhase: false, boardEmpty: true, hour: 6, turnCount: 1, handIds: ["e1"] });
     expect(s1.highlightCardId).toBe("e1");
-    expect(s1.message).toContain("custa 2");
+    expect(s1.message).toContain("custa 1"); // Batedor da Floresta, custo original mantido
     const s2 = tutorialCoachStep({ phase: 1, aiThinking: false, attackPhase: false, boardEmpty: false, hour: 9, playerTurns: 2, playerBoard: 1, enemyBoard: 1, handIds: ["es1", "e15"] });
     expect(s2.highlightCardId).toBe("es1");
     const s4 = tutorialCoachStep({ phase: 4, aiThinking: false, attackPhase: false, boardEmpty: false, hour: 0, playerTurns: 3, playerBoard: 2, handIds: ["w3"], elixir: 3 });

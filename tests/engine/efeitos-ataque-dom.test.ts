@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { confirmBattleOpening } from "./opening-helper";
 import { describe, expect, it, vi } from "vitest";
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -62,6 +63,7 @@ describe("Camada DOM dos raios de ataque (#61)", () => {
         { mode: "ai", faction: "elf", heroId: "sylvaris", difficulty: "facil" },
         { aiDelayMs: 0, rng: () => 0 },
       );
+      confirmBattleOpening(battleController);
       const st = battleController.getSnapshot().state!;
       st.player.board.push(minion(7600, 4, 20) as never);
       st.ai.board.push(minion(7601, 3, 20, { canAttack: false }) as never);

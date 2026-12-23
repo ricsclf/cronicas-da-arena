@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { createStartedGame as createGame, confirmBattleOpening } from "./opening-helper";
 import {
-  createGame,
   performAttack,
   playCard,
   startAttackPhase,
@@ -54,6 +54,7 @@ describe("Fase de ataque manual (desenho original)", () => {
       { mode: "ai", faction: "elf", heroId: "sylvaris", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0 },
     );
+    confirmBattleOpening(battle);
     const st = battle.getSnapshot().state!;
     const taunt = minion(802, 1, 20, { taunt: true });
     const other = minion(803, 1, 20);
@@ -114,6 +115,7 @@ describe("Fase de ataque manual (desenho original)", () => {
       { mode: "ai", faction: "werewolf", heroId: "fenris", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0 },
     );
+    confirmBattleOpening(battle);
     const st = battle.getSnapshot().state!;
     const defender = minion(902, 0, 30);
     st.ai.board.push(defender as never);
@@ -140,6 +142,7 @@ describe("Fase de ataque manual (desenho original)", () => {
       { mode: "ai", faction: "vampire", heroId: "noctis", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0 },
     );
+    confirmBattleOpening(battle);
     const st = battle.getSnapshot().state!;
     const defender = minion(1002, 0, 30);
     st.ai.board.push(defender as never);
@@ -167,6 +170,7 @@ describe("Fase de ataque manual (desenho original)", () => {
       { mode: "ai", faction: "dwarf", heroId: "thorgar", difficulty: "facil" },
       { aiDelayMs: 0, rng: () => 0 },
     );
+    confirmBattleOpening(battle);
     const st = battle.getSnapshot().state!;
     st.player.elixir = 10;
     expect(battle.triggerHeroPower()).toBe(true); // Torre Rúnica

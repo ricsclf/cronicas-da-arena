@@ -10,6 +10,7 @@ import {
 } from "@factions/index";
 import type { CardDef, FactionId, HeroDef } from "@factions/types";
 import type { MinionInstance } from "@engine/types";
+import { COIN_CARD_ID, createCoinCard } from "@engine/opening";
 import type { StorageLike } from "@services/audio";
 import {
   BASE_FACTION_ENCYCLOPEDIA,
@@ -369,7 +370,12 @@ export function createEditorialService(opts: {
     },
 
     getCardPresentation(cardOrId) {
-      const raw = typeof cardOrId === "string" ? RAW_CARDS_BY_ID[cardOrId] : cardOrId;
+      const raw =
+        typeof cardOrId === "string"
+          ? cardOrId === COIN_CARD_ID
+            ? createCoinCard("human")
+            : RAW_CARDS_BY_ID[cardOrId]
+          : cardOrId;
       if (!raw) return null;
       return applyCard(raw);
     },

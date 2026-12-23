@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { createStartedGame as createGame } from "./opening-helper";
 import { ALL_CARDS, CARDS_BY_ID } from "@factions/index";
-import { createGame, drainEvents, playCard } from "@engine/index";
+import { drainEvents, playCard } from "@engine/index";
 import { createSeededRng } from "./legacy-harness";
 
 // Regressão (Ricardo, 2026-12-15): Bruto do Clã entrou sem disparar o grito;

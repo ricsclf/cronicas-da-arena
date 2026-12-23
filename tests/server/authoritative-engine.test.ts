@@ -100,10 +100,11 @@ describe("P2.5 Servidor Autoritativo Puro (src/server/)", () => {
     const pub = projectPublicView(active);
     const serialized = JSON.stringify(pub);
 
-    expect(pub.host?.handCount).toBe(5);
-    expect(pub.guest?.handCount).toBe(5);
-    expect(pub.host?.deckCount).toBe(7);
-    expect(pub.guest?.deckCount).toBe(7);
+    expect(pub.openingPhase).toBe("mulligan");
+    expect(pub.host?.handCount).toBe(3);
+    expect(pub.guest?.handCount).toBe(5); // 4 cartas + Moeda
+    expect(pub.host?.deckCount).toBe(9);
+    expect(pub.guest?.deckCount).toBe(8);
     expect((pub.host as unknown as Record<string, unknown>).hand).toBeUndefined();
     expect((pub.host as unknown as Record<string, unknown>).deck).toBeUndefined();
     expect((pub.guest as unknown as Record<string, unknown>).hand).toBeUndefined();
@@ -113,10 +114,12 @@ describe("P2.5 Servidor Autoritativo Puro (src/server/)", () => {
       expect(serialized).not.toContain(card.name);
     }
     for (const card of active.state!.ai.hand) {
-      expect(serialized).not.toContain(card.name);
+      // A palavra Moeda aparece no log público da abertura; a carta em si
+      // não vaza na projeção (só handCount).
+      if (card.id !== "__coin") expect(serialized).not.toContain(card.name);
     }
 
-    expect(projectPlayerHand(active, "u-host")?.hand).toHaveLength(5);
+    expect(projectPlayerHand(active, "u-host")?.hand).toHaveLength(3);
     expect(projectPlayerHand(active, "u-guest")?.hand).toHaveLength(5);
     expect(projectPlayerHand(active, "u-intruder")).toBeNull();
   });
@@ -142,6 +145,16 @@ describe("P2.5 Servidor Autoritativo Puro (src/server/)", () => {
         economy: guestEco,
       },
     );
+
+    // Abertura: ninguém joga antes dos dois confirmarem o mulligan.
+    expect(() =>
+      applyMatchIntent(match, "guest-b", { type: "passTurn" }),
+    ).toThrowError(/mulligan/);
+    match = applyMatchIntent(match, "guest-b", { type: "mulligan", replaceIndices: [] });
+    match = applyMatchIntent(match, "host-a", { type: "mulligan", replaceIndices: [] });
+    expect(match.state?.openingPhase).toBe("playing");
+    expect(match.state?.player.hand).toHaveLength(4);
+    expect(match.state?.ai.hand).toHaveLength(5); // 4 + Moeda, compra no turno dele
 
     // Convidado não pode agir fora do próprio turno
     expect(() =>
