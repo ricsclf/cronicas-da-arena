@@ -7,6 +7,7 @@ export interface ArenaVfxMood {
   hour: number;
   faction: FactionId;
   quality: VisualQuality;
+  ambientEnabled?: boolean;
 }
 
 export interface ArenaVfxAdapter {
@@ -159,31 +160,33 @@ export function createCanvasArenaVfx(): ArenaVfxAdapter {
     tickT += 0.016;
     ctx.clearRect(0, 0, width, height);
 
-    drawSunbeams(ctx, tickT);
-    drawMistAndMoon(ctx, tickT);
+    if (mood.ambientEnabled !== false) {
+      drawSunbeams(ctx, tickT);
+      drawMistAndMoon(ctx, tickT);
 
-    const factionRgb = FACTION_RGB[mood.faction] ?? FACTION_RGB.human;
-    for (const p of particles) {
-      p.x += p.vx + Math.sin(tickT * 0.9 + p.phase) * 0.00008;
-      p.y += p.vy;
-      if (p.y < -0.04) p.y = 1.04;
-      if (p.x < -0.04) p.x = 1.04;
-      if (p.x > 1.04) p.x = -0.04;
+      const factionRgb = FACTION_RGB[mood.faction] ?? FACTION_RGB.human;
+      for (const p of particles) {
+        p.x += p.vx + Math.sin(tickT * 0.9 + p.phase) * 0.00008;
+        p.y += p.vy;
+        if (p.y < -0.04) p.y = 1.04;
+        if (p.x < -0.04) p.x = 1.04;
+        if (p.x > 1.04) p.x = -0.04;
 
-      const pulse = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(tickT * 1.9 + p.phase));
-      const rgb =
-        p.kind === "firefly"
-          ? mood.hour === 0 || mood.hour === 3
-            ? "162, 212, 255"
-            : factionRgb
-          : p.kind === "ember"
-            ? "244, 154, 72"
-            : factionRgb;
+        const pulse = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(tickT * 1.9 + p.phase));
+        const rgb =
+          p.kind === "firefly"
+            ? mood.hour === 0 || mood.hour === 3
+              ? "162, 212, 255"
+              : factionRgb
+            : p.kind === "ember"
+              ? "244, 154, 72"
+              : factionRgb;
 
-      ctx.fillStyle = `rgba(${rgb}, ${pulse.toFixed(3)})`;
-      ctx.beginPath();
-      ctx.arc(p.x * width, p.y * height, p.r, 0, Math.PI * 2);
-      ctx.fill();
+        ctx.fillStyle = `rgba(${rgb}, ${pulse.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(p.x * width, p.y * height, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     if (bursts.length) {
@@ -239,10 +242,11 @@ export function createCanvasArenaVfx(): ArenaVfxAdapter {
     setMood(nextMood: ArenaVfxMood): void {
       const needRebuild =
         nextMood.quality !== mood.quality ||
+        nextMood.ambientEnabled !== mood.ambientEnabled ||
         (nextMood.hour >= 21 || nextMood.hour <= 3) !== (mood.hour >= 21 || mood.hour <= 3);
       mood = { ...nextMood };
       if (needRebuild) {
-        particles = buildParticles(mood.quality, mood.hour);
+        particles = mood.ambientEnabled === false ? [] : buildParticles(mood.quality, mood.hour);
       }
       ensureLoop();
     },
