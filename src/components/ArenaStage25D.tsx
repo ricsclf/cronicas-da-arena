@@ -5,9 +5,10 @@ function portrait(src: string) {
   return src.replace(/\.webp$/, "-portrait.webp");
 }
 const ARENA_HOURS = [0, 3, 6, 9, 12, 15, 18, 21];
-function arenaSrc(hour: number) {
+function arenaSrc(hour: number, faction: FactionId) {
   const h = ARENA_HOURS.includes(hour) ? hour : 12;
-  return `/assets/arena/cycle-${String(h).padStart(2, "0")}h.webp`;
+  const place = faction === "elf" ? "verdemora" : "cycle";
+  return `/assets/arena/${place}-${String(h).padStart(2, "0")}h.webp`;
 }
 import { visualPrefsService } from "@services/visualPrefs";
 
@@ -25,7 +26,7 @@ export function ArenaStage25D({
   burstKind = "clock",
 }: ArenaStage25DProps) {
   const quality = useSyncExternalStore(visualPrefsService.subscribe, visualPrefsService.getSnapshot);
-  const nextSrc = arenaSrc(hour);
+  const nextSrc = arenaSrc(hour, faction);
 
   const [baseSrc, setBaseSrc] = useState(nextSrc);
   const [incomingSrc, setIncomingSrc] = useState<string | null>(null);
