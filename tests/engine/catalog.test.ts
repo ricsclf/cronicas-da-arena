@@ -62,7 +62,7 @@ describe("Catálogo e extração P0 (Guerra das Cinco Coroas)", () => {
     expect(Object.keys(DIFFICULTIES).sort()).toEqual(["dificil", "facil", "medio"]);
     expect(DIFFICULTIES.facil.aiHp).toBe(20);
     expect(DIFFICULTIES.medio.aiHp).toBe(30);
-    expect(DIFFICULTIES.dificil.aiHp).toBe(40);
+    expect(DIFFICULTIES.dificil.aiHp).toBe(30);
   });
 
   it("garante zero strings data:image ou base64 dentro de src/factions/*.json", () => {

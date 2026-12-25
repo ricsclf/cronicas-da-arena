@@ -1,5 +1,9 @@
 # STATE.md — Estado Atual
 
+- **Combate** — cartas e poder na fase principal, depois ataques e passagem explícita mesmo sem capangas. Ataques restantes são resolvidos ao confirmar.
+- **Difícil** — 30 de vida e busca de sequências sem acesso à mão adversária ou à ordem das compras. O tutorial mantém seu roteiro.
+- **Balanceamento** — custos e efeitos atualizados pela planilha. Elfos economizam 1 por carta élfica às 06h e 09h. Sol causa 5 aos Eterianos.
+
 - **Branch principal:** `main` (deploy automático em `https://jogo-de-cartas-pvp.web.app/`).
 - **Entrada principal:** `v2.html` (React + TypeScript + Vite). `index.html` (13 MB) é legado mantido apenas para harness/scripts antigos.
 - **Tela inicial:** facção padrão **Ferrolume (`dwarf`)**, com vídeo `public/assets/lobby/ferrolume.mp4` (`src/components/Ferrolume.tsx`, PR #53).

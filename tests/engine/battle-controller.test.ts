@@ -1,3 +1,4 @@
+import { cardPrice } from "@engine/index";
 import { describe, expect, it, vi } from "vitest";
 import { confirmBattleOpening } from "./opening-helper";
 import { createAudioService, type StorageLike } from "../../src/services/audio";
@@ -63,7 +64,7 @@ describe("P2.1 BattleController", () => {
     expect(playableIdx).toBeGreaterThanOrEqual(0);
 
     const elixirBefore = snap0.state!.player.elixir;
-    const cardCost = snap0.state!.player.hand[playableIdx].cost;
+    const cardCost = cardPrice(snap0.state!, snap0.state!.player, snap0.state!.player.hand[playableIdx]);
     expect(battle.playHandCard(playableIdx)).toBe(true);
 
     const snap1 = battle.getSnapshot();
@@ -98,8 +99,8 @@ describe("P2.1 BattleController", () => {
       battle.playHandCard(idx);
     }
 
-    // Sem capanga pronto (recém-invocado não ataca), encerrar passa o
-    // turno automaticamente e a IA roda.
+    // Confirmar a fase vazia entrega o turno à IA.
+    expect(battle.passTurn()).toBe(true);
     expect(battle.passTurn()).toBe(true);
     expect(battle.getSnapshot().turnPhase).toBe("main");
     snap = battle.getSnapshot();
@@ -123,7 +124,8 @@ describe("P2.1 BattleController", () => {
     for (let round = 0; round < 10; round++) {
       const snap = battle.getSnapshot();
       if (snap.phase !== "player" || snap.state!.over) break;
-      expect(battle.passTurn()).toBe(true); // sem prontos: passa direto, IA joga
+      expect(battle.passTurn()).toBe(true);
+      expect(battle.passTurn()).toBe(true);
     }
 
     const snap = battle.getSnapshot();
@@ -148,7 +150,8 @@ describe("P2.1 BattleController", () => {
       );
       confirmBattleOpening(battle);
 
-      battle.passTurn(); // sem prontos: passa direto -> IA pensando
+      battle.passTurn();
+      battle.passTurn();
       expect(battle.getSnapshot().phase).toBe("ai-thinking");
 
       // Abre pausa antes do timer da IA disparar

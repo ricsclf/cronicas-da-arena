@@ -64,7 +64,7 @@ describe("Raios e efeitos de ataque (#61)", () => {
       events.findIndex((e) => e.type === "dmgMinion"),
     );
     // Regra intacta: Rajada da Reserva usa o elixir gasto (5) − 2 em todos.
-    expect(st.ai.board.map((m) => m.hp)).toEqual([17, 17]);
+    expect(st.ai.board.map((m) => m.hp)).toEqual([18, 18]);
   });
 
   it("poder que falha não deixa evento ability órfão (sem VFX fantasma)", () => {
@@ -173,7 +173,7 @@ describe("Raios e efeitos de ataque (#61)", () => {
     for (const fx of powers) expect(fx.source).toEqual({ kind: "hero", side: "ally" });
     expect(powers.every((fx) => fx.variant === "beam")).toBe(true); // Rajada da Reserva: estilo rajada
     expect(powers.map((fx) => (fx.target.kind === "minion" ? fx.target.uid : -1)).sort()).toEqual([7501, 7502]);
-    expect(st.ai.board.map((m) => m.hp)).toEqual([17, 17]);
+    expect(st.ai.board.map((m) => m.hp)).toEqual([18, 18]);
     battle.resetMatch();
     audio.destroy();
   });
@@ -192,7 +192,8 @@ describe("Raios e efeitos de ataque (#61)", () => {
     st.ai.deck = st.ai.deck.slice(0, 15);
     st.player.deck = st.player.deck.slice(0, 15);
 
-    expect(battle.passTurn()).toBe(true); // sem atacantes pronto(s) do jogador: passa para a IA
+    expect(battle.passTurn()).toBe(true);
+    expect(battle.passTurn()).toBe(true);
     const snap = battle.getSnapshot();
     expect(snap.attackFx).toContainEqual(
       expect.objectContaining({

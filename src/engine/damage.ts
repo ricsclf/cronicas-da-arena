@@ -167,7 +167,7 @@ export function damageHero(
 export function vampireSunLoss(state: GameState, p: PlayerState): void {
   // Reflexo do Véu espelha também o dano do dia (Ricardo, 2026-12-20);
   // o escudo absorve antes, como em qualquer dano ao herói.
-  const remaining = absorbHeroShield(state, p, 6, "o sol");
+  const remaining = absorbHeroShield(state, p, 5, "o sol");
   if (remaining <= 0) return;
   p.hp -= remaining;
   state.events.push({ type: "sunHero", side: uiSide(p.side), amount: remaining });
@@ -205,6 +205,14 @@ export function damageMinion(
     state.events.push({ type: "dmgMinion", uid: m.uid, amount: 0, blocked: raw });
     emitLog(state, `${m.name} é imune a feitiços: ${sourceLabel} não afeta ele.`);
     return 0;
+  }
+  if (raw >= 4 && !m.angelGuard && (!m.shieldNext || opts.piercing)) {
+    const guard = owner.board.find(x => x.hp > 0 && x.angelGuard);
+    if (guard) {
+      const share = Math.floor(raw * 0.3);
+      raw -= share;
+      damageMinion(state, owner, guard, share, "Anjo da Guarda", opts);
+    }
   }
   // Perfurante (Ricardo, 2026-12-19): ignora DEF e escudos, mas NÃO a
   // imunidade a feitiços (Guardião Antimagia continua imune acima).
@@ -265,12 +273,6 @@ export function killMinion(state: GameState, owner: PlayerState, m: MinionInstan
     emitLog(state, `Último suspiro do Mártir Arcano: ${sideName(state, owner)} recuperará 5 de elixir no próximo turno dele.`);
   }
 
-  for (const a of owner.board.slice()) {
-    if (a.angelGuard && a.hp > 0 && owner.hp > 0) {
-      emitLog(state, `Anjo da Guarda: a morte de ${m.name} faz o Anjo velar pelo herói de ${sideName(state, owner)}.`);
-      healHero(state, owner, 2);
-    }
-  }
 
   for (const a of owner.board.slice()) {
     if (a.feedsOnDeath && a.hp > 0) {

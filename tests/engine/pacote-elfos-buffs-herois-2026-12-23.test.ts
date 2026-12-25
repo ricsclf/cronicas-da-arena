@@ -70,9 +70,9 @@ afterEach(() => {
 });
 
 describe("Pacote Elfos/buffs/heróis (Ricardo, 2026-12-23)", () => {
-  it("passiva élfica só às 06h e 12h; 09h/15h/noite sem bônus", () => {
-    expect([6, 9, 12, 15, 18, 21, 0, 3].map(elfPassiveBonus)).toEqual([1, 0, 1, 0, 0, 0, 0, 0]);
-    for (const [hour, elixir] of [[6, 2], [9, 1], [12, 2], [15, 1], [21, 1]] as const) {
+  it("passiva élfica desconta às 06h e 09h sem aumentar elixir", () => {
+    expect([6, 9, 12, 15, 18, 21, 0, 3].map(elfPassiveBonus)).toEqual([1, 1, 0, 0, 0, 0, 0, 0]);
+    for (const [hour, elixir] of [[6, 1], [9, 1], [12, 1], [15, 1], [21, 1]] as const) {
       const state = createGame({
         playerRace: "elf",
         aiRace: "human",
@@ -85,19 +85,19 @@ describe("Pacote Elfos/buffs/heróis (Ricardo, 2026-12-23)", () => {
       expect(applyMulligan(state, "player", [], seededRng(8))).toBe(true);
       expect(state.player.elixir).toBe(elixir);
     }
-    expect(editorialService.getHeroPresentationDef("sylvaris")?.passive).toContain("06h e às 12h");
+    expect(editorialService.getHeroPresentationDef("sylvaris")?.passive).toContain("Alvorecer");
   });
 
   it("custos recalculados mantêm corpos/efeitos; curas em área seguem custo 2", () => {
     const costs: Record<string, number> = {
-      h11: 6, // Capitão de Assalto
+      h11: 4, // Capitão de Assalto
       h10: 8, // Guardião da Muralha
       e15: 4, // Espião da Floresta
       e12: 7, // Titã da Floresta
       w15: 5, // Chamador de Guerra
       hs5: 3, // Incentivo de Guerra
       es6: 3, // Cântico de Guerra
-      es9: 4, // Bênção da Lua
+      es9: 5, // Bênção da Lua
       ws5: 3, // Canto/Uivo de Guerra
       vs5: 3, // Fervor da Ascensão/Sede de Guerra
     };

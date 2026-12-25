@@ -51,10 +51,10 @@ export function isDaytime(hour: number): boolean {
   return hour >= 6 && hour < 18;
 }
 
-/** Passiva élfica (Ricardo, 2026-12-23): +1 elixir só às 06h e 12h. */
+/** Desconto por carta élfica durante o alvorecer. */
 export function elfPassiveBonus(hour: number): number {
   const hh = ((Math.floor(hour) % 24) + 24) % 24;
-  return hh === 6 || hh === 12 ? 1 : 0;
+  return hh >= 6 && hh < 12 ? 1 : 0;
 }
 
 export function isMidnightHour(hour: number): boolean {

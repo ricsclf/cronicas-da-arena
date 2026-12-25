@@ -164,7 +164,7 @@ describe("Fase de ataque manual (desenho original)", () => {
     audio.destroy();
   });
 
-  it("estrutura anã resolve uma única vez e, sem prontos, o turno passa sozinho", () => {
+  it("estrutura anã resolve uma única vez e, sem prontos, é preciso confirmar a passagem", () => {
     const { battle, audio } = makeBattle();
     battle.startMatch(
       { mode: "ai", faction: "dwarf", heroId: "thorgar", difficulty: "facil" },
@@ -178,11 +178,12 @@ describe("Fase de ataque manual (desenho original)", () => {
     const defender = minion(1102, 0, 20);
     st.ai.board.push(defender as never);
 
-    // Encerrar: estrutura dispara e, sem capanga pronto, passa direto
-    // (IA joga e devolve em fase principal, sem disparar de novo).
+    // Estrutura dispara uma única vez. Mesmo sem atacantes é preciso passar.
     expect(battle.passTurn()).toBe(true);
     expect(defender.hp).toBeLessThanOrEqual(18);
     expect(st.player.structure?.durability).toBe(2);
+    expect(battle.getSnapshot().turnPhase).toBe("attacks");
+    expect(battle.passTurn()).toBe(true);
     expect(battle.getSnapshot().phase).toBe("player");
     expect(battle.getSnapshot().turnPhase).toBe("main");
 

@@ -45,7 +45,7 @@ describe("tutorial fase 1 roteirizado", () => {
     expect(coach().message).toContain("contagem de elixir");
     expect(coach().highlightCardId).toBe("e1");
     play("e1");
-    expect(coach().message).toContain("Encerrar turno");
+    expect(coach().message).toContain("Fase de ataques");
     expect(coach().highlightTarget).toBe("endTurn"); // circula o passar turno
     endTurn(st, "player");
     startTurn(st, "ai");
@@ -58,7 +58,7 @@ describe("tutorial fase 1 roteirizado", () => {
     expect(coach().highlightCardId).toBe("es1");
     const elixirAntes = st.player.elixir;
     play("es1");
-    expect(st.player.elixir).toBe(elixirAntes); // es1 custa 1 e devolve 1 (nerf 2026-12-20)
+    expect(st.player.elixir).toBe(elixirAntes + 1); // desconto no alvorecer
     expect(coach().highlightCardId).toBe("e15");
     play("e15");
 

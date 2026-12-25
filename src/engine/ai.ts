@@ -1,6 +1,8 @@
 import { CARDS_BY_ID } from "@factions/index";
 import type { CardDef, DifficultyId } from "@factions/types";
-import { elfPassiveBonus, emitLog, isDaytime, isMidnightWindow, padHour, raceName } from "./clock";
+import { hardActions } from "./hardPlanner";
+import { cardPrice } from "./combat";
+import { emitLog, isDaytime, isMidnightWindow, padHour, raceName } from "./clock";
 import { MAX_BOARD_MINIONS, effDamage, effectiveAttackDamage, spellAffectable } from "./damage";
 import { turnBaseElixir } from "./deck";
 import { isCoinCard } from "./opening";
@@ -233,7 +235,7 @@ export function aiCardPriority(state: GameState, c: CardDef, ai: PlayerState, me
 export function aiCardPriorityHard(state: GameState, c: CardDef, ai: PlayerState, me: PlayerState): number {
   let s = aiCardPriority(state, c, ai, me);
   const nearMid = midnightApproaching(state, me);
-  const myNextElixir = turnBaseElixir(me, (me.turnsTaken || 0) + 1) + (me.race === "elf" ? elfPassiveBonus(state.hour + 3) : 0);
+  const myNextElixir = turnBaseElixir(me, (me.turnsTaken || 0) + 1);
 
   if (c.kind === "spell") {
     if (c.spell === "aoeMinions5")
@@ -398,7 +400,7 @@ export function aiCardHasNoValue(state: GameState, c: CardDef | null | undefined
   }
   if (c.spell === "bloodNova") return me.board.length === 0 && me.hp > 10 && ai.hp <= 6;
   if (c.spell === "drainNext2" || c.spell === "zeroNext") {
-    const myNextElixirV = turnBaseElixir(me, (me.turnsTaken || 0) + 1) + (me.race === "elf" ? elfPassiveBonus(state.hour + 3) : 0);
+    const myNextElixirV = turnBaseElixir(me, (me.turnsTaken || 0) + 1);
     const drainTiming = state.hour === 21 || myNextElixirV >= 7 || midnightApproaching(state, me);
     if (drainTiming) return false;
     return c.spell === "zeroNext" ? true : myNextElixirV < 5;
@@ -447,7 +449,7 @@ export function aiShouldUseCoin(state: GameState): boolean {
     return aiCardPriority(state, c, ai, me) >= 40 && !aiCardHasNoValue(state, c, ai, me);
   };
 
-  const cards = ai.hand.filter((c) => !isCoinCard(c));
+  const cards = ai.hand.filter((c) => !isCoinCard(c)).map(c => ({ ...c, cost: cardPrice(state, ai, c) }));
   const affordableRelevant = cards.filter((c) => relevant(c) && c.cost <= ai.elixir);
   const unlocked = cards.filter((c) => relevant(c) && c.cost === ai.elixir + 1);
 
@@ -528,6 +530,11 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
     return actions;
   }
 
+  if (diff === "dificil" && !state.pvp) {
+    hardActions(state, execOpts, actions);
+    return finishAiTurn(state, execOpts, actions);
+  }
+
   const tryPower = (label: string) => {
     try {
       if (useHeroPower(state, ai, undefined, execOpts)) {
@@ -587,7 +594,7 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
       .filter(
         (x) =>
           !isCoinCard(x.c) &&
-          x.c.cost <= ai.elixir &&
+          cardPrice(state, ai, x.c) <= ai.elixir &&
           !(x.c.kind === "minion" && ai.board.length >= MAX_BOARD_MINIONS) &&
           !skipped.includes(x.c)
       )
@@ -656,7 +663,7 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
     !(diff === "facil" && diffPlays >= 1)
   ) {
     const minionIdx = ai.hand.findIndex(
-      (c) => c.kind === "minion" && c.cost <= ai.elixir
+      (c) => c.kind === "minion" && cardPrice(state, ai, c) <= ai.elixir
     );
     if (minionIdx >= 0) {
       try {
@@ -857,6 +864,11 @@ export function runAiTurn(state: GameState, opts: EngineOptions = {}): AiActionR
     if (attacked && m.canAttack && ai.board.includes(m)) attackers.push(m);
   }
 
+  if (state.over) return actions;
+  return finishAiTurn(state, execOpts, actions);
+}
+
+function finishAiTurn(state: GameState, execOpts: EngineOptions, actions: AiActionRecord[]) {
   if (state.over) return actions;
   // Garantia final: qualquer pronto que tenha sobrado (ex.: ataque que
   // falhou na escolha da IA) ataca um alvo válido antes de passar.

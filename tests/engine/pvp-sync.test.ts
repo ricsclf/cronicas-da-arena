@@ -124,7 +124,8 @@ describe("P2.2 PvP Realtime Sync", () => {
     }
 
     // Host encerra sem capanga pronto (recém-jogado não ataca): o turno
-    // passa automaticamente e publica awaitingStart = "guest".
+    // passa após a confirmação e publica awaitingStart = "guest".
+    expect(hostClient.battle.passTurn()).toBe(true);
     expect(hostClient.battle.passTurn()).toBe(true);
     expect(hostClient.battle.getSnapshot().phase).toBe("remote-waiting");
     const passWire = wireLog[wireLog.length - 1];

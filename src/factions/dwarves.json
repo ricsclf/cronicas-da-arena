@@ -2,16 +2,14 @@
   {
     "artPath": "/assets/extracted/cards/art-d1.webp",
     "atk": 2,
-    "bc": "structRepair1",
     "cost": 1,
     "def": 2,
-    "detail": "Grito de Guerra: restaura 2 de durabilidade da sua estrutura.",
     "hp": 1,
     "id": "d1",
     "kind": "minion",
     "name": "Aprendiz de Forja",
     "race": "dwarf",
-    "text": "Grito de Guerra: restaura 2 de durabilidade da sua estrutura."
+    "text": ""
   },
   {
     "artPath": "/assets/extracted/cards/art-d2.webp",
@@ -31,7 +29,7 @@
     "artPath": "/assets/extracted/cards/art-d3.webp",
     "atk": 3,
     "bc": "structDraw",
-    "cost": 3,
+    "cost": 2,
     "def": 0,
     "detail": "Grito de Guerra: com uma estrutura em campo, compre 1 carta.",
     "hp": 3,

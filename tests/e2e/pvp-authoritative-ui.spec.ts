@@ -158,7 +158,9 @@ test.describe("P2.6 UI Autoritativa End-to-End (2 Navegadores + Firebase Emulato
       expect(guestSnoopRes.status).toBe(401);
 
       // 5. Turno Host -> Guest: Guest compra e fica com 5 cartas + Moeda e botão ativo via RTDB v2 onValue
-      // Sem capanga pronto, encerrar passa o turno automaticamente.
+      // Mesmo sem atacantes, confirmar a passagem do turno.
+      await hostPage.locator('[data-testid="battle-end-turn"]').click();
+      await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toContainText(/passar/i);
       await hostPage.locator('[data-testid="battle-end-turn"]').click();
             await expect(hostPage.locator('[data-testid="battle-end-turn"]')).toBeDisabled({ timeout: 10_000 });
       await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled({ timeout: 10_000 });
@@ -178,7 +180,9 @@ test.describe("P2.6 UI Autoritativa End-to-End (2 Navegadores + Firebase Emulato
       await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toBeEnabled();
 
       // Guest passa o turno -> relógio avança 06:00 -> 09:00 e Host retoma o turno
-      // Sem capanga pronto, encerrar passa o turno automaticamente.
+      // Mesmo sem atacantes, confirmar a passagem do turno.
+      await guestPage.locator('[data-testid="battle-end-turn"]').click();
+      await expect(guestPage.locator('[data-testid="battle-end-turn"]')).toContainText(/passar/i);
       await guestPage.locator('[data-testid="battle-end-turn"]').click();
             await expect(hostPage.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 09:00", {
         timeout: 10_000,

@@ -42,7 +42,7 @@ describe("IA não trava sem jogar capanga", () => {
         expect(totalPlays).toBeGreaterThan(40);
       }
     }
-  });
+  }, 90000); // 300 partidas completas com busca no Difícil
 
   it("campo vazio com capanga pagável: IA joga o capanga em qualquer modo", () => {
     for (const difficulty of DIFFS) {

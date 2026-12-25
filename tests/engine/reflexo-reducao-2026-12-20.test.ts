@@ -17,8 +17,8 @@ describe("reflexo e redução 2026-12-20 (Ricardo)", () => {
       const c = CARDS_BY_ID[id];
       return [c.cost, c.atk, c.def, c.hp];
     };
-    expect(v("v5")).toEqual([8, 12, 0, 12]); // Executor do Eclipse
-    expect(v("v15")).toEqual([8, 10, 4, 11]); // Caçador do Crepúsculo
+    expect(v("v5")).toEqual([4, 3, 0, 5]); // Executor do Eclipse
+    expect(v("v15")).toEqual([5, 6, 2, 6]); // Caçador do Crepúsculo
     expect(v("v8")).toEqual([8, 6, 4, 7]); // Soberano do Véu
     expect(v("v12")).toEqual([6, 5, 0, 12]); // Reflexo do Véu
     expect(CARDS_BY_ID.hs7.text).toContain("perdem 2 de ATK");
@@ -53,8 +53,8 @@ describe("reflexo e redução 2026-12-20 (Ricardo)", () => {
     const hpP = st.player.hp;
     const hpAi = st.ai.hp;
     vampireSunLoss(st, st.player);
-    expect(st.player.hp).toBe(hpP - 6);
-    expect(st.ai.hp).toBe(hpAi - 6); // espelhou o sol
+    expect(st.player.hp).toBe(hpP - 5);
+    expect(st.ai.hp).toBe(hpAi - 5); // espelhou o sol
   });
 
   it("escudo absorve o dano do dia antes do Reflexo", () => {
@@ -67,8 +67,8 @@ describe("reflexo e redução 2026-12-20 (Ricardo)", () => {
     const hpAi = st.ai.hp;
     vampireSunLoss(st, st.player);
     expect(st.player.shield).toBe(0);
-    expect(st.player.hp).toBe(hpP - 2); // 6 - 4 de escudo
-    expect(st.ai.hp).toBe(hpAi - 2); // espelha só o que passou
+    expect(st.player.hp).toBe(hpP - 1); // 5 - 4 de escudo
+    expect(st.ai.hp).toBe(hpAi - 1); // espelha só o que passou
   });
 
   it("escudo defende fadiga e Reflexo espelha o excesso", () => {

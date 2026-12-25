@@ -6,6 +6,7 @@ import {
   drainEvents,
   endTurn,
   executePendingTarget,
+  cardPrice,
   hasReadyAttacker,
   heroOf,
   lunaAmbushEligible,
@@ -1789,9 +1790,9 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
 
       const card = state.player.hand[handIndex];
       if (!card) return false;
-      if (!canAfford(state.player, card)) {
+      if (!canAfford(state.player, card, state)) {
         const displayName = editorialService.getCardPresentation(card)?.name ?? card.name;
-        toast.show(`Elixir insuficiente: ${displayName} custa ${card.cost}.`, "warn");
+        toast.show(`Elixir insuficiente: ${displayName} custa ${cardPrice(state, state.player, card)}.`, "warn");
         return false;
       }
       if (card.kind === "minion" && state.player.board.length >= 4) {
@@ -2051,10 +2052,8 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
 
     /**
      * Botão de turno em duas etapas:
-     * 1) fase principal -> "Encerrar turno" abre a fase de ataque
-     *    (estrutura e demais efeitos de início da fase resolvem,
-     *    cartas/poder travam). Sem nenhum capanga disponível para
-     *    atacar, o turno passa automaticamente, sem segundo clique;
+     * 1) A fase de ataques ativa a estrutura e bloqueia cartas e poderes.
+     *    Mesmo sem atacantes, o jogador confirma a passagem.
      * 2) fase de ataque -> "Passar turno" faz TODOS os prontos não
      *    usados atacarem alvo válido (inclusive ATK 0) e só então
      *    passa o turno para a IA/PvP.
@@ -2070,7 +2069,6 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
         selectedAttackerUid = null;
         heroPowerTargeting = false;
         if (sendIntentCb) {
-          // Servidor autoritativo: sem prontos, ele mesmo passa o turno.
           return dispatchAuthoritativeIntent({ type: "startAttackPhase" });
         }
         audio.playCue("click");
@@ -2083,16 +2081,13 @@ export function createBattleController(deps: BattleControllerDeps = {}) {
               emit();
               return;
             }
-            if (!hasReadyAttacker(state, "player")) {
-              toast.show("Sem capangas prontos para atacar: turno passado.", "info");
-              concludeAttacksAndPass();
-              return;
-            }
             if (state.pvp) {
               publishPvpSnapshot(null, { kind: "attackPhase", detail: pvpRole ?? "player" });
             }
             toast.show(
-              "Fase de ataque: clique num capanga pronto e depois no alvo. Passar turno ataca com os restantes.",
+              hasReadyAttacker(state, "player")
+                ? "Fase de ataque: clique num capanga pronto e depois no alvo. Atacar e passar resolve os restantes."
+                : "Sem capangas prontos. Clique em Passar turno.",
               "info",
             );
             emit();

@@ -18,7 +18,7 @@ describe("tutorial Avançar + perfurante área +1 (Ricardo, 2026-12-19)", () => 
     // Depois de jogar (Capitão em campo): aí sim, com Encerrar no Avançar.
     const after = tutorialCoachStep({ ...base, attackPhase: false, playerTurns: 2, handIds: [], playerBoardIds: ["h1", "h5"] });
     expect(after.message).toContain("Viu o grito do Capitão");
-    expect(after.followUp?.message).toContain("Encerrar turno");
+    expect(after.followUp?.message).toContain("Fase de ataques");
   });
 
   it("fase 1: morte do capanga fraco e feitiço em mensagens separadas", () => {

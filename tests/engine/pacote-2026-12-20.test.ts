@@ -19,7 +19,7 @@ describe("pacote 2026-12-20 (Ricardo)", () => {
     };
     expect(v("e15")).toEqual([4, 8, 0, 3]); // Espião da Floresta
     expect(v("h10")).toEqual([8, 6, 8, 14]); // Guardião da Muralha
-    expect(v("v5")).toEqual([8, 12, 0, 12]); // Executor do Eclipse (extra 2 = limite 3 − 1)
+    expect(v("v5")).toEqual([4, 3, 0, 5]); // Executor do Eclipse (extra 2 = limite 3 − 1)
     expect(v("v2")).toEqual([6, 10, 4, 5]); // Invocador de Ecos (extra 1,25)
   });
 
@@ -62,14 +62,12 @@ describe("pacote 2026-12-20 (Ricardo)", () => {
     expect(tita.titanWard).toBe(false);
   });
 
-  it("Falso Desertor: custo 8, 10/2/5, ao morrer causa 4 em todos os capangas inimigos", () => {
+  it("Orc Alfa: custo 9 e corpo 13/13/13 sem explosão ao morrer", () => {
     const c = CARDS_BY_ID.w9;
-    expect([c.cost, c.atk, c.def, c.hp]).toEqual([8, 10, 2, 5]);
+    expect([c.cost, c.atk, c.def, c.hp]).toEqual([9, 13, 13, 13]);
     expect(c.bc).toBeUndefined();
-    expect(c.deathBlast).toBe(true);
-    expect(c.text).toBe(
-      "Passiva: quando morre, causa 4 de dano a todos os capangas inimigos."
-    );
+    expect(c.deathBlast).toBeUndefined();
+    expect(c.text).toBe("");
 
     const st = createGame({ playerRace: "werewolf", aiRace: "human" });
     st.player.elixir = 99;
@@ -85,9 +83,8 @@ describe("pacote 2026-12-20 (Ricardo)", () => {
 
     const desertor = st.player.board[0];
     killMinion(st, st.player, desertor, "teste");
-    // 4 de dano: Soldado DEF 2 absorve 2, Vida 3 -> 1; Recruta DEF 1/Vida 1 morre.
-    expect(st.ai.board.map((m) => m.defId)).toEqual(["h2"]);
-    expect([st.ai.board[0].def, st.ai.board[0].hp]).toEqual([0, 1]);
+    expect(st.ai.board.map(m => m.defId)).toEqual(["h2", "h1"]);
+    expect([st.ai.board[0].def, st.ai.board[0].hp]).toEqual([4, 2]);
     expect(st.player.board).toHaveLength(0);
   });
 });

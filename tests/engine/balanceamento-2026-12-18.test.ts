@@ -18,17 +18,17 @@ describe("balanceamento Ricardo 2026-12-18", () => {
     expect(humanBcBonus(21)).toBe(0);
     expect(humanBcBonus(0)).toBe(0);
   });
-  it("eteriano perde 6 de dia e cura 2 à noite por rodada", () => {
+  it("eteriano perde 5 de dia e cura 2 à noite por rodada", () => {
     const rng = createSeededRng(3);
     const st = createGame({ playerRace: "vampire", aiRace: "human", startingHour: 12, rng });
-    const hpDay = st.player.hp; // abertura de dia já cobrou 6
-    expect(hpDay).toBe(st.player.maxHp - 6);
+    const hpDay = st.player.hp; // abertura de dia já cobrou 5
+    expect(hpDay).toBe(st.player.maxHp - 5);
     st.hour = 21;
     startTurn(st, "player", { rng });
     expect(st.player.hp).toBe(hpDay + 2);
     st.hour = 9;
     startTurn(st, "player", { rng });
-    expect(st.player.hp).toBe(hpDay + 2 - 6);
+    expect(st.player.hp).toBe(hpDay + 2 - 5);
   });
   it("tutorial roteirizado marca a carta certa", () => {
     const s1 = tutorialCoachStep({ phase: 1, aiThinking: false, attackPhase: false, boardEmpty: true, hour: 6, turnCount: 1, handIds: ["e1"] });
