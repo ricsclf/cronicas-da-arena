@@ -69,11 +69,11 @@ describe("tutorial fase 1 roteirizado", () => {
     const e10 = st.player.board.find((m) => m.defId === "e15")!;
     expect(e1.canAttack).toBe(true);
     expect(e10.canAttack).toBe(false);
-    const h4 = st.ai.board[0]; // Capitão da Guarda 4/5/6 (pacote 2026-12-20)
+    const h4 = st.ai.board[0]; // Capitão da Guarda 3/5/5 (balanceado 25/12)
     expect(performAttack(st, "player", e1.uid, { type: "minion", minionUid: h4.uid })).toBe(true);
     // ATK 3 não zerou DEF+Vida; contra-ataque matou o fraco
     expect(h4.def).toBe(1); // Batedor 2 ATK +2 do grito do Espião = 4, DEF 5 do Capitão segura (escudo)
-    expect(h4.hp).toBe(6);
+    expect(h4.hp).toBe(5);
     expect(st.player.board.map((m) => m.defId)).toEqual(["e15"]);
     resolveAttackPhase(st, "player");
     endTurn(st, "player");

@@ -90,7 +90,7 @@ describe("Pacote Elfos/buffs/heróis (Ricardo, 2026-12-23)", () => {
 
   it("custos recalculados mantêm corpos/efeitos; curas em área seguem custo 2", () => {
     const costs: Record<string, number> = {
-      h11: 4, // Capitão de Assalto
+      h11: 5, // Capitão de Assalto (balanceado 25/12)
       h10: 8, // Guardião da Muralha
       e15: 4, // Espião da Floresta
       e12: 7, // Titã da Floresta
