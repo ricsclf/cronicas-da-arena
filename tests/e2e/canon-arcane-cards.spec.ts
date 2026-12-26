@@ -2,9 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 
-const SHOT_DIR = process.env.CI
-  ? path.join(process.cwd(), "test-results", "canon-arcane-preview")
-  : "/Users/paulovitor/.gemini/antigravity/brain/33b4391f-3a48-401f-8325-c438cb7911fc/canon-arcane-preview";
+const SHOT_DIR = path.join(process.cwd(), "test-results", "canon-arcane-preview");
 
 test.describe("Alinhamento Canônico, Links do Codex e Protótipos Arcanos (5 camadas)", () => {
   test("Códice, Cronologia e Protótipos 5 Povos (camadas alternáveis) em Desktop", async ({ page }) => {

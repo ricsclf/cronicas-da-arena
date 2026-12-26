@@ -194,6 +194,7 @@ test.describe("Nova Arquitetura v2 (React Nativa sem Iframe + P1.2 Audio + P1.3 
       await page.locator('[data-testid="modes-start-ai"]').click();
 
       await expect(page.locator('[data-screen="match"]')).toBeVisible();
+      if (await page.getByTestId("arena-intro-skip").isVisible()) await page.getByTestId("arena-intro-skip").click();
       await expect(page.locator("[data-arena-vfx]")).toBeAttached();
       await expect(page.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 06:00");
       await expect(page.locator('[data-testid="hero-select-modal"]')).toBeVisible();
@@ -210,16 +211,10 @@ test.describe("Nova Arquitetura v2 (React Nativa sem Iframe + P1.2 Audio + P1.3 
       // Jogar uma carta jogável da mão se houver elixir disponível no turno 1
       const playableCount = await page.locator('[data-hand-card][data-playable="true"]').count();
       if (playableCount > 0) {
-        const logBeforeText = await page.locator('[data-testid="battle-log-toggle"]').innerText();
-        const logBefore = Number(logBeforeText.match(/\d+/)?.[0] ?? 0);
-        // Clique esquerdo numa carta jogável joga direto; ?/nome/clique-direito abrem o preview.
+        const hand = page.locator("[data-hand-card]");
+        const before = await hand.evaluateAll(cards => cards.map(c => c.getAttribute("data-hand-card")));
         await page.locator('[data-hand-card][data-playable="true"]').first().click();
-        await expect
-          .poll(async () => {
-            const txt = await page.locator('[data-testid="battle-log-toggle"]').innerText();
-            return Number(txt.match(/\d+/)?.[0] ?? 0);
-          })
-          .toBeGreaterThan(logBefore);
+        await expect.poll(() => hand.evaluateAll(cards => cards.map(c => c.getAttribute("data-hand-card")))).not.toEqual(before);
       }
 
       // Passar Turno -> IA responde -> Relógio avança (06:00 -> 09:00+ se IA usar poder/feitiço de relógio)
