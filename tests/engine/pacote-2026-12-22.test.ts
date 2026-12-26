@@ -27,11 +27,11 @@ describe("cartas da planilha (2026-12-22)", () => {
       return [c.cost, c.atk, c.def, c.hp];
     };
     expect(CARDS_BY_ID.ws3.cost).toBe(5); // Sinal dos Tambores 3 → 5
-    expect(v("d2")).toEqual([3, 3, 3, 1]); // Sentinela da Mina 2 → 3
+    expect(v("d2")).toEqual([2, 3, 2, 2]); // Sentinela da Mina (balanceado 25/12)
     expect(v("h1")).toEqual([1, 2, 2, 1]); // Recruta da Milícia
-    expect(v("h13")).toEqual([2, 3, 4, 1]); // Batedor de Fronteira
+    expect(v("h13")).toEqual([2, 2, 3, 2]); // Batedor de Fronteira (balanceado 25/12)
     expect(v("e1")).toEqual([1, 2, 2, 1]); // Batedor da Floresta
-    expect(v("e13")).toEqual([3, 3, 2, 3]); // Broto Espinhoso
+    expect(v("e13")).toEqual([2, 2, 2, 3]); // Broto Espinhoso (balanceado 25/12)
     expect(v("e2")).toEqual([2, 4, 0, 4]); // Sentinela Élfica
     expect(v("w1")).toEqual([1, 2, 2, 1]); // Jovem da Estacada
     expect(v("w13")).toEqual([2, 3, 1, 2]); // Aprendiz do Clã

@@ -13,8 +13,8 @@ const PROVOCACAO: Record<string, [number, number, number, number]> = {
   h8: [6, 4, 4, 5], // Colosso da Fronteira
   e10: [6, 7, 7, 6], // Sentinela de Carvalho
   e11: [7, 8, 5, 4], // Guardião Antimagia
-  d5: [4, 4, 4, 3], // Guarda do Portão
-  d15: [7, 4, 5, 4], // Guardião do Cofre
+  d5: [4, 4, 5, 5], // Guarda do Portão (balanceado 25/12)
+  d15: [6, 5, 6, 6], // Guardião do Cofre (balanceado 25/12)
   d17: [6, 4, 10, 5], // Colosso de Granito
 };
 

@@ -84,7 +84,8 @@ describe("P2.1 BattleController", () => {
     );
     confirmBattleOpening(battle);
 
-    // Fenris: Apressar a Lua custa 1 elixir e avança +3h (06h -> 09h)
+    // Fenris: Apressar a Lua custa 2 elixir (balanceamento 25/12) e avança +3h (06h -> 09h)
+    battle.getSnapshot().state!.player.elixir = 2;
     expect(battle.triggerHeroPower()).toBe(true);
     let snap = battle.getSnapshot();
     expect(snap.state!.hour).toBe(9);

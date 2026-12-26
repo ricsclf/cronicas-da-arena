@@ -16,17 +16,17 @@ describe("pacote 2026-12-20 tarde (Ricardo)", () => {
       const c = CARDS_BY_ID[id];
       return [c.cost, c.atk, c.def, c.hp];
     };
-    expect(v("d2")).toEqual([3, 3, 3, 1]); // Sentinela da Mina (custo 3 em 2026-12-22)
+    expect(v("d2")).toEqual([2, 3, 2, 2]); // Sentinela da Mina (balanceado 25/12)
     expect(CARDS_BY_ID.d2.taunt).toBeFalsy();
     expect(CARDS_BY_ID.es6.cost).toBe(3); // Cântico de Guerra (recalculado 2026-12-23)
     expect(CARDS_BY_ID.es9.cost).toBe(5); // Bênção da Lua (recalculada 2026-12-23)
-    // nerf elixir élfico +1
-    expect(CARDS_BY_ID.e3.cost).toBe(6); // Ladino do Crepúsculo
+    // nerf elixir élfico +1 (ajustado por simulação 25/12)
+    expect(CARDS_BY_ID.e3.cost).toBe(5); // Ladino do Crepúsculo
     expect(CARDS_BY_ID.e4.cost).toBe(6); // Oráculo do Luto
     expect(CARDS_BY_ID.e5.cost).toBe(9); // Mártir Arcano
     expect(CARDS_BY_ID.e17.cost).toBe(8); // Ancião da Nascente
-    expect(CARDS_BY_ID.e6.cost).toBe(9); // Tecelão de Elixir
-    expect(CARDS_BY_ID.es1.cost).toBe(1); // Dádiva da Natureza
+    expect(CARDS_BY_ID.e6.cost).toBe(7); // Tecelão de Elixir
+    expect(CARDS_BY_ID.es1.cost).toBe(0); // Dádiva da Natureza
     expect(CARDS_BY_ID.es2.cost).toBe(6); // Dreno Futuro
     expect(CARDS_BY_ID.es5.cost).toBe(4); // Dádiva da Nascente
     expect(CARDS_BY_ID.es4.cost).toBe(9); // Silêncio Arcano mantido (teto)
@@ -37,12 +37,12 @@ describe("pacote 2026-12-20 tarde (Ricardo)", () => {
     st.player.elixir = 99;
     st.player.hand = [{ ...CARDS_BY_ID.d2 }];
     expect(playCard(st, "player", 0)).toBe(true);
-    expect(st.player.board[0].def).toBe(3);
+    expect(st.player.board[0].def).toBe(2);
     summonStructure(st, st.player, "forge", "teste");
     activateStructure(st, st.player, "teste", 1, () => 0);
-    expect(st.player.board[0].def).toBe(5);
+    expect(st.player.board[0].def).toBe(4);
     activateStructure(st, st.player, "teste", 1, () => 0);
-    expect(st.player.board[0].def).toBe(7);
+    expect(st.player.board[0].def).toBe(6);
   });
 
   it("Cântico +3 ATK; Bênção +2/+2 à noite e +3/+3 de dia", () => {

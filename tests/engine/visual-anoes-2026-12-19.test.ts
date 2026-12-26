@@ -74,7 +74,7 @@ describe("visual anões + borda dourada (Ricardo, 2026-12-19)", () => {
     startAttackPhase(st, "player");
     const act = drainEvents(st).find((e) => e.type === "structAct");
     expect(act).toMatchObject({ type: "structAct", kind: "forge", activation: true });
-    expect(st.player.shield).toBe(2);
+    expect(st.player.shield).toBe(3);
     expect(st.ai.board[0].atk).toBe(3); // −1 ATK
     expect(st.player.structure?.durability).toBe(2);
   });

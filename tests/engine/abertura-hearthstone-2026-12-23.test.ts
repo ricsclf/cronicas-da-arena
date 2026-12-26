@@ -678,9 +678,9 @@ describe("Abertura no PvP de produção, autoritativo, tutoriais e UI", () => {
   it("cinco custos corrigidos mantêm corpo/efeito; Sinal e Sentinela da Mina não mudam", () => {
     const expected = [
       ["h1", "Recruta da Milícia", 1, 2, 2, 1],
-      ["h13", "Batedor de Fronteira", 2, 3, 4, 1],
+      ["h13", "Batedor de Fronteira", 2, 2, 3, 2],
       ["e1", "Batedor da Floresta", 1, 2, 2, 1],
-      ["e13", "Broto Espinhoso", 3, 3, 2, 3],
+      ["e13", "Broto Espinhoso", 2, 2, 2, 3],
       ["e2", "Sentinela Élfica", 2, 4, 0, 4],
     ] as const;
     for (const [id, name, cost, atk, def, hp] of expected) {
@@ -693,7 +693,7 @@ describe("Abertura no PvP de produção, autoritativo, tutoriais e UI", () => {
     expect(CARDS_BY_ID.ws3.cost).toBe(5); // Sinal dos Tambores
     expect(CARDS_BY_ID.d2.name).toBe("Sentinela da Mina");
     expect([CARDS_BY_ID.d2.cost, CARDS_BY_ID.d2.atk, CARDS_BY_ID.d2.def, CARDS_BY_ID.d2.hp]).toEqual([
-      3, 3, 3, 1,
+      2, 3, 2, 2,
     ]);
     expect(CARDS_BY_ID.d2.structDefGain).toBe(true);
     expect(CARDS_BY_ID.d2.taunt).not.toBe(true);

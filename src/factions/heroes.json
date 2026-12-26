@@ -6,8 +6,8 @@
       "name": "Comandante Aldric",
       "passive": "Gritos de Guerra numéricos ganham +3 de dia; à noite, sem bônus.",
       "power": "echo",
-      "powerCost": 3,
-      "powerName": "Eco de Guerra — 3 de elixir",
+      "powerCost": 4,
+      "powerName": "Eco de Guerra — 4 de elixir",
       "powerText": "Reativa os Gritos de Guerra de todos os seus aliados em campo.",
       "race": "human"
     },
@@ -19,7 +19,7 @@
       "power": "summonForge",
       "powerCost": 2,
       "powerName": "Forja Ancestral — 2 de elixir",
-      "powerText": "Invoca a Forja Ancestral (durabilidade 3): ao iniciar os ataques, sua heroína ganha +2 de escudo e os capangas inimigos perdem 1 de ATK permanente, por 1 de durabilidade.",
+      "powerText": "Invoca a Forja Ancestral (durabilidade 3): ao iniciar os ataques, sua heroína ganha +3 de escudo e os capangas inimigos perdem 1 de ATK permanente, por 1 de durabilidade.",
       "race": "dwarf"
     },
     "dracula": {
@@ -39,8 +39,8 @@
       "name": "Fenris, o Alfa",
       "passive": "À meia-noite, orcs aliados em campo ganham +3/+3/+3 temporário — dura das 00h às 06h.",
       "power": "advanceMoon",
-      "powerCost": 1,
-      "powerName": "Apressar a Lua — 1 de elixir",
+      "powerCost": 2,
+      "powerName": "Apressar a Noite — 2 de elixir",
       "powerText": "Avança o relógio em +3h imediatamente.",
       "race": "werewolf"
     },
@@ -83,8 +83,8 @@
       "name": "Conde Noctis",
       "passive": "De dia, perde 5 de Vida por rodada. À noite, recupera 2. Cada aliado morto cura o herói pelo custo dele.",
       "power": "sacrifice",
-      "powerCost": 0,
-      "powerName": "Sacrifício Sanguinário — 0 de elixir",
+      "powerCost": 1,
+      "powerName": "Ruptura de Essência — 1 de elixir",
       "powerText": "Sacrifique um aliado e cause o custo dele em dano direto ao herói inimigo.",
       "race": "vampire"
     },
@@ -94,8 +94,8 @@
       "name": "Regente Sylvaris",
       "passive": "Alvorecer (06h–12h): suas cartas custam 1 a menos (mínimo 0)",
       "power": "draw2",
-      "powerCost": 3,
-      "powerName": "Visão da Floresta — 3 de elixir",
+      "powerCost": 2,
+      "powerName": "Visão da Floresta — 2 de elixir",
       "powerText": "Compre 2 cartas aleatórias do seu deck.",
       "race": "elf"
     },
