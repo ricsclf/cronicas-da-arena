@@ -90,9 +90,10 @@ test.describe("P2.7 Migração Narrativa — Eterianos & Orcs na Interface v2", 
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Jogar Fase 3" }).click();
     await expect(page.locator('[data-screen="match"]')).toBeVisible();
+    if (await page.getByTestId("arena-intro-skip").isVisible()) await page.getByTestId("arena-intro-skip").click();
     await expect(page.locator("body")).toContainText("Arconte Noctis");
     await expect(page.locator('[data-testid="hero-power-btn"]')).toContainText("Ruptura de Essência");
-    await page.locator('[data-testid="battle-log-toggle"]').click();
+    await expect(page.getByTestId("battle-end-turn")).toContainText("Fase de ataques");
     await assertNoObsoleteAndImagesOk(page, "battle-tutorial-3");
     await capture(page, "10-battle-eterianos-phase3-1440x900.png");
 
@@ -104,9 +105,10 @@ test.describe("P2.7 Migração Narrativa — Eterianos & Orcs na Interface v2", 
     await page.goto("/v2.html#/modes", { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Jogar Fase 4" }).click();
     await expect(page.locator('[data-screen="match"]')).toBeVisible();
+    if (await page.getByTestId("arena-intro-skip").isVisible()) await page.getByTestId("arena-intro-skip").click();
     await expect(page.locator("body")).toContainText("Korgath, Arauto da Noite");
     await expect(page.locator('[data-testid="hero-power-btn"]')).toContainText("Apressar a Noite");
-    await page.locator('[data-testid="battle-log-toggle"]').click();
+    await expect(page.getByTestId("battle-end-turn")).toContainText("Fase de ataques");
     await assertNoObsoleteAndImagesOk(page, "battle-tutorial-4");
     await capture(page, "11-battle-orcs-phase4-1440x900.png");
 
@@ -142,7 +144,7 @@ test.describe("P2.7 Migração Narrativa — Eterianos & Orcs na Interface v2", 
     await page.locator('[data-collection-faction="werewolf"]').click();
     await expect(page.locator("[data-card-id]")).toHaveCount(30);
     await expect(page.locator('[data-card-id="w1"]')).toContainText("Jovem da Estacada");
-    await expect(page.locator('[data-card-id="w9"]')).toContainText("Falso Desertor");
+    await expect(page.locator('[data-card-id="w9"]')).toContainText("Orc Alfa");
     await assertNoObsoleteAndImagesOk(page, "collection-orcs");
     await capture(page, "08-collection-orcs-1440x900.png");
 

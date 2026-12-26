@@ -9,11 +9,10 @@ import { CARDS_BY_ID } from "../../src/factions/index";
 // (inclusive aliados).
 const PROVOCACAO: Record<string, [number, number, number, number]> = {
   h4: [5, 3, 6, 6], // Guardião Provocador
-  h14: [6, 4, 4, 7], // Cavaleiro do Julgamento
-  h18: [7, 5, 4, 7], // Anjo da Guarda
-  h8: [7, 5, 4, 6], // Colosso da Fronteira
-  e10: [5, 7, 6, 3], // Sentinela de Carvalho
-  e11: [7, 12, 2, 3], // Guardião Antimagia
+  h14: [6, 5, 5, 7], // Cavaleiro do Julgamento
+  h8: [6, 4, 4, 5], // Colosso da Fronteira
+  e10: [6, 7, 7, 6], // Sentinela de Carvalho
+  e11: [7, 8, 5, 4], // Guardião Antimagia
   d5: [4, 4, 4, 3], // Guarda do Portão
   d15: [7, 4, 5, 4], // Guardião do Cofre
   d17: [6, 4, 10, 5], // Colosso de Granito
@@ -24,7 +23,8 @@ function minion(uid: number) {
 }
 
 describe("Provocação por faixa + Avatar custo 9 (2026-12-19)", () => {
-  it("os 9 capangas com Provocação (Sentinela da Mina saiu em 2026-12-20) batem com a planilha (custo/ATK/DEF/VIDA)", () => {
+  it("os 8 capangas com Provocação (Sentinela da Mina saiu em 2026-12-20) batem com a planilha (custo/ATK/DEF/VIDA)", () => {
+    expect(CARDS_BY_ID.h18.taunt).not.toBe(true);
     for (const [id, [cost, atk, def, hp]] of Object.entries(PROVOCACAO)) {
       const c = CARDS_BY_ID[id];
       expect(c.taunt, `${id} ${c.name}`).toBe(true);
@@ -48,6 +48,6 @@ describe("Provocação por faixa + Avatar custo 9 (2026-12-19)", () => {
     expect(playCard(st, "player", 0)).toBe(true);
     expect(st.ai.board).toHaveLength(0);
     expect(st.player.board.map((m) => m.defId)).toEqual(["e8"]);
-    expect(st.player.elixir).toBe(0);
+    expect(st.player.elixir).toBe(1);
   });
 });

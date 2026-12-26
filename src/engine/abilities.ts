@@ -157,7 +157,7 @@ export function targetActionEligible(pt: PendingTarget, m: MinionInstance, owner
   if (!m || m.hp <= 0) return false;
   if (pt.kind === "spell" && isSpellImmune(owner, m)) return false;
   if (pt.action === "lunaAmbush") return lunaAmbushEligible(owner, m);
-  if (pt.action === "leafBounce") return m.cost <= 4;
+  if (pt.action === "leafBounce") return true;
   if (pt.action === "reaperDestroy") return m.atk <= 3;
   if (pt.action === "confessorExecute") return m.cost <= 3;
   if (pt.action === "guardianAlpha") return m.race === "werewolf" && m.uid !== pt.uid;
@@ -445,10 +445,6 @@ function executePendingTargetInternal(
       const chName = target.name;
       killMinion(state, foe, target, "apagado da história pelo Cronista da Batalha");
       emitLog(state, `Grito de Guerra do Cronista da Batalha: ${chName} foi eliminado.`);
-      for (const t of foe.board.slice()) {
-        damageMinion(state, foe, t, bcScale(state, p, 4), "Cronista da Batalha");
-      }
-      sweepDeaths(state, foe, "crônica do Cronista da Batalha");
       break;
     }
     case "elderEliminate": {
@@ -627,9 +623,9 @@ export function resolveBattlecry(
       p.hasteAura = true;
       p.hasteAuraUid = m.uid;
       for (const x of p.board) {
-        if (x !== m && x.playedTurnStamp === state.turnStamp && x.cost <= 3) x.canAttack = true;
+        if (x.playedTurnStamp === state.turnStamp) x.canAttack = true;
       }
-      emitLog(state, "Grito de Guerra do Arauto: outros aliados jogados neste turno (custo ≤ 3) podem atacar já.");
+      emitLog(state, "Grito de Guerra do Arauto: aliados jogados neste turno podem atacar já.");
       break;
     }
     case "hasteSelf":
@@ -668,8 +664,8 @@ export function resolveBattlecry(
       emitLog(state, "Grito de Guerra do Mártir Arcano: ao morrer, devolverá 5 de elixir no próximo turno.");
       break;
     case "elixirWeave":
-      foe.pendingDrain = (foe.pendingDrain || 0) + 8;
-      emitLog(state, "Grito de Guerra do Tecelão de Elixir: o oponente perde 8 de elixir no próximo turno.");
+      foe.pendingDrain = (foe.pendingDrain || 0) + 6;
+      emitLog(state, "Grito de Guerra do Tecelão de Elixir: o oponente perde 6 de elixir no próximo turno.");
       break;
     case "healByElixir": {
       const heal = 3 * p.elixir;
@@ -806,9 +802,8 @@ export function resolveBattlecry(
         m.def += 2;
         m.hp += 2;
         m.maxHp += 2;
-        m.tempMidnightPlus = { atk: 2, def: 2, hp: 2 };
         state.events.push({ type: "statBuff", uid: m.uid, text: "+2/+2/+2" });
-        emitLog(state, "Grito de Guerra do Filho da Meia-Noite: +2/+2/+2, dura das 00h às 06h.");
+        emitLog(state, "Grito de Guerra do Filho da Meia-Noite: +2/+2/+2, permanente.");
       } else {
         emitLog(state, "Grito de Guerra do Filhote da Meia-Noite: fora da janela da meia-noite.");
       }
@@ -1049,15 +1044,11 @@ export function resolveBattlecry(
       emitLog(state, "Grito de Guerra do Arauto do Luar: o relógio corre 6h.");
       advanceGameClock(state, 6, "Arauto do Luar");
       break;
-    case "frontierScout":
-      if (p.hand.length < foe.hand.length) {
-        // Modelo novo (Ricardo, 2026-12-19): capanga compra só 1 carta.
-        const cB = drawCard(state, p, false, rng);
-        emitLog(state, `Batedor de Fronteira: comprou ${cB ? cB.name : "fadiga"}.`);
-      } else {
-        emitLog(state, "Batedor de Fronteira: não tem menos cartas que o oponente.");
-      }
+    case "frontierScout": {
+      const drawn = drawCard(state, p, false, rng);
+      emitLog(state, `Batedor de Fronteira: comprou ${drawn ? drawn.name : "fadiga"}.`);
       break;
+    }
     case "judgmentKnight": {
       const nJ = foe.board.length;
       if (nJ > 0) {
@@ -1132,8 +1123,8 @@ export function resolveBattlecry(
       }
       break;
     case "leafDancer":
-      if (!bouncePickAI(foe, 4)) {
-        emitLog(state, "Dançarina das Folhas: nenhum capanga inimigo de custo 4 ou menos.");
+      if (!bouncePickAI(foe)) {
+        emitLog(state, "Dançarina das Folhas: nenhum capanga inimigo.");
         break;
       }
       armOrAutoTarget(
@@ -1146,10 +1137,10 @@ export function resolveBattlecry(
           side: "enemy",
           label: "Dançarina das Folhas",
           ownerSide: p.side,
-          logMsg: "Dançarina das Folhas: escolha um inimigo de custo 4 ou menos para devolver.",
-          hint: "🍃 Dançarina das Folhas: clique num inimigo de custo 4 ou menos.",
+          logMsg: "Dançarina das Folhas: escolha um inimigo para devolver.",
+          hint: "🍃 Dançarina das Folhas: clique num inimigo.",
         },
-        () => bouncePickAI(foe, 4),
+        () => bouncePickAI(foe),
         explicitTargetUid,
         opts
       );
@@ -1206,9 +1197,9 @@ export function resolveBattlecry(
       break;
     }
     case "bloodBat":
-      emitLog(state, "Dreno Lunar: 3 de dano no herói inimigo e cura 2.");
+      emitLog(state, "Dreno Lunar: 3 de dano no herói inimigo e cura 3.");
       damageHero(state, foe, 3, "Dreno Lunar");
-      healHero(state, p, 2);
+      healHero(state, p, 3);
       break;
     case "nightReaper": {
       if (!isDaytime(state.hour)) {
@@ -1274,9 +1265,9 @@ export function resolveBattlecry(
         break;
       }
       const trackTgt = foe.board.slice().sort((a, b) => b.def - a.def)[0];
-      trackTgt.def = Math.max(0, trackTgt.def - 2);
-      state.events.push({ type: "statBuff", uid: trackTgt.uid, text: "−2 DEF" });
-      emitLog(state, `Rastreador da Alcateia: ${trackTgt.name} perde 2 de DEF.`);
+      trackTgt.def = Math.max(0, trackTgt.def - 3);
+      state.events.push({ type: "statBuff", uid: trackTgt.uid, text: "−3 DEF" });
+      emitLog(state, `Rastreador da Alcateia: ${trackTgt.name} perde 3 de DEF.`);
       break;
     }
     case "huntHowler": {
@@ -2056,7 +2047,7 @@ function useHeroPowerInternal(
   if (HPW === "elfBlast") {
     if (p.elixir < hero.powerCost || !foe.board.length) return false;
     const spent = p.elixir;
-    const blastDmg = Math.max(0, spent - 2); // Kaelith: dano = elixir gasto - 2 (Ricardo, 2026-12-20)
+    const blastDmg = Math.max(0, spent - 3);
     p.elixir = 0;
     p.heroPowerUsed = true;
     emitLog(state, `${capitalize(sideName(state, p))} ativou Rajada da Reserva (${blastDmg} de dano).`);

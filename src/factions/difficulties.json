@@ -1,7 +1,7 @@
 {
   "dificil": {
-    "aiHp": 40,
-    "desc": "Para quem já domina: herói da IA com 40 de vida e uma IA de torneio — calcula trocas e letal, antecipa a meia-noite limpando o seu campo e drenando o seu elixir na hora certa, guarda feitiço em área para a enxurrada e usa o poder de herói só com valor real.",
+    "aiHp": 30,
+    "desc": "Os dois heróis começam com 30 de vida. A IA compara sequências de cartas, poderes e ataques usando apenas informações visíveis.",
     "id": "dificil",
     "name": "Difícil"
   },

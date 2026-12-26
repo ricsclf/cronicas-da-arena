@@ -34,6 +34,8 @@ export interface TutorialCoachStep {
 }
 
 export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep {
+  if (input.attackPhase && !input.aiThinking && input.boardEmpty)
+    return { message: "Sem capangas em campo. Aperte Passar turno. Você vence zerando a Vida do herói inimigo.", highlightTarget: "endTurn" };
   const turn = input.turnCount ?? 1;
   const mine = input.playerBoard ?? (input.boardEmpty ? 0 : 1);
   const foes = input.enemyBoard ?? 0;
@@ -50,16 +52,16 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
       if (pt <= 1 && mine === 0)
         return { message: "Agora você joga com os Humanos. A especialidade deles é o grito de guerra: um efeito que acontece na hora que o capanga entra em campo. Você começa com 3 de elixir: jogue a carta marcada, ela custa 1.", highlightCardId: "h1" };
       if (pt <= 1)
-        return { message: "Muito bem! Agora aperte Encerrar turno, circulado, para o adversário jogar.", highlightTarget: "endTurn" };
+        return { message: "Muito bem! Agora aperte Fase de ataques, circulado, para o adversário jogar.", highlightTarget: "endTurn" };
       if (pt === 2 && has("h5") && !boardIds.includes("h5"))
         return { message: "Segunda rodada: agora jogue o Capitão da Guarda marcado, ele custa 4 de elixir. O grito de guerra dele acontece na hora que ele entra e dá +2 de DEF aos outros aliados — de dia, a passiva humana soma +3, então são +5 de DEF no total.", highlightCardId: "h5" };
       if (pt === 2 && boardIds.includes("h5"))
         return {
           message: "Viu o grito do Capitão? Seus outros capangas ganharam DEF na hora.",
-          followUp: { message: "Aperte Encerrar turno, circulado, para entrar na fase de ataques com a DEF extra do grito.", highlightTarget: "endTurn" },
+          followUp: { message: "Aperte Fase de ataques, circulado, para entrar na fase de ataques com a DEF extra do grito.", highlightTarget: "endTurn" },
         };
       if (pt === 2)
-        return { message: "Aperte Encerrar turno, circulado, para entrar na fase de ataques.", highlightTarget: "endTurn" };
+        return { message: "Aperte Fase de ataques, circulado, para entrar na fase de ataques.", highlightTarget: "endTurn" };
       if (!input.heroPowerUsed && (input.elixir ?? 0) >= 3 && mine >= 1 && !has("h5"))
         return { message: "Habilidade do herói, circulada: Aldric tem Eco de Guerra, custa 3 de elixir e reativa os gritos de guerra dos aliados em campo. Aperte o botão circulado e ative o poder!", highlightTarget: "heroPower" };
       if (foes >= 2 && has("h6") && (input.elixir ?? 99) >= 6)
@@ -73,17 +75,17 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
       if (pt <= 1 && mine === 0)
         return { message: "Olhe o relógio da partida, circulado agora: cada turno representa 3 horas do dia — o horário avança 3 horas por turno, alternando dia e noite. Agora você joga com os Eterianos, que vivem pelo relógio. Jogue a carta marcada, ela custa 1 de elixir.", highlightCardId: "v1", highlightTarget: "clock" };
       if (pt <= 1)
-        return { message: "Aperte Encerrar turno e veja o relógio circulado avançar 3 horas.", highlightTarget: "clock" };
+        return { message: "Aperte Fase de ataques e veja o relógio circulado avançar 3 horas.", highlightTarget: "clock" };
       if (pt === 2 && has("v3"))
-        return { message: "De dia, os Eterianos sofrem: o herói perde 6 de Vida por rodada. À noite, recupera 2 por rodada. Olhe o horário no relógio circulado e aperte Encerrar turno: no próximo você terá 3 de elixir para a carta de cura.", highlightTarget: "clock" };
+        return { message: "De dia, os Eterianos sofrem: o herói perde 5 de Vida por rodada. À noite, recupera 2 por rodada. Olhe o horário no relógio circulado e aperte Fase de ataques: no próximo você terá 3 de elixir para a carta de cura.", highlightTarget: "clock" };
       if (pt === 3 && has("v3") && !boardIds.includes("v3"))
         return { message: "Agora jogue a carta marcada para se curar.", highlightCardId: "v3" };
       if (!input.heroPowerUsed && mine >= 2)
         return { message: "Habilidade do herói, circulada: Noctis tem Sacrifício Sanguinário, custa 0 de elixir: sacrifique um aliado e cause o custo dele em dano ao herói inimigo — e o aliado morto ainda cura seu herói pelo custo dele. Aperte o botão circulado e escolha o aliado!", highlightTarget: "heroPower" };
       if (pt === 2)
-        return { message: "Quando um capanga aliado morre, o herói Eteriano recupera Vida pelo custo dele — sacrifício também é estratégia! Aperte Encerrar turno." };
+        return { message: "Quando um capanga aliado morre, o herói Eteriano recupera Vida pelo custo dele — sacrifício também é estratégia! Aperte Fase de ataques." };
       if (input.hour >= 6 && input.hour < 18)
-        return { message: "Está de dia, olhe o horário no relógio circulado: seu herói perde 6 de Vida por rodada. Segure até a noite, quando os Eterianos recuperam 2 por rodada e ficam perigosos.", highlightCardId: has("vs2") ? "vs2" : undefined, highlightTarget: "clock" };
+        return { message: "Está de dia, olhe o horário no relógio circulado: seu herói perde 5 de Vida por rodada. Segure até a noite, quando os Eterianos recuperam 2 por rodada e ficam perigosos.", highlightCardId: has("vs2") ? "vs2" : undefined, highlightTarget: "clock" };
       return { message: "Está de noite, olhe o horário no relógio circulado: é agora que os Eterianos ficam perigosos e recuperam Vida. Use a carta marcada ou encerre para atacar.", highlightCardId: has("vs2") ? "vs2" : undefined, highlightTarget: "clock" };
     }
     case 4: { // Orcs: 18h capanga barato → 21h poder traz a meia-noite → buff
@@ -103,7 +105,7 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
           highlightCardId: "w1",
         };
       if (pt <= 1)
-        return { message: "Aperte Encerrar turno, circulado. Às 21h você vai trazer a meia-noite.", highlightTarget: "endTurn" };
+        return { message: "Aperte Fase de ataques, circulado. Às 21h você vai trazer a meia-noite.", highlightTarget: "endTurn" };
       if (!input.heroPowerUsed && input.hour === 21 && mine >= 1 && (input.elixir ?? 0) >= 1)
         return { message: "Habilidade do herói, circulada: Fenris tem Apressar a Lua, custa 1 de elixir e avança o relógio em +3h — das 21h direto para a meia-noite, quando os Orcs ganham +3 de ATK, DEF e Vida. Aperte o botão circulado e ative o poder!", highlightTarget: "heroPower" };
       if (input.hour >= 0 && input.hour < 6 && has("w1") && (input.elixir ?? 0) >= 1 && pt === 2)
@@ -115,7 +117,7 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
       if (input.hour >= 0 && input.hour < 6)
         return {
           message:
-            "Ainda é meia-noite, olhe o horário no relógio circulado: o buff dura das 00h às 06h. Jogue a carta marcada ou aperte Encerrar turno para atacar com os Orcs fortalecidos.",
+            "Ainda é meia-noite, olhe o horário no relógio circulado: o buff dura das 00h às 06h. Jogue a carta marcada ou aperte Fase de ataques para atacar com os Orcs fortalecidos.",
           highlightCardId: has("w2") && (input.elixir ?? 0) >= 2 ? "w2" : has("w13") && (input.elixir ?? 0) >= 2 ? "w13" : undefined,
           highlightTarget: "clock",
         };
@@ -128,15 +130,15 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
       if (pt <= 1 && mine === 0)
         return { message: "Por último, os Anões. A especialidade deles é a estrutura: uma construção que fica no campo junto dos capangas e ativa ao encerrar o turno, antes dos ataques. Primeiro jogue a carta marcada, ela custa 1 de elixir.", highlightCardId: "d1" };
       if (pt <= 1)
-        return { message: "Muito bem! Agora aperte Encerrar turno, circulado, para o adversário jogar.", highlightTarget: "endTurn" };
+        return { message: "Muito bem! Agora aperte Fase de ataques, circulado, para o adversário jogar.", highlightTarget: "endTurn" };
       if (pt === 2 && has("d4") && !boardIds.includes("d4"))
         return { message: "Agora jogue o Guerreiro do Clã marcado, ele custa 2 de elixir. No próximo turno você terá 3 de elixir para o poder do herói invocar a estrutura.", highlightCardId: "d4" };
       if (pt === 2)
-        return { message: "Aperte Encerrar turno, circulado. No próximo turno, o poder do herói anão vai erguer a estrutura.", highlightTarget: "endTurn" };
+        return { message: "Aperte Fase de ataques, circulado. No próximo turno, o poder do herói anão vai erguer a estrutura.", highlightTarget: "endTurn" };
       if (!input.hasStructure && !input.heroPowerUsed && (input.elixir ?? 0) >= 3)
         return { message: "Habilidade do herói, circulada: Thorgar tem Torre Rúnica, custa 3 de elixir e invoca a estrutura dele, com 3 de durabilidade. Aperte o botão circulado e ative o poder!", highlightTarget: "heroPower" };
       if (input.hasStructure && pt <= 3)
-        return { message: `A ${input.structureName ?? "estrutura"} entrou no campo junto dos capangas: os cristais cheios são a durabilidade restante e os vazios, a já gasta. Aperte Encerrar turno — ela ativa antes dos ataques e gasta 1 cristal.` };
+        return { message: `A ${input.structureName ?? "estrutura"} entrou no campo junto dos capangas: os cristais cheios são a durabilidade restante e os vazios, a já gasta. Aperte Fase de ataques — ela ativa antes dos ataques e gasta 1 cristal.` };
       if (has("ds1"))
         return { message: "Use o Reparo Rápido marcado: ele dá +1 de elixir e compra 1 carta.", highlightCardId: "ds1" };
       if (has("d6") && (input.elixir ?? 0) >= 5)
@@ -155,12 +157,12 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
       if (pt <= 1 && mine === 0)
         return {
           message:
-            "Olá! Nesse tutorial vou te ensinar o básico do jogo: jogar as cartas, como elas interagem e a contagem de elixir. Aqui é onde fica seu elixir, circulado agora: você pode jogar as cartas de acordo com o elixir que tem, e ele aumenta a cada turno. Às 06h os Elfos ganham +1 de elixir extra, então você começa com 2: jogue a carta marcada, pois ela custa 1 de elixir.",
+            "Olá! Nesse tutorial vou te ensinar o básico do jogo: jogar as cartas, como elas interagem e a contagem de elixir. Aqui é onde fica seu elixir, circulado agora: você pode jogar as cartas de acordo com o elixir que tem, e ele aumenta a cada turno. No Alvorecer, às 06h e 09h, cada carta élfica custa 1 a menos. Jogue o Batedor marcado, que agora custa 0.",
           highlightCardId: "e1",
           highlightTarget: "elixir",
         };
       if (pt <= 1)
-        return { message: "Muito bem! Agora aperte Encerrar turno, circulado, para o adversário jogar.", highlightTarget: "endTurn" };
+        return { message: "Muito bem! Agora aperte Fase de ataques, circulado, para o adversário jogar.", highlightTarget: "endTurn" };
       if (pt === 2 && has("es1") && has("e15"))
         return {
           message:
@@ -169,11 +171,11 @@ export function tutorialCoachStep(input: TutorialCoachInput): TutorialCoachStep 
         };
       if (pt === 2 && has("e15"))
         return {
-          message: "Muito bem! Agora jogue o capanga marcado e aperte Encerrar turno.",
+          message: "Muito bem! Agora jogue o capanga marcado e aperte Fase de ataques.",
           highlightCardId: "e15",
         };
       if (pt === 2)
-        return { message: "Aperte Encerrar turno, circulado, para entrar na fase de ataques.", highlightTarget: "endTurn" };
+        return { message: "Aperte Fase de ataques, circulado, para entrar na fase de ataques.", highlightTarget: "endTurn" };
       if (pt === 3 && foes >= 3 && has("es3"))
         return {
           message:

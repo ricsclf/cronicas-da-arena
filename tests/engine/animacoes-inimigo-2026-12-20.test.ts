@@ -65,6 +65,7 @@ describe("Animações do inimigo visíveis (Ricardo, 2026-12-20)", () => {
       st.player.board = [];
 
       expect(battle.passTurn()).toBe(true);
+      expect(battle.passTurn()).toBe(true);
 
       let revealBoardSizes: number[] = [];
       let minionEnteredAfterReveal = false;
@@ -106,6 +107,7 @@ describe("Animações do inimigo visíveis (Ricardo, 2026-12-20)", () => {
       st.ai.deck = st.ai.deck.slice(0, 5);
 
       expect(battle.passTurn()).toBe(true);
+      expect(battle.passTurn()).toBe(true);
       let attackAnimHp: number | null = null;
       for (let t = 0; t < 60000 && battle.getSnapshot().phase !== "player"; t += 50) {
         vi.advanceTimersByTime(50);
@@ -139,7 +141,7 @@ describe("Animações do inimigo visíveis (Ricardo, 2026-12-20)", () => {
       st.ai.elixir = 9;
       st.player.board = [];
       await act(async () => { root.render(React.createElement(BattleScreen)); });
-      await act(async () => { battleController.passTurn(); });
+      await act(async () => { battleController.passTurn(); battleController.passTurn(); });
 
       let revealDom = false;
       let enemyAnimDom = false;

@@ -7,7 +7,6 @@ import {
   drainEvents,
   endTurn,
   executePendingTarget,
-  hasReadyAttacker,
   heroOf,
   lunaAmbushEligible,
   performAttack,
@@ -473,7 +472,7 @@ export function applyMatchIntent(
     const ok = withActivePerspective(state, role, (oriented) => {
       const card = oriented.player.hand[intent.handIndex];
       if (card) playedKind = card.kind === "spell" ? "spell" : card.bc ? "battlecry" : "play";
-      if (!card || !canAfford(oriented.player, card)) {
+      if (!card || !canAfford(oriented.player, card, oriented)) {
         return false;
       }
       if (card.kind === "minion" && oriented.player.board.length >= 4) {
@@ -609,17 +608,8 @@ export function applyMatchIntent(
       finalizeMatchOutcome(priv);
       return priv;
     }
-    // Encerrar: estrutura e efeitos de início da fase de ataque resolvem
-    // primeiro; sem capanga disponível para atacar, passa direto.
-    const autoPass = withActivePerspective(state, role, (oriented) => {
-      startAttackPhase(oriented, "player", { rng });
-      return !oriented.over && !hasReadyAttacker(oriented, "player");
-    });
-    if (autoPass) {
-      concludeAndAdvance();
-    } else {
-      priv.lastAction = { kind: "attackPhase", detail: role, actorRole: role };
-    }
+    withActivePerspective(state, role, (oriented) => startAttackPhase(oriented, "player", { rng }));
+    priv.lastAction = { kind: "attackPhase", detail: role, actorRole: role };
     priv.v += 1;
     appendDrainLogs(priv, state);
     finalizeMatchOutcome(priv);

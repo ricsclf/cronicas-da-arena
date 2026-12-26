@@ -104,7 +104,9 @@ export function RulesScreen() {
               trocar qualquer quantidade das cartas iniciais uma única vez (<strong>mulligan</strong>); a Moeda não
               entra na troca. Cada jogador compra 1 carta no início de todo turno, inclusive no primeiro: quem
               começa joga com 4 cartas, e quem joga em segundo, com 5 + Moeda. Os dois começam com{" "}
-              <strong>1 de elixir base</strong> (+1 a cada turno próprio, teto 9; Elfos ganham +1 extra às 06h e às 12h).
+              <strong>1 de elixir base</strong> (+1 a cada turno próprio, teto 9; cada carta élfica custa 1 a menos para os Elfos às 06h e 09h, até o mínimo de 0).
+              Jogue cartas e use o poder do herói antes de entrar na <strong>Fase de ataques</strong>.
+              Depois, escolha cada atacante e seu alvo. Atacar e passar resolve os ataques restantes.
               A <strong>Moeda</strong> custa 0, pode ficar guardada e dá <strong>+1 de elixir só no turno jogado</strong>.
             </p>
             <p className="g5c-modal-copy" style={{ margin: 0 }}>

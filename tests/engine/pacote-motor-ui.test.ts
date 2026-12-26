@@ -56,7 +56,7 @@ function put(
 const src = (rel: string) => readFileSync(new URL(`../../${rel}`, import.meta.url), "utf8");
 
 describe("Pacote motor/UI — itens 1, 3, 4 (fase de ataque e passe automático)", () => {
-  it("1. sem capangas disponíveis, encerrar passa o turno sozinho — estrutura resolve antes", () => {
+  it("1. sem capangas disponíveis, passar exige confirmação — estrutura resolve antes", () => {
     const { battle, audio } = makeBattle();
     battle.startMatch(
       { mode: "ai", faction: "dwarf", heroId: "thorgar", difficulty: "facil" },
@@ -69,8 +69,9 @@ describe("Pacote motor/UI — itens 1, 3, 4 (fase de ataque e passe automático)
     const defender = put(st, "ai", "h1", { atk: 0, def: 0, hp: 20, maxHp: 20 });
     const hour = st.hour;
 
-    // Um clique só: estrutura dispara (2 de dano) e o turno passa (IA joga
-    // e devolve em fase principal, relógio avançou a rodada).
+    // Um clique ativa a estrutura e o segundo passa o turno.
+    expect(battle.passTurn()).toBe(true);
+    expect(battle.getSnapshot().turnPhase).toBe("attacks");
     expect(battle.passTurn()).toBe(true);
     expect(defender.hp).toBeLessThanOrEqual(18);
     expect(st.player.structure?.durability).toBe(2);
@@ -100,7 +101,7 @@ describe("Pacote motor/UI — itens 1, 3, 4 (fase de ataque e passe automático)
     audio.destroy();
   });
 
-  it("1. servidor autoritativo: encerrar sem prontos passa direto ao convidado", () => {
+  it("1. servidor autoritativo: encerrar sem prontos exige confirmar a passagem", () => {
     const eco = redeemVeteranPackOnEconomy(createDefaultServerEconomy()).next;
     let match = createAuthoritativeMatch({
       hostUid: "host-a",
@@ -128,6 +129,9 @@ describe("Pacote motor/UI — itens 1, 3, 4 (fase de ataque e passe automático)
     match = applyMatchIntent(match, "guest-b", { type: "mulligan", replaceIndices: [] });
 
     match = applyMatchIntent(match, "host-a", { type: "startAttackPhase" });
+    expect(match.activeRole).toBe("host");
+    expect(match.state?.turnPhase).toBe("attacks");
+    match = applyMatchIntent(match, "host-a", { type: "passTurn" });
     expect(match.state?.ai.board.find((m) => m.uid === defender.uid)?.hp).toBe(18); // Torre Rúnica resolveu
     expect(match.activeRole).toBe("guest"); // e o turno já passou
     expect(match.state?.turnPhase).toBe("main");
@@ -173,15 +177,15 @@ describe("Pacote motor/UI — itens 1, 3, 4 (fase de ataque e passe automático)
     expect(defender.hp).toBe(19); // atacou mesmo morrendo no revide
   });
 
-  it("4. rótulos: 'fase de ataque' (singular) e botão 'Passar turno' na fase", () => {
+  it("4. rótulos: 'fase de ataque' e botão 'Passar turno' na fase", () => {
     const screen = src("src/screens/BattleScreen.tsx");
-    expect(screen).toContain('"⚔️ Passar turno"');
+    expect(screen).toContain('"Passar turno"');
     expect(screen).toContain("Fase de ataque");
-    expect(screen).not.toContain("Fase de ataques");
+    expect(screen).toContain("Atacar e passar");
     expect(screen).not.toContain("Concluir ataques");
     const battle = src("src/services/battle.ts");
     expect(battle).not.toContain("Fase de ataques");
-    expect(battle).toContain("Passar turno ataca com os restantes");
+    expect(battle).toContain("Atacar e passar resolve os restantes");
   });
 });
 

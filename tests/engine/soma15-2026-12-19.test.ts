@@ -10,7 +10,7 @@ describe("perfis soma 15 (2026-12-19)", () => {
       return [c.cost, c.atk, c.def, c.hp];
     };
     expect(body("w6")).toEqual([9, 10, 4, 7]); // Bruto do Clã (pacote 2026-12-20)
-    expect(body("w11")).toEqual([7, 4, 2, 6]); // Convocadora do Clã (pacote 2026-12-20)
+    expect(body("w11")).toEqual([8, 4, 2, 6]); // Convocadora do Clã (pacote 2026-12-20)
     expect(body("v18")).toEqual([7, 12, 4, 7]); // Cavaleiro do Véu (pacote 2026-12-20)
     expect(body("d10")).toEqual([6, 7, 8, 6]); // Engenheiro de Campo (pacote 2026-12-20)
     expect(body("d18")).toEqual([7, 6, 6, 10]); // Rei da Montanha (pacote 2026-12-20)

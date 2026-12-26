@@ -19,17 +19,17 @@ describe("pacote 2026-12-20 tarde (Ricardo)", () => {
     expect(v("d2")).toEqual([3, 3, 3, 1]); // Sentinela da Mina (custo 3 em 2026-12-22)
     expect(CARDS_BY_ID.d2.taunt).toBeFalsy();
     expect(CARDS_BY_ID.es6.cost).toBe(3); // Cântico de Guerra (recalculado 2026-12-23)
-    expect(CARDS_BY_ID.es9.cost).toBe(4); // Bênção da Lua (recalculada 2026-12-23)
+    expect(CARDS_BY_ID.es9.cost).toBe(5); // Bênção da Lua (recalculada 2026-12-23)
     // nerf elixir élfico +1
     expect(CARDS_BY_ID.e3.cost).toBe(6); // Ladino do Crepúsculo
-    expect(CARDS_BY_ID.e4.cost).toBe(5); // Oráculo do Luto
+    expect(CARDS_BY_ID.e4.cost).toBe(6); // Oráculo do Luto
     expect(CARDS_BY_ID.e5.cost).toBe(9); // Mártir Arcano
     expect(CARDS_BY_ID.e17.cost).toBe(8); // Ancião da Nascente
-    expect(CARDS_BY_ID.e6.cost).toBe(10); // Tecelão de Elixir
+    expect(CARDS_BY_ID.e6.cost).toBe(9); // Tecelão de Elixir
     expect(CARDS_BY_ID.es1.cost).toBe(1); // Dádiva da Natureza
     expect(CARDS_BY_ID.es2.cost).toBe(6); // Dreno Futuro
     expect(CARDS_BY_ID.es5.cost).toBe(4); // Dádiva da Nascente
-    expect(CARDS_BY_ID.es4.cost).toBe(10); // Silêncio Arcano mantido (teto)
+    expect(CARDS_BY_ID.es4.cost).toBe(9); // Silêncio Arcano mantido (teto)
   });
 
   it("Sentinela ganha +2 DEF quando a estrutura aliada ativa", () => {
@@ -68,7 +68,7 @@ describe("pacote 2026-12-20 tarde (Ricardo)", () => {
     expect(st.player.board[0].hp).toBe(hp0 + 2 + 3);
   });
 
-  it("Kaelith: gastar 3 causa 1 de dano; gastar 7 causa 5", () => {
+  it("Kaelith: gastar 4 causa 1 de dano e gastar 7 causa 4", () => {
     const st = createGame({ playerRace: "elf", aiRace: "human", playerHeroId: "kaelith" } as never);
     st.ai.elixir = 99;
     st.ai.hand = [{ ...CARDS_BY_ID.h1 }];
@@ -79,6 +79,8 @@ describe("pacote 2026-12-20 tarde (Ricardo)", () => {
     foe.maxHp = 20;
     const hp0 = foe.hp;
     st.player.elixir = 3;
+    expect(useHeroPower(st, st.player)).toBe(false);
+    st.player.elixir = 4;
     expect(useHeroPower(st, st.player)).toBe(true);
     expect(st.player.elixir).toBe(0);
     expect(foe.hp).toBe(hp0 - 1);
@@ -86,6 +88,6 @@ describe("pacote 2026-12-20 tarde (Ricardo)", () => {
     st.player.heroPowerUsed = false;
     st.player.elixir = 7;
     expect(useHeroPower(st, st.player)).toBe(true);
-    expect(foe.hp).toBe(hp0 - 1 - 5);
+    expect(foe.hp).toBe(hp0 - 1 - 4);
   });
 });

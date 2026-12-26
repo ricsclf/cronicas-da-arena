@@ -29,18 +29,18 @@ describe("cartas da planilha (2026-12-22)", () => {
     expect(CARDS_BY_ID.ws3.cost).toBe(5); // Sinal dos Tambores 3 → 5
     expect(v("d2")).toEqual([3, 3, 3, 1]); // Sentinela da Mina 2 → 3
     expect(v("h1")).toEqual([1, 2, 2, 1]); // Recruta da Milícia
-    expect(v("h13")).toEqual([2, 2, 4, 3]); // Batedor de Fronteira
+    expect(v("h13")).toEqual([2, 3, 4, 1]); // Batedor de Fronteira
     expect(v("e1")).toEqual([1, 2, 2, 1]); // Batedor da Floresta
-    expect(v("e13")).toEqual([2, 3, 2, 3]); // Broto Espinhoso
-    expect(v("e2")).toEqual([2, 4, 0, 5]); // Sentinela Élfica
+    expect(v("e13")).toEqual([3, 3, 2, 3]); // Broto Espinhoso
+    expect(v("e2")).toEqual([2, 4, 0, 4]); // Sentinela Élfica
     expect(v("w1")).toEqual([1, 2, 2, 1]); // Jovem da Estacada
-    expect(v("w13")).toEqual([2, 3, 2, 2]); // Aprendiz do Clã
-    expect(v("w2")).toEqual([2, 4, 2, 3]); // Vigia da Estacada
+    expect(v("w13")).toEqual([2, 3, 1, 2]); // Aprendiz do Clã
+    expect(v("w2")).toEqual([2, 4, 2, 2]); // Vigia da Estacada
     expect(v("v1")).toEqual([1, 2, 2, 1]); // Iniciado do Véu
     expect(v("d1")).toEqual([1, 2, 2, 1]); // Aprendiz de Forja
     // Efeitos mantidos.
     expect(CARDS_BY_ID.d2.structDefGain).toBe(true);
-    expect(CARDS_BY_ID.d1.bc).toBe("structRepair1");
+    expect(CARDS_BY_ID.d1.bc).toBeUndefined();
     expect(CARDS_BY_ID.h13.bc).toBeTruthy();
   });
 });

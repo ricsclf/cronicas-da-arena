@@ -70,7 +70,8 @@ describe("Animações uma por uma + Golpe Brutal (Ricardo, 2026-12-19)", () => {
       st.ai.elixir = 9;
       st.ai.deck = st.ai.deck.slice(0, 5);
 
-      expect(battle.passTurn()).toBe(true); // sem prontos: passa e anima
+      expect(battle.passTurn()).toBe(true);
+      expect(battle.passTurn()).toBe(true);
 
       const hpSeen: number[] = [];
       let revealSeen = false;

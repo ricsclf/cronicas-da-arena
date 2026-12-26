@@ -155,7 +155,7 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
     crownArtSrc: "/previa/art/coroa-elf.webp",
     badgeSrc: "/previa/art/race-elf.webp",
     passiveTitle: "Seiva Alquímica",
-    passiveText: "+1 de elixir extra às 06h e às 12h.",
+    passiveText: "Alvorecer (06h e 09h): cada carta élfica custa 1 a menos, até o mínimo de 0.",
     fragName: "Fragmentos Élficos",
     unlockPhase: 0,
     artStatus: "Aprovada",
@@ -179,7 +179,7 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
     badgeSrc: "/previa/scenarios/scenario-vampire.webp",
     passiveTitle: "Ressonância Lunar & Desgaste Solar",
     passiveText:
-      "Aliado morto cura você pelo custo dele; de dia (06h–17:59), o desgaste solar causa 6 de dano por rodada; à noite, recupera 2 de vida por rodada.",
+      "Aliado morto cura você pelo custo dele; de dia (06h–17:59), o desgaste solar causa 5 de dano por rodada; à noite, recupera 2 de vida por rodada.",
     fragName: "Fragmentos Eterianos",
     unlockPhase: 2,
     artStatus: "Cenário provisório",
@@ -238,7 +238,7 @@ export const FACTION_EDITORIAL: Record<FactionId, FactionEditorialMeta> = {
 };
 
 const ETERIAN_PASSIVE_CANON =
-  "Aliado morto cura você pelo custo dele; de dia (06h–17:59), perde 6 de vida pelo desgaste solar por rodada; à noite, recupera 2 de vida por rodada.";
+  "Aliado morto cura você pelo custo dele; de dia (06h–17:59), perde 5 de vida pelo desgaste solar por rodada; à noite, recupera 2 de vida por rodada.";
 const ORC_PASSIVE_CANON =
   "À meia-noite, orcs aliados em campo ganham +3/+3/+3 temporário — dura das 00h às 06h.";
 
@@ -276,7 +276,7 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     name: "Inquisidora Helena",
     org: "Conselho Solar",
     passive: "Gritos de Guerra numéricos ganham +3 de dia; à noite, sem bônus.",
-    powerName: "Veto de Guerra — 2 de elixir",
+    powerName: "Veto de Guerra — 1 de elixir",
     powerText:
       "Bloqueia os Gritos de Guerra do oponente no próximo turno dele.",
     fullBodySrc: "/previa/heroes-full/helena.webp",
@@ -293,7 +293,7 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     legacyName: "Regente Sylvaris",
     name: "Regente Sylvaris",
     org: "Sentinelas de Verdemora",
-    passive: "+1 de elixir extra às 06h e às 12h.",
+    passive: "Alvorecer (06h e 09h): cada carta élfica custa 1 a menos, até o mínimo de 0.",
     powerName: "Visão da Floresta — 3 de elixir",
     powerText: "Compre 2 cartas aleatórias do seu deck.",
     fullBodySrc: "/previa/heroes-full/sylvaris.webp",
@@ -318,10 +318,10 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     legacyName: "Sentinela Kaelith",
     name: "Sentinela Kaelith",
     org: "Círculo Alquímico",
-    passive: "+1 de elixir extra às 06h e às 12h.",
-    powerName: "Rajada da Reserva — mínimo 3 de elixir",
+    passive: "Alvorecer (06h e 09h): cada carta élfica custa 1 a menos, até o mínimo de 0.",
+    powerName: "Rajada da Reserva — mínimo 4 de elixir",
     powerText:
-      "Gasta todo o seu elixir (mínimo 3): causa dano igual ao elixir gasto menos 2 a todos os capangas inimigos.",
+      "Gasta todo o seu elixir (mínimo 4): causa dano igual ao elixir gasto menos 3 a todos os capangas inimigos.",
     fullBodySrc: "/previa/heroes-full/kaelith.webp",
     thumbSrc: "/previa/art/hero-kaelith.webp",
     portraitSrc: "/assets/extracted/heroes/kaelith.webp",
@@ -413,7 +413,7 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     name: "Zara, Sentinela do Eclipse",
     org: "Sentinelas do Eclipse",
     passive: ORC_PASSIVE_CANON,
-    powerName: "Emboscada da Noite — 2 de elixir",
+    powerName: "Emboscada da Noite — 3 de elixir",
     powerText:
       "Dá Investida a um capanga aliado à escolha; à meia-noite, ele ganha +3 de ATK até às 06h.",
     fullBodySrc: "/assets/editorial/hero-luna.webp",
@@ -441,7 +441,7 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     org: "Guilda das Nove Forjas · Cidadelas de Ferrolume",
     passive:
       "Estrutura em espaço exclusivo em campo, ativada ao passar o turno por 1 de durabilidade.",
-    powerName: "Torre Rúnica — 3 de elixir",
+    powerName: "Torre Rúnica — 2 de elixir",
     powerText:
       "Invoca a Torre Rúnica (durabilidade 3): ao passar o turno, causa 2 de dano a todos os capangas inimigos por 1 de durabilidade.",
     fullBodySrc: "/previa/heroes-full/thorgar.webp",
@@ -468,7 +468,7 @@ export const HERO_EDITORIAL: Record<string, HeroEditorialMeta> = {
     org: "Guilda das Nove Forjas",
     passive:
       "Estrutura em espaço exclusivo em campo, ativada ao passar o turno por 1 de durabilidade.",
-    powerName: "Forja Ancestral — 3 de elixir",
+    powerName: "Forja Ancestral — 2 de elixir",
     powerText:
       "Invoca a Forja Ancestral (durabilidade 3): ao passar o turno, sua heroína ganha +2 de escudo e os capangas inimigos perdem 1 de ATK permanente, por 1 de durabilidade.",
     fullBodySrc: "/previa/heroes-full/brunhilda.webp",
@@ -499,7 +499,7 @@ export const EDITORIAL_CLOCK_PERIODS: readonly EditorialClockPeriod[] = [
     phase: "Dia (06h–17:59)",
     isDay: true,
     ruleNote:
-      "A Ressonância Cósmica diurna desperta na alvorada: bônus de Verdemora (+1 elixir/rodada) e da Legião de Solária (+2 em Gritos numéricos) entram em vigor; Eterianos sofrem 5 de desgaste solar no início do turno.",
+      "A Ressonância Cósmica diurna desperta na alvorada: bônus de Verdemora (−1 por carta élfica às 06h e 09h) e da Legião de Solária (+3 em Gritos numéricos) entram em vigor; Eterianos sofrem 5 de desgaste solar no início do turno.",
   },
   {
     id: "day",

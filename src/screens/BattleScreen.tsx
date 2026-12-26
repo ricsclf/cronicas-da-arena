@@ -1,7 +1,7 @@
 import { Astrolabe } from "@components/Astrolabe";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
-import { canAfford, heroOf, isCoinCard, isMidnightWindow, midnightNextTurnWarning, padHour, phaseName, targetActionEligible, type MinionInstance } from "@engine/index";
+import { canAfford, cardPrice, hasReadyAttacker, heroOf, isCoinCard, isMidnightWindow, midnightNextTurnWarning, padHour, phaseName, targetActionEligible, type MinionInstance } from "@engine/index";
 import type { CardDef } from "@factions/types";
 import { getArenaIntroForFaction, type ArenaIntroDef } from "@animations/arenaIntro";
 import { editorialService } from "@editorial/service";
@@ -356,7 +356,9 @@ export function BattleScreen() {
             ? "Atacante selecionado: clique num capanga inimigo (defensores protegem o herói)."
             : "Atacante selecionado: clique num capanga inimigo ou no herói adversário."
         : inAttackPhase
-          ? "Fase de ataque: clique num capanga pronto e depois no alvo — ou passe o turno."
+          ? hasReadyAttacker(state, "player")
+            ? "Fase de ataque: escolha um capanga e seu alvo. Atacar e passar resolve os restantes."
+            : "Sem capangas prontos. Clique em Passar turno."
           : battle.phase === "ai-thinking"
           ? battle.paused
             ? "Partida pausada aguardando retomada..."
@@ -387,8 +389,8 @@ export function BattleScreen() {
           ? "Fase de ataque: cartas travadas até o próximo turno."
           : pt
           ? "Escolha primeiro o alvo do efeito pendente."
-          : !canAfford(state.player, previewCard)
-            ? `Elixir insuficiente: custa ${previewCard.cost}, você tem ${state.player.elixir}.`
+          : !canAfford(state.player, previewCard, state)
+            ? `Elixir insuficiente: custa ${cardPrice(state, state.player, previewCard)}, você tem ${state.player.elixir}.`
             : previewBoardFull
               ? "Campo cheio (máximo 4 capangas)."
               : null;
@@ -696,7 +698,7 @@ export function BattleScreen() {
             className={[
               "g5c-power-btn",
               tutorialHighlightTarget === "heroPower" ? "is-tutorial-circled" : "",
-              !state.player.heroPowerUsed && state.player.elixir >= playerHero.powerCost && isPlayerTurn ? "is-ready" : "",
+              !inAttackPhase && !state.player.heroPowerUsed && state.player.elixir >= playerHero.powerCost && isPlayerTurn ? "is-ready" : "",
               battle.heroPowerTargeting ? "is-armed" : "",
             ]
               .filter(Boolean)
@@ -729,7 +731,7 @@ export function BattleScreen() {
         <div className="g5c-hand-strip" aria-label="Sua mão de cartas">
           {state.player.hand.map((card, idx) => {
             const presented = editorialService.getCardPresentation(card) ?? card;
-            const affordable = canAfford(state.player, card);
+            const affordable = canAfford(state.player, card, state);
             const boardFull =
               card.kind === "minion" &&
               state.player.board.length >= 4;
@@ -777,7 +779,7 @@ export function BattleScreen() {
                     src={presented.artPath ?? `/previa/art/race-${card.race}.webp`}
                     alt={presented.name}
                   />
-                  <span className="g5c-card-cost">{card.cost}</span>
+                  <span className="g5c-card-cost">{cardPrice(state, state.player, card)}</span>
                 </div>
                 <div className="g5c-hand-card-name" title="Ver detalhes" onClick={(e) => { e.stopPropagation(); setHandPreview({ index: idx, cardId: card.id }); }}>{presented.name}</div>
                 {(presented.text || card.text) && (
@@ -821,11 +823,11 @@ export function BattleScreen() {
             <img src="/assets/ui/ui-hourglass-icon.png" alt="" />
             <span className="g5c-turn-label">
               {inAttackPhase ? (
-                <strong>{"⚔️ Passar turno"}</strong>
+                <strong>{state && hasReadyAttacker(state, "player") ? "Atacar e passar" : "Passar turno"}</strong>
               ) : isPlayerTurn ? (
                 <>
-                  <strong>Encerrar turno</strong>
-                  <small className="g5c-turn-sub">Fase de ataque</small>
+                  <strong>Fase de ataques</strong>
+                  <small className="g5c-turn-sub">Encerrar cartas e poderes</small>
                 </>
               ) : (
                 <strong>
@@ -995,8 +997,8 @@ export function BattleScreen() {
             ? {
                 label:
                   previewCard.kind === "minion"
-                    ? `Jogar por ${previewCard.cost} de elixir`
-                    : `Conjurar por ${previewCard.cost} de elixir`,
+                    ? `Jogar por ${cardPrice(state, state.player, previewCard)} de elixir`
+                    : `Conjurar por ${cardPrice(state, state.player, previewCard)} de elixir`,
                 disabled: Boolean(previewBlockReason),
                 hint: previewBlockReason ?? undefined,
                 onConfirm: () => {

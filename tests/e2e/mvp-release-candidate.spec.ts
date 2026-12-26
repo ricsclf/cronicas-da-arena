@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Release Candidate MVP (Entrada principal / React)", () => {
-  test("Desktop 1440x900: / abre React, PvP restrito, Login/Conta, Progressão persistida, Coleção, Tutorial e Combate", async ({ page }) => {
+  test("Desktop 1440x900: / abre React, PvP por código, Login/Conta, Progressão persistida, Coleção, Tutorial e Combate", async ({ page }) => {
     const pageErrors: string[] = [];
     const consoleErrors: string[] = [];
     page.on("pageerror", (e) => pageErrors.push(e.message));
@@ -17,12 +17,12 @@ test.describe("Release Candidate MVP (Entrada principal / React)", () => {
     await expect(page.locator('[data-home-faction="vampire"]')).toHaveAttribute("aria-label", "Eterianos");
     await expect(page.locator('[data-home-faction="werewolf"]')).toHaveAttribute("aria-label", "Orcs");
 
-    // 2. PvP Online restrito ao ambiente de testes sem emulador/servidor autoritativo
+    // 2. PvP Online disponível, entrada exige código válido
     await page.goto("/#/modes", { waitUntil: "domcontentloaded" });
-    await expect(page.locator('[data-screen="modes"]')).toContainText("Restrito a testes");
+    await expect(page.locator('[data-screen="modes"]')).toContainText("Sala de 4 dígitos");
     await page.locator('[data-testid="modes-open-pvp"]').click();
-    await expect(page.locator('[data-testid="pvp-restricted-notice"]')).toBeVisible();
-    await expect(page.locator('[data-testid="pvp-create-room"]')).toBeDisabled();
+    await expect(page.locator('[data-testid="pvp-restricted-notice"]')).toBeHidden();
+    await expect(page.locator('[data-testid="pvp-create-room"]')).toBeEnabled();
     await expect(page.locator('[data-testid="pvp-join-room"]')).toBeDisabled();
 
     // 3. Conta/Login (perfil -> Conta e Sincronização) & Progressão persistida via Login Diário
@@ -58,10 +58,13 @@ test.describe("Release Candidate MVP (Entrada principal / React)", () => {
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Jogar Fase 3" }).click();
     await expect(page.locator('[data-screen="match"]')).toBeVisible();
+    if (await page.getByTestId("arena-intro-skip").isVisible()) await page.getByTestId("arena-intro-skip").click();
     await expect(page.locator("body")).toContainText("Arconte Noctis");
     await expect(page.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 12:00");
 
-    // Sem capanga pronto, encerrar passa o turno automaticamente.
+    // Mesmo sem atacantes, confirmar a passagem do turno.
+    await page.locator('[data-testid="battle-end-turn"]').click();
+    await expect(page.locator('[data-testid="battle-end-turn"]')).toContainText(/passar/i);
     await page.locator('[data-testid="battle-end-turn"]').click();
         await expect(page.locator('[data-testid="battle-clock"]')).not.toContainText("Dia 1 · 12:00", { timeout: 10_000 });
     await expect(page.locator('[data-testid="battle-end-turn"]')).toBeEnabled({ timeout: 10_000 });
@@ -111,11 +114,14 @@ test.describe("Release Candidate MVP (Entrada principal / React)", () => {
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: "Jogar Fase 4" }).click();
     await expect(page.locator('[data-screen="match"]')).toBeVisible();
+    if (await page.getByTestId("arena-intro-skip").isVisible()) await page.getByTestId("arena-intro-skip").click();
     await expect(page.locator("body")).toContainText("Korgath, Arauto da Noite");
-    await expect(page.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 21:00");
+    await expect(page.locator('[data-testid="battle-clock"]')).toContainText("Dia 1 · 18:00");
     await assertNoOverflow();
 
-    // Sem capanga pronto, encerrar passa o turno automaticamente.
+    // Mesmo sem atacantes, confirmar a passagem do turno.
+    await page.locator('[data-testid="battle-end-turn"]').click();
+    await expect(page.locator('[data-testid="battle-end-turn"]')).toContainText(/passar/i);
     await page.locator('[data-testid="battle-end-turn"]').click();
         await expect(page.locator('[data-testid="battle-end-turn"]')).toBeEnabled({ timeout: 10_000 });
     await assertNoOverflow();

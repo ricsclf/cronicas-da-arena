@@ -10,9 +10,9 @@ function minion(uid: number, atk: number, hp: number, extra: Record<string, unkn
 }
 
 describe("pacote 2026-12-19 (Ricardo)", () => {
-  it("Campeão Justiceiro: custo 6, corpo 4/2/6, grito 3 em área (modelo novo 2026-12-19)", () => {
+  it("Campeão Justiceiro: custo 6, corpo 5/5/7, grito 3 em área (modelo novo 2026-12-19)", () => {
     const c = CARDS_BY_ID.h6;
-    expect([c.cost, c.atk, c.def, c.hp]).toEqual([6, 4, 2, 6]);
+    expect([c.cost, c.atk, c.def, c.hp]).toEqual([6, 5, 5, 7]);
     expect(c.text).toContain("3 de dano");
     const st = createGame({ playerRace: "human", aiRace: "elf" });
     st.hour = 21; // noite: sem bônus da passiva humana
@@ -58,7 +58,7 @@ describe("pacote 2026-12-19 (Ricardo)", () => {
     const others = st.player.board.filter((m) => m.defId !== "h5");
     others.forEach((m, i) => expect(m.def).toBe(defBefore[i] + 5));
     expect(coach().message).toContain("Viu o grito do Capitão");
-    expect(coach().followUp?.message).toContain("Encerrar turno");
+    expect(coach().followUp?.message).toContain("Fase de ataques");
     expect(coach().followUp?.highlightTarget).toBe("endTurn");
     startAttackPhase(st, "player");
     expect(coach(true).message).not.toContain("Viu o grito");

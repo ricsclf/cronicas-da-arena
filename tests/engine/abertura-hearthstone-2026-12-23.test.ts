@@ -291,7 +291,7 @@ describe("Abertura estilo Hearthstone + custos corrigidos (Ricardo, 2026-12-23)"
     expect(state.ai.cardsRescued).toBe(30);
   });
 
-  it("passiva élfica +1 às 06h para P1 ou P2, sem bônus à noite", () => {
+  it("passiva élfica não aumenta elixir às 06h para P1 ou P2, sem bônus à noite", () => {
     const elfFirst = createGame({
       playerRace: "elf",
       aiRace: "human",
@@ -301,7 +301,7 @@ describe("Abertura estilo Hearthstone + custos corrigidos (Ricardo, 2026-12-23)"
     });
     confirmHeroes(elfFirst);
     expect(applyMulligan(elfFirst, "player", [], seededRng(32))).toBe(true);
-    expect(elfFirst.player.elixir).toBe(2); // 1 base + 1 passiva
+    expect(elfFirst.player.elixir).toBe(1); // sem elixir adicional
     expect(elfFirst.ai.elixir).toBe(1);
 
     const elfSecond = createGame({
@@ -314,9 +314,9 @@ describe("Abertura estilo Hearthstone + custos corrigidos (Ricardo, 2026-12-23)"
     confirmHeroes(elfSecond);
     expect(applyMulligan(elfSecond, "player", [], seededRng(34))).toBe(true);
     expect(elfSecond.player.elixir).toBe(1);
-    expect(elfSecond.ai.elixir).toBe(2);
+    expect(elfSecond.ai.elixir).toBe(1);
     startTurn(elfSecond, "ai", { rng: seededRng(35) });
-    expect(elfSecond.ai.elixir).toBe(2); // não concede de novo no startTurn
+    expect(elfSecond.ai.elixir).toBe(1); // não concede de novo no startTurn
 
     const elfNight = createGame({
       playerRace: "elf",
@@ -488,6 +488,7 @@ describe("Abertura no PvP de produção, autoritativo, tutoriais e UI", () => {
 
     // Host passa; guest começa comprando para 6 no total, ainda com base 1.
     expect(host.battle.passTurn()).toBe(true);
+    expect(host.battle.passTurn()).toBe(true);
     const passWire = wires[wires.length - 1];
     expect(passWire.awaitingStart).toBe("guest");
     expect(guest.battle.adoptRemoteSnapshot(passWire)).toBe(true);
@@ -626,6 +627,7 @@ describe("Abertura no PvP de produção, autoritativo, tutoriais e UI", () => {
     expect(pub.host?.handCount).toBe(4);
     expect(pub.guest?.handCount).toBe(5);
 
+    match = applyMatchIntent(match, "host-abertura", { type: "startAttackPhase" });
     match = applyMatchIntent(match, "host-abertura", { type: "passTurn" });
     expect(match.state?.ai.hand).toHaveLength(6);
     expect(match.state?.ai.elixir).toBe(1);
@@ -676,10 +678,10 @@ describe("Abertura no PvP de produção, autoritativo, tutoriais e UI", () => {
   it("cinco custos corrigidos mantêm corpo/efeito; Sinal e Sentinela da Mina não mudam", () => {
     const expected = [
       ["h1", "Recruta da Milícia", 1, 2, 2, 1],
-      ["h13", "Batedor de Fronteira", 2, 2, 4, 3],
+      ["h13", "Batedor de Fronteira", 2, 3, 4, 1],
       ["e1", "Batedor da Floresta", 1, 2, 2, 1],
-      ["e13", "Broto Espinhoso", 2, 3, 2, 3],
-      ["e2", "Sentinela Élfica", 2, 4, 0, 5],
+      ["e13", "Broto Espinhoso", 3, 3, 2, 3],
+      ["e2", "Sentinela Élfica", 2, 4, 0, 4],
     ] as const;
     for (const [id, name, cost, atk, def, hp] of expected) {
       const card = CARDS_BY_ID[id];

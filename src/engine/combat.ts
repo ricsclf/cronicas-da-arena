@@ -1,3 +1,4 @@
+import { elfPassiveBonus } from "./clock";
 import { CARDS_BY_ID, DIFFICULTIES } from "@factions/index";
 import {
   advanceClock,
@@ -277,8 +278,15 @@ export function drainEvents(state: GameState) {
   return out;
 }
 
-export function canAfford(p: PlayerState, card: { cost: number }): boolean {
-  return p.elixir >= card.cost;
+type PriceCard = { cost: number; race?: string };
+
+export function cardPrice(state: Pick<GameState, "hour">, p: PlayerState, card: PriceCard): number {
+  const discount = p.race === "elf" && card.race === "elf" ? elfPassiveBonus(state.hour) : 0;
+  return Math.max(0, card.cost - discount);
+}
+
+export function canAfford(p: PlayerState, card: PriceCard, state?: Pick<GameState, "hour">): boolean {
+  return p.elixir >= (state ? cardPrice(state, p, card) : card.cost);
 }
 
 export function playCard(
@@ -294,15 +302,16 @@ export function playCard(
   const p = playerOf(state, side);
   const foe = foeOf(state, side);
   const card = p.hand[handIndex];
-  if (!card || !canAfford(p, card)) return false;
+  if (!card || !canAfford(p, card, state)) return false;
 
   if (card.kind === "minion" && p.board.length >= MAX_BOARD_MINIONS) return false;
 
-  p.elixir -= card.cost;
+  p.elixir -= cardPrice(state, p, card);
   p.hand.splice(handIndex, 1);
 
   if (card.kind === "minion") {
     const m = createMinionFromCard(state, card);
+    if (card.id === "h7" || card.id === "v6") m.canAttack = true;
     p.board.push(m);
     state.lastSummonedUid = m.uid;
     state.events.push({ type: "summon", side: uiSide(side), uid: m.uid, name: m.name, cardId: card.id });
@@ -315,7 +324,7 @@ export function playCard(
 
     if (p.hasteAura) {
       for (const x of p.board) {
-        if (x.uid !== p.hasteAuraUid && x.playedTurnStamp === state.turnStamp && x.cost <= 3) {
+        if (x.playedTurnStamp === state.turnStamp) {
           x.canAttack = true;
         }
       }
@@ -514,7 +523,7 @@ export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}
   if (p.race === "vampire" && !sunPaidOpening) {
     if (isDaytime(state.hour)) {
       vampireSunLoss(state, p);
-      if (!p.isAI) emitToast(state, `☀️ Dia (${padHour(state.hour)}): seu herói eteriano perdeu 6 de vida para o sol.`);
+      if (!p.isAI) emitToast(state, `☀️ Dia (${padHour(state.hour)}): seu herói eteriano perdeu 5 de vida para o sol.`);
     } else {
       vampireNightHeal(state, p);
       if (!p.isAI) emitToast(state, `🌙 Noite (${padHour(state.hour)}): seu herói eteriano recuperou 2 de vida.`);
@@ -525,17 +534,16 @@ export function startTurn(state: GameState, side: Side, opts: EngineOptions = {}
   drawCard(state, p, false, rng);
   if (state.over) return;
   grantTurnElixir(state, p, false);
-  // Roteiro fase 1: no 2º turno (09h, sem passiva élfica nova) o
-  // Espião da Floresta custa 4 depois da Dádiva; elixir roteirizado.
+  // O Espião recebe o desconto de alvorecer às 09h.
   if (state.tutorialPhase === 1 && side === "player" && p.turnsTaken === 2 && p.elixir < 4) {
     p.elixir = 4;
     emitLog(state, "Tutorial: seu elixir foi ajustado para 4 para a lição do capanga mais forte.");
   }
   // Roteiro fase 1: no 3º turno o jogador paga a Ira da Floresta
-  // (custo 5) e ainda sobram 3 para a lição da habilidade da heroína.
-  if (state.tutorialPhase === 1 && side === "player" && p.turnsTaken === 3 && p.elixir < 8) {
-    p.elixir = 8;
-    emitLog(state, "Tutorial: seu elixir foi ajustado para 8 para as lições do feitiço em área e da habilidade da heroína.");
+  // (custo 6) e ainda sobram 3 para a lição da habilidade da heroína.
+  if (state.tutorialPhase === 1 && side === "player" && p.turnsTaken === 3 && p.elixir < 9) {
+    p.elixir = 9;
+    emitLog(state, "Tutorial: seu elixir foi ajustado para 9 para as lições do feitiço em área e da habilidade da heroína.");
   }
   // Roteiro fase 2 (Ricardo, 2026-12-22): na 2ª rodada o Capitão da
   // Guarda (custo 4, grito de guerra) precisa caber no elixir.
